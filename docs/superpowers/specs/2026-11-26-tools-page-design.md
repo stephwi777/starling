@@ -56,10 +56,12 @@ The user accepted approach 1.
 
 Update 2026-11-26 after the build (user's request): tiles are grouped by similarity under headings, each group's tools ordered from most to least used, and groups ordered the same way. Ready tiles no longer jump to the front. Grid is 1 / 2 / 4 columns (660px and 1160px breakpoints). Tiles and group headings rise in on scroll like About and Contact, a whole row at once (the user found a left-to-right stagger strange); a ready tile presses like Tonight's cards; pressing a coming soon tile gives its "Coming soon" label a small pop instead.
 
-1. **Find your way around the sky:** Star chart, Phone sky view, Photo star finder, Solar system view
-2. **Catch something special:** Space station passes, Aurora, Sunset forecast, Moonbow chances
+1. **Find your way around the sky:** Star dome, Phone sky view, Photo star finder, Solar system view
+2. **Catch something special:** Space station passes, Aurora, Sky colors
 3. **Plan your night out:** Sky map, Live cloud satellite, Almanac, Printable charts
-4. **Look closer:** Moon map, The Sun today, Jupiter's moons, Eyepiece view
+4. **Look closer:** Moon map, The Sun today
+
+Update 2026-11-26 after each tool's own planning session: Star chart was renamed **Star dome** (id `dome`, route `/tools/dome`). Sunset forecast and Moonbow chances merged into **Sky colors** (id `sky-colors`). Live cloud satellite became a Clouds layer on the Sky map; its tile stays and opens `/map?layer=clouds`. Eyepiece view became the Star dome's optional My gear circle, so its tile was removed. Jupiter's moons was scrapped by the user. 13 tiles remain.
 
 **The Sun today** (added 2026-11-26, the user's pick to fill Look closer): today's pictures of the Sun from NASA's Solar Dynamics Observatory (free to use), showing sunspots and flares, with a clear warning never to look at the Sun without a proper solar filter. Ties into the Aurora tool: flares cause auroras a day or two later.
 
@@ -69,19 +71,19 @@ The table below keeps the original build order and sources.
 |---|------|------|--------------------------|-------|
 | 1 | Space station passes | See when the station flies over you! | Earlier plan | Prep notes in `2026-11-23-space-station-passes-notes.md` |
 | 2 | Aurora | Could you catch an aurora tonight? | Earlier plan (Phase 4) | NOAA SWPC Kp and OVATION |
-| 3 | Star chart | Find your way around tonight's sky. | Earlier plan | Stellarium-style sky dome from our catalog |
+| 3 | Star dome (was Star chart) | Find your way around tonight's sky. | Earlier plan | Stellarium-style sky dome from our catalog; spec `2026-11-26-chart-tool-design.md` |
 | 4 | Almanac | Rise, set and twilight times for any date. | User | Tables from astronomy-engine |
 | 5 | Printable charts | Star wheels and finder charts to print and take outside. | Earlier plan (planisphere and finder charts, merged by the user 2026-11-26) | One tool with a choice of chart; shares the star chart's drawing |
-| 6 | Jupiter's moons | See where Jupiter's four big moons are tonight. | Claude, from in-the-sky | astronomy-engine has `JupiterMoons`; kept for now (user, 2026-11-26) |
+| 6 | ~~Jupiter's moons~~ | | Claude, from in-the-sky | Scrapped by the user 2026-11-26 |
 | 7 | Moon map | Seas and craters you can spot with binoculars. | Claude, from in-the-sky | |
-| 8 | Eyepiece view | See how an object will look in your telescope or camera. | Earlier plan (field-of-view simulator) | |
+| 8 | ~~Eyepiece view~~ | | Earlier plan (field-of-view simulator) | Folded into the Star dome as the My gear circle, 2026-11-26 |
 | 9 | Sky map | Dark places, light pollution and the aurora on one map. | User ("ultimate map") | This is the Map page; the tile opens `/map` |
-| 10 | Live cloud satellite | Watch the clouds move in from space. | Claude, from astrospheric | NASA GIBS imagery; could also be a Map layer |
+| 10 | Live cloud satellite | Watch the clouds move in from space. | Claude, from astrospheric | A Clouds layer on the Sky map; the tile opens `/map?layer=clouds` (spec `2026-11-26-satellite-tool-design.md`) |
 | 11 | Phone sky view | Hold up your phone and see what you're looking at. | User (AR) | Phone compass and tilt plus our catalog; shares the star chart's drawing |
 | 12 | Photo star finder | Share a night photo and we'll name what's in it. | User | astrometry.net's free service; the photo is uploaded to their server, so the page must say so |
 | 13 | Solar system view | See where the planets are around the Sun. | Claude, from in-the-sky | |
-| 14 | Sunset forecast | Will tonight's sunset be a colorful one? | User (wildcard) | From cloud layers; rough |
-| 15 | Moonbow chances | A rainbow by moonlight. Rare, but here's when to look. | User (wildcard) | Bright low Moon plus rain on the opposite side; rough |
+| 14 | Sky colors (was Sunset forecast) | Sunsets, rainbows, moonbows and halos: here's when to look! | User (wildcard) | Sunrise/sunset color, rainbows, moonbows, sun dogs and halos; spec `2026-11-26-sunset-tool-design.md` |
+| 15 | ~~Moonbow chances~~ | | User (wildcard) | Merged into Sky colors, 2026-11-26 |
 
 Not tools: wind belongs on Tonight (Starling already downloads it), and notifications need a back-end.
 
