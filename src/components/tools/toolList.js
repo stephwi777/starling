@@ -1,3 +1,7 @@
+import PrintablesScene from '../printables/PrintablesScene.jsx'
+
+
+
 // TOOLS
 
 function tool(id, title, line, to = `/tools/${id}`) {
@@ -35,7 +39,7 @@ export const TOOL_GROUPS = [
       tool('map', 'Sky map', 'Dark places, light pollution and the aurora on one map.', '/map'),
       tool('satellite', 'Live cloud satellite', 'Watch the clouds move in from space.', '/map?layer=clouds'),
       tool('almanac', 'Almanac', 'Rise, set and twilight times for any date.'),
-      tool('printables', 'Printable charts', 'Star wheels and finder charts to print and take outside.'),
+      { ...tool('printables', 'Printable charts', 'Star wheels and finder charts to print and take outside.'), ready: true, Scene: PrintablesScene },
     ],
   },
   {

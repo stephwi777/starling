@@ -11,10 +11,10 @@ test('tools sit in four groups of similar tools, most used first', () => {
 
 test('each group lists its tools from most to least used', () => {
   expect(TOOL_GROUPS.map(group => group.tools.map(tool => tool.id))).toEqual([
-    ['chart', 'phone', 'photo', 'solar-system'],
-    ['passes', 'aurora', 'sunset', 'moonbow'],
+    ['dome', 'phone', 'photo', 'solar-system'],
+    ['passes', 'aurora', 'sky-colors'],
     ['map', 'satellite', 'almanac', 'printables'],
-    ['moon-map', 'sun', 'jupiter', 'eyepiece'],
+    ['moon-map', 'sun'],
   ])
 })
 
@@ -25,15 +25,19 @@ test('each group lists its tools from most to least used', () => {
 test('every planned tool is listed once', () => {
   const ids = TOOLS.map(tool => tool.id)
 
-  expect(ids).toHaveLength(16)
-  expect(new Set(ids).size).toBe(16)
+  expect(ids).toHaveLength(13)
+  expect(new Set(ids).size).toBe(13)
 })
 
-test('nothing is ready at launch', () => {
-  expect(TOOLS.filter(tool => tool.ready)).toEqual([])
+test('printable charts is the first ready tool, with its own scene', () => {
+  const ready = TOOLS.filter(tool => tool.ready)
+
+  expect(ready[0].id).toBe('printables')
+  expect(ready[0].Scene).toBeTypeOf('function')
 })
 
-test('the sky map opens the Map page and every other tool its own page', () => {
+test('the sky map and cloud satellite open the Map page, and every other tool its own page', () => {
   expect(TOOLS.find(tool => tool.id === 'map').to).toBe('/map')
-  expect(TOOLS.filter(tool => tool.id !== 'map').every(tool => tool.to === `/tools/${tool.id}`)).toBe(true)
+  expect(TOOLS.find(tool => tool.id === 'satellite').to).toBe('/map?layer=clouds')
+  expect(TOOLS.filter(tool => !['map', 'satellite'].includes(tool.id)).every(tool => tool.to === `/tools/${tool.id}`)).toBe(true)
 })

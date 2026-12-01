@@ -33,8 +33,10 @@ test('each group of tools has its own heading and grid, in order', () => {
   expect(html.match(/<ul class="tool-grid"/g)).toHaveLength(4)
 })
 
-test('at launch the grid has no links to tab onto', () => {
-  expect(draw()).not.toContain('<a ')
+test('only ready tools are links to tab onto', () => {
+  const links = [...draw().matchAll(/<a [^>]*href="([^"]*)"/g)].map(match => match[1])
+
+  expect(links).toEqual(['/tools/printables'])
 })
 
 

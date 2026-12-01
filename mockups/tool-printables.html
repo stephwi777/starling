@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printable charts | Starling</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* PAGE */
+
+    body {
+      background: var(--zenith);
+      color: var(--frost);
+      font-family: Nunito, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Fraunces, serif;
+      font-weight: 600;
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+
+
+    /* REVIEW SHEET */
+
+    .review {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .review-head h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+    }
+
+    .review-head p,
+    .section-note {
+      max-width: 760px;
+      margin-top: 10px;
+      color: var(--mist);
+      line-height: 1.5;
+    }
+
+    .mode {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--mist);
+    }
+
+    .mode button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--high);
+      color: var(--frost);
+      font: 800 0.95rem Nunito;
+      cursor: pointer;
+    }
+
+    .mode button[aria-pressed='true'] {
+      background: var(--wing);
+    }
+
+    section {
+      margin-top: 64px;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+    }
+
+    .frame {
+      margin-top: 22px;
+      padding: clamp(16px, 3vw, 40px);
+      border-radius: 32px;
+      background: var(--zenith);
+      box-shadow: 0 0 0 2px var(--high);
+    }
+
+    .sheet-group h3 {
+      margin-top: 30px;
+      font-size: 1.3rem;
+    }
+
+    .sheet-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+      gap: 28px;
+      margin-top: 14px;
+    }
+
+    .big-sheet svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .big-sheet figcaption {
+      margin-top: 10px;
+      color: var(--mist);
+      line-height: 1.45;
+    }
+
+    .big-sheet b {
+      color: var(--frost);
+    }
+
+    .phone {
+      display: block;
+      width: 390px;
+      max-width: 100%;
+      height: 820px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 36px;
+      box-shadow: 0 0 0 10px var(--high);
+    }
+
+    .questions ul {
+      max-width: 760px;
+      margin-top: 14px;
+      padding-left: 20px;
+      color: var(--mist);
+      line-height: 1.7;
+    }
+
+
+
+    /* TOOL PAGE */
+
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .page-head h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+    }
+
+    .page-head p {
+      margin-top: 6px;
+      color: var(--mist);
+      font-size: 1.1rem;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 28px 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .chart-choice {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 104px;
+      padding: 16px 20px;
+      border-radius: 28px;
+      background: var(--high);
+      cursor: pointer;
+      transition: background-color 120ms;
+    }
+
+    .chart-choice:hover {
+      background: color-mix(in srgb, var(--high) 80%, var(--raised));
+    }
+
+    .chart-choice[data-chosen='true'] {
+      background: var(--wing);
+    }
+
+    .chart-choice input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .chart-choice:has(input:focus-visible) {
+      outline: 3px solid var(--beak);
+      outline-offset: 3px;
+    }
+
+    .chart-well {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: var(--raised);
+    }
+
+    .chart-choice[data-chosen='true'] .chart-well {
+      background: color-mix(in srgb, var(--wing) 60%, var(--zenith));
+    }
+
+    .chart-well svg {
+      width: 56px;
+    }
+
+    .chart-words {
+      display: grid;
+      gap: 3px;
+    }
+
+    .chart-words b {
+      font: 600 1.25rem Fraunces;
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .chart-words span {
+      color: var(--mist);
+    }
+
+    .chart-choice[data-chosen='true'] .chart-words span {
+      color: var(--frost);
+    }
+
+    .chart-check {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: var(--beak);
+      color: var(--ink);
+      font-weight: 900;
+      opacity: 0;
+    }
+
+    .chart-choice[data-chosen='true'] .chart-check {
+      opacity: 1;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .settings,
+    .preview {
+      min-width: 0;
+      border-radius: 28px;
+    }
+
+    .settings h2,
+    .preview h2 {
+      font-size: 1.4rem;
+    }
+
+    .setting {
+      display: grid;
+      gap: 6px;
+      margin: 18px 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .setting legend,
+    .setting-name {
+      margin-bottom: 4px;
+      color: var(--mist);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .place {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--raised);
+    }
+
+    .place .setting-name {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+
+    .text-link {
+      min-height: 44px;
+      padding: 0 4px;
+      border: 0;
+      background: none;
+      color: var(--teal);
+      font: 800 1rem Nunito;
+      cursor: pointer;
+    }
+
+    .row,
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .choice:hover {
+      background: var(--raised);
+    }
+
+    .choice input {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 1px 0 0;
+      accent-color: var(--teal);
+    }
+
+    .choice span {
+      display: grid;
+      gap: 2px;
+      font-weight: 700;
+    }
+
+    .choice small {
+      color: var(--mist);
+      font-weight: 400;
+      font-size: 0.85rem;
+    }
+
+    .settings > .choice {
+      margin-top: 14px;
+    }
+
+    .search {
+      min-height: 48px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--raised);
+      color: var(--frost);
+      font: 700 1rem Nunito;
+    }
+
+    .pages {
+      display: flex;
+      gap: 18px;
+      margin-top: 16px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .pages figure {
+      flex: 0 0 auto;
+      width: clamp(150px, 15vw, 200px);
+    }
+
+    .thumb svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .pages figcaption {
+      margin-top: 8px;
+      font-weight: 800;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--mist);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .actions .press {
+      min-width: 140px;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pdf {
+      max-width: 380px;
+      padding-top: 12px;
+    }
+
+    .pdf summary {
+      color: var(--teal);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pdf p {
+      margin-top: 8px;
+      color: var(--mist);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .charts,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-choice {
+        min-height: 88px;
+      }
+
+      .chart-well {
+        width: 60px;
+        height: 60px;
+      }
+
+      .pages figure {
+        width: 150px;
+      }
+    }
+
+    .solo {
+      padding: 20px 16px 40px;
+    }
+
+
+
+    /* PRINT */
+
+    .print-area {
+      display: none;
+    }
+
+    @media print {
+      html,
+      body {
+        background: white;
+      }
+
+      .review,
+      .solo {
+        display: none;
+      }
+
+      .print-area {
+        display: block;
+      }
+
+      .print-page {
+        width: 8.5in;
+        height: 10.96in;
+        overflow: hidden;
+      }
+
+      .print-page + .print-page {
+        break-before: page;
+      }
+
+      .print-page[data-paper='a4'] {
+        width: 210mm;
+        height: 296mm;
+      }
+
+      .print-page svg {
+        display: block;
+        width: 8.5in;
+        height: 11in;
+      }
+
+      .print-page[data-paper='a4'] svg {
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./tool-printables.jsx"></script>
+</body>
+</html>
