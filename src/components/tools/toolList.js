@@ -1,5 +1,6 @@
 import PrintablesScene from '../printables/PrintablesScene.jsx'
 import MoonMapScene from './MoonMapScene.jsx'
+import SunScene from './SunScene.jsx'
 
 
 
@@ -48,7 +49,7 @@ export const TOOL_GROUPS = [
     title: 'Look closer',
     tools: [
       { ...tool('moon-map', 'Moon map', 'Seas and craters you can spot with binoculars.'), ready: true, Scene: MoonMapScene },
-      tool('sun', 'The Sun today', 'Today’s sunspots and flares, straight from NASA!'),
+      { ...tool('sun', 'The Sun today', 'Today’s sunspots and flares, straight from NASA!'), ready: true, Scene: SunScene },
     ],
   },
 ]

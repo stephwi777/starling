@@ -23,7 +23,7 @@ function motionOff() {
 
 // TICKS
 
-function Ticks({ notches, nights, tonightNight, timeZone }) {
+function Ticks({ notches, nights, tonightNight, timeZone, nowWord }) {
   return (
     <>
       {notches.map((notch, i) => {
@@ -35,7 +35,7 @@ function Ticks({ notches, nights, tonightNight, timeZone }) {
 
       {notches.map((notch, i) => notch.kind === 'midnight' && (
         <text key={`label-${i}`} x={i * GAP} y="46" textAnchor="middle" className={notch.night === tonightNight ? 'tonight' : undefined}>
-          {rulerLabel(nights[notch.night], notch.night === tonightNight, timeZone)}
+          {notch.night === tonightNight ? nowWord : rulerLabel(nights[notch.night], false, timeZone)}
         </text>
       ))}
     </>
@@ -46,7 +46,7 @@ function Ticks({ notches, nights, tonightNight, timeZone }) {
 
 // RULER
 
-function MoonRuler({ ref, notches, nights, tonightNight, index, glide, timeZone, valueText, onMove, onStep, onNight, onHome }) {
+function MoonRuler({ ref, notches, nights, tonightNight, index, glide, timeZone, valueText, label = 'Choose a night and time', nowWord = 'Tonight', onMove, onStep, onNight, onHome }) {
   const own = useRef(null)
   const ruler = ref ?? own
   const shown = useRef(index)
@@ -54,7 +54,7 @@ function MoonRuler({ ref, notches, nights, tonightNight, index, glide, timeZone,
   const [drag, setDrag] = useState(null)
   const ring = useTabRing()
   const last = notches.length - 1
-  const ticks = useMemo(() => <Ticks notches={notches} nights={nights} tonightNight={tonightNight} timeZone={timeZone} />, [notches, nights, tonightNight, timeZone])
+  const ticks = useMemo(() => <Ticks notches={notches} nights={nights} tonightNight={tonightNight} timeZone={timeZone} nowWord={nowWord} />, [notches, nights, tonightNight, timeZone, nowWord])
 
   useNotchWheel(ruler, onStep)
 
@@ -138,7 +138,7 @@ function MoonRuler({ ref, notches, nights, tonightNight, index, glide, timeZone,
       className={`moon-ruler${drag ? ' dragging' : ''}`}
       tabIndex={0}
       role="slider"
-      aria-label="Choose a night and time"
+      aria-label={label}
       aria-valuemin={0}
       aria-valuemax={last}
       aria-valuenow={index}

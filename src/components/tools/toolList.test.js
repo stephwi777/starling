@@ -43,6 +43,13 @@ test('the Moon map is ready, with its own scene', () => {
   expect(moonMap.Scene).toBeTypeOf('function')
 })
 
+test('The Sun today is ready, with its own scene', () => {
+  const sun = TOOLS.find(tool => tool.id === 'sun')
+
+  expect(sun.ready).toBe(true)
+  expect(sun.Scene).toBeTypeOf('function')
+})
+
 test('the sky map and cloud satellite open the Map page, and every other tool its own page', () => {
   expect(TOOLS.find(tool => tool.id === 'map').to).toBe('/map')
   expect(TOOLS.find(tool => tool.id === 'satellite').to).toBe('/map?layer=clouds')

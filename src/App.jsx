@@ -19,6 +19,7 @@ const Calendar = lazy(() => import('./pages/Calendar.jsx'))
 const Tools = lazy(() => import('./pages/Tools.jsx'))
 const Printables = lazy(() => import('./pages/Printables.jsx'))
 const MoonMap = lazy(() => import('./pages/MoonMap.jsx'))
+const SunToday = lazy(() => import('./pages/SunToday.jsx'))
 const MoonPanel = lazy(() => import('./components/moon/MoonPanel.jsx'))
 const CloudsPanel = lazy(() => import('./components/clouds/CloudsPanel.jsx'))
 const DarknessPanel = lazy(() => import('./components/darkness/DarknessPanel.jsx'))
@@ -55,6 +56,7 @@ function App() {
         <Route path="tools" element={<Tools />} />
         <Route path="tools/printables" element={<Printables />} />
         <Route path="tools/moon-map" element={<MoonMap />} />
+        <Route path="tools/sun" element={<SunToday />} />
         <Route path="about" element={<About />} />
         <Route path="credits" element={<Credits />} />
         <Route path="contact" element={<Contact />} />

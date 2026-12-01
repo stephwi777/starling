@@ -103,7 +103,7 @@ const sources = [
     tone: 'light',
     size: '320px',
     name: 'NOAA Space Weather Prediction Center',
-    use: 'The Kp index and aurora forecasts for the northern lights.',
+    use: 'The Kp index and aurora forecasts for the northern lights, plus today’s sunspots and flares.',
     credits: [
       { text: 'Public domain, U.S. government work', href: 'https://www.swpc.noaa.gov' },
     ],
@@ -113,11 +113,12 @@ const sources = [
     tone: 'dark',
     size: '330px',
     name: 'NASA pictures and Moon maps',
-    use: 'A new picture of our universe every day, and the real Moon on the Moon map.',
+    use: 'A new picture of our universe every day, the real Moon on the Moon map, and the real Sun on The Sun today.',
     credits: [
       { text: 'Astronomy Picture of the Day: each picture’s credit appears with it', href: 'https://apod.nasa.gov' },
       { text: 'CGI Moon Kit, NASA’s Scientific Visualization Studio, public domain', href: 'https://svs.gsfc.nasa.gov/4720' },
       { text: 'Moon names: IAU Gazetteer of Planetary Nomenclature', href: 'https://planetarynames.wr.usgs.gov' },
+      { text: 'The Sun today: courtesy of NASA/SDO and the AIA, EVE, and HMI science teams', href: 'https://sdo.gsfc.nasa.gov' },
     ],
   },
   {
