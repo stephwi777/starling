@@ -29,11 +29,19 @@ test('every planned tool is listed once', () => {
   expect(new Set(ids).size).toBe(13)
 })
 
-test('printable charts is the first ready tool, with its own scene', () => {
-  const ready = TOOLS.filter(tool => tool.ready)
+test('the Star dome is ready, with its own scene and page', () => {
+  const dome = TOOLS.find(tool => tool.id === 'dome')
 
-  expect(ready[0].id).toBe('printables')
-  expect(ready[0].Scene).toBeTypeOf('function')
+  expect(dome.ready).toBe(true)
+  expect(dome.Scene).toBeTypeOf('function')
+  expect(dome.to).toBe('/tools/dome')
+})
+
+test('printable charts is ready, with its own scene', () => {
+  const printables = TOOLS.find(tool => tool.id === 'printables')
+
+  expect(printables.ready).toBe(true)
+  expect(printables.Scene).toBeTypeOf('function')
 })
 
 test('the Moon map is ready, with its own scene', () => {

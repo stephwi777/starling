@@ -1,0 +1,109 @@
+/* NIGHT RULER */
+
+.dome-now {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dome-now strong {
+  font: 600 2rem var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+}
+
+.dome-now span {
+  color: var(--mist);
+  font-weight: 700;
+}
+
+.dome-ruler {
+  position: relative;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--zenith);
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.dome-ruler:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 2px;
+}
+
+.dome-ruler svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  max-width: none;
+  height: 100%;
+}
+
+.dome-needle {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 50%;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--beak);
+}
+
+.dome-ruler-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dome-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dome-date input {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--frost);
+  font: 800 0.98rem var(--font-body);
+}
+
+
+
+/* FIND */
+
+.dome-search {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 14px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--zenith);
+  color: var(--frost);
+  font: 700 1.05rem var(--font-body);
+}
+
+.dome-search::placeholder {
+  color: var(--mist);
+}
+
+.dome-list-title {
+  margin: 16px 0 6px;
+  color: var(--mist);
+  font-weight: 800;
+}
+
+.dome-more {
+  margin-left: auto;
+}
+
+.dome-back {
+  min-height: 44px;
+}

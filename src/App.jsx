@@ -1,10 +1,11 @@
 import { Suspense, lazy } from 'react'
-import { Routes, Route } from 'react-router'
+import { Routes, Route, useLocation } from 'react-router'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import Placeholder from './pages/Placeholder.jsx'
+import { isFullScreen } from './fullScreen.js'
 import './App.css'
 
 
@@ -20,6 +21,7 @@ const Tools = lazy(() => import('./pages/Tools.jsx'))
 const Printables = lazy(() => import('./pages/Printables.jsx'))
 const MoonMap = lazy(() => import('./pages/MoonMap.jsx'))
 const SunToday = lazy(() => import('./pages/SunToday.jsx'))
+const StarDome = lazy(() => import('./pages/StarDome.jsx'))
 const MoonPanel = lazy(() => import('./components/moon/MoonPanel.jsx'))
 const CloudsPanel = lazy(() => import('./components/clouds/CloudsPanel.jsx'))
 const DarknessPanel = lazy(() => import('./components/darkness/DarknessPanel.jsx'))
@@ -31,10 +33,12 @@ const UpTonightPanel = lazy(() => import('./components/uptonight/UpTonightPanel.
 // APP
 
 function App() {
+  const full = isFullScreen(useLocation().pathname)
+
   return (
     <>
       <ScrollToTop />
-      <Header />
+      {!full && <Header />}
 
 
 
@@ -57,6 +61,7 @@ function App() {
         <Route path="tools/printables" element={<Printables />} />
         <Route path="tools/moon-map" element={<MoonMap />} />
         <Route path="tools/sun" element={<SunToday />} />
+        <Route path="tools/dome" element={<StarDome />} />
         <Route path="about" element={<About />} />
         <Route path="credits" element={<Credits />} />
         <Route path="contact" element={<Contact />} />
@@ -68,7 +73,7 @@ function App() {
 
       {/* FOOTER */}
 
-      <Footer />
+      {!full && <Footer />}
     </>
   )
 }
