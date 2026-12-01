@@ -111,11 +111,13 @@ const sources = [
   {
     planet: 'moon',
     tone: 'dark',
-    size: '300px',
-    name: 'NASA Astronomy Picture of the Day',
-    use: 'A new picture of our universe every day, explained by an astronomer.',
+    size: '330px',
+    name: 'NASA pictures and Moon maps',
+    use: 'A new picture of our universe every day, and the real Moon on the Moon map.',
     credits: [
-      { text: 'Each picture’s credit appears with it', href: 'https://apod.nasa.gov' },
+      { text: 'Astronomy Picture of the Day: each picture’s credit appears with it', href: 'https://apod.nasa.gov' },
+      { text: 'CGI Moon Kit, NASA’s Scientific Visualization Studio, public domain', href: 'https://svs.gsfc.nasa.gov/4720' },
+      { text: 'Moon names: IAU Gazetteer of Planetary Nomenclature', href: 'https://planetarynames.wr.usgs.gov' },
     ],
   },
   {

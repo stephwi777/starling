@@ -36,6 +36,13 @@ test('printable charts is the first ready tool, with its own scene', () => {
   expect(ready[0].Scene).toBeTypeOf('function')
 })
 
+test('the Moon map is ready, with its own scene', () => {
+  const moonMap = TOOLS.find(tool => tool.id === 'moon-map')
+
+  expect(moonMap.ready).toBe(true)
+  expect(moonMap.Scene).toBeTypeOf('function')
+})
+
 test('the sky map and cloud satellite open the Map page, and every other tool its own page', () => {
   expect(TOOLS.find(tool => tool.id === 'map').to).toBe('/map')
   expect(TOOLS.find(tool => tool.id === 'satellite').to).toBe('/map?layer=clouds')

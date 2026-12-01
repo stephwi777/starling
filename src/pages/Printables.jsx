@@ -7,6 +7,7 @@ import { findTarget, suggestTarget } from '../sky/print/finder.js'
 import { PAPERS, guessPaper } from '../sky/print/paper.js'
 import { findHop, hopSteps } from '../sky/print/starHop.js'
 import PressButton from '../components/ui/PressButton.jsx'
+import ToolTitle from '../components/tools/ToolTitle.jsx'
 import ChartPicture from '../components/printables/ChartPicture.jsx'
 import PageViewer from '../components/printables/PageViewer.jsx'
 import PrintSettings from '../components/printables/PrintSettings.jsx'
@@ -112,7 +113,7 @@ function Printables() {
 
       <div className="printables-inner">
         <header className="printables-head">
-          <h1>Printable charts</h1>
+          <ToolTitle>Printable charts</ToolTitle>
           <p>Star wheels and finder charts to print and take outside.</p>
         </header>
 

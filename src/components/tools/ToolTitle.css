@@ -1,0 +1,27 @@
+/* TOOL TITLE */
+
+.tool-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: -6px;
+}
+
+.tool-back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--teal);
+}
+
+.tool-back:hover {
+  color: var(--frost);
+}
+
+.tool-back:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 2px;
+}

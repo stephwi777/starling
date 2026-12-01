@@ -18,6 +18,7 @@ const Tonight = lazy(() => import('./pages/Tonight.jsx'))
 const Calendar = lazy(() => import('./pages/Calendar.jsx'))
 const Tools = lazy(() => import('./pages/Tools.jsx'))
 const Printables = lazy(() => import('./pages/Printables.jsx'))
+const MoonMap = lazy(() => import('./pages/MoonMap.jsx'))
 const MoonPanel = lazy(() => import('./components/moon/MoonPanel.jsx'))
 const CloudsPanel = lazy(() => import('./components/clouds/CloudsPanel.jsx'))
 const DarknessPanel = lazy(() => import('./components/darkness/DarknessPanel.jsx'))
@@ -53,6 +54,7 @@ function App() {
         <Route path="learn" element={<Placeholder title="Learn" />} />
         <Route path="tools" element={<Tools />} />
         <Route path="tools/printables" element={<Printables />} />
+        <Route path="tools/moon-map" element={<MoonMap />} />
         <Route path="about" element={<About />} />
         <Route path="credits" element={<Credits />} />
         <Route path="contact" element={<Contact />} />
