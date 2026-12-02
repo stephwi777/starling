@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky colors | Starling (mockup round 2)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* COLORS */
+
+    :root {
+      --zenith: #0d0f28;
+      --high: #171a40;
+      --raised: #1f2350;
+      --far-hills: #31296a;
+      --wing: #3d3590;
+      --lilac: #8f86d6;
+      --snow: #b9ade4;
+      --snow-shade: #a093d4;
+      --snow-dusk: #c2b3e2;
+      --snow-moonlit: #bdb2e8;
+      --snow-day: #c6bcec;
+      --ink: #1a1645;
+      --frost: #eef0fb;
+      --mist: #b4b6dc;
+      --teal: #55bcab;
+      --bronze: #d6a866;
+      --beak: #f1cd57;
+      --moon: #f6ead0;
+
+      --bow-red: #e98a7e;
+      --bow-orange: #f0ac6c;
+      --bow-yellow: #f1cd57;
+      --bow-green: #94d3a2;
+      --bow-blue: #86aef0;
+      --bow-violet: #b39cec;
+
+      --glow-gold: #e9b96e;
+      --glow-rose: #e39a90;
+
+      --radius-card: 30px;
+      --radius-tile: 26px;
+      --radius-well: 18px;
+      --radius-button: 18px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Nunito', system-ui, sans-serif;
+      --gutter: clamp(20px, 6vw, 96px);
+    }
+
+
+
+    /* BASE */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      overflow-x: clip;
+      background: var(--zenith);
+      color: var(--frost);
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      font-variation-settings: 'SOFT' 100;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    h1,
+    h2,
+    h3,
+    .highlight-when {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: var(--beak);
+      font-weight: 800;
+      text-underline-offset: 4px;
+    }
+
+
+
+    /* MOCKUP OPTIONS */
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding: 14px var(--gutter);
+      background: #05061a;
+      font-size: 0.85rem;
+    }
+
+    .options strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--mist);
+      font-weight: 800;
+    }
+
+    .options div div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .options button {
+      min-height: 32px;
+      padding: 4px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--high);
+      color: var(--mist);
+      font: 700 0.85rem var(--font-body);
+      cursor: pointer;
+    }
+
+    .options button[aria-pressed='true'] {
+      background: var(--lilac);
+      color: var(--ink);
+    }
+
+    .options a {
+      align-self: end;
+      padding-bottom: 6px;
+      color: var(--mist);
+      font-size: 0.85rem;
+    }
+
+
+
+    /* STAGE */
+
+    .stage {
+      position: relative;
+    }
+
+
+
+    /* HEADER */
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 22px var(--gutter);
+    }
+
+    .site-header b {
+      color: var(--moon);
+      font: 600 1.6rem var(--font-display);
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .site-header span {
+      color: var(--mist);
+      font-weight: 700;
+    }
+
+    .site-header .here {
+      color: var(--frost);
+      text-decoration: underline 3px var(--beak);
+      text-underline-offset: 8px;
+    }
+
+
+
+    /* PAGE */
+
+    .page {
+      position: relative;
+      max-width: calc(1120px + 2 * var(--gutter));
+      margin: 0 auto;
+      padding: 28px var(--gutter) 100px;
+    }
+
+    .page > * {
+      position: relative;
+    }
+
+    .page h1 {
+      color: var(--moon);
+      font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+    }
+
+    .intro {
+      margin: 8px 0 4px;
+      font-size: 1.15rem;
+    }
+
+    .place {
+      margin-bottom: 26px;
+      color: var(--mist);
+      font-weight: 700;
+    }
+
+    .place a {
+      color: var(--frost);
+    }
+
+
+
+    /* BACKGROUND RAINBOW */
+
+    .stage > .sky-bow {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(980px, 92vw);
+      pointer-events: none;
+      mask-image: linear-gradient(black 45%, transparent 85%);
+    }
+
+    .sky-bow svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .bow-band {
+      animation: bow-draw 3.2s cubic-bezier(0.3, 0.6, 0.3, 1) backwards;
+    }
+
+    @keyframes bow-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+
+    .bow-later {
+      animation: bow-fade 2.4s ease-out 2.2s backwards;
+    }
+
+    @keyframes bow-fade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    .bow-glow {
+      animation: bow-breathe 5s ease-in-out 3.4s infinite alternate;
+    }
+
+    @keyframes bow-breathe {
+      to {
+        opacity: 0.2;
+      }
+    }
+
+    .bow-live {
+      animation: bow-live 16s ease-in-out 3.6s infinite alternate;
+    }
+
+    @keyframes bow-live {
+      to {
+        opacity: 0.45;
+      }
+    }
+
+    .bow-ghost {
+      animation: bow-fade 2.4s ease-out 2.2s backwards, bow-ghost 22s ease-in-out 5s infinite alternate;
+    }
+
+    @keyframes bow-ghost {
+      to {
+        opacity: 0;
+      }
+    }
+
+    .bow-rain line {
+      animation: bow-rain 1.3s linear infinite;
+    }
+
+    @keyframes bow-rain {
+      from {
+        opacity: 0;
+        translate: -30px -30px;
+      }
+
+      25%, 70% {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+        translate: 60px 60px;
+      }
+    }
+
+
+
+    /* HIGHLIGHT */
+
+    .highlight {
+      display: grid;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      background: var(--raised);
+    }
+
+    .highlight .scene {
+      display: block;
+      width: 100%;
+      height: 200px;
+    }
+
+    .highlight-words {
+      padding: clamp(20px, 3vw, 32px);
+    }
+
+    .highlight-words h2 {
+      color: var(--moon);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+
+    .highlight-when {
+      margin: 10px 0 6px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .highlight-why {
+      color: var(--mist);
+    }
+
+    @media (min-width: 760px) {
+      .highlight {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+      }
+
+      .highlight .scene {
+        order: 2;
+        height: 100%;
+        min-height: 260px;
+      }
+    }
+
+
+
+    /* LAYOUT */
+
+    .main {
+      display: grid;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 980px) {
+      .main {
+        grid-template-columns: 1fr 330px;
+        align-items: start;
+      }
+    }
+
+    .days,
+    .side {
+      display: grid;
+      gap: 20px;
+    }
+
+
+
+    /* DAY CARD */
+
+    .day {
+      padding: clamp(18px, 2.4vw, 26px);
+      border-radius: var(--radius-card);
+      background: var(--high);
+    }
+
+    .day h2 {
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .day h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-tile {
+      display: none;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      padding-top: 4px;
+      border-radius: var(--radius-well);
+      background: var(--raised);
+      color: var(--frost);
+      font: 900 1.15rem/1 var(--font-body);
+      text-align: center;
+    }
+
+    .date-tile b {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--mist);
+      font-size: 0.72rem;
+    }
+
+    [data-days='tiles'] .date-tile,
+    [data-days='both'] .date-tile {
+      display: grid;
+      place-content: center;
+      padding-top: 0;
+    }
+
+    [data-days='tiles'] .day:first-child .date-tile,
+    [data-days='both'] .day:first-child .date-tile {
+      background: var(--beak);
+      color: var(--ink);
+    }
+
+    [data-days='tiles'] .day:first-child .date-tile b,
+    [data-days='both'] .day:first-child .date-tile b {
+      color: var(--ink);
+    }
+
+    [data-days='lifted'] .day:first-child,
+    [data-days='both'] .day:first-child {
+      background: #232862;
+    }
+
+    [data-days='lifted'] .day:first-child h2,
+    [data-days='both'] .day:first-child h2 {
+      color: var(--moon);
+    }
+
+    [data-days='lifted'] .day:first-child .well,
+    [data-days='both'] .day:first-child .well,
+    [data-days='lifted'] .day:first-child .show + .show,
+    [data-days='both'] .day:first-child .show + .show {
+      border-color: #2e3474;
+      background-color: #2e3474;
+    }
+
+    [data-days='lifted'] .day:first-child .show + .show,
+    [data-days='both'] .day:first-child .show + .show {
+      background-color: transparent;
+    }
+
+    [data-days='tiles'] .day h2 small,
+    [data-days='both'] .day h2 small {
+      display: none;
+    }
+
+    .day h2 small {
+      margin-left: 6px;
+      color: var(--mist);
+      font: 700 1rem var(--font-body);
+    }
+
+    .show {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: start;
+      gap: 0 14px;
+      padding: 14px 0;
+    }
+
+    .show + .show {
+      border-top: 2px solid var(--raised);
+    }
+
+    .well {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-well);
+      background: var(--raised);
+    }
+
+    .well svg {
+      width: 34px;
+      height: 34px;
+      overflow: visible;
+    }
+
+    .show-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .show-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 12px;
+    }
+
+    .show-top strong {
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .show-top time {
+      font-weight: 700;
+    }
+
+    .face {
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .reason {
+      color: var(--mist);
+      font-size: 0.95rem;
+    }
+
+    .numbers {
+      display: none;
+      margin-top: 4px;
+      color: var(--lilac);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    [data-mode='advanced'] .numbers {
+      display: block;
+    }
+
+
+
+    /* CHIPS */
+
+    .level {
+      align-self: start;
+      margin-top: 12px;
+      padding: 2px 12px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .l1 {
+      color: var(--mist);
+      box-shadow: inset 0 0 0 2px var(--raised);
+    }
+
+    .l2 {
+      background: var(--raised);
+    }
+
+    .l3 {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--beak);
+      color: var(--ink);
+    }
+
+    .spark {
+      display: none;
+      flex: none;
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .spark.corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      fill: var(--moon);
+    }
+
+    .spark.corner:nth-of-type(2) {
+      top: -6px;
+      right: -4px;
+    }
+
+    .spark.corner:last-of-type {
+      bottom: -5px;
+      left: -5px;
+      width: 10px;
+      height: 10px;
+      animation-delay: -1.6s;
+    }
+
+    [data-chips='sparkle'] .l3,
+    [data-chips='sunset'] .l3,
+    [data-chips='twinkles'] .l3 {
+      box-shadow: 0 0 16px 1px color-mix(in srgb, var(--beak) 40%, transparent);
+    }
+
+    [data-chips='sunset'] .l3 {
+      background: linear-gradient(100deg, #f6d36a, #f4a07a);
+      box-shadow: 0 0 16px 1px color-mix(in srgb, #f4a07a 40%, transparent);
+    }
+
+    [data-chips='sparkle'] .spark.inline,
+    [data-chips='sunset'] .spark.inline,
+    [data-chips='twinkles'] .spark.corner {
+      display: block;
+      animation: spark 3.2s ease-in-out infinite;
+    }
+
+    @keyframes spark {
+      50% {
+        scale: 0.7;
+        rotate: 25deg;
+      }
+    }
+
+    .spark.corner {
+      animation-name: spark-corner !important;
+    }
+
+    @keyframes spark-corner {
+      50% {
+        opacity: 0.35;
+        scale: 0.6;
+        rotate: 25deg;
+      }
+    }
+
+
+
+    /* SIDE */
+
+    .note {
+      padding: 22px 24px;
+      border-radius: var(--radius-tile);
+      background: var(--high);
+    }
+
+    .note h2 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .note p + p {
+      margin-top: 8px;
+    }
+
+    .note p,
+    .note li {
+      color: var(--mist);
+      font-size: 0.97rem;
+    }
+
+    .note ul {
+      margin-top: 14px;
+    }
+
+    .note li + li {
+      margin-top: 10px;
+    }
+
+    .note li b {
+      display: block;
+      color: var(--frost);
+    }
+
+    .updated {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+
+
+    /* WHY IT HAPPENS */
+
+    .why {
+      margin-top: 52px;
+    }
+
+    .why > h2 {
+      font-size: 1.6rem;
+    }
+
+    .why > p {
+      margin: 6px 0 18px;
+      color: var(--mist);
+    }
+
+    .why-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 660px) {
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1160px) {
+      .why-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .why-card {
+      overflow: hidden;
+      border-radius: var(--radius-tile);
+      background: var(--high);
+    }
+
+    .why-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 300 / 170;
+    }
+
+    .why-card div {
+      padding: 18px 22px 22px;
+    }
+
+    .why-card h3 {
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+    }
+
+    .why-card p {
+      color: var(--mist);
+      font-size: 0.95rem;
+    }
+
+    .why-card p + p {
+      margin-top: 8px;
+    }
+
+
+
+    /* FOOTER LINE */
+
+    .credit {
+      margin-top: 40px;
+      color: var(--mist);
+      font-size: 0.9rem;
+    }
+
+    .credit a {
+      color: var(--frost);
+    }
+
+
+
+    /* MOTION */
+
+    .tw {
+      animation: twinkle 4.5s ease-in-out infinite;
+    }
+
+    .tw:nth-of-type(2n) {
+      animation-duration: 6s;
+      animation-delay: -2s;
+    }
+
+    .tw:nth-of-type(3n) {
+      animation-duration: 3.6s;
+      animation-delay: -1s;
+    }
+
+    @keyframes twinkle {
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .drift {
+      animation: drift 38s ease-in-out infinite alternate;
+    }
+
+    .drift.slow {
+      animation-duration: 54s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes drift {
+      to {
+        translate: 12px 0;
+      }
+    }
+
+    .glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: breathe 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes breathe {
+      to {
+        opacity: 0.7;
+        scale: 1.08;
+      }
+    }
+
+    .drop {
+      animation: fall 1.4s linear infinite;
+    }
+
+    @keyframes fall {
+      from {
+        opacity: 0;
+        translate: -3px -6px;
+      }
+
+      20%, 75% {
+        opacity: 1;
+      }
+
+      to {
+        opacity: 0;
+        translate: -9px 34px;
+      }
+    }
+
+    .rise {
+      opacity: 0;
+      translate: 0 16px;
+      transition: opacity 0.6s ease-out, translate 0.6s ease-out;
+    }
+
+    .rise.in {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .still *,
+    .still .rise {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .still .rise {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .rise {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+
+
+    /* STATES */
+
+    .pending,
+    .if-quiet,
+    .failed-box {
+      display: none;
+    }
+
+    [data-state='quiet'] .if-normal,
+    [data-state='quiet'] .rare {
+      display: none;
+    }
+
+    [data-state='quiet'] .if-quiet {
+      display: revert;
+    }
+
+    [data-state='quiet'] .highlight-when.if-quiet,
+    [data-state='quiet'] h2.if-quiet {
+      display: block;
+    }
+
+    [data-state='loading'] .rare,
+    [data-state='failed'] .rare,
+    [data-state='loading'] .level,
+    [data-state='failed'] .level,
+    [data-state='loading'] .reason,
+    [data-state='failed'] .reason,
+    [data-state='loading'] .numbers,
+    [data-state='failed'] .numbers,
+    [data-state='loading'] .highlight-words > *:not(.pending),
+    [data-state='failed'] .highlight-words > *:not(.pending) {
+      display: none;
+    }
+
+    [data-state='loading'] .pending.loading,
+    [data-state='failed'] .pending.failed {
+      display: block;
+    }
+
+    [data-state='quiet'] .rare:first-child + .show,
+    [data-state='loading'] .rare:first-child + .show,
+    [data-state='failed'] .rare:first-child + .show {
+      border-top: 0;
+    }
+
+    [data-state='failed'] .failed-box {
+      display: flex;
+    }
+
+    .pending {
+      color: var(--mist);
+      font-weight: 700;
+    }
+
+    .highlight-words .pending {
+      color: var(--frost);
+      font-size: 1.2rem;
+    }
+
+    .failed-box {
+      margin-top: 16px;
+    }
+
+    .press {
+      display: inline-flex;
+      align-items: center;
+      min-height: 50px;
+      padding: 10px 24px;
+      border: 0;
+      border-radius: var(--radius-button);
+      background: var(--beak);
+      color: var(--ink);
+      font: 900 1rem var(--font-body);
+      box-shadow: 0 5px 0 color-mix(in srgb, var(--beak) 72%, #000);
+      cursor: pointer;
+    }
+
+
+
+    /* PHONE */
+
+    @media (max-width: 560px) {
+      .site-header span {
+        display: none;
+      }
+
+      .show {
+        grid-template-columns: auto 1fr;
+      }
+
+      .show-text {
+        display: contents;
+      }
+
+      .show > *,
+      .show-text > * {
+        grid-column: 2;
+        order: 3;
+      }
+
+      .show > .well {
+        grid-column: 1;
+        grid-row: 1 / span 6;
+        order: 0;
+      }
+
+      .show-top {
+        order: 1;
+      }
+
+      .level {
+        order: 2;
+        justify-self: start;
+        margin: 4px 0 6px;
+      }
+
+      .well {
+        width: 46px;
+        height: 46px;
+      }
+
+      .well svg {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body data-mode="hobbyist" data-state="normal" data-days="lifted" data-chips="sparkle" data-corner="clear">
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <symbol id="pine" viewBox="0 -2 60 88">
+        <path d="M30 0 L42 22 L36 22 L48 44 L40 44 L54 70 L34 70 L34 84 L26 84 L26 70 L6 70 L20 44 L12 44 L24 22 L18 22 Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="pine-small" viewBox="-11 -12 22 26">
+        <path d="M0 -11 L8 4 L-8 4 Z M0 -4 L9 10 L-9 10 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="-1.5" y="10" width="3" height="3.5"/>
+      </symbol>
+
+      <symbol id="person" viewBox="0 0 20 34">
+        <circle cx="10" cy="7" r="6"/>
+        <path d="M2 34 V22 a8 8 0 0 1 16 0 V34z"/>
+      </symbol>
+
+      <clipPath id="lit">
+        <path d="M0 50 Q50 43 100 49 T200 46 V80 H0 Z"/>
+      </clipPath>
+
+      <clipPath id="lit-mid">
+        <path d="M0 46 Q50 39 100 45 T200 42 V80 H0 Z"/>
+      </clipPath>
+
+      <clipPath id="lit-rim">
+        <path d="M0 60 Q50 56 100 60 T200 58 V80 H0 Z"/>
+      </clipPath>
+
+      <radialGradient id="glow-sun">
+        <stop offset="0" stop-color="#ffe7a0" stop-opacity="0.85"/>
+        <stop offset="0.35" stop-color="#f7b36c" stop-opacity="0.4"/>
+        <stop offset="1" stop-color="#f0b46c" stop-opacity="0"/>
+      </radialGradient>
+
+      <radialGradient id="glow-moon">
+        <stop offset="0" stop-color="#f6ead0" stop-opacity="0.55"/>
+        <stop offset="0.4" stop-color="#f6ead0" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#f6ead0" stop-opacity="0"/>
+      </radialGradient>
+
+      <radialGradient id="glow-white">
+        <stop offset="0" stop-color="#fff8e2" stop-opacity="0.8"/>
+        <stop offset="0.35" stop-color="#fff8e2" stop-opacity="0.25"/>
+        <stop offset="1" stop-color="#fff8e2" stop-opacity="0"/>
+      </radialGradient>
+
+      <linearGradient id="sky-dusk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#121543"/>
+        <stop offset="0.55" stop-color="#3a3480"/>
+        <stop offset="1" stop-color="#b47f9a"/>
+      </linearGradient>
+
+      <linearGradient id="sky-sunset" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b2a6e"/>
+        <stop offset="0.42" stop-color="#7d4a92"/>
+        <stop offset="0.72" stop-color="#d9738a"/>
+        <stop offset="1" stop-color="#f4a86a"/>
+      </linearGradient>
+
+      <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b3d86"/>
+        <stop offset="0.55" stop-color="#4459a3"/>
+        <stop offset="1" stop-color="#7d8fca"/>
+      </linearGradient>
+
+      <linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#070920"/>
+        <stop offset="0.55" stop-color="#0f1230"/>
+        <stop offset="1" stop-color="#262158"/>
+      </linearGradient>
+
+      <linearGradient id="bow-ends">
+        <stop offset="0" stop-color="#000"/>
+        <stop offset="0.3" stop-color="#000"/>
+        <stop offset="0.47" stop-color="#fff"/>
+        <stop offset="0.6" stop-color="#fff"/>
+        <stop offset="0.8" stop-color="#000"/>
+        <stop offset="1" stop-color="#000"/>
+      </linearGradient>
+
+      <radialGradient id="bow-inside">
+        <stop offset="0.6" stop-color="#eef0fb" stop-opacity="0"/>
+        <stop offset="0.97" stop-color="#eef0fb" stop-opacity="0.07"/>
+        <stop offset="1" stop-color="#eef0fb" stop-opacity="0"/>
+      </radialGradient>
+
+      <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="1.4"/>
+      </filter>
+
+      <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="12"/>
+      </filter>
+
+      <filter id="crisp" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="0.5"/>
+      </filter>
+    </defs>
+  </svg>
+
+
+
+  <div class="options" aria-label="Mockup options">
+    <div>
+      <strong>Mode</strong>
+      <div data-option="mode">
+        <button data-value="hobbyist" aria-pressed="true">Hobbyist</button>
+        <button data-value="advanced">Advanced</button>
+      </div>
+    </div>
+
+    <div>
+      <strong>State</strong>
+      <div data-option="state">
+        <button data-value="normal" aria-pressed="true">Good days</button>
+        <button data-value="quiet">Nothing special</button>
+        <button data-value="loading">Loading</button>
+        <button data-value="failed">Weather failed</button>
+      </div>
+    </div>
+
+
+
+    <div>
+      <strong>Telling days apart</strong>
+      <div data-option="days">
+        <button data-value="lifted" aria-pressed="true">A · Lifted Today card</button>
+        <button data-value="tiles">B · Date tiles</button>
+        <button data-value="both">C · Both</button>
+        <button data-value="none">Off</button>
+      </div>
+    </div>
+
+    <div>
+      <strong>Best-chance chips</strong>
+      <div data-option="chips">
+        <button data-value="sparkle" aria-pressed="true">A · Sparkle + glow</button>
+        <button data-value="sunset">B · Sunset colors</button>
+        <button data-value="twinkles">C · Corner twinkles</button>
+        <button data-value="plain">Plain</button>
+      </div>
+    </div>
+
+    <div>
+      <strong>Corner rainbow</strong>
+      <div data-option="corner">
+        <button data-value="clear" aria-pressed="true">A · Clear</button>
+        <button data-value="living">B · Living light</button>
+        <button data-value="rain">C · In the rain</button>
+        <button data-value="details">D · Fine details</button>
+        <button id="replay">Draw it again</button>
+      </div>
+    </div>
+
+    <div>
+      <strong>Motion</strong>
+      <div data-option="motion">
+        <button data-value="on" aria-pressed="true">On</button>
+        <button data-value="still">Paused</button>
+      </div>
+    </div>
+
+    <a href="tool-sunset-round1.html">Round 1</a>
+    <a href="tool-sunset-round3.html">Round 3</a>
+    <a href="tool-sunset-round4.html">Round 4</a>
+    <a href="tool-sunset-round5.html">Round 5</a>
+  </div>
+
+
+
+
+  <div class="stage">
+  <div class="sky-bow" aria-hidden="true">
+    <svg viewBox="0 0 980 560">
+      <g data-corner-bow data-cx="400" data-cy="560" data-r="600" data-band="11"></g>
+    </svg>
+  </div>
+
+  <header class="site-header">
+    <b>Starling</b>
+    <span>Tonight</span>
+    <span>Calendar</span>
+    <span>Map</span>
+    <span class="here">Tools</span>
+  </header>
+
+
+
+  <main class="page">
+    <h1>Sky colors</h1>
+    <p class="intro">Colorful sunsets, rainbows, moonbows and halos: here’s when to look!</p>
+    <p class="place">St. Louis, Missouri · Thursday to Saturday · <a href="#">Change place</a></p>
+
+
+
+    <section class="highlight rise" aria-labelledby="highlight-title">
+      <div class="highlight-words">
+        <h2 id="highlight-title" class="if-normal">Tonight’s sunset could be lovely!</h2>
+        <h2 class="if-quiet">Nothing special in the next 3 days</h2>
+        <p class="highlight-when if-normal">4:41pm · face southwest · best from 4:31 to 5:01</p>
+        <p class="highlight-when if-quiet">Tonight’s sunset is at 4:41pm, and every one is a little different!</p>
+        <p class="highlight-why if-normal">High wispy clouds to catch the light, and a clear gap to the southwest so the Sun can reach them.</p>
+        <p class="highlight-why if-quiet">Mostly clear skies ahead. Clear evenings make a soft glow and a great start to a night of stargazing.</p>
+        <p class="pending loading" aria-live="polite">Checking the clouds… Tonight’s sunset is at 4:41pm.</p>
+        <div class="pending failed" aria-live="polite">
+          <p>We couldn’t load the weather, so there are no color guesses right now. Sunrise and sunset times are still below.</p>
+          <div class="failed-box"><button class="press" type="button">Try again</button></div>
+        </div>
+      </div>
+
+      <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="240" fill="url(#sky-sunset)"/>
+
+
+        <circle class="glow" cx="272" cy="188" r="78" fill="url(#glow-sun)"/>
+        <circle cx="272" cy="188" r="19" fill="#fde59a"/>
+
+        <g class="drift">
+          <g data-sunset-cloud data-shape="wide" data-x="34" data-y="30" data-w="138" data-sun="right" data-base="#5b4797" data-light="#ee8fb6" data-accent="#c98ad8" data-solid="#a273cf"></g>
+          <g data-sunset-cloud data-shape="small" data-x="292" data-y="24" data-w="88" data-sun="left" data-base="#644a9a" data-light="#f6c46a" data-accent="#f2a07a" data-solid="#f1b65f"></g>
+        </g>
+
+        <g class="drift slow">
+          <g data-sunset-cloud data-shape="long" data-x="176" data-y="78" data-w="150" data-sun="right" data-base="#74509a" data-light="#f39a72" data-accent="#f6c46a" data-solid="#ef8f78"></g>
+          <g data-sunset-cloud data-shape="hump" data-x="66" data-y="104" data-w="104" data-sun="right" data-base="#6a4a96" data-light="#ee7fa6" data-accent="#f2a07a" data-solid="#e27aa6"></g>
+        </g>
+
+        <svg x="0" y="166" width="400" height="74" viewBox="0 0 1440 280" preserveAspectRatio="none">
+          <path d="M0 120 C 160 70, 300 90, 430 110 S 700 60, 860 96 S 1180 70, 1440 104 L 1440 280 L 0 280 Z" fill="var(--far-hills)"/>
+          <path d="M0 178 C 220 140, 420 150, 640 172 S 1040 140, 1440 160 L 1440 280 L 0 280 Z" fill="var(--snow-shade)"/>
+          <path d="M0 214 C 260 190, 560 196, 820 210 S 1240 196, 1440 204 L 1440 280 L 0 280 Z" fill="#dcbcd8"/>
+        </svg>
+
+        <g fill="var(--ink)" color="var(--ink)">
+          <use href="#pine" x="40" y="178" width="26" height="38"/>
+          <use href="#pine-small" x="64" y="194" width="16" height="19"/>
+          <use href="#pine-small" x="330" y="190" width="18" height="21"/>
+          <use href="#pine" x="346" y="176" width="24" height="35"/>
+        </g>
+      </svg>
+    </section>
+
+
+
+    <div class="main">
+      <div class="days">
+
+        <section class="day rise" aria-labelledby="day-1">
+          <h2 id="day-1"><span class="date-tile" aria-hidden="true"><b>Thu</b>26</span>Today <small>Thursday, Nov 26</small></h2>
+          <ul>
+            <li class="show rare">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <g data-mini-bow></g>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Rainbow</strong>
+                  <time>2–3pm</time>
+                </div>
+                <p class="face">Face north-northeast, with the Sun behind you</p>
+                <p class="reason">A few showers to the northeast while the Sun is low in the southwest.</p>
+                <p class="numbers">Showers NE 0.4 mm · Sun 26° high · Cloud toward the Sun 35%</p>
+              </div>
+              <span class="level l2">Maybe</span>
+            </li>
+
+            <li class="show">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <path d="M-11 6 H11" stroke="var(--mist)" stroke-width="2" stroke-linecap="round"/>
+                  <g stroke="var(--bronze)" stroke-width="2" stroke-linecap="round">
+                    <path d="M-7 3.6 L-9.6 3.6"/><path d="M-4.95 -1.35 L-6.79 -3.19"/><path d="M4.95 -1.35 L6.79 -3.19"/><path d="M7 3.6 L9.6 3.6"/>
+                  </g>
+                  <path d="M-5 3.6 A5 5 0 0 1 5 3.6 Z" fill="var(--bronze)"/>
+                  <path d="M0 -11 V-3 M-2.6 -5.6 L0 -3 L2.6 -5.6" stroke="var(--mist)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Sunset</strong>
+                  <time>4:41pm</time>
+                </div>
+                <p class="face">Face southwest · best from 4:31 to 5:01</p>
+                <p class="reason if-normal">High wispy clouds and a clear gap to the southwest.</p>
+                <p class="reason if-quiet">A few high clouds, but not many to catch the light.</p>
+                <p class="pending loading">Checking the clouds…</p>
+                <p class="numbers">High 45% · Mid 20% · Low overhead 10% · Low toward the Sun 15% · Humidity 62%</p>
+              </div>
+              <span class="level l3 if-normal">Could be lovely</span>
+              <span class="level l2 if-quiet">Some color</span>
+            </li>
+
+            <li class="show rare">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <g data-mini-bow data-pale="1"></g>
+                  <path d="M0 -10 A10 10 0 1 0 8 6 A8 8 0 1 1 0 -10 Z" fill="var(--moon)" transform="translate(8 -7) scale(0.42)"/>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Moonbow</strong>
+                  <time>Tonight, 7–9pm</time>
+                </div>
+                <p class="face">Face west, with the Moon behind you</p>
+                <p class="reason">Passing showers to the west while the bright Moon rises in the east. Moonbows usually look white to the eye; photos show the colors.</p>
+                <p class="numbers">Moon 89% lit, 8–25° high · Showers W 0.3 mm · Cloud toward the Moon 20%</p>
+              </div>
+              <span class="level l2">Maybe (rare)</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="day rise" aria-labelledby="day-2">
+          <h2 id="day-2"><span class="date-tile" aria-hidden="true"><b>Fri</b>27</span>Tomorrow <small>Friday, Nov 27</small></h2>
+          <ul>
+            <li class="show">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <path d="M-11 6 H11" stroke="var(--mist)" stroke-width="2" stroke-linecap="round"/>
+                  <g stroke="var(--beak)" stroke-width="2" stroke-linecap="round">
+                    <path d="M-7 3.6 L-9.6 3.6"/><path d="M-4.95 -1.35 L-6.79 -3.19"/><path d="M4.95 -1.35 L6.79 -3.19"/><path d="M7 3.6 L9.6 3.6"/>
+                  </g>
+                  <path d="M-5 3.6 A5 5 0 0 1 5 3.6 Z" fill="var(--beak)"/>
+                  <path d="M0 -3 V-11 M-2.6 -8.4 L0 -11 L2.6 -8.4" stroke="var(--mist)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Sunrise</strong>
+                  <time>7:00am</time>
+                </div>
+                <p class="face">Face east-southeast · best from 6:40 to 7:10</p>
+                <p class="reason">Nice high clouds, but low clouds to the east may block the first light.</p>
+                <p class="pending loading">Checking the clouds…</p>
+                <p class="numbers">High 55% · Mid 30% · Low overhead 20% · Low toward the Sun 45% · Humidity 78%</p>
+              </div>
+              <span class="level l2">Some color</span>
+            </li>
+
+            <li class="show rare">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <path d="M-13 0 H13" stroke="var(--frost)" stroke-width="0.8" opacity="0.3"/>
+                  <circle r="8.6" fill="none" stroke="var(--frost)" stroke-width="1.3" opacity="0.4"/>
+                  <circle r="7.7" fill="none" stroke="var(--bow-red)" stroke-width="0.7" opacity="0.45"/>
+                  <circle r="5.5" fill="url(#glow-white)"/>
+                  <circle r="2.9" fill="#fff3c4"/>
+                  <g>
+                    <ellipse cx="-8.1" cy="0" rx="1.5" ry="3.3" fill="var(--bow-red)"/>
+                    <ellipse cx="-8.9" cy="0" rx="1.5" ry="3.1" fill="var(--beak)"/>
+                    <ellipse cx="-9.8" cy="0" rx="1.4" ry="2.8" fill="#fff8e2"/>
+                    <path d="M-10.6 -0.9 L-13 0 L-10.6 0.9 Z" fill="#fff8e2" opacity="0.7"/>
+                  </g>
+                  <g transform="scale(-1 1)">
+                    <ellipse cx="-8.1" cy="0" rx="1.5" ry="3.3" fill="var(--bow-red)"/>
+                    <ellipse cx="-8.9" cy="0" rx="1.5" ry="3.1" fill="var(--beak)"/>
+                    <ellipse cx="-9.8" cy="0" rx="1.4" ry="2.8" fill="#fff8e2"/>
+                    <path d="M-10.6 -0.9 L-13 0 L-10.6 0.9 Z" fill="#fff8e2" opacity="0.7"/>
+                  </g>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Sun dogs and halos</strong>
+                  <time>8–10am</time>
+                </div>
+                <p class="face">Look beside the Sun, about two hand-spans to each side</p>
+                <p class="reason">Thin high clouds and a low morning Sun.</p>
+                <p class="numbers">High 60% · Mid 10% · Low 5% · Sun 8–22° high</p>
+              </div>
+              <span class="level l3">Good chance</span>
+            </li>
+
+            <li class="show">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <path d="M-11 6 H11" stroke="var(--mist)" stroke-width="2" stroke-linecap="round"/>
+                  <g stroke="var(--bronze)" stroke-width="2" stroke-linecap="round">
+                    <path d="M-7 3.6 L-9.6 3.6"/><path d="M-4.95 -1.35 L-6.79 -3.19"/><path d="M4.95 -1.35 L6.79 -3.19"/><path d="M7 3.6 L9.6 3.6"/>
+                  </g>
+                  <path d="M-5 3.6 A5 5 0 0 1 5 3.6 Z" fill="var(--bronze)"/>
+                  <path d="M0 -11 V-3 M-2.6 -5.6 L0 -3 L2.6 -5.6" stroke="var(--mist)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Sunset</strong>
+                  <time>4:41pm</time>
+                </div>
+                <p class="face">Face southwest · best from 4:31 to 5:01</p>
+                <p class="reason">A thick bank of low clouds to the southwest will likely block the light.</p>
+                <p class="pending loading">Checking the clouds…</p>
+                <p class="numbers">High 30% · Mid 25% · Low overhead 35% · Low toward the Sun 80% · Humidity 84%</p>
+              </div>
+              <span class="level l1">Not much color</span>
+            </li>
+
+            <li class="show rare">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <circle r="10.4" fill="none" stroke="var(--frost)" stroke-width="3.4" opacity="0.16"/>
+                  <circle r="9.2" fill="none" stroke="var(--frost)" stroke-width="0.9" opacity="0.5"/>
+                  <circle r="8.5" fill="none" stroke="var(--bow-red)" stroke-width="0.6" opacity="0.4"/>
+                  <circle r="7" fill="url(#glow-moon)"/>
+                  <circle r="4" fill="var(--moon)"/>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Moon halo</strong>
+                  <time>Tonight, 9pm–12am</time>
+                </div>
+                <p class="face">Look for a big ring around the Moon, about two hand-spans out</p>
+                <p class="reason">A veil of thin high clouds drifts in under a bright Moon.</p>
+                <p class="numbers">Moon 80% lit · High 55% · Mid 15% · Low 10%</p>
+              </div>
+              <span class="level l3">Good chance</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="day rise" aria-labelledby="day-3">
+          <h2 id="day-3"><span class="date-tile" aria-hidden="true"><b>Sat</b>28</span>Saturday <small>Nov 28</small></h2>
+          <ul>
+            <li class="show">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <path d="M-11 6 H11" stroke="var(--mist)" stroke-width="2" stroke-linecap="round"/>
+                  <g stroke="var(--beak)" stroke-width="2" stroke-linecap="round">
+                    <path d="M-7 3.6 L-9.6 3.6"/><path d="M-4.95 -1.35 L-6.79 -3.19"/><path d="M4.95 -1.35 L6.79 -3.19"/><path d="M7 3.6 L9.6 3.6"/>
+                  </g>
+                  <path d="M-5 3.6 A5 5 0 0 1 5 3.6 Z" fill="var(--beak)"/>
+                  <path d="M0 -3 V-11 M-2.6 -8.4 L0 -11 L2.6 -8.4" stroke="var(--mist)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Sunrise</strong>
+                  <time>7:01am</time>
+                </div>
+                <p class="face">Face east-southeast · best from 6:41 to 7:11</p>
+                <p class="reason">Clear skies: a soft glow, but few clouds to catch the color.</p>
+                <p class="pending loading">Checking the clouds…</p>
+                <p class="numbers">High 5% · Mid 0% · Low overhead 0% · Low toward the Sun 5% · Humidity 70%</p>
+              </div>
+              <span class="level l1">Not much color</span>
+            </li>
+
+            <li class="show">
+              <span class="well" aria-hidden="true">
+                <svg viewBox="-13 -13 26 26">
+                  <path d="M-11 6 H11" stroke="var(--mist)" stroke-width="2" stroke-linecap="round"/>
+                  <g stroke="var(--bronze)" stroke-width="2" stroke-linecap="round">
+                    <path d="M-7 3.6 L-9.6 3.6"/><path d="M-4.95 -1.35 L-6.79 -3.19"/><path d="M4.95 -1.35 L6.79 -3.19"/><path d="M7 3.6 L9.6 3.6"/>
+                  </g>
+                  <path d="M-5 3.6 A5 5 0 0 1 5 3.6 Z" fill="var(--bronze)"/>
+                  <path d="M0 -11 V-3 M-2.6 -5.6 L0 -3 L2.6 -5.6" stroke="var(--mist)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="show-text">
+                <div class="show-top">
+                  <strong>Sunset</strong>
+                  <time>4:40pm</time>
+                </div>
+                <p class="face">Face southwest · best from 4:30 to 5:00</p>
+                <p class="reason">Some high clouds drifting in. A bit hazy, so colors may be soft.</p>
+                <p class="pending loading">Checking the clouds…</p>
+                <p class="numbers">High 25% · Mid 10% · Low overhead 5% · Low toward the Sun 10% · Haze 0.42</p>
+              </div>
+              <span class="level l2">Some color</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+
+
+      <aside class="side">
+        <section class="note rise" aria-labelledby="sure">
+          <h2 id="sure">How sure is this?</h2>
+          <p>These are rough guesses from weather forecasts. Clouds are hard to predict, so treat this as a nudge, not a promise!</p>
+          <p>Guesses get shakier after a day or two, so check back on the day.</p>
+          <p class="updated">Forecast from 1:40pm today</p>
+        </section>
+
+        <section class="note rise" aria-labelledby="falls">
+          <h2 id="falls">Famous moonbow waterfalls</h2>
+          <p>Waterfall spray makes moonbows on clear nights around the full Moon. A rare treat worth a trip!</p>
+          <ul>
+            <li><b>Cumberland Falls, Kentucky</b>Nights around each full Moon, all year. <a href="#">Park page</a></li>
+            <li><b>Yosemite Falls, California</b>Spring snowmelt, about April to June. <a href="#">Yosemite moonbows</a></li>
+            <li><b>Victoria Falls, Zambia and Zimbabwe</b>Nights around full Moon, best March to July. <a href="#">Lunar rainbow tours</a></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+
+
+    <section class="why" aria-labelledby="why-title">
+      <h2 id="why-title">Why it happens</h2>
+      <p>Every one of these is sunlight or moonlight coming in low and lighting up clouds, raindrops or ice.</p>
+
+      <div class="why-grid">
+        <article class="why-card rise">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="170" fill="url(#sky-sunset)"/>
+            <circle class="glow" cx="96" cy="144" r="56" fill="url(#glow-sun)"/>
+            <circle cx="96" cy="144" r="14" fill="#fde59a"/>
+            <path d="M108 134 Q150 100 176 82" fill="none" stroke="var(--beak)" stroke-width="2.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+            <g class="drift">
+              <g data-sunset-cloud data-shape="wide" data-x="146" data-y="36" data-w="122" data-sun="left" data-base="#5b4797" data-light="#ef8f8a" data-accent="#f6c46a" data-solid="#e98a9c"></g>
+            </g>
+            <svg x="0" y="136" width="300" height="34" viewBox="0 0 1440 130" preserveAspectRatio="none">
+              <path d="M0 52 C 200 20, 420 40, 640 46 S 1100 22, 1440 44 L 1440 130 L 0 130 Z" fill="var(--far-hills)"/>
+              <path d="M0 92 C 300 70, 700 80, 1000 88 S 1300 76, 1440 82 L 1440 130 L 0 130 Z" fill="#dcbcd8"/>
+            </svg>
+            <g fill="var(--ink)" color="var(--ink)">
+              <use href="#pine" x="222" y="128" width="20" height="30"/>
+              <use href="#pine-small" x="240" y="140" width="12" height="15"/>
+            </g>
+          </svg>
+          <div>
+            <h3>Sunrise and sunset colors</h3>
+            <p>When the Sun is near the horizon, its light travels through so much air that the blues scatter away, leaving oranges and reds.</p>
+            <p>The best shows need high or middle clouds to catch that light from underneath, and a clear gap where the Sun is so it can reach them. Too much haze or damp air mutes the reds.</p>
+          </div>
+        </article>
+
+        <article class="why-card rise">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="170" fill="url(#sky-day)"/>
+            <circle class="glow" cx="72" cy="40" r="40" fill="url(#glow-sun)"/>
+            <circle cx="72" cy="40" r="12" fill="var(--beak)"/>
+            <g data-rain data-x1="150" data-x2="238" data-y="46" data-count="14" data-color="#dfe6ff"></g>
+            <g class="drift slow">
+              <svg x="136" y="6" width="118" height="42" viewBox="0 0 200 72" overflow="visible"><path data-cloud="wide" fill="#6672b0"/></svg>
+            </g>
+            <g data-bow data-cx="194" data-cy="146" data-r="60" data-band="4.4" data-opacity="0.92"></g>
+            <svg x="0" y="132" width="300" height="38" viewBox="0 0 1440 130" preserveAspectRatio="none">
+              <path d="M0 52 C 200 20, 420 40, 640 46 S 1100 22, 1440 44 L 1440 130 L 0 130 Z" fill="#5a62ad"/>
+              <path d="M0 92 C 300 70, 700 80, 1000 88 S 1300 76, 1440 82 L 1440 130 L 0 130 Z" fill="var(--snow-day)"/>
+            </svg>
+            <g fill="var(--ink)" color="var(--ink)">
+              <use href="#person" x="100" y="134" width="13" height="22"/>
+              <use href="#pine" x="36" y="122" width="22" height="33"/>
+              <use href="#pine-small" x="56" y="138" width="12" height="15"/>
+            </g>
+          </svg>
+          <div>
+            <h3>Rainbows</h3>
+            <p>Stand with the Sun behind you and rain in front. Each raindrop bends and splits the sunlight into colors.</p>
+            <p>The bow is a circle around the point opposite the Sun, so it only shows when the Sun is fairly low: mornings and late afternoons.</p>
+          </div>
+        </article>
+
+        <article class="why-card rise">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="170" fill="url(#sky-night)"/>
+            <g fill="var(--frost)">
+              <circle class="tw" cx="30" cy="80" r="1"/>
+              <circle class="tw" cx="112" cy="18" r="1.3"/>
+              <circle class="tw" cx="128" cy="74" r="0.9"/>
+              <circle class="tw" cx="262" cy="56" r="1.1"/>
+              <circle class="tw" cx="40" cy="120" r="0.8"/>
+              <circle class="tw" cx="276" cy="16" r="0.9"/>
+            </g>
+            <circle class="glow" cx="72" cy="42" r="42" fill="url(#glow-moon)"/>
+            <circle cx="72" cy="42" r="11" fill="var(--moon)"/>
+            <g data-rain data-x1="150" data-x2="238" data-y="46" data-count="12" data-color="#8f86d6"></g>
+            <g class="drift slow">
+              <svg x="136" y="6" width="118" height="42" viewBox="0 0 200 72" overflow="visible"><path data-cloud="wide" fill="#2c2a5c"/></svg>
+            </g>
+            <g data-bow data-cx="194" data-cy="146" data-r="60" data-band="4.4" data-opacity="0.6" data-pale="1"></g>
+            <svg x="0" y="132" width="300" height="38" viewBox="0 0 1440 130" preserveAspectRatio="none">
+              <path d="M0 52 C 200 20, 420 40, 640 46 S 1100 22, 1440 44 L 1440 130 L 0 130 Z" fill="var(--far-hills)"/>
+              <path d="M0 92 C 300 70, 700 80, 1000 88 S 1300 76, 1440 82 L 1440 130 L 0 130 Z" fill="var(--snow-moonlit)"/>
+            </svg>
+            <g fill="var(--ink)" color="var(--ink)">
+              <use href="#person" x="100" y="134" width="13" height="22" fill="#6a62b4"/>
+              <use href="#pine" x="36" y="122" width="22" height="33"/>
+              <use href="#pine-small" x="56" y="138" width="12" height="15"/>
+            </g>
+          </svg>
+          <div>
+            <h3>Moonbows</h3>
+            <p>A rainbow made by moonlight! It needs a bright, nearly full Moon low in the sky, a dark night, and rain on the opposite side.</p>
+            <p>Moonlight is faint, so our eyes usually see a pale white arc. A long-exposure photo shows the colors.</p>
+          </div>
+        </article>
+
+        <article class="why-card rise">
+          <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="170" fill="url(#sky-day)"/>
+            <g class="drift" fill="none" stroke="var(--frost)" stroke-linecap="round" opacity="0.16">
+              <path d="M-20 34 Q70 20 160 34 T340 30" stroke-width="12"/>
+              <path d="M-30 104 Q60 92 150 104 T330 100" stroke-width="10"/>
+            </g>
+            <circle cx="150" cy="76" r="47" fill="none" stroke="var(--frost)" stroke-width="5" opacity="0.18"/>
+            <circle cx="150" cy="76" r="46" fill="none" stroke="var(--frost)" stroke-width="1.6" opacity="0.5"/>
+            <circle cx="150" cy="76" r="43.5" fill="none" stroke="var(--bow-red)" stroke-width="1.4" opacity="0.45"/>
+            <circle class="glow" cx="150" cy="76" r="30" fill="url(#glow-white)"/>
+            <circle cx="150" cy="76" r="9" fill="#fff3c4"/>
+            <g class="glow">
+              <ellipse cx="105" cy="76" rx="4.5" ry="10" fill="var(--bow-red)" opacity="0.85"/>
+              <ellipse cx="102.6" cy="76" rx="4.4" ry="9.4" fill="var(--beak)"/>
+              <ellipse cx="100" cy="76" rx="4" ry="8.4" fill="#fff8e2"/>
+              <path d="M97 73.6 L76 76 L97 78.4 Z" fill="#fff8e2" opacity="0.55"/>
+            </g>
+            <g class="glow">
+              <ellipse cx="195" cy="76" rx="4.5" ry="10" fill="var(--bow-red)" opacity="0.85"/>
+              <ellipse cx="197.4" cy="76" rx="4.4" ry="9.4" fill="var(--beak)"/>
+              <ellipse cx="200" cy="76" rx="4" ry="8.4" fill="#fff8e2"/>
+              <path d="M203 73.6 L224 76 L203 78.4 Z" fill="#fff8e2" opacity="0.55"/>
+            </g>
+            <svg x="0" y="136" width="300" height="34" viewBox="0 0 1440 130" preserveAspectRatio="none">
+              <path d="M0 52 C 200 20, 420 40, 640 46 S 1100 22, 1440 44 L 1440 130 L 0 130 Z" fill="#5a62ad"/>
+              <path d="M0 92 C 300 70, 700 80, 1000 88 S 1300 76, 1440 82 L 1440 130 L 0 130 Z" fill="var(--snow-day)"/>
+            </svg>
+            <g fill="var(--ink)" color="var(--ink)">
+              <use href="#pine" x="62" y="126" width="22" height="33"/>
+              <use href="#pine-small" x="82" y="142" width="12" height="15"/>
+              <use href="#pine-small" x="214" y="140" width="14" height="17"/>
+            </g>
+          </svg>
+          <div>
+            <h3>Sun dogs and halos</h3>
+            <p>Thin, high clouds are made of tiny ice crystals. They bend light into bright spots on each side of the Sun (sun dogs) or a full ring around it (a halo).</p>
+            <p>The same ring can circle a bright Moon on a winter night. Forecasts can’t tell thin ice clouds from thick ones, so these guesses are extra rough.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+
+    <p class="credit"><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> · Sun and Moon positions by Astronomy Engine</p>
+  </main>
+  </div>
+
+
+
+  <script>
+    // PREVIEW SETTINGS
+
+    new URLSearchParams(location.search).forEach((value, key) => { document.body.dataset[key] = value })
+
+
+
+    // SVG
+
+    const SVG = 'http://www.w3.org/2000/svg'
+
+    function make(tag, attributes, parent) {
+      const element = document.createElementNS(SVG, tag)
+
+      Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value))
+      parent?.append(element)
+
+      return element
+    }
+
+
+
+    // CLOUDS
+
+    const SHAPES = {
+      wide: [[38, 54, 16], [66, 42, 24], [104, 34, 30], [142, 44, 22], [170, 56, 14]],
+      tall: [[44, 52, 18], [84, 32, 30], [122, 46, 22], [152, 58, 12]],
+      long: [[33, 60, 10], [52, 52, 16], [84, 46, 20], [118, 50, 18], [146, 54, 16], [164, 60, 10]],
+      hump: [[51, 55, 15], [80, 52, 18], [120, 38, 26], [152, 54, 16]],
+      small: [[54, 56, 14], [86, 44, 22], [116, 56, 14]],
+    }
+
+    const BOTTOM = 70
+
+    function reach([cx, , r], x) {
+      return Math.sqrt(Math.max(r * r - (x - cx) ** 2, 0))
+    }
+
+    function topAt(bumps, x) {
+      const tops = bumps.filter(([cx, , r]) => Math.abs(x - cx) <= r).map(bump => bump[1] - reach(bump, x))
+
+      return tops.length ? Math.min(...tops) : null
+    }
+
+    function bottomAt(bumps, x) {
+      const first = bumps[0]
+      const last = bumps.at(-1)
+
+      if (x < first[0]) return Math.min(BOTTOM, first[1] + reach(first, x))
+      if (x > last[0]) return Math.min(BOTTOM, last[1] + reach(last, x))
+
+      return BOTTOM
+    }
+
+    function cloudPath(bumps) {
+      const start = bumps[0][0] - bumps[0][2]
+      const end = bumps.at(-1)[0] + bumps.at(-1)[2]
+      const xs = Array.from({ length: Math.ceil((end - start) / 0.5) + 1 }, (_, i) => Math.min(start + i * 0.5, end))
+      const point = (x, y) => `${x.toFixed(2)} ${y.toFixed(2)}`
+
+      return `M${xs.map(x => point(x, topAt(bumps, x))).join(' L')} L${xs.toReversed().map(x => point(x, bottomAt(bumps, x))).join(' L')} Z`
+    }
+
+    document.querySelectorAll('[data-cloud]').forEach(path => path.setAttribute('d', cloudPath(SHAPES[path.dataset.cloud])))
+
+
+
+    // RAINBOWS
+
+    const BANDS = ['--bow-red', '--bow-orange', '--bow-yellow', '--bow-green', '--bow-blue', '--bow-violet']
+
+    function arcs(group, cx, cy, r, band, options = {}) {
+      const names = options.reverse ? BANDS.toReversed() : BANDS
+
+      names.forEach((name, i) => {
+        const radius = r - band * i
+        const color = options.pale ? `color-mix(in srgb, var(${name}) 75%, var(--frost))` : `var(${name})`
+
+        make('path', {
+          d: `M${cx - radius} ${cy} A${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`,
+          fill: 'none',
+          style: `stroke: ${color}; --i: ${i}`,
+          'stroke-width': band + 0.4,
+          ...(options.draw ? { class: 'bow-band', pathLength: 1, 'stroke-dasharray': 1, style: `stroke: ${color}; animation-delay: ${0.3 + i * 0.12}s` } : {}),
+        }, group)
+      })
+    }
+
+    function numbers(group) {
+      return Object.fromEntries(Object.entries(group.dataset).map(([key, value]) => [key, Number(value)]))
+    }
+
+    document.querySelectorAll('[data-bow]').forEach(group => {
+      const { cx, cy, r, band, opacity, pale } = numbers(group)
+
+      arcs(make('g', { opacity }, group), cx, cy, r, band, { pale })
+    })
+
+
+
+    // CORNER RAINBOW
+
+    function ring(group, cx, cy, inner, outer, attributes) {
+      make('path', {
+        d: `M${cx - outer} ${cy} A${outer} ${outer} 0 0 1 ${cx + outer} ${cy} L${cx + inner} ${cy} A${inner} ${inner} 0 0 0 ${cx - inner} ${cy} Z`,
+        ...attributes,
+      }, group)
+    }
+
+    function bowRain(group, cx, cy, r, band) {
+      const clip = make('clipPath', { id: 'rain-clip' }, group)
+
+      ring(clip, cx, cy, r - band * 16, r + band * 10, {})
+
+      const rain = make('g', { class: 'bow-rain', 'clip-path': 'url(#rain-clip)', stroke: '#eef0fb', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: 0.3 }, group)
+
+      Array.from({ length: 70 }, (_, i) => {
+        const angle = Math.PI * (1.25 + (i * 0.618) % 0.5)
+        const distance = r - band * 14 + ((i * 53) % 23) * band
+        const x = cx + distance * Math.cos(angle)
+        const y = cy + distance * Math.sin(angle)
+
+        make('line', { x1: x, y1: y, x2: x + 9, y2: y + 9, style: `animation-delay: ${-((i * 0.37) % 1.3)}s; animation-duration: ${1.1 + (i % 4) * 0.12}s` }, rain)
+      })
+    }
+
+    function cornerBow(group) {
+      const { cx, cy, r, band } = numbers(group)
+      const look = document.body.dataset.corner
+      const turned = make('g', { transform: `rotate(45 ${cx} ${cy})` }, group)
+      const mask = make('mask', { id: 'bow-mask', maskUnits: 'userSpaceOnUse', x: cx - r * 2, y: cy - r * 2, width: r * 4, height: r * 4 }, turned)
+
+      make('rect', { x: cx - r * 1.5, y: cy - r * 1.5, width: r * 3, height: r * 1.6, fill: 'url(#bow-ends)' }, mask)
+
+      const shown = make('g', { mask: 'url(#bow-mask)' }, turned)
+
+      make('circle', { class: 'bow-later', cx, cy, r: r - band * 5.5, fill: 'url(#bow-inside)' }, shown)
+      arcs(make('g', { class: 'bow-glow', opacity: 0.45, filter: 'url(#glow)' }, shown), cx, cy, r + band * 0.5, band * 1.4, { draw: true })
+
+      if (look === 'rain') bowRain(shown, cx, cy, r, band)
+
+      const main = make('g', { opacity: 0.78, filter: 'url(#crisp)', ...(look === 'living' ? { class: 'bow-live' } : {}) }, shown)
+
+      arcs(main, cx, cy, r, band, { draw: true })
+
+      if (look === 'details') {
+        const extra = make('g', { class: 'bow-later', opacity: 0.4, fill: 'none', 'stroke-width': band * 0.7, filter: 'url(#crisp)' }, shown)
+
+        ;['#f4b8d4', '#bfe8c8', '#f4b8d4', '#bfe8c8'].forEach((color, i) => {
+          const radius = r - band * 6 - band * 0.8 * i
+
+          make('path', { d: `M${cx - radius} ${cy} A${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`, stroke: color, opacity: 1 - i * 0.22 }, extra)
+        })
+      }
+    }
+
+    function drawCorner() {
+      document.querySelectorAll('[data-corner-bow]').forEach(group => {
+        group.replaceChildren()
+        cornerBow(group)
+      })
+    }
+
+
+
+    // SUNSET CLOUDS
+
+    let clips = 0
+
+    function sunsetCloud(holder) {
+      const { shape, x, y, w, sun, base, light } = holder.dataset
+      const d = cloudPath(SHAPES[shape])
+      const box = make('svg', { x, y, width: w, height: w * 0.36, viewBox: '0 0 200 72', overflow: 'visible' }, holder)
+      const id = `cloud-clip-${clips++}`
+      const away = sun === 'right' ? -1 : 1
+
+      make('path', { d }, make('clipPath', { id }, box))
+      make('path', { d, fill: light }, box)
+      make('path', {
+        d,
+        fill: base,
+        stroke: base,
+        'stroke-width': 20,
+        'stroke-linejoin': 'round',
+        transform: `translate(${away * 22} -13)`,
+      }, make('g', { 'clip-path': `url(#${id})` }, box))
+    }
+
+    function drawClouds() {
+      document.querySelectorAll('[data-sunset-cloud]').forEach(holder => {
+        holder.replaceChildren()
+        sunsetCloud(holder)
+      })
+    }
+
+
+
+    // MINI RAINBOWS
+
+    const MINI = { colors: ['#e5826a', '#f0c070', '#7cc38a', '#92c8d8'], width: 2.4 }
+
+    function miniBow(group) {
+      const pale = group.dataset.pale
+      const bands = make('g', { fill: 'none', 'stroke-width': MINI.width, opacity: pale ? 0.72 : 1 }, group)
+
+      MINI.colors.forEach((color, i) => {
+        const radius = 12 - MINI.width / 2 - i * MINI.width
+
+        make('path', { d: `M${-radius} 5 A${radius} ${radius} 0 0 1 ${radius} 5`, 'stroke-width': MINI.width + 0.4, style: `stroke: ${pale ? `color-mix(in srgb, ${color} 70%, var(--frost))` : color}` }, bands)
+      })
+
+      if (pale) make('path', { d: 'M0 -10 A10 10 0 1 0 8 6 A8 8 0 1 1 0 -10 Z', fill: 'var(--moon)', transform: 'translate(10 -11) scale(0.36)' }, group)
+    }
+
+    function drawMini() {
+      document.querySelectorAll('[data-mini-bow]').forEach(group => {
+        group.replaceChildren()
+        miniBow(group)
+      })
+    }
+
+    drawClouds()
+    drawMini()
+
+
+
+    // SPARKLES
+
+    const TWINKLE = 'M0 -11 Q1.8 -1.8 11 0 Q1.8 1.8 0 11 Q-1.8 1.8 -11 0 Q-1.8 -1.8 0 -11 Z'
+
+    document.querySelectorAll('.l3').forEach(chip => {
+      ;['spark inline', 'spark corner', 'spark corner'].forEach((name, i) => {
+        const spark = make('svg', { class: name, viewBox: '-11 -11 22 22', 'aria-hidden': 'true' })
+
+        make('path', { d: TWINKLE }, spark)
+
+        if (i === 0) chip.prepend(spark)
+        else chip.append(spark)
+      })
+    })
+
+    drawCorner()
+
+    document.querySelector('#replay').addEventListener('click', drawCorner)
+
+
+
+
+
+
+    // RAIN
+
+    document.querySelectorAll('[data-rain]').forEach(group => {
+      const { x1, x2, y, count } = Object.fromEntries(['x1', 'x2', 'y', 'count'].map(key => [key, Number(group.dataset[key])]))
+
+      Array.from({ length: count }, (_, i) => {
+        const x = x1 + ((x2 - x1) * (i + 0.5)) / count
+        const top = y + ((i * 37) % 23)
+        const spot = make('g', { transform: `translate(${x} ${top})` }, group)
+
+        make('path', {
+          class: 'drop',
+          d: 'M0 -4.2 Q3.2 0 3.2 1.6 A3.2 3.2 0 0 1 -3.2 1.6 Q-3.2 0 0 -4.2 Z',
+          transform: 'scale(0.55)',
+          fill: group.dataset.color,
+          style: `animation-delay: ${-((i * 0.53) % 1.4)}s`,
+        }, spot)
+      })
+    })
+
+
+
+    // RISE
+
+    const watcher = new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach(entry => {
+        entry.target.classList.add('in')
+        watcher.unobserve(entry.target)
+      })
+    }, { threshold: 0.15 })
+
+    document.querySelectorAll('.rise').forEach(element => watcher.observe(element))
+
+
+
+    // MOCKUP OPTIONS
+
+    document.querySelectorAll('[data-option]').forEach(group => {
+      group.addEventListener('click', event => {
+        const button = event.target.closest('button')
+
+        if (!button) return
+
+        if (group.dataset.option === 'motion') document.body.classList.toggle('still', button.dataset.value === 'still')
+        else document.body.dataset[group.dataset.option] = button.dataset.value
+
+        if (group.dataset.option === 'corner') drawCorner()
+
+        group.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', other === button))
+      })
+    })
+  </script>
+</body>
+</html>
