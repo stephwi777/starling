@@ -3,6 +3,7 @@ import MoonMapScene from './MoonMapScene.jsx'
 import AuroraScene from './AuroraScene.jsx'
 import SunScene from './SunScene.jsx'
 import DomeScene from './DomeScene.jsx'
+import SkyColorsScene from './SkyColorsScene.jsx'
 
 
 
@@ -33,7 +34,7 @@ export const TOOL_GROUPS = [
     tools: [
       tool('passes', 'Space station passes', 'See when the station flies over you!'),
       { ...tool('aurora', 'Aurora', 'Could you catch an aurora tonight?'), ready: true, Scene: AuroraScene },
-      tool('sky-colors', 'Sky colors', 'Sunsets, rainbows, moonbows and halos: here’s when to look!'),
+      { ...tool('sky-colors', 'Sky colors', 'Sunsets, rainbows, moonbows and halos: here’s when to look!'), ready: true, Scene: SkyColorsScene },
     ],
   },
   {

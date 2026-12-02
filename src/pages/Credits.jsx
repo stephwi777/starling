@@ -92,7 +92,7 @@ const sources = [
     tone: 'dark',
     size: '310px',
     name: 'Open-Meteo',
-    use: 'Cloud cover forecasts, plus the place search for setting your location.',
+    use: 'Cloud cover forecasts for Tonight and Sky colors, plus the place search for setting your location.',
     credits: [
       { text: 'Weather data by Open-Meteo.com, CC BY 4.0', href: 'https://open-meteo.com' },
       { text: 'Place names from GeoNames, CC BY 4.0', href: 'https://www.geonames.org' },

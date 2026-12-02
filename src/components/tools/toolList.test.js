@@ -70,3 +70,11 @@ test('the sky map and cloud satellite open the Map page, and every other tool it
   expect(TOOLS.find(tool => tool.id === 'satellite').to).toBe('/map?layer=clouds')
   expect(TOOLS.filter(tool => !['map', 'satellite'].includes(tool.id)).every(tool => tool.to === `/tools/${tool.id}`)).toBe(true)
 })
+
+test('Sky colors is ready, with its own scene', () => {
+  const colors = TOOLS.find(tool => tool.id === 'sky-colors')
+
+  expect(colors.ready).toBe(true)
+  expect(colors.Scene).toBeTypeOf('function')
+  expect(colors.to).toBe('/tools/sky-colors')
+})

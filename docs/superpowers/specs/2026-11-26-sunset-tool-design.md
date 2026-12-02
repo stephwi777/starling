@@ -462,3 +462,9 @@ Round 8, the user's picks on 2026-12-01:
   - C: further down and a bit smaller
 
 **Final, 2026-12-01:** no second rainbow. The user approved the mockup (`mockups/tool-sunset.html`) as done; the round files `tool-sunset-round1.html`–`round7.html` keep the versions that were tried.
+
+**Built, 2026-12-01:** at `/tools/sky-colors`, following `docs/superpowers/plans/2026-12-01-sky-colors-tool.md`. Known limits left for later:
+- In a tab left open overnight, the saved forecast isn't refreshed.
+- After midnight, one card can call two different nights "Tonight".
+- Polar notes on later days still say "today".
+- Near midnight-sun latitudes, a "best from" window that crosses noon or midnight drops its am/pm, and a sunset just after midnight is listed under Tomorrow.

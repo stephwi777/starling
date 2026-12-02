@@ -155,3 +155,22 @@ test('the aurora globe has every color in both modes, faint to brightest', () =>
 
   for (const name of names) expect(red[name], name).not.toBe(normal[name])
 })
+
+test('sky colors has every color in both modes', () => {
+  const names = [
+    'bow-red', 'bow-orange', 'bow-yellow', 'bow-green', 'bow-blue', 'bow-violet',
+    'bow-mini-1', 'bow-mini-2', 'bow-mini-3', 'bow-mini-4',
+    'sunset-top', 'sunset-middle', 'sunset-low', 'sunset-horizon', 'snow-sunset', 'sun-pale',
+    'glow-pink', 'glow-coral', 'glow-gold', 'glow-rose',
+    'cloud-sunny', 'rain-cloud-day', 'rain-cloud-night',
+    'best-1', 'best-2', 'best-3', 'today-card', 'today-well',
+    'hill-day', 'sun-white', 'dog-white', 'person-moonlit', 'rain-day', 'rain-night',
+  ]
+
+  for (const theme of [normal, red]) {
+    for (const name of names) expect(theme[name], name).toMatch(/^#[0-9a-f]{6}$/i)
+    expect(contrast(theme.ink, theme['best-2'])).toBeGreaterThanOrEqual(4.5)
+  }
+
+  for (const name of names) expect(red[name], name).not.toBe(normal[name])
+})

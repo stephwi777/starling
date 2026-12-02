@@ -1,0 +1,559 @@
+/* PAGE */
+
+.colors-page {
+  position: relative;
+  overflow-x: clip;
+  padding: calc(var(--header-height, 92px) + 28px) var(--gutter) 100px;
+}
+
+.colors-page h1 {
+  color: var(--moon);
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  font-variation-settings: 'SOFT' 100;
+}
+
+.colors-page h2,
+.colors-page h3 {
+  font-variation-settings: 'SOFT' 100;
+  text-wrap: balance;
+}
+
+.colors-page p {
+  text-wrap: pretty;
+}
+
+.colors-page .colors-defs {
+  position: absolute;
+}
+
+.colors-page .colors-intro {
+  margin: 8px 0 4px;
+  font-size: 1.15rem;
+}
+
+.colors-page .colors-place {
+  margin-bottom: 26px;
+  color: var(--mist);
+  font-weight: 700;
+}
+
+
+
+/* CORNER RAINBOW */
+
+.corner-bow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(980px, 92vw);
+  pointer-events: none;
+  mask-image: linear-gradient(black 45%, transparent 85%);
+}
+
+.corner-bow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.colors-page .bow-turn {
+  transform-box: view-box;
+  transform-origin: 400px 560px;
+  transform: rotate(var(--swing, 45deg));
+}
+
+.colors-page .bow-band {
+  animation: bow-draw 3.2s cubic-bezier(0.3, 0.6, 0.3, 1) backwards;
+}
+
+.colors-page .bow-later {
+  animation: bow-fade 2.4s ease-out 2.2s backwards;
+}
+
+.colors-page .bow-glow {
+  animation: bow-breathe 5s ease-in-out 3.4s infinite alternate;
+}
+
+@keyframes bow-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes bow-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bow-breathe {
+  to {
+    opacity: 0.2;
+  }
+}
+
+
+
+/* HIGHLIGHT */
+
+.colors-page .highlight {
+  display: grid;
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-card);
+  background: var(--raised);
+}
+
+.colors-page .highlight .scene {
+  display: block;
+  width: 100%;
+  height: 200px;
+}
+
+.colors-page .highlight-words {
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.colors-page .highlight-words h2 {
+  color: var(--moon);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.colors-page .highlight-when {
+  margin: 10px 0 6px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.colors-page .highlight-why {
+  color: var(--mist);
+}
+
+.colors-page .highlight-retry {
+  margin-top: 16px;
+}
+
+@media (min-width: 760px) {
+  .colors-page .highlight {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+
+  .colors-page .highlight .scene {
+    height: 100%;
+    min-height: 260px;
+  }
+}
+
+
+
+/* LAYOUT */
+
+.colors-page .colors-main {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.colors-page .days,
+.colors-page .side {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 980px) {
+  .colors-page .colors-main {
+    grid-template-columns: 1fr 330px;
+    align-items: start;
+  }
+}
+
+
+
+/* DAY CARD */
+
+.colors-page .day h2 {
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+.colors-page .day h2 small {
+  margin-left: 6px;
+  color: var(--mist);
+  font: 700 1rem var(--font-body);
+}
+
+.colors-page .day-note {
+  color: var(--mist);
+}
+
+.colors-page .day ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colors-page .today {
+  background: var(--today-card);
+}
+
+.colors-page .today h2 {
+  color: var(--moon);
+}
+
+.colors-page .today .well {
+  background: var(--today-well);
+}
+
+
+
+/* ROWS */
+
+.colors-page .show {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0 14px;
+  padding: 14px 0;
+}
+
+.colors-page .show + .show {
+  border-top: 2px solid var(--raised);
+}
+
+.colors-page .today .show + .show {
+  border-color: var(--today-well);
+}
+
+.colors-page .show .well svg {
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+}
+
+.colors-page .show-text {
+  min-width: 0;
+}
+
+.colors-page .show-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.colors-page .show-top strong {
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.colors-page .show-top time {
+  font-weight: 700;
+}
+
+.colors-page .face {
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+.colors-page .reason,
+.colors-page .pending {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.colors-page .numbers {
+  margin-top: 4px;
+  color: var(--lilac);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+
+
+/* CHIPS */
+
+.colors-page .chance {
+  align-self: start;
+  margin-top: 12px;
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.colors-page .l1 {
+  color: var(--mist);
+  box-shadow: inset 0 0 0 2px var(--raised);
+}
+
+.colors-page .l2 {
+  background: var(--raised);
+}
+
+.colors-page .today .l2 {
+  background: var(--today-well);
+}
+
+.colors-page .l3 {
+  background: linear-gradient(100deg, var(--best-1), var(--best-2) 60%, var(--best-3));
+  color: var(--ink);
+}
+
+
+
+/* SIDE NOTES */
+
+.colors-page .note {
+  padding: 22px 24px;
+  border-radius: var(--radius-tile);
+  background: var(--high);
+}
+
+.colors-page .note h2 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.colors-page .note p + p {
+  margin-top: 8px;
+}
+
+.colors-page .note p,
+.colors-page .note li {
+  color: var(--mist);
+  font-size: 0.97rem;
+}
+
+.colors-page .note ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colors-page .note li + li {
+  margin-top: 10px;
+}
+
+.colors-page .note li b {
+  display: block;
+  color: var(--frost);
+}
+
+.colors-page .note a {
+  color: var(--beak);
+  font-weight: 800;
+  text-underline-offset: 4px;
+}
+
+.colors-page .updated {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+
+
+/* WHY IT HAPPENS */
+
+.colors-page .why {
+  margin-top: 52px;
+  padding: 0;
+}
+
+.colors-page .why > h2 {
+  font-size: 1.6rem;
+}
+
+.colors-page .why > p {
+  margin: 6px 0 18px;
+  color: var(--mist);
+}
+
+.colors-page .why-grid {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 660px) {
+  .colors-page .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1160px) {
+  .colors-page .why-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.colors-page .why-card {
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--high);
+}
+
+.colors-page .why-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 300 / 170;
+}
+
+.colors-page .why-card div {
+  padding: 18px 22px 22px;
+}
+
+.colors-page .why-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.2rem;
+}
+
+.colors-page .why-card p {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.colors-page .why-card p + p {
+  margin-top: 8px;
+}
+
+
+
+/* CREDIT */
+
+.colors-page .colors-credit {
+  margin-top: 40px;
+  color: var(--mist);
+  font-size: 0.9rem;
+}
+
+.colors-page .colors-credit a {
+  color: var(--frost);
+  font-weight: 800;
+}
+
+
+
+/* PICTURE MOTION */
+
+.colors-page .blink {
+  animation: colors-twinkle 4.5s ease-in-out infinite;
+}
+
+.colors-page .blink:nth-child(2n) {
+  animation-duration: 6s;
+  animation-delay: -2s;
+}
+
+.colors-page .drift {
+  animation: colors-drift 38s ease-in-out infinite alternate;
+}
+
+.colors-page .drift.slow {
+  animation-duration: 54s;
+  animation-direction: alternate-reverse;
+}
+
+.colors-page .glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: colors-glow 7s ease-in-out infinite alternate;
+}
+
+.colors-page .drop {
+  animation: colors-fall 1.4s linear infinite;
+}
+
+@keyframes colors-twinkle {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes colors-drift {
+  to {
+    translate: 12px 0;
+  }
+}
+
+@keyframes colors-glow {
+  to {
+    opacity: 0.7;
+    scale: 1.08;
+  }
+}
+
+@keyframes colors-fall {
+  from {
+    opacity: 0;
+    translate: -3px -6px;
+  }
+
+  20%, 75% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: -9px 34px;
+  }
+}
+
+.still .colors-page * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colors-page * {
+    animation: none !important;
+  }
+}
+
+
+
+/* PHONE */
+
+@media (max-width: 560px) {
+  .colors-page .show {
+    grid-template-columns: auto 1fr;
+  }
+
+  .colors-page .show-text {
+    display: contents;
+  }
+
+  .colors-page .show > *,
+  .colors-page .show-text > * {
+    grid-column: 2;
+    order: 3;
+  }
+
+  .colors-page .show > .well {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    order: 0;
+  }
+
+  .colors-page .show-top {
+    order: 1;
+  }
+
+  .colors-page .chance {
+    order: 2;
+    justify-self: start;
+    margin: 4px 0 6px;
+  }
+
+  .colors-page .show .well {
+    width: 46px;
+    height: 46px;
+  }
+
+  .colors-page .show .well svg {
+    width: 30px;
+    height: 30px;
+  }
+}
