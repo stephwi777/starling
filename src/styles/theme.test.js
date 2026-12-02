@@ -143,3 +143,15 @@ test('the date stays readable over the cloudy twilight sky', () => {
     expect(contrast(theme.mist, theme['twilight-cloudy-back'])).toBeGreaterThanOrEqual(4.5)
   }
 })
+
+test('the aurora globe has every color in both modes, faint to brightest', () => {
+  const names = ['aurora-1', 'aurora-2', 'aurora-3', 'aurora-4', 'aurora-5', 'globe-ocean', 'globe-land']
+
+  for (const theme of [normal, red]) {
+    for (const name of names) expect(theme[name], name).toMatch(/^#[0-9a-f]{6}$/i)
+    const steps = names.slice(0, 5).map(name => luminance(theme[name]))
+    expect(steps).toEqual([...steps].sort((a, b) => a - b))
+  }
+
+  for (const name of names) expect(red[name], name).not.toBe(normal[name])
+})

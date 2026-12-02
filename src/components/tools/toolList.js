@@ -1,5 +1,6 @@
 import PrintablesScene from '../printables/PrintablesScene.jsx'
 import MoonMapScene from './MoonMapScene.jsx'
+import AuroraScene from './AuroraScene.jsx'
 import SunScene from './SunScene.jsx'
 import DomeScene from './DomeScene.jsx'
 
@@ -31,7 +32,7 @@ export const TOOL_GROUPS = [
     title: 'Catch something special',
     tools: [
       tool('passes', 'Space station passes', 'See when the station flies over you!'),
-      tool('aurora', 'Aurora', 'Could you catch an aurora tonight?'),
+      { ...tool('aurora', 'Aurora', 'Could you catch an aurora tonight?'), ready: true, Scene: AuroraScene },
       tool('sky-colors', 'Sky colors', 'Sunsets, rainbows, moonbows and halos: here’s when to look!'),
     ],
   },

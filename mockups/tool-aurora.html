@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starling aurora sheet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* GLOBE TOKENS */
+
+    :root {
+      --aurora-1: #2f6f73;
+      --aurora-2: #3f8f8a;
+      --aurora-3: #55bcab;
+      --aurora-4: #8adbc6;
+      --aurora-5: #c2f5ea;
+      --globe-ocean: #1b1d48;
+      --globe-land: #382f7e;
+    }
+
+
+
+    /* SHEET */
+
+    .sheet {
+      padding: 32px 24px 80px;
+    }
+
+    .sheet > p {
+      max-width: 70ch;
+      margin-top: 8px;
+      color: var(--mist);
+    }
+
+    .sheet h2 {
+      margin: 36px 0 4px;
+      font-size: 1.3rem;
+    }
+
+    .sheet small {
+      display: block;
+      max-width: 70ch;
+      margin-bottom: 12px;
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .sheet a {
+      color: var(--frost);
+      font-weight: 800;
+    }
+
+    .sheet-phone {
+      display: block;
+      width: 390px;
+      height: 760px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 28px;
+      box-shadow: 0 0 0 6px var(--high);
+    }
+
+    .sheet-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .sheet-tile {
+      width: 270px;
+      overflow: hidden;
+      border-radius: 28px;
+      background: var(--panel);
+    }
+
+    .sheet-tile svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sheet-tile div {
+      padding: 14px 18px 18px;
+    }
+
+    .sheet-tile strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .sheet-tile span {
+      color: var(--mist);
+      font-size: 0.95rem;
+    }
+
+    .sheet-tile em {
+      display: block;
+      margin-top: 8px;
+      color: var(--teal);
+      font-style: normal;
+      font-weight: 800;
+    }
+
+
+
+
+    /* PAGE */
+
+    .aurora-page {
+      padding: calc(var(--header-height, 92px) + 28px) var(--gutter) 100px;
+    }
+
+    .aurora-page h1 {
+      color: var(--moon);
+      font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .aurora-page h2 {
+      font-size: 1.35rem;
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .aurora-line {
+      margin: 4px 0 22px;
+      color: var(--mist);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .aurora-sample {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--raised);
+      color: var(--mist);
+      font-family: var(--font-body, Nunito, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .quiet {
+      margin-top: 10px;
+      color: var(--mist);
+    }
+
+
+
+
+    /* ANSWER */
+
+    .answer-rows {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .answer-rows > div {
+      display: grid;
+      grid-template-columns: minmax(120px, 190px) 1fr;
+      gap: 6px 18px;
+      align-items: baseline;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: var(--raised);
+    }
+
+    .answer-rows dt {
+      color: var(--mist);
+      font-weight: 800;
+    }
+
+    .answer-rows dd {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      align-items: baseline;
+    }
+
+    .answer-rows dd strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    @media (max-width: 600px) {
+      .answer-rows > div {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .level-0 {
+      color: var(--mist);
+    }
+
+    .level-1 {
+      color: var(--beak);
+    }
+
+    .level-2 {
+      color: var(--aurora-4);
+    }
+
+    .answer-noaa {
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .strip-title {
+      margin-top: 22px;
+      color: var(--mist);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+
+
+
+    /* TIME STRIP */
+
+    .strip {
+      display: flex;
+      gap: 18px;
+      margin: 8px -6px 0;
+      padding: 0 6px 8px;
+      overflow-x: auto;
+    }
+
+    .strip-group {
+      flex: none;
+    }
+
+    .strip-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .strip-group > div {
+      display: flex;
+      gap: 6px;
+    }
+
+    .strip button {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 84px;
+      min-height: 44px;
+      padding: 10px 6px;
+      border: 0;
+      border-radius: 18px;
+      background: var(--raised);
+      color: var(--frost);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .strip button[aria-pressed='true'] {
+      background: var(--snow);
+      color: var(--ink);
+    }
+
+    .strip .when {
+      font-weight: 800;
+    }
+
+    .strip .kp-bar {
+      display: flex;
+      flex: none;
+      align-items: flex-end;
+      width: 14px;
+      height: 42px;
+      overflow: hidden;
+      border-radius: 7px;
+      background: var(--zenith);
+    }
+
+    .strip .kp-bar i {
+      display: block;
+      width: 100%;
+      border-radius: 7px;
+      background: var(--aurora-3);
+    }
+
+    .strip .storm .kp-bar i {
+      background: var(--aurora-5);
+    }
+
+    .strip .word {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .strip .number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+
+
+
+    /* MAIN */
+
+    .aurora-main {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .aurora-side {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .aurora-more {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 940px) {
+      .aurora-main {
+        grid-template-columns: 1.45fr 1fr;
+      }
+
+      .aurora-more {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+
+
+
+    /* GLOBE */
+
+    .globe-box {
+      display: grid;
+      justify-items: center;
+    }
+
+    .globe-turn {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 8px;
+      border-radius: 50%;
+    }
+
+    .globe-turn:focus-visible {
+      outline: 3px solid var(--beak);
+      outline-offset: 4px;
+    }
+
+    .globe {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .globe-town {
+      fill: var(--frost);
+      font-size: 13px;
+      font-weight: 800;
+      paint-order: stroke;
+      stroke: var(--zenith);
+      stroke-width: 4px;
+    }
+
+    .globe-chip {
+      position: absolute;
+      top: 6%;
+      left: 4%;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--raised);
+      color: var(--frost);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .globe-readout {
+      min-height: 3em;
+      margin-top: 6px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .globe-home {
+      margin-top: 4px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 14px;
+    }
+
+    .steps span {
+      display: block;
+      height: 14px;
+      border-radius: 7px;
+    }
+
+    .steps small {
+      display: block;
+      margin-top: 4px;
+      color: var(--mist);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .globe-key {
+      display: grid;
+      gap: 6px;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 14px;
+      padding: 0;
+      list-style: none;
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .globe-key svg {
+      display: inline-block;
+      width: 30px;
+      height: 10px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .globe-note {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 10px;
+      color: var(--mist);
+      font-size: 0.85rem;
+    }
+
+
+
+
+    /* SIDE CARDS */
+
+    .bets {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bets li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--raised);
+    }
+
+    .bets strong,
+    .bets small {
+      display: block;
+    }
+
+    .bets small {
+      color: var(--mist);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .bet-words {
+      text-align: right;
+    }
+
+    .facts {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .facts li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--raised);
+    }
+
+    .facts span {
+      color: var(--mist);
+      font-weight: 700;
+    }
+
+
+
+
+    /* MORE */
+
+    .aurora-more .lead {
+      margin-top: 10px;
+      font-weight: 800;
+    }
+
+    .aurora-more p {
+      max-width: 60ch;
+      margin-top: 8px;
+      color: var(--mist);
+    }
+
+    .tips {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding-left: 20px;
+      color: var(--mist);
+    }
+
+    .aurora-credit {
+      margin-top: 36px;
+      color: var(--mist);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./tool-aurora.jsx"></script>
+</body>
+</html>

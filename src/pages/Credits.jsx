@@ -103,9 +103,11 @@ const sources = [
     tone: 'light',
     size: '320px',
     name: 'NOAA Space Weather Prediction Center',
-    use: 'The Kp index and aurora forecasts for the northern lights, plus today’s sunspots and flares.',
+    use: 'The Kp index and live aurora forecast behind the Aurora tool’s globe, plus today’s sunspots and flares.',
     credits: [
       { text: 'Public domain, U.S. government work', href: 'https://www.swpc.noaa.gov' },
+      { text: 'Aurora globe coastlines: Natural Earth, public domain', href: 'https://www.naturalearthdata.com' },
+      { text: 'Globe drawing: d3-geo and d3-contour, ISC license', href: 'https://d3js.org' },
     ],
   },
   {

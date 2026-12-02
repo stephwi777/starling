@@ -44,6 +44,13 @@ test('printable charts is ready, with its own scene', () => {
   expect(printables.Scene).toBeTypeOf('function')
 })
 
+test('the Aurora tool is ready, with its own scene', () => {
+  const aurora = TOOLS.find(tool => tool.id === 'aurora')
+
+  expect(aurora.ready).toBe(true)
+  expect(aurora.Scene).toBeTypeOf('function')
+})
+
 test('the Moon map is ready, with its own scene', () => {
   const moonMap = TOOLS.find(tool => tool.id === 'moon-map')
 

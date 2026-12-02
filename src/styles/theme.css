@@ -36,6 +36,14 @@
   --star-red: #f08c74;
   --leaf: #a8e0b8;
 
+  --aurora-1: #2f6f73;
+  --aurora-2: #3f8f8a;
+  --aurora-3: #55bcab;
+  --aurora-4: #8adbc6;
+  --aurora-5: #c2f5ea;
+  --globe-ocean: #1b1d48;
+  --globe-land: #382f7e;
+
   --logo-body: #ae8ede;
   --logo-belly: #c2a4ec;
   --logo-wing: #323186;
@@ -207,6 +215,14 @@
   --star-rose: #ff8064;
   --meteor-teal: #fc7056;
   --meteor-rose: #f6654e;
+
+  --aurora-1: #4a120c;
+  --aurora-2: #6e1a11;
+  --aurora-3: #a8301f;
+  --aurora-4: #e2513a;
+  --aurora-5: #ff8f70;
+  --globe-ocean: #1c0604;
+  --globe-land: #43110b;
   --meteor-lilac: #f15e48;
   --meteor-gold: #ff765b;
   --star-icy: #f8674f;
