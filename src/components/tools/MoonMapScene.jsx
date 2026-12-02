@@ -8,11 +8,6 @@ function MoonMapScene() {
   return (
     <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="320" height="200" fill="var(--raised)" />
-      <circle cx="24" cy="40" r="1.6" fill="var(--frost)" />
-      <circle cx="86" cy="22" r="1.2" fill="var(--frost)" />
-      <circle cx="40" cy="128" r="1.4" fill="var(--frost)" />
-      <circle cx="290" cy="30" r="1.4" fill="var(--frost)" />
-      <circle cx="300" cy="140" r="1.8" fill="var(--frost)" />
 
       <g transform="translate(160 100)">
         <circle r="66" fill="var(--moon)" opacity="0.08" />

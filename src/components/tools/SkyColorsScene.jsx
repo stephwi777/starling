@@ -1,3 +1,7 @@
+import SunnyCloud from '../colors/SunnyCloud.jsx'
+
+
+
 // SKY COLORS SCENE
 
 function SkyColorsScene() {
@@ -18,9 +22,8 @@ function SkyColorsScene() {
         <path d="M164 150 A96 96 0 0 1 356 150" stroke="var(--bow-green)" />
         <path d="M171 150 A89 89 0 0 1 349 150" stroke="var(--bow-blue)" />
       </g>
-      <circle cx="96" cy="150" r="22" fill="var(--sun-pale)" />
-      <path d="M40 64 a18 18 0 0 1 32 -10 a22 22 0 0 1 40 4 a14 14 0 0 1 20 14 h-96 a10 10 0 0 1 4 -8z" fill="var(--glow-pink)" />
-      <path d="M30 60 a18 18 0 0 1 32 -10 a22 22 0 0 1 40 4 a14 14 0 0 1 16 10 h-92 a10 10 0 0 1 4 -4z" fill="var(--cloud-sunny)" />
+      <circle cx="96" cy="134" r="20" fill="var(--sun-pale)" />
+      <SunnyCloud shape="wide" x={16} y={26} w={176} sun="right" light="--glow-pink" />
       <path d="M0 150c46-24 98-30 150-18s104 6 170-16v84H0z" fill="var(--far-hills)" />
       <path d="M0 172c60-14 120-14 180-4s100 6 140-6v38H0z" fill="var(--snow-sunset)" />
     </svg>

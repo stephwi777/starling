@@ -10,11 +10,6 @@ function SunScene() {
   return (
     <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="320" height="200" fill="var(--raised)" />
-      <circle cx="30" cy="58" r="1.4" fill="var(--frost)" />
-      <circle cx="62" cy="26" r="1.8" fill="var(--frost)" />
-      <circle cx="48" cy="150" r="1.2" fill="var(--frost)" />
-      <circle cx="298" cy="46" r="1.6" fill="var(--frost)" />
-      <circle cx="262" cy="168" r="1.4" fill="var(--frost)" />
 
       <g transform="translate(160 100)">
         <g stroke="var(--beak)" strokeWidth="7" strokeLinecap="round">
