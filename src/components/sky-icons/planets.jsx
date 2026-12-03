@@ -1,5 +1,6 @@
 import { MoonShape } from '../tonight/Icons.jsx'
 import { Clipped, Dot } from './parts.jsx'
+import { Earth } from '../ui/icons.jsx'
 
 
 
@@ -95,7 +96,11 @@ function Pluto() {
   )
 }
 
-const PLANETS = { Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto }
+function Home() {
+  return <Earth x={0} y={0} r={7.4} />
+}
+
+const PLANETS = { Mercury, Venus, Earth: Home, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto }
 
 
 

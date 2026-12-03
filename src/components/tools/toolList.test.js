@@ -78,3 +78,11 @@ test('Sky colors is ready, with its own scene', () => {
   expect(colors.Scene).toBeTypeOf('function')
   expect(colors.to).toBe('/tools/sky-colors')
 })
+
+test('the Solar system view is ready, with its own scene', () => {
+  const solar = TOOLS.find(tool => tool.id === 'solar-system')
+
+  expect(solar.ready).toBe(true)
+  expect(solar.Scene).toBeTypeOf('function')
+  expect(solar.to).toBe('/tools/solar-system')
+})

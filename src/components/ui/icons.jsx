@@ -22,7 +22,7 @@ function Icon({ children }) {
 
 // SUN RAYS
 
-function SunRays({ inner, outer }) {
+export function SunRays({ inner, outer }) {
   return (
     <g stroke="var(--beak)" strokeWidth="2" strokeLinecap="round">
       {[0, 45, 90, 135, 180, 225, 270, 315].map(angle => {
@@ -132,7 +132,7 @@ const LAND = [
   smooth([[6.6, -11], [11, -11], [11, -6.2], [8.7, -5.6], [7, -5.8], [5.9, -6.6], [6.1, -8], [6.6, -9.4]]),
 ]
 
-function Earth({ x, y, r }) {
+export function Earth({ x, y, r }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${r / 10})`}>
       <Clipped shape={<circle r="10" />}>
