@@ -237,11 +237,11 @@ export function sunSummary(groups, flares, now, { flaresFailed = false, mood: wi
 
   const spots = groups.length === 0
     ? 'No sunspots today. A spotless Sun!'
-    : `${groups.length} sunspot group${groups.length === 1 ? '' : 's'}, the biggest ${lowerFirst(widthWords(groups[0]))}.`
+    : `${groups.length} sunspot group${groups.length === 1 ? '' : 's'}, biggest ${lowerFirst(widthWords(groups[0])).replace(/^about /, '~')}.`
 
   const flareLine = recent.length === 0
-    ? 'No flares in the past day.'
-    : `${recent.length} flare${recent.length === 1 ? '' : 's'} in the past day, the biggest ${flareKind(top).toLowerCase()} (${top}).`
+    ? 'No flares in 24 hours.'
+    : `${recent.length} flare${recent.length === 1 ? '' : 's'} in 24 hours, biggest ${flareKind(top).toLowerCase()} (${top}).`
 
   const mood = !top || top[0] === 'C' ? 'A calm day on the Sun.' : top[0] === 'M' ? 'A busy day on the Sun!' : 'A very busy day on the Sun!'
 

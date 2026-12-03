@@ -101,7 +101,7 @@ test('flare letters become sizes', () => {
 })
 
 test('summary of a spotless, calm day', () => {
-  expect(sunSummary([], [], NOW)).toBe('No sunspots today. A spotless Sun! No flares in the past day. A calm day on the Sun.')
+  expect(sunSummary([], [], NOW)).toBe('No sunspots today. A spotless Sun! No flares in 24 hours. A calm day on the Sun.')
 })
 
 test('the summary doesn’t call the day calm when the flare list didn’t load', () => {
@@ -109,7 +109,7 @@ test('the summary doesn’t call the day calm when the flare list didn’t load'
 })
 
 test('the summary can leave out the mood when the page shows it elsewhere', () => {
-  expect(sunSummary([], [], NOW, { mood: false })).toBe('No sunspots today. A spotless Sun! No flares in the past day.')
+  expect(sunSummary([], [], NOW, { mood: false })).toBe('No sunspots today. A spotless Sun! No flares in 24 hours.')
 })
 
 test('the day’s mood follows the biggest flare in the past day', () => {
@@ -121,7 +121,7 @@ test('the day’s mood follows the biggest flare in the past day', () => {
 test('summary of a busy day', () => {
   const flares = [{ time: hoursAgo(6), size: 'X2.2' }, { time: hoursAgo(8), size: 'M1.0' }, { time: hoursAgo(30), size: 'X5.0' }]
 
-  expect(sunSummary([{ extent: 17 }], flares, NOW)).toBe('1 sunspot group, the biggest about 16 Earths wide. 2 flares in the past day, the biggest big (X2.2). A very busy day on the Sun!')
+  expect(sunSummary([{ extent: 17 }], flares, NOW)).toBe('1 sunspot group, biggest ~16 Earths wide. 2 flares in 24 hours, biggest big (X2.2). A very busy day on the Sun!')
 })
 
 

@@ -42,7 +42,7 @@
 }
 
 .sun-today-line {
-  max-width: 76ch;
+  max-width: none;
   margin: 6px 0 18px;
   color: var(--mist);
   font-size: 1.15rem;
