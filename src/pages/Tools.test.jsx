@@ -36,7 +36,7 @@ test('each group of tools has its own heading and grid, in order', () => {
 test('only ready tools are links to tab onto', () => {
   const links = [...draw().matchAll(/<a [^>]*href="([^"]*)"/g)].map(match => match[1])
 
-  expect(links).toEqual(['/tools/dome', '/tools/aurora', '/tools/sky-colors', '/tools/printables', '/tools/moon-map', '/tools/sun'])
+  expect(links).toEqual(['/tools/dome', '/tools/aurora', '/tools/sky-colors', '/tools/almanac', '/tools/printables', '/tools/moon-map', '/tools/sun'])
 })
 
 

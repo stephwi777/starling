@@ -4,6 +4,7 @@ import AuroraScene from './AuroraScene.jsx'
 import SunScene from './SunScene.jsx'
 import DomeScene from './DomeScene.jsx'
 import SkyColorsScene from './SkyColorsScene.jsx'
+import AlmanacScene from './AlmanacScene.jsx'
 
 
 
@@ -43,7 +44,7 @@ export const TOOL_GROUPS = [
     tools: [
       tool('map', 'Sky map', 'Dark places, light pollution and the aurora on one map.', '/map'),
       tool('satellite', 'Live cloud satellite', 'Watch the clouds move in from space.', '/map?layer=clouds'),
-      tool('almanac', 'Almanac', 'Rise, set and twilight times for any date.'),
+      { ...tool('almanac', 'Almanac', 'Rise, set and twilight times for any date.'), ready: true, Scene: AlmanacScene },
       { ...tool('printables', 'Printable charts', 'Star wheels and finder charts to print and take outside.'), ready: true, Scene: PrintablesScene },
     ],
   },

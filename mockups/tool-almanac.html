@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starling almanac sheet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* SHEET */
+
+    .sheet {
+      padding: 32px 24px 80px;
+    }
+
+    .sheet > p {
+      max-width: 70ch;
+      margin-top: 8px;
+      color: var(--mist);
+    }
+
+    .sheet h2 {
+      margin: 36px 0 4px;
+      font-size: 1.3rem;
+    }
+
+    .sheet small {
+      display: block;
+      max-width: 70ch;
+      margin-bottom: 12px;
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .sheet a {
+      color: var(--frost);
+      font-weight: 800;
+    }
+
+    .frames {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 28px;
+    }
+
+    .wide-frame {
+      width: 704px;
+      height: 880px;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 0 0 6px var(--high);
+    }
+
+    .wide-frame iframe {
+      width: 1280px;
+      height: 1600px;
+      border: 0;
+      transform: scale(0.55);
+      transform-origin: 0 0;
+    }
+
+    .phone-frame {
+      width: 375px;
+      height: 880px;
+      border: 0;
+      border-radius: 28px;
+      background: var(--zenith);
+      box-shadow: 0 0 0 6px var(--high);
+    }
+
+    .tile-sample {
+      width: 300px;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      background: var(--high);
+    }
+
+    .tool-art {
+      aspect-ratio: 16 / 10;
+    }
+
+    .tool-art svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tool-text {
+      padding: 16px 22px 22px;
+    }
+
+    .tool-text h3 {
+      font-size: 1.2rem;
+    }
+
+    .tool-text p {
+      margin-top: 6px;
+      color: var(--mist);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+
+
+    /* PAGE */
+
+    .almanac {
+      padding: calc(var(--header-height, 92px) + 28px) var(--gutter) 100px;
+    }
+
+    .almanac h1 {
+      color: var(--moon);
+      font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .lede {
+      margin: 8px 0 24px;
+      color: var(--mist);
+      font-size: 1.15rem;
+    }
+
+    .inner > .card + .card,
+    .inner > .card + .day-grid,
+    .day-grid + .pair {
+      margin-top: 20px;
+    }
+
+    .almanac p,
+    .almanac small {
+      text-wrap: pretty;
+    }
+
+    .almanac h2 {
+      font-size: 1.4rem;
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .almanac h3 {
+      margin: 22px 0 6px;
+      font-size: 1.1rem;
+      font-variation-settings: 'SOFT' 100;
+    }
+
+    .small-button {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 14px;
+      font: 800 0.95rem var(--font-body);
+    }
+
+
+
+    /* CONTROLS */
+
+    .controls {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .place {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 1.1rem;
+    }
+
+    .place strong {
+      font-weight: 900;
+    }
+
+    .stepper {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .stepper h2 {
+      margin-left: 8px;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    }
+
+    .round {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+
+    .round svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .picks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-pick input {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--raised);
+      color: var(--frost);
+      color-scheme: dark;
+      font: 800 0.95rem var(--font-body);
+    }
+
+    .views {
+      display: flex;
+      padding: 4px;
+      border-radius: 16px;
+      background: var(--zenith);
+    }
+
+    .views button {
+      min-width: 74px;
+      min-height: 40px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--mist);
+      font: 800 1rem var(--font-body);
+      cursor: pointer;
+    }
+
+    .views button[aria-pressed='true'] {
+      background: var(--raised);
+      color: var(--frost);
+    }
+
+    .switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      border: 0;
+      background: none;
+      color: var(--frost);
+      font: 800 1rem var(--font-body);
+      cursor: pointer;
+    }
+
+    .switch-track {
+      display: flex;
+      width: 46px;
+      height: 28px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--raised);
+      transition: background-color 0.2s;
+    }
+
+    .switch-track i {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--mist);
+      transition: transform 0.2s;
+    }
+
+    .switch[aria-checked='true'] .switch-track {
+      background: var(--teal);
+    }
+
+    .switch[aria-checked='true'] .switch-track i {
+      background: var(--frost);
+      transform: translateX(18px);
+    }
+
+    .zone {
+      color: var(--mist);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+
+
+    /* DAY STRIP */
+
+    .strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      row-gap: 6px;
+      padding-bottom: 30px;
+    }
+
+    .strip-backdrop {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 30px;
+      left: 112px;
+      overflow: hidden;
+      border-radius: 10px;
+      opacity: 0.45;
+    }
+
+    .strip-backdrop span,
+    .strip-sun span,
+    .strip-lane span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+
+    .strip-now {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      margin-left: -1px;
+      background: var(--beak);
+    }
+
+    .strip-row {
+      display: contents;
+    }
+
+    .strip-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 26px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .strip-label .body-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .strip-sun {
+      position: relative;
+      height: 26px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .strip-lane {
+      position: relative;
+      align-self: center;
+      height: 12px;
+    }
+
+    .strip-lane span {
+      border-radius: 3px;
+    }
+
+    .strip-ticks {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 112px;
+      height: 24px;
+    }
+
+    .strip-ticks span {
+      position: absolute;
+      color: var(--mist);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transform: translateX(-50%);
+    }
+
+    .strip-ticks span:first-child {
+      transform: none;
+    }
+
+    .strip-ticks span:last-child {
+      transform: translateX(-100%);
+    }
+
+    .band-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-top: 14px;
+      padding: 0;
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .band-key li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .band-key i,
+    .swatch {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--frost) 35%, transparent);
+    }
+
+
+
+    /* DAY LAYOUT */
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+
+
+    /* TABLES */
+
+    .almanac table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .almanac th,
+    .almanac td {
+      padding: 10px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .almanac thead th {
+      padding-top: 0;
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .almanac tbody tr:nth-child(odd) > * {
+      background: color-mix(in srgb, var(--raised) 55%, var(--high));
+    }
+
+    .almanac tbody tr > :first-child {
+      border-radius: 14px 0 0 14px;
+    }
+
+    .almanac tbody tr > :last-child {
+      border-radius: 0 14px 14px 0;
+    }
+
+    .almanac td strong,
+    .almanac th strong {
+      display: block;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .almanac td small,
+    .almanac th small {
+      display: block;
+      color: var(--mist);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .almanac td.none {
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .body-name {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mini-well {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--zenith);
+    }
+
+    .mini-well .body-icon {
+      width: 26px;
+      height: 26px;
+    }
+
+    .body-name small.flip {
+      color: var(--snow-shade);
+    }
+
+    .table-note {
+      margin: -6px 0 12px;
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .body-name small.extra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 14px;
+      margin-top: 3px;
+      color: var(--snow);
+    }
+
+    .body-name small.extra span {
+      white-space: nowrap;
+    }
+
+
+
+    /* ROWS */
+
+    .rows {
+      display: grid;
+      margin: 0;
+    }
+
+    .rows > div {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+    }
+
+    .rows > div + div {
+      border-top: 2px solid var(--zenith);
+    }
+
+    .rows + .rows {
+      margin-top: 8px;
+      border-top: 2px solid var(--zenith);
+    }
+
+    .rows dt {
+      display: flex;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .rows dt .swatch {
+      margin-top: 6px;
+    }
+
+    .rows dt small {
+      display: block;
+      color: var(--mist);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .rows dd {
+      margin: 0;
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rows dd .line {
+      display: block;
+    }
+
+
+
+
+    /* MONTH */
+
+    .month-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 22px;
+      font: 800 0.95rem var(--font-body);
+    }
+
+    .chip .body-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .chip[aria-pressed='true'] {
+      --soft-face: var(--frost);
+      color: var(--ink);
+    }
+
+    .planet-chips {
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .month-table caption {
+      margin-bottom: 10px;
+      font: 600 1.3rem var(--font-display);
+      font-variation-settings: 'SOFT' 100;
+      text-align: left;
+    }
+
+    .month-table tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--high);
+    }
+
+    .month-table .group-row th {
+      color: var(--frost);
+      text-align: center;
+    }
+
+    .month-table td .body-icon {
+      float: left;
+      width: 24px;
+      height: 24px;
+      margin: 2px 8px 0 0;
+    }
+
+    .date-link {
+      min-height: 32px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--frost);
+      font: 800 1rem var(--font-body);
+      text-decoration: underline 2px color-mix(in srgb, var(--frost) 30%, transparent);
+      text-underline-offset: 4px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .date-link span {
+      display: inline-block;
+      width: 2.4em;
+      color: var(--mist);
+    }
+
+    .month-table tr.today > * {
+      background: color-mix(in srgb, var(--teal) 22%, var(--high));
+    }
+
+    .month-table tr.today .date-link,
+    .month-table tr.today .date-link span {
+      color: var(--teal);
+    }
+
+
+
+    /* YEAR */
+
+    .year-line {
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .year-picture {
+      position: relative;
+      padding: 0 0 26px 52px;
+    }
+
+    .year-picture svg {
+      width: 100%;
+      height: clamp(220px, 30vw, 320px);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .year-picture svg:focus-visible {
+      outline: 3px solid var(--beak);
+      outline-offset: 3px;
+    }
+
+    .year-hours {
+      position: absolute;
+      top: 0;
+      bottom: 26px;
+      left: 0;
+      width: 46px;
+    }
+
+    .year-hours span,
+    .year-months span {
+      position: absolute;
+      color: var(--mist);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .year-hours span {
+      transform: translateY(-50%);
+    }
+
+    .year-hours span:first-child {
+      transform: none;
+    }
+
+    .year-hours span:last-child {
+      transform: translateY(-100%);
+    }
+
+    .year-months {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 52px;
+      height: 22px;
+    }
+
+    .hint {
+      margin-top: 10px;
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+
+
+    /* PHONES */
+
+    @media (max-width: 900px) {
+      .day-grid,
+      .pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .phone-only {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .wide-only {
+        display: none;
+      }
+
+      .phone-only {
+        display: inline;
+      }
+
+      .strip {
+        grid-template-columns: 96px 1fr;
+      }
+
+      .strip-backdrop,
+      .strip-ticks {
+        left: 96px;
+      }
+
+      .strip-label {
+        gap: 6px;
+        font-size: 0.88rem;
+      }
+
+      .rise-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      .rise-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-bottom: 6px;
+        border-radius: 14px;
+      }
+
+      .rise-table tbody tr:nth-child(odd) {
+        background: color-mix(in srgb, var(--raised) 55%, var(--high));
+      }
+
+      .almanac .rise-table tbody tr > * {
+        border-radius: 0;
+        background: none;
+      }
+
+      .rise-table tbody th {
+        grid-column: 1 / -1;
+        padding-bottom: 0;
+      }
+
+      .rise-table td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--mist);
+        font-size: 0.8rem;
+        font-weight: 800;
+      }
+
+      .strip-ticks .minor {
+        display: none;
+      }
+
+      .stepper h2 {
+        flex-basis: 100%;
+        order: -1;
+        margin: 0;
+      }
+
+      .picks {
+        width: 100%;
+      }
+
+      .views {
+        width: 100%;
+      }
+
+      .views button {
+        flex: 1;
+      }
+
+      .rise-table td {
+        padding: 8px 10px 12px;
+      }
+
+      .year-picture {
+        padding-left: 40px;
+      }
+
+      .year-months {
+        left: 40px;
+      }
+
+      .year-months span:nth-child(even) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./tool-almanac.jsx"></script>
+</body>
+</html>

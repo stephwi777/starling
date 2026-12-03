@@ -1,0 +1,877 @@
+/* PAGE */
+
+.almanac {
+  padding: calc(var(--header-height, 92px) + 28px) var(--gutter) 100px;
+}
+
+.almanac h1 {
+  color: var(--moon);
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  font-variation-settings: 'SOFT' 100;
+}
+
+.almanac .lede {
+  margin: 8px 0 24px;
+  color: var(--mist);
+  font-size: 1.15rem;
+}
+
+.almanac .inner > .card + .card,
+.almanac .inner > .card + .day-grid,
+.almanac .day-grid + .pair {
+  margin-top: 20px;
+}
+
+.almanac p,
+.almanac small {
+  text-wrap: pretty;
+}
+
+.almanac button:focus-visible,
+.almanac a:focus-visible,
+.almanac input:focus-visible,
+.almanac summary:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 2px;
+}
+
+.almanac h2 {
+  font-size: 1.4rem;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.almanac h3 {
+  margin: 22px 0 6px;
+  font-size: 1.1rem;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.almanac .small-button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font: 800 0.95rem var(--font-body);
+}
+
+
+
+/* CONTROLS */
+
+.almanac .controls {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.almanac .control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.almanac .place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 1.1rem;
+}
+
+.almanac .place strong {
+  font-weight: 900;
+}
+
+.almanac .stepper {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.almanac .stepper h2 {
+  margin-left: 8px;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+.almanac .round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.almanac .round svg {
+  width: 18px;
+  height: 18px;
+}
+
+.almanac .picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.almanac .date-pick input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--frost);
+  color-scheme: dark;
+  font: 800 0.95rem var(--font-body);
+}
+
+.almanac .views {
+  display: flex;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--zenith);
+}
+
+.almanac .views button {
+  min-width: 74px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--mist);
+  font: 800 1rem var(--font-body);
+  cursor: pointer;
+}
+
+.almanac .views button[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--frost);
+}
+
+.almanac .detail-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--frost);
+  font: 800 1rem var(--font-body);
+  cursor: pointer;
+}
+
+.almanac .switch-track {
+  display: flex;
+  width: 46px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--raised);
+  transition: background-color 0.2s;
+}
+
+.almanac .switch-track i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--mist);
+  transition: transform 0.2s;
+}
+
+.almanac .detail-switch[aria-checked='true'] .switch-track {
+  background: var(--teal);
+}
+
+.almanac .detail-switch[aria-checked='true'] .switch-track i {
+  background: var(--frost);
+  transform: translateX(18px);
+}
+
+.almanac .zone {
+  color: var(--mist);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+
+
+/* DAY STRIP */
+
+.almanac .strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  row-gap: 6px;
+  padding-bottom: 30px;
+}
+
+.almanac .strip-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 30px;
+  left: 112px;
+  overflow: hidden;
+  border-radius: 10px;
+  opacity: 0.45;
+}
+
+.almanac .strip-backdrop span,
+.almanac .strip-sun span,
+.almanac .strip-lane span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.almanac .strip-now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--teal);
+}
+
+.almanac .strip-row {
+  display: contents;
+}
+
+.almanac .strip-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.almanac .strip-label .body-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.almanac .strip-sun {
+  position: relative;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.almanac .strip-lane {
+  position: relative;
+  align-self: center;
+  height: 12px;
+}
+
+.almanac .strip-lane span {
+  border-radius: 3px;
+}
+
+.almanac .strip-ticks {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 112px;
+  height: 24px;
+}
+
+.almanac .strip-ticks span {
+  position: absolute;
+  color: var(--mist);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.almanac .strip-ticks span:first-child {
+  transform: none;
+}
+
+.almanac .strip-ticks span:last-child {
+  transform: translateX(-100%);
+}
+
+.almanac .band-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  padding: 0;
+  color: var(--mist);
+  font-size: 0.9rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.almanac .band-key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.almanac .band-key i,
+.almanac .swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--frost) 35%, transparent);
+}
+
+
+
+/* DAY LAYOUT */
+
+.almanac .day-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.almanac .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+
+
+/* TABLES */
+
+.almanac table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.almanac th,
+.almanac td {
+  padding: 10px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.almanac thead th {
+  padding-top: 0;
+  color: var(--mist);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.almanac tbody tr:nth-child(odd) > * {
+  background: color-mix(in srgb, var(--raised) 55%, var(--high));
+}
+
+.almanac tbody tr > :first-child {
+  border-radius: 14px 0 0 14px;
+}
+
+.almanac tbody tr > :last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+.almanac td strong,
+.almanac th strong {
+  display: block;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.almanac td small,
+.almanac th small {
+  display: block;
+  color: var(--mist);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.almanac td.none {
+  color: var(--mist);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.almanac .body-name {
+  display: flex;
+  gap: 10px;
+}
+
+.almanac .mini-well {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--zenith);
+}
+
+.almanac .mini-well .body-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.almanac .body-name small.flip {
+  color: var(--snow-shade);
+}
+
+.almanac .table-note {
+  margin: -6px 0 12px;
+  color: var(--mist);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.almanac .body-name small.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-top: 3px;
+  color: var(--snow);
+}
+
+.almanac .body-name small.facts span {
+  white-space: nowrap;
+}
+
+
+
+/* ROWS */
+
+.almanac .rows {
+  display: grid;
+  margin: 0;
+}
+
+.almanac .rows > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+}
+
+.almanac .rows > div + div {
+  border-top: 2px solid var(--zenith);
+}
+
+.almanac .rows + .rows {
+  margin-top: 8px;
+  border-top: 2px solid var(--zenith);
+}
+
+.almanac .rows dt {
+  display: flex;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.almanac .rows dt .swatch {
+  margin-top: 6px;
+}
+
+.almanac .rows dt small {
+  display: block;
+  color: var(--mist);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.almanac .rows dd {
+  margin: 0;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.almanac .rows dd .line {
+  display: block;
+}
+
+
+
+
+/* MONTH */
+
+.almanac .table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.almanac .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.almanac .topic-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  font: 800 0.95rem var(--font-body);
+}
+
+.almanac .topic-chip .body-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.almanac .topic-chip[aria-pressed='true'] {
+  --soft-face: var(--frost);
+  color: var(--ink);
+}
+
+.almanac .planet-chips {
+  margin-bottom: 16px;
+}
+
+.almanac .actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.almanac .table-scroll {
+  overflow-x: auto;
+}
+
+.almanac .month-table caption {
+  margin-bottom: 10px;
+  font: 600 1.3rem var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  text-align: left;
+}
+
+.almanac .month-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--high);
+}
+
+.almanac .month-table .group-row th {
+  color: var(--frost);
+  text-align: center;
+}
+
+.almanac .month-table td .body-icon {
+  float: left;
+  width: 24px;
+  height: 24px;
+  margin: 2px 8px 0 0;
+}
+
+.almanac .date-link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--frost);
+  font: 800 1rem var(--font-body);
+  text-decoration: underline 2px color-mix(in srgb, var(--frost) 30%, transparent);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.almanac .date-link span {
+  display: inline-block;
+  width: 2.4em;
+  color: var(--mist);
+}
+
+.almanac .month-table tr.today > * {
+  background: color-mix(in srgb, var(--teal) 22%, var(--high));
+}
+
+.almanac .month-table tr.today .date-link,
+.almanac .month-table tr.today .date-link span {
+  color: var(--teal);
+}
+
+
+
+/* YEAR */
+
+.almanac .year-line {
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.almanac .year-picture {
+  position: relative;
+  padding: 0 0 26px 52px;
+}
+
+.almanac .year-picture svg {
+  width: 100%;
+  height: clamp(220px, 30vw, 320px);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.almanac .year-picture svg:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 3px;
+}
+
+.almanac .year-chosen {
+  min-height: 1.5em;
+  margin: 4px 0 6px 52px;
+  color: var(--frost);
+  font-weight: 800;
+}
+
+.almanac .year-hours {
+  position: absolute;
+  top: 0;
+  bottom: 26px;
+  left: 0;
+  width: 46px;
+}
+
+.almanac .year-hours span,
+.almanac .year-months span {
+  position: absolute;
+  color: var(--mist);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.almanac .year-hours span {
+  transform: translateY(-50%);
+}
+
+.almanac .year-hours span:first-child {
+  transform: none;
+}
+
+.almanac .year-hours span:last-child {
+  transform: translateY(-100%);
+}
+
+.almanac .year-months {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 52px;
+  height: 22px;
+}
+
+.almanac .hint {
+  margin-top: 10px;
+  color: var(--mist);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+
+
+/* PHONES */
+
+@media (max-width: 900px) {
+  .almanac .day-grid,
+  .almanac .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.almanac .phone-only {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .almanac .wide-only {
+    display: none;
+  }
+
+  .almanac .phone-only {
+    display: inline;
+  }
+
+  .almanac .strip {
+    grid-template-columns: 96px 1fr;
+  }
+
+  .almanac .strip-backdrop,
+  .almanac .strip-ticks {
+    left: 96px;
+  }
+
+  .almanac .strip-label {
+    gap: 6px;
+    font-size: 0.88rem;
+  }
+
+  .almanac .rise-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .almanac .rise-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 6px;
+    border-radius: 14px;
+  }
+
+  .almanac .rise-table tbody tr:nth-child(odd) {
+    background: color-mix(in srgb, var(--raised) 55%, var(--high));
+  }
+
+  .almanac .rise-table tbody tr > * {
+    border-radius: 0;
+    background: none;
+  }
+
+  .almanac .rise-table tbody th {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+
+  .almanac .rise-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--mist);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .almanac .strip-ticks .minor {
+    display: none;
+  }
+
+  .almanac .stepper h2 {
+    flex-basis: 100%;
+    order: -1;
+    margin: 0;
+  }
+
+  .almanac .picks {
+    width: 100%;
+  }
+
+  .almanac .views {
+    width: 100%;
+  }
+
+  .almanac .views button {
+    flex: 1;
+  }
+
+  .almanac .rise-table td {
+    padding: 8px 10px 12px;
+  }
+
+  .almanac .year-picture {
+    padding-left: 40px;
+  }
+
+  .almanac .year-chosen {
+    margin-left: 40px;
+  }
+
+  .almanac .year-months {
+    left: 40px;
+  }
+
+  .almanac .year-months span:nth-child(even) {
+    display: none;
+  }
+}
+
+
+
+
+/* PRINT */
+
+@media print {
+  html,
+  body {
+    background: white !important;
+  }
+
+  .header,
+  .footer,
+  dialog,
+  .almanac .tool-title a,
+  .almanac .lede,
+  .almanac .controls .control-row:first-child,
+  .almanac .picks,
+  .almanac .stepper button,
+  .almanac button.soft-button,
+  .almanac .table-head .actions,
+  .almanac .hint {
+    display: none !important;
+  }
+
+  .almanac {
+    padding: 0;
+    color: black;
+  }
+
+  .almanac .card,
+  .almanac .controls {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .almanac h1,
+  .almanac h2,
+  .almanac h3,
+  .almanac p,
+  .almanac small,
+  .almanac strong,
+  .almanac th,
+  .almanac td,
+  .almanac .zone {
+    color: black !important;
+  }
+
+  .almanac .table-scroll {
+    overflow: visible;
+  }
+
+  .almanac table {
+    font-size: 10pt;
+  }
+
+  .almanac th,
+  .almanac td {
+    border-bottom: 1px solid #bbb;
+  }
+
+  .almanac tr.today {
+    background: none;
+    outline: 0;
+  }
+
+  .almanac tr,
+  .almanac .card {
+    break-inside: avoid;
+  }
+
+  .almanac .table-scroll,
+  .almanac .table-scroll table {
+    break-inside: auto;
+  }
+}
