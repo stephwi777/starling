@@ -36,8 +36,8 @@ test('the live globe names NOAA’s forecast time and has no estimate chip', () 
 
   expect(html).not.toContain('>Estimate<')
   expect(html).toContain('NOAA’s forecast for 9:17pm.')
-  expect(html).toContain('<b>Eyes</b> might see it on this side')
-  expect(html).toContain('<b>Phone camera</b> might catch a red glow on this side')
+  expect(html).toContain('>Eyes<')
+  expect(html).toContain('>Phone camera<')
 })
 
 test('the time strip sits right under the globe, before the readout', () => {

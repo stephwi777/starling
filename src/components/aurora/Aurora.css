@@ -140,9 +140,21 @@
   margin-top: 14px;
 }
 
+.globe-readout-wrap {
+  position: relative;
+  margin-top: 38px;
+}
+
+.globe-readout-wrap .globe-chip {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .globe-readout {
   min-height: 3em;
-  margin-top: 10px;
+  margin-top: 0;
   font-weight: 700;
   text-align: center;
 }
@@ -259,7 +271,7 @@
     margin: 30px 0;
   }
 
-  .globe-readout,
+  .globe-readout-wrap,
   .globe-home,
   .globe-steps,
   .globe-key {
@@ -269,6 +281,11 @@
   .globe-readout {
     min-height: 0;
     text-align: left;
+  }
+
+  .globe-readout-wrap .globe-chip {
+    left: 0;
+    transform: none;
   }
 
   .globe-home {

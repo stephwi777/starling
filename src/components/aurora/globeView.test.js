@@ -26,9 +26,9 @@ test('the globe faces the place, tilted toward its pole', () => {
 // WORDS
 
 test('reading a spot', () => {
-  expect(spotWords(ring, [19, 69.5], { advanced: false, estimate: false })).toBe('Near Tromsø: Bright.')
-  expect(spotWords(ring, [19, 69.5], { advanced: true, estimate: true })).toBe('Near Tromsø: Bright (20 out of 100), estimated.')
-  expect(spotWords(ring, [-40, 30], { advanced: false, estimate: false })).toBe('Over 30°N, 40°W: None.')
+  expect(spotWords(ring, [19, 69.5], { advanced: false })).toBe('Near Tromsø: Bright.')
+  expect(spotWords(ring, [19, 69.5], { advanced: true })).toBe('Near Tromsø: Bright (20 out of 100).')
+  expect(spotWords(ring, [-40, 30], { advanced: false })).toBe('Over 30°N, 40°W: None.')
 })
 
 test('the globe’s label says where it’s strongest and how far away the eyes line is', () => {
@@ -43,8 +43,8 @@ test('the globe’s label says where it’s strongest and how far away the eyes 
 // FIXES
 
 test('the readout is worked out from the tapped spot, so it follows the chosen time', () => {
-  expect(readout(ring, null, { advanced: false, estimate: false })).toBe('Tap or click anywhere on the globe to read the aurora’s strength there.')
-  expect(readout(ring, [19, 69.5], { advanced: false, estimate: true })).toBe('Near Tromsø: Bright, estimated.')
+  expect(readout(ring, null, { advanced: false })).toBe('Tap or click anywhere on the globe to read the aurora’s strength there.')
+  expect(readout(ring, [19, 69.5], { advanced: false })).toBe('Near Tromsø: Bright.')
 })
 
 test('the globe heading keeps weekday capitals', () => {

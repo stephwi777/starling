@@ -22,10 +22,10 @@ export function homeRotation(place) {
 
 // WORDS
 
-export function spotWords(grid, [lon, lat], { advanced, estimate }) {
+export function spotWords(grid, [lon, lat], { advanced }) {
   const value = valueAt(grid, lon, lat)
   const where = nearestArea(lon, lat)
-  return `${where[0].toUpperCase()}${where.slice(1)}: ${strengthWord(value)}${advanced ? ` (${Math.round(value)} out of 100)` : ''}${estimate ? ', estimated' : ''}.`
+  return `${where[0].toUpperCase()}${where.slice(1)}: ${strengthWord(value)}${advanced ? ` (${Math.round(value)} out of 100)` : ''}.`
 }
 
 export function globeLabel({ grid, lines, place, hemisphere, estimate }) {

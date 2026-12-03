@@ -106,12 +106,14 @@ function AuroraGlobe({ grid, place, land, estimate, mid, advanced, updated, chil
             </g>
           )}
         </svg>
-        {estimate && <span className="globe-chip">Estimate</span>}
       </div>
 
       {children && <div className="globe-time">{children}</div>}
 
-      <p className="globe-readout" aria-live="polite">{readout(grid, spot, { advanced, estimate })}</p>
+      <div className="globe-readout-wrap">
+        {estimate && <span className="globe-chip">Estimate</span>}
+        <p className="globe-readout" aria-live="polite">{readout(grid, spot, { advanced, estimate })}</p>
+      </div>
       <button type="button" className={`soft-button globe-home${turned ? '' : ' away'}`} onClick={() => setRotate(home)}>
         <i aria-hidden="true" />
         Turn back to me
@@ -127,8 +129,8 @@ function AuroraGlobe({ grid, place, land, estimate, mid, advanced, updated, chil
       </div>
 
       <ul className="globe-key">
-        <li><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--frost)" strokeWidth="3" strokeLinecap="round" /></svg><span><b>Eyes</b> might see it on this side</span></li>
-        <li><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="2" y1="5" x2="28" y2="5" stroke="var(--meteor-rose)" strokeWidth="3" strokeDasharray="2 6" strokeLinecap="round" /></svg><span><b>Phone camera</b> might catch a red glow on this side</span></li>
+        <li><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--frost)" strokeWidth="3" strokeLinecap="round" /></svg><span>Eyes</span></li>
+        <li><svg viewBox="0 0 30 10" aria-hidden="true"><line x1="2" y1="5" x2="28" y2="5" stroke="var(--meteor-rose)" strokeWidth="3" strokeDasharray="2 6" strokeLinecap="round" /></svg><span>Phone camera</span></li>
       </ul>
 
       <p className="globe-note">{estimate ? 'This ring is Starling’s estimate from NOAA’s storm forecast.' : `NOAA’s forecast for ${updated}.`} The two lines are Starling’s estimates.</p>
