@@ -1,0 +1,121 @@
+import { useEffect, useRef, useState } from 'react'
+import { readyLayers } from '../../map/layers.js'
+import useExit from '../ui/useExit.js'
+import LightScale from './LightScale.jsx'
+
+
+
+// SETTINGS
+
+const VIEWS = [['night', 'Night lights'], ['steps', 'Darkness steps']]
+
+
+
+// SWITCHES
+
+function ViewChoice({ lightsView, onLightsView }) {
+  return (
+    <fieldset className="map-view-choice">
+      <legend>Show light pollution as</legend>
+      {VIEWS.map(([value, name]) => (
+        <label key={value}>
+          <input type="radio" name="lights-view" value={value} checked={lightsView === value} onChange={() => onLightsView(value)} />
+          {name}
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
+export function LayerSwitches({ layers, lightsView, light = 'normal', onChange, onLightsView }) {
+  return (
+    <>
+      <ul>
+        {readyLayers().map(layer => (
+          <li key={layer.id}>
+            <button type="button" className="map-switch" role="switch" aria-checked={layers[layer.id]} onClick={() => onChange(layer.id, !layers[layer.id])}>
+              <span>
+                {layer.name}
+                <small>{layer.note}</small>
+              </span>
+              <i aria-hidden="true" />
+            </button>
+
+            {layer.id === 'lights' && layers.lights && <ViewChoice lightsView={lightsView} onLightsView={onLightsView} />}
+          </li>
+        ))}
+      </ul>
+
+      <h3>On the map</h3>
+      <p className="map-key">
+        <span className="home-dot" aria-hidden="true" />
+        Your location
+      </p>
+
+      {layers.lights && (
+        <>
+          <LightScale view={lightsView} light={light} />
+
+          <details className="map-how">
+            <summary>How the scale works</summary>
+            <p>Higher means more light. 1 is the darkest sky on Earth, 9 a city center. For now the steps are estimated from NASA’s pictures of night lights seen from space, so treat them as a guide.</p>
+          </details>
+        </>
+      )}
+    </>
+  )
+}
+
+
+
+// LAYERS MENU
+
+function LayersMenu({ layers, lightsView, light, onChange, onLightsView, onDismiss }) {
+  const [open, setOpen] = useState(false)
+  const { shown, leaving } = useExit(open)
+  const box = useRef(null)
+  const button = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+
+    const outside = event => {
+      if (box.current.contains(event.target)) return
+
+      setOpen(false)
+      onDismiss?.()
+    }
+
+    document.addEventListener('pointerdown', outside)
+
+    return () => document.removeEventListener('pointerdown', outside)
+  }, [open, onDismiss])
+
+  function keyDown(event) {
+    if (event.key !== 'Escape' || !open) return
+
+    event.preventDefault()
+    setOpen(false)
+    button.current.focus()
+  }
+
+  return (
+    <div ref={box} className="map-layers" onKeyDown={keyDown}>
+      <button ref={button} type="button" className="map-layers-button" aria-expanded={open} aria-controls="map-layers" onClick={() => setOpen(!open)}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 3 2 8l10 5 10-5Z M2 13l10 5 10-5 M2 17.5l10 5 10-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+        </svg>
+        Layers
+      </button>
+
+      {shown && (
+        <div id="map-layers" className={leaving ? 'map-layers-card leaving' : 'map-layers-card'}>
+          <h2>Show on the map</h2>
+          <LayerSwitches layers={layers} lightsView={lightsView} light={light} onChange={onChange} onLightsView={onLightsView} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default LayersMenu

@@ -36,7 +36,7 @@ export class LocationError extends Error {
 
 // SEARCH
 
-export async function searchPlaces(query, signal) {
+async function findResults(query, signal) {
   const text = query.trim()
 
   if (text.length < 2) return []
@@ -55,17 +55,27 @@ export async function searchPlaces(query, signal) {
     throw new SearchError()
   }
 
-  return (data.results ?? [])
-    .filter(result => Number.isFinite(result.latitude) && Number.isFinite(result.longitude))
-    .map(result => ({
-      name: result.name,
-      region: result.admin1 ?? '',
-      country: (result.country_code ?? '').toUpperCase(),
-      latitude: roundCoordinate(result.latitude),
-      longitude: roundCoordinate(result.longitude),
-      timeZone: result.timezone ?? 'UTC',
-      source: 'search',
-    }))
+  return (data.results ?? []).filter(result => Number.isFinite(result.latitude) && Number.isFinite(result.longitude))
+}
+
+function asPlace(result) {
+  return {
+    name: result.name,
+    region: result.admin1 ?? '',
+    country: (result.country_code ?? '').toUpperCase(),
+    latitude: roundCoordinate(result.latitude),
+    longitude: roundCoordinate(result.longitude),
+    timeZone: result.timezone ?? 'UTC',
+    source: 'search',
+  }
+}
+
+export async function searchPlaces(query, signal) {
+  return (await findResults(query, signal)).map(asPlace)
+}
+
+export async function searchTowns(query, signal) {
+  return (await findResults(query, signal)).map(result => ({ ...asPlace(result), feature: result.feature_code ?? '' }))
 }
 
 

@@ -1,9 +1,23 @@
+// HELPERS
+
+function trimmed(pathname) {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+}
+
+
+
 // FULL SCREEN
 
 const FULL_SCREEN = ['/tools/dome']
 
 export function isFullScreen(pathname) {
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  return FULL_SCREEN.includes(trimmed(pathname))
+}
 
-  return FULL_SCREEN.includes(path)
+
+
+// MAP PAGE
+
+export function isMapPage(pathname) {
+  return trimmed(pathname) === '/map'
 }

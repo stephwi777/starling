@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
-import { SearchError, canUseDeviceLocation, findDevicePlace, searchPlaces } from './placeApi.js'
+import { SearchError, canUseDeviceLocation, findDevicePlace, searchPlaces, searchTowns } from './placeApi.js'
 
 
 
@@ -45,6 +45,14 @@ test('search turns Open-Meteo results into places', async () => {
   const url = new URL(fetch.mock.calls[0][0])
   expect(url.origin + url.pathname).toBe('https://geocoding-api.open-meteo.com/v1/search')
   expect(Object.fromEntries(url.searchParams)).toEqual({ name: 'Kansas City', count: '6', language: 'en', format: 'json' })
+})
+
+test('the map’s town search also says what kind of place each result is', async () => {
+  stubFetch({ results: [{ name: 'Romania', country_code: 'RO', feature_code: 'PCLI', latitude: 46, longitude: 25, timezone: 'Europe/Bucharest' }, { name: 'Alps', latitude: 46.4, longitude: 10.3 }] })
+  const [country, range] = await searchTowns('Romania')
+
+  expect(country).toMatchObject({ name: 'Romania', country: 'RO', feature: 'PCLI' })
+  expect(range.feature).toBe('')
 })
 
 test('search text is URL-encoded', async () => {

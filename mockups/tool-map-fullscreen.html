@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky map full screen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    /* TOKENS */
+
+    :root {
+      --zenith: #0d0f28;
+      --high: #171a40;
+      --raised: #1f2350;
+      --horizon: #241f53;
+      --far-hills: #31296a;
+      --wing: #3d3590;
+      --lilac: #8f86d6;
+      --snow: #b9ade4;
+      --ink: #1a1645;
+      --frost: #eef0fb;
+      --mist: #b4b6dc;
+      --teal: #55bcab;
+      --bronze: #d6a866;
+      --beak: #f1cd57;
+      --moon: #f6ead0;
+      --lift: 0 6px 24px rgb(5 6 20 / 0.55);
+    }
+
+
+
+    /* PAGE */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background: var(--zenith);
+      color: var(--frost);
+      font-family: Nunito, sans-serif;
+      line-height: 1.45;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Fraunces, serif;
+      font-variation-settings: 'SOFT' 100;
+      font-weight: 600;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--beak);
+      outline-offset: 2px;
+    }
+
+
+
+    /* MOCKUP BAR */
+
+    .mock-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: #2a2150;
+      color: var(--mist);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .mock-bar button {
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--high);
+      font-weight: 800;
+    }
+
+    .mock-bar button[aria-pressed="true"] {
+      background: var(--beak);
+      color: var(--ink);
+    }
+
+    .mock-bar span:last-child {
+      margin-left: auto;
+      font-weight: 700;
+    }
+
+
+
+    /* SITE HEADER */
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--mist);
+    }
+
+    .site-header .word {
+      margin-right: auto;
+      font-family: Fraunces, serif;
+      font-variation-settings: 'SOFT' 100;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--frost);
+    }
+
+    .site-header .now {
+      color: var(--frost);
+      box-shadow: inset 0 -3px var(--beak);
+      padding-bottom: 2px;
+    }
+
+    .site-header .menu {
+      display: none;
+    }
+
+
+
+    /* STAGE */
+
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    #map {
+      position: absolute;
+      inset: 0;
+      background: #0b0d26;
+    }
+
+    .leaflet-container {
+      font-family: Nunito, sans-serif;
+    }
+
+    .base-pane::after {
+      content: '';
+      position: absolute;
+      inset: -20000px;
+      background: #241f5e;
+      mix-blend-mode: screen;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .leaflet-control-attribution {
+      background: var(--high) !important;
+      color: var(--mist) !important;
+      border-radius: 10px 0 0 0;
+      font-size: 0.68rem;
+    }
+
+    .leaflet-control-attribution a {
+      color: var(--frost) !important;
+    }
+
+    .leaflet-bar {
+      border: 0 !important;
+      box-shadow: var(--lift) !important;
+      border-radius: 16px !important;
+      overflow: hidden;
+    }
+
+    .leaflet-bar a {
+      width: 44px !important;
+      height: 44px !important;
+      line-height: 44px !important;
+      background: var(--high) !important;
+      color: var(--frost) !important;
+      border-bottom: 2px solid var(--zenith) !important;
+      font-size: 22px !important;
+    }
+
+    .leaflet-bar a:hover {
+      background: var(--raised) !important;
+    }
+
+
+
+    /* MARKERS AND LABELS */
+
+    .pin {
+      display: grid;
+      place-items: center;
+      background: none;
+      border: 0;
+    }
+
+    .pin svg {
+      display: block;
+      filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.6));
+    }
+
+    .pin.chosen svg {
+      transform: scale(1.35);
+    }
+
+    .city {
+      background: none;
+      border: 0;
+      color: var(--mist);
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+      text-shadow: 0 0 3px #0d0f28, 0 0 6px #0d0f28;
+    }
+
+    .dropped {
+      background: none;
+      border: 0;
+    }
+
+
+
+    /* FLOATING PIECES */
+
+    .float {
+      position: absolute;
+      z-index: 500;
+    }
+
+    .solid {
+      border-radius: 22px;
+      background: var(--high);
+      box-shadow: var(--lift);
+    }
+
+    .round-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--high);
+      box-shadow: var(--lift);
+      font-weight: 800;
+    }
+
+    .round-btn:hover {
+      background: var(--raised);
+    }
+
+    .round-btn svg {
+      flex: none;
+    }
+
+
+
+    /* PANEL */
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.35s ease, height 0.35s ease, opacity 0.25s ease;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 16px 10px 20px;
+    }
+
+    .panel-head h1 {
+      flex: 1;
+      font-size: 1.6rem;
+    }
+
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--raised);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--wing);
+    }
+
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 16px 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      scrollbar-width: thin;
+      scrollbar-color: var(--raised) transparent;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--raised);
+      color: var(--mist);
+      font-weight: 700;
+    }
+
+    .answer {
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--horizon);
+    }
+
+    .answer h2 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .answer p {
+      margin-top: 6px;
+      color: var(--mist);
+      font-size: 0.92rem;
+    }
+
+    .block h3 {
+      margin: 4px 4px 8px;
+      font-size: 1.05rem;
+    }
+
+    .rows {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: var(--raised);
+      text-align: left;
+    }
+
+    .row:hover {
+      background: var(--wing);
+    }
+
+    .well {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--zenith);
+    }
+
+    .row .grow {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row .name {
+      display: block;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .row .sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--mist);
+    }
+
+    .dark-pill {
+      flex: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--zenith);
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .fact {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--raised);
+    }
+
+    .fact b {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .fact span {
+      font-size: 0.8rem;
+      color: var(--mist);
+    }
+
+    .kind {
+      color: var(--mist);
+      font-weight: 700;
+    }
+
+    .warn {
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--raised);
+      color: var(--moon);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .yellow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--beak);
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: inset 0 -4px #c9a73a;
+    }
+
+    .quiet {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--raised);
+      font-weight: 800;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px 0 6px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--mist);
+      font-weight: 800;
+    }
+
+    .back i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: var(--ink);
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .handle {
+      display: none;
+    }
+
+
+
+    /* LAYERS */
+
+    .layers-card {
+      width: 300px;
+      padding: 16px;
+    }
+
+    .layers-card h2 {
+      font-size: 1.15rem;
+      margin: 0 4px 10px;
+    }
+
+    .switch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 48px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 16px;
+      background: transparent;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .switch:hover {
+      background: var(--raised);
+    }
+
+    .switch .grow {
+      flex: 1;
+    }
+
+    .switch small {
+      display: block;
+      font-weight: 600;
+      color: var(--mist);
+      font-size: 0.78rem;
+    }
+
+    .toggle {
+      position: relative;
+      flex: none;
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--zenith);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--mist);
+      transition: transform 0.2s;
+    }
+
+    [aria-checked="true"] .toggle {
+      background: var(--teal);
+    }
+
+    [aria-checked="true"] .toggle::after {
+      transform: translateX(18px);
+      background: var(--ink);
+    }
+
+    .legend {
+      margin: 10px 4px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mist);
+    }
+
+    .scale {
+      display: flex;
+      height: 12px;
+      margin: 6px 0 4px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .scale i {
+      flex: 1;
+    }
+
+    .scale-words {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .keys {
+      display: grid;
+      gap: 6px;
+      margin: 12px 4px 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--mist);
+    }
+
+    .keys span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+      min-height: 44px;
+      padding: 0 14px 0 10px;
+      border-radius: 999px;
+      background: var(--high);
+      box-shadow: var(--lift);
+      color: var(--mist);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .chip .tick {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--zenith);
+      font-size: 0.72rem;
+    }
+
+    .chip[aria-checked="true"] {
+      background: var(--wing);
+      color: var(--frost);
+    }
+
+    .chip[aria-checked="false"] .tick {
+      color: transparent;
+    }
+
+    .chip[aria-checked="true"] .tick {
+      background: var(--teal);
+      color: var(--ink);
+    }
+
+    .legend-chip {
+      padding: 10px 14px;
+      width: 250px;
+    }
+
+    .legend-chip .legend {
+      margin: 0;
+    }
+
+
+
+    /* LAYOUT 1: SIDE PANEL */
+
+    [data-v="1"] .panel {
+      top: 16px;
+      left: 16px;
+      bottom: 16px;
+      width: 370px;
+    }
+
+    [data-v="1"] .panel[data-state="closed"] {
+      transform: translateX(calc(-100% - 24px));
+    }
+
+    [data-v="1"] .opener {
+      top: 16px;
+      left: 16px;
+    }
+
+    [data-v="1"] .layers-spot {
+      top: 16px;
+      right: 16px;
+    }
+
+    [data-v="1"] .legend-spot {
+      left: 16px;
+      bottom: 16px;
+    }
+
+    [data-v="1"] .panel[data-state="open"] ~ .legend-spot {
+      left: 402px;
+    }
+
+
+
+    /* LAYOUT 2: CARD THAT GROWS UP */
+
+    [data-v="2"] .panel {
+      left: 16px;
+      bottom: 16px;
+      width: 390px;
+      height: calc(100% - 32px);
+    }
+
+    [data-v="2"] .panel[data-state="closed"] {
+      height: auto;
+    }
+
+    [data-v="2"] .panel[data-state="closed"] .panel-body > :not(.answer) {
+      display: none;
+    }
+
+    [data-v="2"] .panel .handle {
+      display: block;
+      width: 44px;
+      height: 5px;
+      margin: 8px auto 0;
+      border-radius: 3px;
+      background: var(--raised);
+    }
+
+    [data-v="2"] .panel-head {
+      padding-top: 6px;
+    }
+
+    [data-v="2"] .opener {
+      display: none;
+    }
+
+    [data-v="2"] .layers-spot {
+      top: 16px;
+      right: 16px;
+    }
+
+    [data-v="2"] .legend-spot {
+      right: 76px;
+      bottom: 16px;
+    }
+
+
+
+    /* LAYOUT 3: TOP BAR AND RIGHT PANEL */
+
+    [data-v="3"] .topbar {
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    [data-v="3"] .topbar .search {
+      width: 280px;
+      background: var(--high);
+      box-shadow: var(--lift);
+    }
+
+    [data-v="3"] .topbar h1 {
+      padding: 4px 18px 6px;
+      font-size: 1.5rem;
+    }
+
+    [data-v="3"] .panel {
+      top: 80px;
+      right: 16px;
+      bottom: 16px;
+      width: 370px;
+    }
+
+    [data-v="3"] .panel[data-state="closed"] {
+      transform: translateX(calc(100% + 24px));
+    }
+
+    [data-v="3"] .panel .search,
+    [data-v="3"] .panel-head h1 {
+      display: none;
+    }
+
+    [data-v="3"] .panel-head {
+      justify-content: flex-end;
+      padding-bottom: 0;
+    }
+
+    [data-v="3"] .opener {
+      top: 80px;
+      right: 16px;
+    }
+
+    [data-v="3"] .layers-spot {
+      display: none;
+    }
+
+    [data-v="3"] .legend-spot {
+      left: 16px;
+      bottom: 16px;
+    }
+
+    [data-v="3"]:has(.panel[data-state="open"]) .leaflet-right .leaflet-control-zoom {
+      margin-right: 400px;
+    }
+
+    .topbar {
+      display: none;
+    }
+
+    [data-v="3"] .panel[data-state="open"] ~ .leaflet-hint {
+      display: none;
+    }
+
+
+
+    /* PHONE */
+
+    @media (width < 700px) {
+      .site-header {
+        padding: 10px 16px;
+      }
+
+      .site-header span:not(.word):not(.menu) {
+        display: none;
+      }
+
+      .site-header .menu {
+        display: inline;
+        font-size: 1.4rem;
+      }
+
+      .mock-bar span:last-child {
+        display: none;
+      }
+
+      [data-v] .panel {
+        top: auto;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        width: auto;
+        height: 72%;
+        transform: none;
+        border-radius: 26px 26px 22px 22px;
+      }
+
+      [data-v] .panel[data-state="closed"] {
+        height: auto;
+        transform: none;
+      }
+
+      [data-v] .panel[data-state="closed"] .panel-body > :not(.answer) {
+        display: none;
+      }
+
+      [data-v] .panel .handle {
+        display: block;
+        width: 44px;
+        height: 5px;
+        margin: 8px auto 0;
+        border-radius: 3px;
+        background: var(--raised);
+      }
+
+      [data-v] .panel-head {
+        padding: 4px 12px 8px 18px;
+      }
+
+      [data-v] .panel-head h1 {
+        font-size: 1.3rem;
+      }
+
+      [data-v="3"] .panel-head h1 {
+        display: block;
+      }
+
+      [data-v] .opener {
+        display: none;
+      }
+
+      [data-v] .layers-spot {
+        display: block;
+        top: 12px;
+        right: 12px;
+      }
+
+      [data-v] .layers-card {
+        width: min(300px, calc(100vw - 24px));
+      }
+
+      [data-v] .legend-spot {
+        display: none;
+      }
+
+      [data-v="3"] .topbar {
+        display: none;
+      }
+
+      .leaflet-right .leaflet-control-zoom {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body data-v="1">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="star" viewBox="-12 -12 24 24">
+        <path d="M0-11 3.2-3.6 11-3.4 4.9 1.6 7.1 9.4 0 4.9-7.1 9.4-4.9 1.6-11-3.4-3.2-3.6Z" fill="#55bcab" stroke="#0d0f28" stroke-width="1.6" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="spot" viewBox="-10 -10 20 20">
+        <circle r="7.5" fill="#0d0f28" stroke="#b9ade4" stroke-width="3" />
+      </symbol>
+      <symbol id="dome" viewBox="-11 -11 22 22">
+        <rect x="-10" y="-10" width="20" height="20" rx="6" fill="#d6a866" stroke="#0d0f28" stroke-width="1.5" />
+        <path d="M-6 5V1A6 6 0 0 1 6 1V5Z" fill="#0d0f28" />
+      </symbol>
+      <symbol id="home" viewBox="-12 -12 24 24">
+        <circle r="10" fill="#f1cd57" stroke="#0d0f28" stroke-width="3" />
+        <circle r="3.5" fill="#0d0f28" />
+      </symbol>
+      <symbol id="layers-icon" viewBox="0 0 24 24">
+        <path d="M12 3 2 8l10 5 10-5Z M2 13l10 5 10-5 M2 17.5l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+      </symbol>
+      <symbol id="list-icon" viewBox="0 0 24 24">
+        <path d="M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="3.5" cy="6" r="1.6" fill="currentColor" />
+        <circle cx="3.5" cy="12" r="1.6" fill="currentColor" />
+        <circle cx="3.5" cy="18" r="1.6" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
+
+
+  <div class="mock-bar" role="group" aria-label="Mockup controls">
+    Mockup · panels:
+    <button type="button" data-pick="1" aria-pressed="true">1 Side panel</button>
+    <button type="button" data-pick="2" aria-pressed="false">2 Card that grows up</button>
+    <button type="button" data-pick="3" aria-pressed="false">3 Top bar + right panel</button>
+    <span>Sample places · NASA night lights stand in for the light pollution layer</span>
+  </div>
+
+  <header class="site-header"><span class="word">Starling</span><span>Tonight</span><span>Calendar</span><span class="now">Map</span><span>Tools</span><span>Learn</span><span class="menu" aria-hidden="true">☰</span></header>
+
+
+
+  <main class="stage">
+    <div id="map" aria-label="Map of dark places and light pollution"></div>
+
+    <div class="float topbar">
+      <h1 class="solid">Sky map</h1>
+      <div class="search">⌕ Search a place or park</div>
+      <div class="chips" data-chips></div>
+    </div>
+
+    <button type="button" class="float round-btn opener" data-open aria-controls="panel" aria-expanded="false">
+      <svg width="20" height="20"><use href="#list-icon" /></svg>Places near you
+    </button>
+
+    <aside id="panel" class="float solid panel" data-state="open" aria-label="Places near you">
+      <span class="handle" aria-hidden="true"></span>
+      <div class="panel-head">
+        <h1>Sky map</h1>
+        <button type="button" class="icon-btn" data-close aria-label="Close the panel" aria-expanded="true" aria-controls="panel">✕</button>
+      </div>
+      <div class="panel-body" data-view></div>
+    </aside>
+
+    <div class="float layers-spot">
+      <button type="button" class="round-btn" data-layers aria-expanded="false" aria-controls="layers-card">
+        <svg width="20" height="20"><use href="#layers-icon" /></svg>Layers
+      </button>
+      <div id="layers-card" class="solid layers-card" hidden style="margin-top:8px">
+        <h2>Show on the map</h2>
+        <div data-switches></div>
+        <div class="legend">
+          How bright the sky is
+          <div class="scale"><i style="background:#1b1a4a"></i><i style="background:#2a2466"></i><i style="background:#3a3180"></i><i style="background:#6a5bb0"></i><i style="background:#b7849b"></i><i style="background:#e9c98f"></i><i style="background:#f6ead0"></i></div>
+          <div class="scale-words"><span>Darkest</span><span>Brightest</span></div>
+        </div>
+        <div class="keys">
+          <span><svg width="20" height="20"><use href="#star" /></svg>Certified dark-sky place</span>
+          <span><svg width="18" height="18"><use href="#spot" /></svg>Park, campground or viewpoint</span>
+          <span><svg width="18" height="18"><use href="#dome" /></svg>Observatory or planetarium</span>
+          <span><svg width="18" height="18"><use href="#home" /></svg>Home</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="float solid legend-spot legend-chip">
+      <div class="legend">
+        How bright the sky is
+        <div class="scale"><i style="background:#1b1a4a"></i><i style="background:#2a2466"></i><i style="background:#3a3180"></i><i style="background:#6a5bb0"></i><i style="background:#b7849b"></i><i style="background:#e9c98f"></i><i style="background:#f6ead0"></i></div>
+        <div class="scale-words"><span>Darkest</span><span>Brightest</span></div>
+      </div>
+    </div>
+  </main>
+
+
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // SAMPLE DATA
+
+    const HOME = { name: 'St. Louis', lat: 38.627, lon: -90.198, dark: 8 };
+
+    const PLACES = [
+      { id: 'hawn', name: 'Hawn State Park', kind: 'spot', label: 'State park', lat: 37.83, lon: -90.24, dark: 3, clear: 'Clear from 9pm', moon: 'Sets 11:40pm', milky: 'Easy to see' },
+      { id: 'shutins', name: "Johnson's Shut-Ins", kind: 'spot', label: 'State park', lat: 37.54, lon: -90.84, dark: 3, clear: 'Clear from 10pm', moon: 'Sets 11:40pm', milky: 'Easy to see' },
+      { id: 'elephant', name: 'Elephant Rocks', kind: 'spot', label: 'State park', lat: 37.65, lon: -90.69, dark: 4, clear: 'Clear from 10pm', moon: 'Sets 11:40pm', milky: 'Faint' },
+      { id: 'hidden', name: 'Hidden Lake Dark Sky Park', kind: 'star', label: 'Certified dark-sky park', lat: 37.05, lon: -91.4, dark: 2, clear: 'Clear all night', moon: 'Sets 11:38pm', milky: 'Stunning' },
+      { id: 'prairie', name: 'Prairie Hollow Dark Sky Reserve', kind: 'star', label: 'Certified dark-sky reserve', lat: 39.95, lon: -91.9, dark: 2, clear: 'Clouds until 1am', moon: 'Sets 11:45pm', milky: 'Stunning' },
+      { id: 'twain', name: 'Mark Twain Lake', kind: 'spot', label: 'Lake and campground', lat: 39.48, lon: -91.75, dark: 3, clear: 'Clouds until 1am', moon: 'Sets 11:45pm', milky: 'Easy to see' },
+      { id: 'shawnee', name: 'Garden of the Gods', kind: 'spot', label: 'Forest viewpoint', lat: 37.6, lon: -88.38, dark: 3, clear: 'Clear from 9pm', moon: 'Sets 11:35pm', milky: 'Easy to see' },
+      { id: 'obs1', name: 'River City Observatory', kind: 'dome', label: 'Observatory', lat: 38.64, lon: -90.31, dark: 8, clear: 'Clear from 9pm', moon: 'Sets 11:40pm', milky: 'Not visible' },
+      { id: 'obs2', name: 'Valley Planetarium', kind: 'dome', label: 'Planetarium', lat: 38.95, lon: -92.33, dark: 6, clear: 'Clouds until 1am', moon: 'Sets 11:42pm', milky: 'Not visible' }
+    ];
+
+    const CITIES = [
+      ['St. Louis', 38.627, -90.198], ['Kansas City', 39.1, -94.58], ['Springfield', 37.21, -93.29],
+      ['Columbia', 38.95, -92.33], ['Cape Girardeau', 37.31, -89.52], ['Memphis', 35.15, -90.05],
+      ['Chicago', 41.88, -87.63], ['Indianapolis', 39.77, -86.16], ['Nashville', 36.16, -86.78], ['Des Moines', 41.59, -93.62]
+    ];
+
+    const DARK_WORDS = ['', 'Darkest', 'Very dark', 'Dark', 'Fairly dark', 'In between', 'Suburban', 'Bright', 'City', 'Very bright'];
+    const STARS_SEEN = ['', 'Over 5,000', 'About 4,000', 'About 2,500', 'About 1,500', 'About 1,000', 'About 600', 'About 400', 'About 200', 'Under 100'];
+
+
+
+    // HELPERS
+
+    function miles(a, b) {
+      const r = 3959;
+      const dLat = (b.lat - a.lat) * Math.PI / 180;
+      const dLon = (b.lon - a.lon) * Math.PI / 180;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return Math.round(2 * r * Math.asin(Math.sqrt(h)));
+    }
+
+    function compass(a, b) {
+      const y = Math.sin((b.lon - a.lon) * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180);
+      const x = Math.cos(a.lat * Math.PI / 180) * Math.sin(b.lat * Math.PI / 180) - Math.sin(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.cos((b.lon - a.lon) * Math.PI / 180);
+      const deg = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+      return ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'][Math.round(deg / 45) % 8];
+    }
+
+    function icon(kind, size) {
+      return `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#${kind}" /></svg>`;
+    }
+
+    function guessDark(lat, lon) {
+      let worst = 1;
+      CITIES.forEach(([, cLat, cLon], i) => {
+        const d = miles({ lat, lon }, { lat: cLat, lon: cLon });
+        const big = i < 2 || i === 6 ? 1.6 : 1;
+        const level = Math.round(9 - (d / (14 * big)));
+        worst = Math.max(worst, Math.min(9, level));
+      });
+      return worst;
+    }
+
+
+
+    // PANEL VIEWS
+
+    const panel = document.querySelector('#panel');
+    const view = document.querySelector('[data-view]');
+    const sorted = PLACES.filter((p) => p.kind !== 'dome' && p.dark <= 4).sort((a, b) => miles(HOME, a) - miles(HOME, b));
+
+    function showList() {
+      const best = sorted[0];
+      view.innerHTML = `
+        <div class="search">⌕ Search a place or park</div>
+        <div class="answer">
+          <h2>The nearest dark sky is ${best.name}, ${miles(HOME, best)} miles ${compass(HOME, best)}.</h2>
+          <p>Your sky in ${HOME.name} is bright (${HOME.dark} of 9), so you'll see about 200 stars and no Milky Way. At ${best.name.split(' ')[0]} you'd see it easily.</p>
+        </div>
+        <section class="block">
+          <h3>Dark places near you</h3>
+          <ul class="rows">${sorted.map((p) => `
+            <li><button type="button" class="row" data-place="${p.id}">
+              <span class="well">${icon(p.kind, p.kind === 'star' ? 26 : 22)}</span>
+              <span class="grow"><span class="name">${p.name}</span><span class="sub">${p.label} · ${miles(HOME, p)} mi ${compass(HOME, p)}</span></span>
+              <span class="dark-pill">${DARK_WORDS[p.dark]}</span>
+            </button></li>`).join('')}
+          </ul>
+        </section>
+        <section class="block">
+          <h3>Observatories and planetariums</h3>
+          <ul class="rows">${PLACES.filter((p) => p.kind === 'dome').map((p) => `
+            <li><button type="button" class="row" data-place="${p.id}">
+              <span class="well">${icon('dome', 22)}</span>
+              <span class="grow"><span class="name">${p.name}</span><span class="sub">${p.label} · ${miles(HOME, p)} mi ${compass(HOME, p)}</span></span>
+            </button></li>`).join('')}
+          </ul>
+        </section>`;
+    }
+
+    function showPlace(p) {
+      view.innerHTML = `
+        <button type="button" class="back" data-back><i>‹</i>All places</button>
+        <div>
+          <h2 style="font-size:1.45rem">${p.name}</h2>
+          <p class="kind">${p.label} · ${miles(HOME, p)} miles ${compass(HOME, p)}</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>${DARK_WORDS[p.dark]}</b><span>${p.dark} of 9 on the darkness scale</span></div>
+          <div class="fact"><b>${p.milky}</b><span>Milky Way</span></div>
+          <div class="fact"><b>${STARS_SEEN[p.dark]}</b><span>Stars you can see</span></div>
+          <div class="fact"><b>${p.clear}</b><span>Clouds tonight</span></div>
+          <div class="fact"><b>${p.moon}</b><span>Moon</span></div>
+          <div class="fact"><b>6:12pm</b><span>Fully dark from</span></div>
+        </div>
+        ${p.kind === 'spot' ? '<p class="warn">Check it\'s open at night before you go.</p>' : ''}
+        <div class="buttons"><span class="yellow">Get directions</span><span class="quiet">Website</span></div>`;
+      view.querySelector('[data-back]').focus();
+    }
+
+    function showSpot(lat, lon) {
+      const d = guessDark(lat, lon);
+      view.innerHTML = `
+        <button type="button" class="back" data-back><i>‹</i>All places</button>
+        <div>
+          <h2 style="font-size:1.45rem">This spot</h2>
+          <p class="kind">${lat.toFixed(2)}, ${lon.toFixed(2)} · ${miles(HOME, { lat, lon })} miles ${compass(HOME, { lat, lon })}</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>${DARK_WORDS[d]}</b><span>${d} of 9 on the darkness scale</span></div>
+          <div class="fact"><b>${d <= 3 ? 'Easy to see' : d <= 5 ? 'Faint' : 'Not visible'}</b><span>Milky Way</span></div>
+          <div class="fact"><b>${STARS_SEEN[d]}</b><span>Stars you can see</span></div>
+          <div class="fact"><b>Clear from 9pm</b><span>Clouds tonight</span></div>
+        </div>
+        <p class="warn">Not a known place. Make sure it's somewhere you're allowed to be at night.</p>`;
+      view.querySelector('[data-back]').focus();
+    }
+
+    view.addEventListener('click', (event) => {
+      const row = event.target.closest('[data-place]');
+      if (row) pick(row.dataset.place);
+      if (event.target.closest('[data-back]')) {
+        clearPick();
+        showList();
+      }
+    });
+
+
+
+    // OPEN AND CLOSE
+
+    const opener = document.querySelector('[data-open]');
+    const closer = document.querySelector('[data-close]');
+
+    function setPanel(state) {
+      panel.dataset.state = state;
+      const open = state === 'open';
+      opener.setAttribute('aria-expanded', String(open));
+      closer.setAttribute('aria-expanded', String(open));
+      const v = document.body.dataset.v;
+      const grows = v === '2' || matchMedia('(width < 700px)').matches;
+      closer.textContent = grows ? (open ? '⌄' : '⌃') : '✕';
+      closer.setAttribute('aria-label', grows ? (open ? 'Make the panel smaller' : 'Show the whole panel') : 'Close the panel');
+      opener.hidden = open;
+    }
+
+    closer.addEventListener('click', () => setPanel(panel.dataset.state === 'open' ? 'closed' : 'open'));
+    opener.addEventListener('click', () => {
+      setPanel('open');
+      closer.focus();
+    });
+
+    const layersBtn = document.querySelector('[data-layers]');
+    const layersCard = document.querySelector('#layers-card');
+
+    layersBtn.addEventListener('click', () => {
+      layersCard.hidden = !layersCard.hidden;
+      layersBtn.setAttribute('aria-expanded', String(!layersCard.hidden));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !layersCard.hidden) {
+        layersCard.hidden = true;
+        layersBtn.setAttribute('aria-expanded', 'false');
+        layersBtn.focus();
+      }
+    });
+
+
+
+    // MAP
+
+    const map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 3, maxZoom: 10 }).setView([38.3, -90.6], 7);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    map.attributionControl.setPrefix(false);
+
+    map.createPane('base').classList.add('base-pane');
+    map.getPane('base').style.zIndex = 200;
+
+    const lights = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png', {
+      pane: 'base',
+      maxNativeZoom: 8,
+      maxZoom: 10,
+      attribution: 'Night lights: NASA Black Marble (stand-in for light pollution)'
+    }).addTo(map);
+
+    const cityLayer = L.layerGroup(CITIES.map(([name, lat, lon]) => L.marker([lat, lon], {
+      icon: L.divIcon({ className: 'city', html: name, iconSize: null, iconAnchor: [-10, 22] }),
+      interactive: false,
+      keyboard: false
+    }))).addTo(map);
+
+    const markers = {};
+    const groups = { star: L.layerGroup(), spot: L.layerGroup(), dome: L.layerGroup() };
+
+    PLACES.forEach((p) => {
+      const size = p.kind === 'star' ? 30 : 24;
+      const m = L.marker([p.lat, p.lon], {
+        icon: L.divIcon({ className: 'pin', html: icon(p.kind, size), iconSize: [size + 8, size + 8] }),
+        title: `${p.name}, ${p.label}`,
+        alt: `${p.name}, ${p.label}`,
+        riseOnHover: true
+      });
+      m.on('click', () => pick(p.id));
+      markers[p.id] = m;
+      groups[p.kind].addLayer(m);
+    });
+
+    groups.star.addTo(map);
+    groups.spot.addTo(map);
+    groups.dome.addTo(map);
+
+    L.marker([HOME.lat, HOME.lon], {
+      icon: L.divIcon({ className: 'pin', html: icon('home', 26), iconSize: [32, 32] }),
+      title: 'Home: St. Louis',
+      zIndexOffset: 1000
+    }).addTo(map);
+
+    let dropped = null;
+
+    map.on('click', (event) => {
+      clearPick();
+      dropped = L.marker(event.latlng, {
+        icon: L.divIcon({ className: 'dropped', html: '<svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 29C11 29 2 17 2 11a9 9 0 0 1 18 0c0 6-9 18-9 18Z" fill="#f6ead0" stroke="#0d0f28" stroke-width="2"/><circle cx="11" cy="11" r="3.5" fill="#0d0f28"/></svg>', iconSize: [22, 30], iconAnchor: [11, 29] }),
+        keyboard: false
+      }).addTo(map);
+      showSpot(event.latlng.lat, event.latlng.lng);
+      setPanel('open');
+    });
+
+    function clearPick() {
+      document.querySelectorAll('.pin.chosen').forEach((el) => el.classList.remove('chosen'));
+      if (dropped) {
+        dropped.remove();
+        dropped = null;
+      }
+    }
+
+    function pick(id) {
+      const p = PLACES.find((x) => x.id === id);
+      clearPick();
+      markers[id].getElement()?.classList.add('chosen');
+      showPlace(p);
+      setPanel('open');
+      map.panTo([p.lat, p.lon]);
+    }
+
+
+
+    // LAYER SWITCHES
+
+    const LAYERS = [
+      { id: 'lights', name: 'Light pollution', note: 'How bright the sky is', on: true, layer: lights },
+      { id: 'places', name: 'Dark places', note: 'Certified places and parks', on: true, layer: [groups.star, groups.spot] },
+      { id: 'domes', name: 'Observatories', note: 'And planetariums', on: true, layer: groups.dome },
+      { id: 'aurora', name: 'Aurora', note: 'Where it is right now', on: false },
+      { id: 'clouds', name: 'Clouds', note: 'Satellite, then forecast', on: false }
+    ];
+
+    function setLayer(l, on) {
+      l.on = on;
+      [].concat(l.layer || []).forEach((layer) => (on ? layer.addTo(map) : layer.remove()));
+      document.querySelectorAll(`[data-layer="${l.id}"]`).forEach((el) => el.setAttribute('aria-checked', String(on)));
+    }
+
+    document.querySelector('[data-switches]').innerHTML = LAYERS.map((l) => `
+      <button type="button" class="switch" role="switch" aria-checked="${l.on}" data-layer="${l.id}">
+        <span class="grow">${l.name}<small>${l.note}</small></span><span class="toggle" aria-hidden="true"></span>
+      </button>`).join('');
+
+    document.querySelector('[data-chips]').innerHTML = LAYERS.map((l) => `
+      <button type="button" class="chip" role="switch" aria-checked="${l.on}" data-layer="${l.id}"><span class="tick" aria-hidden="true">✓</span>${l.name}</button>`).join('');
+
+    document.addEventListener('click', (event) => {
+      const el = event.target.closest('[data-layer]');
+      if (!el) return;
+      const l = LAYERS.find((x) => x.id === el.dataset.layer);
+      setLayer(l, !l.on);
+    });
+
+
+
+    // LAYOUT PICKER
+
+    function setLayout(v) {
+      document.body.dataset.v = v;
+      document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === v)));
+      setPanel(v === '3' || matchMedia('(width < 700px)').matches ? 'closed' : 'open');
+      opener.innerHTML = `<svg width="20" height="20"><use href="#list-icon" /></svg>${v === '3' ? 'Places near you' : 'Places near you'}`;
+      const url = new URL(location.href);
+      url.searchParams.set('v', v);
+      history.replaceState(null, '', url);
+      setTimeout(() => map.invalidateSize(), 50);
+    }
+
+    document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => setLayout(b.dataset.pick)));
+
+    showList();
+    setLayout(new URLSearchParams(location.search).get('v') || '1');
+  </script>
+</body>
+</html>

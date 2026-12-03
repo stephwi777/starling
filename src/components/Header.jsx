@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import LogoMark from './LogoMark.jsx'
 import { usePlace } from '../place/usePlace.js'
 import { shortName } from '../place/placeNames.js'
+import { isMapPage } from '../fullScreen.js'
 import './Header.css'
 
 
@@ -13,6 +14,8 @@ function Header() {
   const [scrolled, setScrolled] = useState(false)
   const { place, isSample, openPicker } = usePlace()
   const bar = useRef(null)
+  const onMap = isMapPage(useLocation().pathname)
+  const classes = ['header', scrolled && 'scrolled', onMap && 'on-map'].filter(Boolean).join(' ')
 
   useEffect(() => {
     const root = document.documentElement
@@ -32,7 +35,7 @@ function Header() {
   }, [])
 
   return (
-    <header ref={bar} className={scrolled ? 'header scrolled' : 'header'}>
+    <header ref={bar} className={classes}>
       <div className="bar">
         <Link className="logo" to="/">
           <LogoMark />

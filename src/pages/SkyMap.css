@@ -1,0 +1,222 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+
+
+/* PAGE */
+
+.map-page {
+  --map-lift: 0 6px 24px rgb(5 6 20 / 0.55);
+  padding-top: var(--header-height);
+  background: var(--zenith);
+}
+
+.map-stage {
+  position: relative;
+  height: calc(100dvh - var(--header-height));
+  overflow: hidden;
+  background: var(--zenith);
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.map-canvas canvas:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: -3px;
+}
+
+
+
+/* MAP FAILED */
+
+.map-failed {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  left: 410px;
+  color: var(--mist);
+  font-weight: 700;
+  text-align: center;
+}
+
+
+
+/* HOME */
+
+.home-dot {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--zenith);
+  border-radius: 50%;
+  background: var(--beak);
+  box-sizing: border-box;
+}
+
+
+
+/* SPOT */
+
+.spot-pin {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--zenith);
+  border-radius: 50% 50% 50% 0;
+  background: var(--moon);
+  box-sizing: border-box;
+  rotate: -45deg;
+  translate: 0 -4px;
+}
+
+
+
+/* BUTTONS */
+
+.map-buttons {
+  position: absolute;
+  right: 16px;
+  bottom: 34px;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.map-buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--high);
+  color: var(--frost);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.map-buttons button:hover {
+  background: var(--raised);
+}
+
+.map-buttons button:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 2px;
+}
+
+.map-home {
+  border-radius: 16px;
+  box-shadow: var(--map-lift);
+}
+
+.map-zoom {
+  display: grid;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--map-lift);
+}
+
+.map-zoom button + button {
+  border-top: 2px solid var(--zenith);
+}
+
+.map-zoom button:focus-visible {
+  outline-offset: -3px;
+}
+
+
+
+/* BOTTOM BAR */
+
+.map-bottom-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 76px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.map-bottom-bar > * {
+  pointer-events: auto;
+}
+
+.map-bottom-bar:empty {
+  display: none;
+}
+
+@media (width >= 700px) {
+  .map-stage:has(.map-bottom-bar .map-scale) .map-panel-body {
+    padding-bottom: 176px;
+  }
+}
+
+
+
+/* CREDITS */
+
+.map-stage .maplibregl-ctrl-attrib {
+  background: var(--high);
+  color: var(--mist);
+  font-size: 0.75rem;
+}
+
+.map-stage .maplibregl-ctrl-attrib a {
+  color: var(--mist);
+}
+
+.map-stage .maplibregl-ctrl-attrib-button,
+.map-stage .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button {
+  background-color: var(--frost);
+}
+
+.map-stage .maplibregl-ctrl-attrib-button:focus {
+  box-shadow: none;
+}
+
+.map-stage .maplibregl-ctrl-attrib-button:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 2px;
+}
+
+
+
+/* PHONES */
+
+@media (width < 700px) {
+  .map-zoom {
+    display: none;
+  }
+
+  .map-buttons {
+    top: 70px;
+    right: 12px;
+    bottom: auto;
+  }
+
+  .map-bottom-bar {
+    left: 12px;
+    right: 12px;
+  }
+
+  .map-failed {
+    top: 30%;
+    left: 24px;
+  }
+
+  .map-stage .maplibregl-ctrl-bottom-right {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+  }
+
+  .map-bottom-bar .map-scale {
+    display: none;
+  }
+
+  .map-stage .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+    max-width: calc(100vw - 200px);
+  }
+}

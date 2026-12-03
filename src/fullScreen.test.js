@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { isFullScreen } from './fullScreen.js'
+import { isFullScreen, isMapPage } from './fullScreen.js'
 
 
 
@@ -14,4 +14,15 @@ test('other pages keep the header and footer', () => {
   expect(isFullScreen('/tools')).toBe(false)
   expect(isFullScreen('/')).toBe(false)
   expect(isFullScreen('/tools/dome-extra')).toBe(false)
+})
+
+
+
+// MAP PAGE
+
+test('the map page is /map, with or without a trailing slash, and nothing else', () => {
+  expect(isMapPage('/map')).toBe(true)
+  expect(isMapPage('/map/')).toBe(true)
+  expect(isMapPage('/mapping')).toBe(false)
+  expect(isMapPage('/tools/map')).toBe(false)
 })

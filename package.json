@@ -12,13 +12,15 @@
     "predeploy": "npm run build && cp dist/index.html dist/404.html",
     "deploy": "gh-pages -d dist",
     "catalog": "node scripts/build-catalog.mjs",
-    "dome-sky": "node scripts/build-dome-sky.mjs"
+    "dome-sky": "node scripts/build-dome-sky.mjs",
+    "country-bounds": "node scripts/build-country-bounds.mjs"
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19",
     "d3-array": "^3.2.5",
     "d3-contour": "^4.0.3",
     "d3-geo": "^3.1.2",
+    "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.1",

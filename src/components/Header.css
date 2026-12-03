@@ -17,6 +17,7 @@
   margin: 0 auto;
   padding: 20px var(--gutter);
   box-sizing: content-box;
+  transition: max-width 0.35s ease, padding 0.35s ease;
 }
 
 
@@ -33,6 +34,7 @@
   font-weight: 600;
   color: var(--snow);
   text-decoration: none;
+  transition: font-size 0.35s ease;
 }
 
 .logo svg {
@@ -40,6 +42,7 @@
   height: 48px;
   margin-block: -2px;
   overflow: visible;
+  transition: height 0.35s ease;
 }
 
 .logo-star {
@@ -132,6 +135,27 @@
 
 
 
+/* ON THE MAP */
+
+.header.on-map {
+  background: var(--zenith);
+}
+
+.header.on-map .bar {
+  max-width: calc(100vw - 48px);
+  padding: 10px 24px;
+}
+
+.header.on-map .logo {
+  font-size: 1.4rem;
+}
+
+.header.on-map .logo svg {
+  height: 38px;
+}
+
+
+
 /* LARGE SCREENS */
 
 @media (min-width: 861px) {
@@ -210,6 +234,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .header,
+  .bar,
+  .logo,
+  .logo svg,
   .location {
     transition: none;
   }
@@ -221,4 +248,16 @@
   .logo-star {
     animation: none !important;
   }
+}
+
+
+
+/* PAUSED */
+
+.still .header,
+.still .bar,
+.still .logo,
+.still .logo svg,
+.still .location {
+  transition: none;
 }

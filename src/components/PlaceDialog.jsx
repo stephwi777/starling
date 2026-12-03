@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePlace } from '../place/usePlace.js'
 import { LocationError, canUseDeviceLocation, findDevicePlace, searchPlaces } from '../place/placeApi.js'
+import { foundMessage, searchFailed } from '../place/searchWords.js'
 import './PlaceDialog.css'
 
 
@@ -10,13 +11,6 @@ import './PlaceDialog.css'
 const deviceMessages = {
   blocked: 'Location access is blocked. You can search for a place instead.',
   unavailable: 'We couldn’t find you just now. Try again, or search for a place.',
-}
-
-const searchFailed = 'Search isn’t working right now. Check your connection and try again.'
-
-function foundMessage(count, text) {
-  if (count === 0) return `No places match ‘${text}’. Check the spelling or try a nearby town.`
-  return count === 1 ? '1 place found' : `${count} places found`
 }
 
 

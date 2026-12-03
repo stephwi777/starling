@@ -1,0 +1,78 @@
+import { expect, test } from 'vitest'
+import { HOME_ZOOM, TOWN_ZOOM, WORLD, goesHome, mapPadding, motionOff, moveMap, startView } from './view.js'
+
+
+
+// HELPERS
+
+const stLouis = { name: 'St. Louis', latitude: 38.63, longitude: -90.2 }
+
+
+
+// START VIEW
+
+test('a view link wins, then home, then the whole world when no place is set', () => {
+  expect(startView({ place: stLouis, isSample: false, at: { lat: 10, lon: 20, zoom: 5 } })).toEqual({ center: [20, 10], zoom: 5 })
+  expect(startView({ place: stLouis, isSample: false, at: null })).toEqual({ center: [-90.2, 38.63], zoom: HOME_ZOOM })
+  expect(startView({ place: stLouis, isSample: true, at: null })).toEqual(WORLD)
+})
+
+
+
+// MOVING
+
+test('moves jump with no animation when motion is off, and fly otherwise, centering beside the panel', () => {
+  const calls = []
+  const map = { jumpTo: o => calls.push(['jump', o]), flyTo: o => calls.push(['fly', o]) }
+  const padding = mapPadding({ sheet: false, open: true })
+
+  moveMap(map, { center: [1, 2], zoom: 9 }, true, padding)
+  moveMap(map, { center: [1, 2], zoom: 9 }, false, padding)
+
+  expect(calls.map(call => call[0])).toEqual(['jump', 'fly'])
+  expect(calls[0][1]).toEqual({ center: [1, 2], zoom: 9, padding })
+})
+
+test('an area fits the map with room around it, beside the panel (not added to the last move’s), never closer than town zoom', () => {
+  const calls = []
+  const map = { fitBounds: (bounds, o) => calls.push([bounds, o]) }
+  const bounds = [20.26, 43.62, 29.69, 48.27]
+
+  moveMap(map, { bounds }, true, mapPadding({ sheet: false, open: true }))
+  moveMap(map, { bounds }, false, mapPadding({ sheet: true, open: true }))
+
+  expect(calls[0]).toEqual([bounds, { padding: { top: 40, right: 40, bottom: 40, left: 426 }, absolutePadding: true, maxZoom: TOWN_ZOOM, animate: false }])
+  expect(calls[1][1]).toMatchObject({ padding: { top: 40, right: 40, bottom: 190, left: 40 }, animate: true })
+})
+
+
+
+test('Pause animations and the reduced motion setting both turn motion off', () => {
+  const root = still => ({ classList: { contains: name => still && name === 'still' } })
+  const media = reduce => () => ({ matches: reduce })
+
+  expect(motionOff(root(true), media(false))).toBe(true)
+  expect(motionOff(root(false), media(true))).toBe(true)
+  expect(motionOff(root(false), media(false))).toBe(false)
+})
+
+
+
+// PADDING
+
+test('the map centers places beside the open panel, or above the phone sheet', () => {
+  expect(mapPadding({ sheet: false, open: true })).toEqual({ top: 0, right: 0, bottom: 0, left: 386 })
+  expect(mapPadding({ sheet: false, open: false })).toEqual({ top: 0, right: 0, bottom: 0, left: 0 })
+  expect(mapPadding({ sheet: true, open: true })).toEqual({ top: 0, right: 0, bottom: 150, left: 0 })
+})
+
+
+
+// GOING HOME
+
+test('a newly found home only moves the map when no link or visitor has already placed it', () => {
+  expect(goesHome({ isSample: false, linked: false, moved: false })).toBe(true)
+  expect(goesHome({ isSample: false, linked: true, moved: false })).toBe(false)
+  expect(goesHome({ isSample: false, linked: false, moved: true })).toBe(false)
+  expect(goesHome({ isSample: true, linked: false, moved: false })).toBe(false)
+})
