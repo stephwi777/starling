@@ -1,7 +1,3 @@
-import { clock } from '../../sky/words.js'
-
-
-
 // WATERFALLS
 
 const FALLS = [
@@ -14,14 +10,13 @@ const FALLS = [
 
 // SIDE NOTES
 
-function SideNotes({ updated, timeZone }) {
+function SideNotes() {
   return (
     <aside className="side">
       <section className="note" aria-labelledby="colors-sure">
         <h2 id="colors-sure">How sure is this?</h2>
         <p>These are rough guesses from weather forecasts. Clouds are hard to predict, so treat this as a nudge, not a promise!</p>
         <p>Guesses get shakier after a day or two, so check back on the day.</p>
-        {updated && <p className="updated">Forecast from {clock(updated, timeZone)} today</p>}
       </section>
 
       <section className="note" aria-labelledby="colors-falls">

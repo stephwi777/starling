@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { areaWords, auroraWords, calmWords, flareKind, groupAt, groupsFor, lateWords, moodWords, parseLocation, SUN_FACTS, sunFact, shortTurning, sunSummary, tiltB0, turningWords, widthWords } from './sun.js'
+import { areaWords, auroraWords, calmWords, flareKind, flareRows, groupAt, groupsFor, lateWords, moodWords, parseLocation, SUN_FACTS, sunFact, shortTurning, sunSummary, tiltB0, turningWords, widthWords } from './sun.js'
 
 
 
@@ -183,4 +183,29 @@ test('a different Sun fact each day, cycling through the list', () => {
   expect(SUN_FACTS).toContain(first)
   expect(next).not.toBe(first)
   expect(sunFact(new Date(Date.parse('2026-12-01T12:00:00Z') + SUN_FACTS.length * 86400000))).toBe(first)
+})
+
+
+test('small flares fold into one row per day, while medium and big flares keep their own rows', () => {
+  const flares = [
+    { time: '2026-12-02T21:39:00Z', size: 'C1.9' },
+    { time: '2026-12-02T20:25:00Z', size: 'C9.1' },
+    { time: '2026-12-02T15:08:00Z', size: 'M1.1' },
+    { time: '2026-12-02T10:46:00Z', size: 'C3.4' },
+    { time: '2026-12-02T03:27:00Z', size: 'C1.0' },
+    { time: '2026-12-01T23:56:00Z', size: 'C1.5' },
+  ]
+  const rows = flareRows(flares, 'America/Chicago')
+
+  expect(rows.map(row => [row.count, row.size])).toEqual([[3, 'C9.1'], [1, 'M1.1'], [2, 'C1.5']])
+  expect(rows[0].day).toBe(rows[1].day)
+  expect(rows[1].time).toBe('2026-12-02T15:08:00Z')
+  expect(rows[2].time).toBe(null)
+  expect(rows[2].latest).toBe('2026-12-02T03:27:00Z')
+})
+
+test('a lone small flare on a day keeps its own time', () => {
+  const rows = flareRows([{ time: '2026-12-02T21:39:00Z', size: 'C1.9' }], 'America/Chicago')
+
+  expect(rows).toEqual([{ count: 1, size: 'C1.9', time: '2026-12-02T21:39:00Z', latest: '2026-12-02T21:39:00Z', day: rows[0].day }])
 })

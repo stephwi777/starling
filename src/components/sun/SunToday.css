@@ -120,6 +120,16 @@
   .sun-today-ruler-box {
     grid-area: ruler;
   }
+
+  .sun-today-groups {
+    max-height: 282px;
+    margin-right: -8px;
+    padding-right: 8px;
+    overflow-y: auto;
+    align-content: start;
+    scrollbar-color: var(--raised) transparent;
+    scrollbar-width: thin;
+  }
 }
 
 

@@ -349,9 +349,9 @@
   text-underline-offset: 4px;
 }
 
-.colors-page .updated {
-  font-size: 0.88rem;
-  font-weight: 700;
+.colors-page .note li a {
+  display: table;
+  margin-top: 2px;
 }
 
 

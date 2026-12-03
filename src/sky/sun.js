@@ -187,6 +187,36 @@ function biggest(flares) {
     .sort((a, b) => ORDER.indexOf(b[0]) - ORDER.indexOf(a[0]) || parseFloat(b.slice(1)) - parseFloat(a.slice(1)))[0]
 }
 
+export function flareRows(flares, timeZone) {
+  const dayOf = time => new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date(time))
+  const rows = []
+  const small = new Map()
+
+  for (const flare of [...flares].sort((a, b) => new Date(b.time) - new Date(a.time))) {
+    const day = dayOf(flare.time)
+
+    if (flare.size[0] !== 'C') {
+      rows.push({ count: 1, size: flare.size, time: flare.time, latest: flare.time, day })
+      continue
+    }
+
+    const row = small.get(day)
+
+    if (row) {
+      row.count += 1
+      row.time = null
+      row.size = biggest([{ size: row.size }, flare])
+    } else {
+      const fresh = { count: 1, size: flare.size, time: flare.time, latest: flare.time, day }
+
+      small.set(day, fresh)
+      rows.push(fresh)
+    }
+  }
+
+  return rows
+}
+
 function within(flares, now, hours) {
   return flares.filter(flare => now - new Date(flare.time) < hours * HOUR)
 }

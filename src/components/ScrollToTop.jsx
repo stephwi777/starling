@@ -1,16 +1,69 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, useNavigationType } from 'react-router'
+
+
+
+// SAVED PLACES
+
+const saved = new Map()
+const TRIES = 90
+const paths = { current: null, previous: null }
+
+export function notePath(pathname) {
+  if (pathname === paths.current) return
+
+  paths.previous = paths.current
+  paths.current = pathname
+}
+
+export function previousPath() {
+  return paths.previous
+}
+
+export function scrollTarget(type, key, places) {
+  return type === 'POP' ? places.get(key) ?? 0 : 0
+}
 
 
 
 // SCROLL TO TOP
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, key } = useLocation()
+  const type = useNavigationType()
   const section = pathname.startsWith('/tonight') ? 'tonight' : pathname
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.history.scrollRestoration = 'manual'
+  }, [])
+
+  useEffect(() => {
+    notePath(pathname)
+  }, [pathname])
+
+  useEffect(() => {
+    const remember = () => saved.set(key, window.scrollY)
+
+    window.addEventListener('scroll', remember, { passive: true })
+
+    return () => window.removeEventListener('scroll', remember)
+  }, [key])
+
+  useEffect(() => {
+    const target = scrollTarget(type, key, saved)
+    let tries = 0
+    let frame = 0
+
+    const reach = () => {
+      window.scrollTo({ top: target, behavior: 'instant' })
+      tries += 1
+
+      if (Math.abs(window.scrollY - target) > 2 && tries < TRIES) frame = requestAnimationFrame(reach)
+    }
+
+    reach()
+
+    return () => cancelAnimationFrame(frame)
   }, [section])
 
   return null

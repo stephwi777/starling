@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { usePlace } from '../place/usePlace.js'
 import { useNow } from '../sky/useNow.js'
-import { DISK, GLASSES_AREA, VIEWS, auroraWords, flareKind, groupsFor, lateWords, moodWords, shortTurning, sunFact, sunSummary, widthWords } from '../sky/sun.js'
+import { DISK, GLASSES_AREA, VIEWS, auroraWords, flareKind, flareRows, groupsFor, lateWords, moodWords, shortTurning, sunFact, sunSummary, widthWords } from '../sky/sun.js'
 import { archiveUrl, latestUrl } from '../sky/sunData.js'
 import { sunRuler } from '../sky/sunRuler.js'
 import { clock } from '../sky/words.js'
@@ -437,11 +437,13 @@ function SunTodayView({ data, now, place }) {
           <p className="sun-today-panel">NOAA’s flare list didn’t load. Try again in a few minutes.</p>
         ) : data.flares.length > 0 ? (
           <ul className="sun-today-flares sun-today-panel">
-            {data.flares.map(flare => (
-              <li key={`${flare.time}-${flare.size}`}>
-                <span className="sun-today-well" aria-hidden="true"><FlareGlyph size={flare.size} scale={28} /></span>
-                <span><strong>{flareKind(flare.size)} flare</strong> <small>· {flare.size}</small></span>
-                <small>{dayWords(new Date(flare.time), timeZone, { weekday: 'short', month: 'short', day: 'numeric' })} · {clock(new Date(flare.time), timeZone)}</small>
+            {flareRows(data.flares, timeZone).map(row => (
+              <li key={`${row.day}-${row.size}-${row.count}`}>
+                <span className="sun-today-well" aria-hidden="true"><FlareGlyph size={row.size} scale={28} /></span>
+                {row.count > 1
+                  ? <span><strong>{row.count} small flares</strong> <small>· up to {row.size}</small></span>
+                  : <span><strong>{flareKind(row.size)} flare</strong> <small>· {row.size}</small></span>}
+                <small>{dayWords(new Date(row.latest), timeZone, { weekday: 'short', month: 'short', day: 'numeric' })}{row.time && ` · ${clock(new Date(row.time), timeZone)}`}</small>
               </li>
             ))}
           </ul>
@@ -466,7 +468,7 @@ function SunTodayView({ data, now, place }) {
             <span className="sun-today-well" aria-hidden="true"><GlassesGlyph /></span>
             <h3>Eclipse glasses</h3>
             <p>Only ones made to the ISO 12312-2 standard. Sunglasses aren’t safe, even very dark ones.</p>
-            <p className="sun-today-now">{data.failed.regions ? 'Today: NOAA’s sunspot list didn’t load.' : todayGroups.length === 0 ? 'Today: there are no sunspots to see.' : glassesGroup ? `Today: group ${glassesGroup.region} is big enough to spot this way!` : 'Today: the spots are too small to see this way.'}</p>
+            <p className="sun-today-now">{data.failed.regions ? 'Today: NOAA’s sunspot list didn’t load.' : todayGroups.length === 0 ? 'Today: there are no sunspots to see.' : glassesGroup ? `Today: group ${glassesGroup.region} is big enough to spot this way!` : 'Spots too small to see this way.'}</p>
           </div>
           <div className="sun-today-way">
             <span className="sun-today-well" aria-hidden="true"><PinholeGlyph /></span>

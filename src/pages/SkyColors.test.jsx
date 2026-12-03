@@ -22,7 +22,7 @@ function page(status, level) {
 
   return renderToStaticMarkup(
     <MemoryRouter>
-      <SkyColorsView place={PLACE} isSample={false} status={status} days={days} updated={null} advanced={false} onRetry={() => {}} />
+      <SkyColorsView place={PLACE} isSample={false} status={status} days={days} advanced={false} onRetry={() => {}} />
     </MemoryRouter>
   )
 }

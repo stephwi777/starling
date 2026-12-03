@@ -16,7 +16,7 @@ import '../components/colors/SkyColors.css'
 
 // PAGE
 
-export function SkyColorsView({ place, isSample, status, days, updated, advanced, onRetry }) {
+export function SkyColorsView({ place, isSample, status, days, advanced, onRetry }) {
   const where = place.region ? `${place.name}, ${place.region}` : place.name
 
   return (
@@ -45,7 +45,7 @@ export function SkyColorsView({ place, isSample, status, days, updated, advanced
             {days.map((day, index) => <DayCard key={day.key} day={day} index={index} advanced={advanced} status={status} />)}
           </div>
 
-          <SideNotes updated={status === 'ready' ? updated : null} timeZone={place.timeZone} />
+          <SideNotes />
         </div>
 
 
@@ -68,9 +68,9 @@ function SkyColors() {
   const { place, isSample } = usePlace()
   const { mode } = useSettings()
   const [refresh, setRefresh] = useState(0)
-  const { status, days, updated } = useSkyColors(place, refresh)
+  const { status, days } = useSkyColors(place, refresh)
 
-  return <SkyColorsView place={place} isSample={isSample} status={status} days={days} updated={updated} advanced={mode === 'advanced'} onRetry={() => setRefresh(count => count + 1)} />
+  return <SkyColorsView place={place} isSample={isSample} status={status} days={days} advanced={mode === 'advanced'} onRetry={() => setRefresh(count => count + 1)} />
 }
 
 export default SkyColors
