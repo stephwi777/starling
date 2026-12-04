@@ -1,7 +1,8 @@
 // SETTINGS
 
 const EDGE = 4
-const SIZES = { con: 14, planet: 15, star: 13, deep: 13 }
+const GAP = 16
+const SIZES = { con: 14, planet: 15, named: 13, deep: 13 }
 
 
 
@@ -15,13 +16,13 @@ export function fitLabels(labels, shownWidth, imageWidth, imageHeight) {
 
   for (const label of [...labels].sort((a, b) => a.rank - b.rank)) {
     const size = SIZES[label.kind]
-    const textWidth = label.text.length * size * 0.58 + 4
+    const textWidth = label.text.length * size * 0.46 + 4
     const height = size * 1.4
     const x = label.point.x * ratio
     const y = label.point.y * ratio
     const spots = label.kind === 'con'
-      ? [[x - textWidth / 2, y]]
-      : [[x + 12, y], [x - 12 - textWidth, y], [x - textWidth / 2, y - height], [x - textWidth / 2, y + height]]
+      ? [[x - textWidth / 2, y], [x - textWidth / 2, y + height], [x - textWidth / 2, y - height]]
+      : [[x + GAP, y], [x - GAP - textWidth, y]]
 
     for (const [left, middle] of spots) {
       const box = { left, right: left + textWidth, top: middle - height / 2, bottom: middle + height / 2 }

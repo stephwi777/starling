@@ -24,7 +24,7 @@ function groupsOf(contents) {
   return [
     { title: 'Planets', kind: 'planet', items: contents.planets },
     { title: 'Constellations', kind: 'con', items: [...contents.shapes, ...hostOf(contents)] },
-    { title: 'Named stars', kind: 'star', items: contents.stars },
+    { title: 'Named stars', kind: 'named', items: contents.stars },
     { title: 'Sky treasures', kind: 'deep', items: contents.deep },
   ]
 }
@@ -39,7 +39,7 @@ function findIn(groups, id) {
 }
 
 function chipsOf(group) {
-  return group.kind === 'star' ? group.items.slice(0, SHOWN_STARS) : group.items
+  return group.kind === 'named' ? group.items.slice(0, SHOWN_STARS) : group.items
 }
 
 function tintOf(kind, item) {

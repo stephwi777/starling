@@ -26,6 +26,7 @@
 .ph-page h2:focus-visible {
   outline: 3px solid var(--beak);
   outline-offset: 4px;
+  margin-bottom: 8px;
   border-radius: 6px;
 }
 
@@ -487,7 +488,7 @@
   font-size: 14px;
 }
 
-.ph-label.star {
+.ph-label.named {
   color: var(--mist);
 }
 
@@ -507,8 +508,8 @@
 
 .ph-ring {
   position: absolute;
-  width: 34px;
-  height: 34px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   box-shadow: 0 0 0 3px var(--beak);
   translate: -50% -50%;

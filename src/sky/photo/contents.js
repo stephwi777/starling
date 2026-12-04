@@ -196,7 +196,7 @@ export function photoContents({ wcs, annotations, taken, observer, isBright }) {
 
   const labels = [
     ...found.map((shape) => ({ id: shape.id, kind: 'con', text: shape.name, point: shape.point, rank: 1 + shape.rank / 10 })),
-    ...stars.map((star) => ({ id: star.id, kind: 'star', text: star.name, point: star.point, rank: 2 + star.mag / 10 })),
+    ...stars.map((star) => ({ id: star.id, kind: 'named', text: star.name, point: star.point, rank: (star.mag < 1 ? 0 : 2) + star.mag / 10 })),
     ...planets.map((planet) => ({ id: planet.id, kind: 'planet', text: planet.name, point: planet.point, rank: planet.mag / 10 - 1 })),
     ...deep.map((object) => ({ id: object.id, kind: 'deep', text: object.name, point: object.point, rank: close ? 0.5 : 3 })),
   ]
