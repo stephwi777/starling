@@ -1,11 +1,12 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { photoHelper } from './server/photoHelper.js'
 
 
 
 // CONFIG
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: '/starling/',
-  plugins: [react()],
-})
+  plugins: [react(), photoHelper({ key: loadEnv(mode, process.cwd(), '').ASTROMETRY_KEY ?? '' })],
+}))
