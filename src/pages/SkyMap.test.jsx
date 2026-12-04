@@ -80,6 +80,24 @@ test('the map credits button has the site’s focus ring and stays visible when 
   expect(css).toMatch(/\.maplibregl-compact-show \.maplibregl-ctrl-attrib-button\s*{[^}]*var\(--frost\)/)
 })
 
+test('the spot pin is a yellow location pin with a dark edge that drops in gently, only when motion is allowed', () => {
+  expect(css).toMatch(/\.spot-pin svg\s*{[^}]*fill: var\(--beak\);[^}]*stroke: var\(--zenith\)/)
+  expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*{\s*:root:not\(\.still\) \.spot-pin svg\s*{[^}]*animation: spot-pin-drop/)
+  expect(css).not.toMatch(/border-radius: 50% 50% 50% 0/)
+})
+
+test('the home dot and the spot pin wear the same thick dark edge', () => {
+  expect(css).toMatch(/--mark-edge: 3px/)
+  expect(css).toMatch(/\.home-dot\s*{[^}]*border: var\(--mark-edge\) solid var\(--zenith\)/)
+  expect(css).toMatch(/\.spot-pin svg\s*{[^}]*stroke-width: calc\(var\(--mark-edge\) \* 2\);/)
+  expect(css).toMatch(/\.spot-pin path\s*{[^}]*vector-effect: non-scaling-stroke/)
+})
+
+test('on wide screens the credits button sits centered under the zoom buttons, one gap below them', () => {
+  expect(css).toMatch(/\.map-buttons\s*{[^}]*right: 16px;[^}]*bottom: 48px;/)
+  expect(css).toMatch(/@media \(width >= 700px\)\s*{[^@]*\.map-stage \.maplibregl-ctrl-bottom-right \.maplibregl-ctrl-attrib\s*{[^}]*margin: 0 26px 16px 0/)
+})
+
 test('on phones the open credits wrap before the Layers button instead of running under it', () => {
   expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.maplibregl-ctrl-bottom-right \.maplibregl-ctrl-attrib\s*{[^}]*max-width: calc\(100vw - 200px\)/)
 })

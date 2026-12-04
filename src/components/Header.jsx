@@ -4,6 +4,7 @@ import LogoMark from './LogoMark.jsx'
 import { usePlace } from '../place/usePlace.js'
 import { shortName } from '../place/placeNames.js'
 import { isMapPage } from '../fullScreen.js'
+import { PIN_PATH } from './ui/pinPath.js'
 import './Header.css'
 
 
@@ -57,7 +58,7 @@ function Header() {
           onClick={openPicker}
         >
           <svg viewBox="0 0 12 16" aria-hidden="true">
-            <path d="M6 0C2.7 0 0 2.6 0 5.9 0 10.3 6 16 6 16s6-5.7 6-10.1C12 2.6 9.3 0 6 0Zm0 8.2A2.3 2.3 0 1 1 6 3.6a2.3 2.3 0 0 1 0 4.6Z" />
+            <path d={PIN_PATH} />
           </svg>
           <span>{isSample ? 'Set location' : shortName(place)}</span>
         </button>

@@ -5,6 +5,7 @@ import { expect, test } from 'vitest'
 import { PlaceContext } from '../place/usePlace.js'
 import { SAMPLE_PLACE } from '../place/placeStorage.js'
 import Header from './Header.jsx'
+import { PIN_PATH } from './ui/pinPath.js'
 
 
 
@@ -42,4 +43,8 @@ test('the map bar slides with a transition that reduced motion turns off', () =>
   expect(css).toMatch(/\.header\.on-map \.bar\s*{[^}]*max-width/)
   expect(css).toMatch(/\.bar\s*{[^}]*transition/)
   expect(css).toMatch(/prefers-reduced-motion[\s\S]*\.bar/)
+})
+
+test('the location button draws the shared location pin', () => {
+  expect(header('/')).toContain(`<path d="${PIN_PATH}"`)
 })

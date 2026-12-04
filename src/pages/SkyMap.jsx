@@ -127,6 +127,11 @@ function SkyMap() {
   function toggle(next) {
     toggled.current = true
     setOpen(next)
+
+    if (next) return
+
+    spotAsk.current?.abort()
+    setSpot(null)
   }
 
   function showTown(town) {
