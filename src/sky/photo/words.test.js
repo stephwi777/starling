@@ -72,6 +72,7 @@ describe('small words', () => {
   it('writes hours', () => {
     expect(hours(2.5)).toBe('2h 30m')
     expect(hours(2.9999)).toBe('3h 0m')
+    expect(hours(23.9999)).toBe('0h 0m')
   })
 
   it('has a sentence for every failure', () => {

@@ -34,7 +34,7 @@ export function fieldWords(value) {
 }
 
 export function hours(value) {
-  const minutes = Math.round(value * 60)
+  const minutes = Math.round(value * 60) % 1440
 
   return `${Math.floor(minutes / 60)}h ${minutes % 60}m`
 }
