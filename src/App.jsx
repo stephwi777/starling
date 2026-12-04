@@ -25,6 +25,7 @@ const AuroraTool = lazy(() => import('./pages/AuroraTool.jsx'))
 const SkyColors = lazy(() => import('./pages/SkyColors.jsx'))
 const StarDome = lazy(() => import('./pages/StarDome.jsx'))
 const Almanac = lazy(() => import('./pages/Almanac.jsx'))
+const PhotoFinder = lazy(() => import('./pages/PhotoFinder.jsx'))
 const SolarSystem = lazy(() => import('./pages/SolarSystem.jsx'))
 const SkyMap = lazy(() => import('./pages/SkyMap.jsx'))
 const MoonPanel = lazy(() => import('./components/moon/MoonPanel.jsx'))
@@ -71,6 +72,7 @@ function App() {
         <Route path="tools/dome" element={<StarDome />} />
         <Route path="tools/solar-system" element={<SolarSystem />} />
         <Route path="tools/almanac" element={<Almanac />} />
+        <Route path="tools/photo" element={<PhotoFinder />} />
         <Route path="about" element={<About />} />
         <Route path="credits" element={<Credits />} />
         <Route path="contact" element={<Contact />} />

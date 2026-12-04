@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import Stars from '../components/Stars.jsx'
+import samples from '../sky/photo/samples.json'
 import './Credits.css'
 
 
@@ -135,6 +136,19 @@ const sources = [
       { text: 'Black Marble, NASA Earth Observatory', href: 'https://earthobservatory.nasa.gov/features/NightLights' },
       { text: 'Night lights imagery from NASA GIBS', href: 'https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api' },
       { text: '© OpenStreetMap contributors, ODbL', href: 'https://www.openstreetmap.org/copyright' },
+    ],
+  },
+  {
+    planet: 'moon',
+    tone: 'dark',
+    size: '380px',
+    name: 'astrometry.net',
+    use: 'Finds the stars in your photos for the Photo star finder.',
+    credits: [
+      { text: 'Run by the Canadian Astronomy Data Centre, NRC Canada', href: 'https://nova.astrometry.net' },
+      { text: 'Orion over a dune: Great Sand Dunes National Park and Preserve, public domain', href: samples[0].credit.page },
+      { text: 'Jupiter and the Milky Way: Joshua Tree National Park, public domain', href: samples[1].credit.page },
+      { text: 'The Pleiades: Stephen Rahn, CC0', href: samples[2].credit.page },
     ],
   },
 ]
