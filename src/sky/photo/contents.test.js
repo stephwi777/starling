@@ -96,6 +96,21 @@ describe('photoContents for the Pleiades photo', () => {
     expect(names).toContain('Alcyone')
   })
 
+  it('uses Starling\'s own entry for stars it has, even faint ones', () => {
+    const electra = contents.stars.find((star) => star.name === 'Electra')
+
+    expect(electra.hint).not.toBe('A star with its own name, in your photo.')
+  })
+
+  it('drops an annotation-only star that is not bright in the picture', () => {
+    const merope = contents.stars.find((star) => star.name === 'Merope').point
+    const away = (x, y) => Math.hypot(x - merope.x, y - merope.y) > 10
+    const names = contentsOf('pleiades', { isBright: away }).stars.map((star) => star.name)
+
+    expect(names).not.toContain('Merope')
+    expect(names).toContain('Alcyone')
+  })
+
   it('adds clouds Starling does not have', () => {
     expect(contents.deep.map((object) => object.id)).toContain('NGC 1432')
   })

@@ -104,10 +104,9 @@ function constellationsIn(wcs) {
 
 function starsIn(wcs, annotations, close, isBright) {
   const stars = []
-  const known = new Set(SKY_STARS.filter((star) => star.mag <= STAR_MAG).map((star) => star.name))
 
   for (const star of SKY_STARS) {
-    if (star.mag > STAR_MAG) continue
+    if (!close && star.mag > STAR_MAG) continue
 
     const point = place(wcs, star.ra, star.dec)
     if (!isInside(wcs, point) || !isBright(point.x, point.y)) continue
@@ -116,9 +115,11 @@ function starsIn(wcs, annotations, close, isBright) {
   }
 
   if (close) {
+    const known = new Set(stars.map((star) => star.name))
+
     for (const item of annotations) {
       const name = item.type === 'bright' ? properName(item.names) : null
-      if (!name || known.has(name)) continue
+      if (!name || known.has(name) || !isBright(item.x, item.y)) continue
 
       known.add(name)
       stars.push({ id: name, name, hint: CLOSE_STAR_HINT, point: { x: item.x, y: item.y }, mag: item.vmag })
