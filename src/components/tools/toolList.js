@@ -6,6 +6,7 @@ import DomeScene from './DomeScene.jsx'
 import SkyColorsScene from './SkyColorsScene.jsx'
 import AlmanacScene from './AlmanacScene.jsx'
 import SolarSystemScene from './SolarSystemScene.jsx'
+import PhotoScene from './PhotoScene.jsx'
 
 
 
@@ -26,7 +27,7 @@ export const TOOL_GROUPS = [
     tools: [
       { ...tool('dome', 'Star dome', 'Find your way around tonight’s sky.'), ready: true, Scene: DomeScene },
       tool('phone', 'Phone sky view', 'Hold up your phone and see what you’re looking at.'),
-      tool('photo', 'Photo star finder', 'Share a night photo and we’ll name what’s in it.'),
+      { ...tool('photo', 'Photo star finder', 'Share a night photo and we’ll name what’s in it.'), ready: true, Scene: PhotoScene },
       { ...tool('solar-system', 'Solar system view', 'See where the planets are around the Sun.'), ready: true, Scene: SolarSystemScene },
     ],
   },
