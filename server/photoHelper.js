@@ -42,7 +42,7 @@ function hintOf(params) {
 
 // ROUTES
 
-export function handler(astrometry, key) {
+function route(astrometry, key) {
   return async (req, res, next) => {
     const url = new URL(req.url, 'http://localhost')
 
@@ -70,6 +70,18 @@ export function handler(astrometry, key) {
     }
 
     next()
+  }
+}
+
+export function handler(astrometry, key) {
+  const run = route(astrometry, key)
+
+  return async (req, res, next) => {
+    try {
+      await run(req, res, next)
+    } catch {
+      if (!res.headersSent) reply(res, 502, { reason: 'busy' })
+    }
   }
 }
 

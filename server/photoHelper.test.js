@@ -145,6 +145,31 @@ describe('check route', () => {
 
 
 
+// DROPPED UPLOADS
+
+describe('dropped uploads', () => {
+  it('does not reject when the browser disconnects mid-upload', async () => {
+    const req = {
+      method: 'POST',
+      url: '/send',
+      async *[Symbol.asyncIterator]() {
+        yield Buffer.alloc(10)
+        throw new Error('aborted')
+      },
+    }
+
+    const res = await run(working, 'k', req)
+    expect(res.statusCode).toBe(502)
+  })
+
+  it('does not reject on a badly formed address', async () => {
+    const res = await run(working, 'k', request('GET', 'http://['))
+    expect(res.statusCode).toBe(502)
+  })
+})
+
+
+
 // OTHER REQUESTS
 
 describe('other requests', () => {
