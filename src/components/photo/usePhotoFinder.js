@@ -18,8 +18,15 @@ const DONE_TITLE = 'Found your stars! | Starling'
 // HELPER CALLS
 
 async function askHelper(url, options) {
-  const response = await fetch(url, options)
-  const body = await response.json().catch(() => ({}))
+  let response
+
+  try {
+    response = await fetch(url, options)
+  } catch (error) {
+    throw new Error(error instanceof TypeError ? 'offline' : 'busy')
+  }
+
+  const body = (await response.json().catch(() => null)) ?? {}
 
   return { ok: response.ok, body }
 }
@@ -47,22 +54,31 @@ export function usePhotoFinder() {
   }, [])
 
   const choose = useCallback(async (file) => {
+    stopWaiting()
+    const mine = run.current
+
     try {
       const exif = readExif(await file.arrayBuffer())
       const shrunk = await shrinkPhoto(file)
 
+      if (run.current !== mine) return shrunk.bitmap.close()
+
       dispatch({ type: 'choose', photo: { url: URL.createObjectURL(file), ...shrunk, exif } })
     } catch {
-      dispatch({ type: 'fail', reason: 'notphoto' })
+      if (run.current === mine) dispatch({ type: 'fail', reason: 'notphoto' })
     }
-  }, [])
+  }, [stopWaiting])
 
   const send = useCallback(async () => {
+    if (!state.photo) return
+
     stopWaiting()
     const mine = run.current
     const isMine = () => run.current === mine
 
     dispatch({ type: 'send' })
+
+    const url = sendUrl(state.photo.exif)
 
     function fail(reason) {
       if (isMine()) dispatch({ type: 'fail', reason })
@@ -80,12 +96,12 @@ export function usePhotoFinder() {
         dispatch({ type: 'progress', ticket, step: STEPS[body.step] ?? 1 })
         timer.current = setTimeout(() => check(ticket), CHECK_EVERY)
       } catch (error) {
-        fail(error instanceof TypeError ? 'offline' : 'busy')
+        fail(error.message === 'offline' ? 'offline' : 'busy')
       }
     }
 
     try {
-      const { ok, body } = await askHelper(sendUrl(state.photo.exif), { method: 'POST', body: state.photo.blob })
+      const { ok, body } = await askHelper(url, { method: 'POST', body: state.photo.blob })
 
       if (!isMine()) return
       if (!ok) return fail(body.reason ?? 'busy')
@@ -93,11 +109,14 @@ export function usePhotoFinder() {
       dispatch({ type: 'ticket', ticket: body.ticket })
       timer.current = setTimeout(() => check(body.ticket), CHECK_EVERY)
     } catch (error) {
-      fail(error instanceof TypeError ? 'offline' : 'busy')
+      fail(error.message === 'offline' ? 'offline' : 'busy')
     }
   }, [state.photo, stopWaiting])
 
-  const cancel = useCallback(() => dispatch({ type: 'cancel' }), [])
+  const cancel = useCallback(() => {
+    stopWaiting()
+    dispatch({ type: 'cancel' })
+  }, [stopWaiting])
 
   const stop = useCallback(() => {
     stopWaiting()
@@ -110,16 +129,19 @@ export function usePhotoFinder() {
   }, [stopWaiting])
 
   const openSample = useCallback((id) => {
+    stopWaiting()
     dispatch({ type: 'sample', sample: samples.find((sample) => sample.id === id) })
-  }, [])
+  }, [stopWaiting])
 
   const url = state.photo?.url
+  const bitmap = state.photo?.bitmap
 
   useEffect(() => {
     return () => {
       if (url) URL.revokeObjectURL(url)
+      bitmap?.close()
     }
-  }, [url])
+  }, [url, bitmap])
 
   useEffect(() => stopWaiting, [stopWaiting])
 
