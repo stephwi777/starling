@@ -3,9 +3,10 @@
 const SATURATED = 250
 const BRIGHT = 90
 const STANDOUT = 40
-const PEAK_REACH = 3
-const RING_NEAR = 8
-const RING_FAR = 14
+const PEAK_SHARE = 0.006
+const PEAK_LEAST = 3
+const RING_NEAR = 5
+const RING_FAR = 11
 
 
 
@@ -29,18 +30,21 @@ export function brightSpot(image, x, y) {
 
   if (column < 0 || column >= image.width || row < 0 || row >= image.height) return false
 
+  const reach = Math.max(PEAK_LEAST, Math.round(PEAK_SHARE * image.width))
+  const near = reach + RING_NEAR
+  const far = reach + RING_FAR
   let peak = 0
   const ring = []
 
-  for (let dy = -RING_FAR; dy <= RING_FAR; dy += 1) {
-    for (let dx = -RING_FAR; dx <= RING_FAR; dx += 1) {
+  for (let dy = -far; dy <= far; dy += 1) {
+    for (let dx = -far; dx <= far; dx += 1) {
       const px = column + dx
       const py = row + dy
       if (px < 0 || px >= image.width || py < 0 || py >= image.height) continue
 
       const distance = Math.hypot(dx, dy)
-      if (Math.abs(dx) <= PEAK_REACH && Math.abs(dy) <= PEAK_REACH) peak = Math.max(peak, luminance(image, px, py))
-      if (distance >= RING_NEAR && distance <= RING_FAR) ring.push(luminance(image, px, py))
+      if (Math.abs(dx) <= reach && Math.abs(dy) <= reach) peak = Math.max(peak, luminance(image, px, py))
+      if (distance >= near && distance <= far) ring.push(luminance(image, px, py))
     }
   }
 

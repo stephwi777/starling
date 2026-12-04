@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { brightSpot } from './brightSpot.js'
 
-function field(level) {
-  const data = new Uint8ClampedArray(100 * 100 * 4)
+function field(level, width = 100, height = 100) {
+  const data = new Uint8ClampedArray(width * height * 4)
   for (let index = 0; index < data.length; index += 4) {
     data[index] = level
     data[index + 1] = level
@@ -10,7 +10,7 @@ function field(level) {
     data[index + 3] = 255
   }
 
-  return { data, width: 100, height: 100 }
+  return { data, width, height }
 }
 
 function paint(image, x, y, level) {
@@ -42,6 +42,13 @@ describe('brightSpot', () => {
     }
 
     expect(brightSpot(image, 50, 50)).toBe(true)
+  })
+
+  it('looks farther on a big photo, where stars sit a few pixels off', () => {
+    const image = field(20, 2000, 300)
+    for (let y = 149; y <= 151; y += 1) for (let x = 1009; x <= 1011; x += 1) paint(image, x, y, 200)
+
+    expect(brightSpot(image, 1000, 150)).toBe(true)
   })
 
   it('is false outside the image', () => {
