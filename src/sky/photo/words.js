@@ -34,13 +34,22 @@ export function fieldWords(value) {
 }
 
 export function hours(value) {
-  const h = Math.floor(value)
+  const minutes = Math.round(value * 60)
 
-  return `${h}h ${Math.round((value - h) * 60)}m`
+  return `${Math.floor(minutes / 60)}h ${minutes % 60}m`
 }
 
 function numberWord(n) {
   return NUMBER_WORDS[n] ?? String(n)
+}
+
+function moonWords(width) {
+  const moons = Math.round(width / MOON_WIDTH)
+
+  if (moons < 1) return 'smaller than the full Moon'
+  if (moons === 1) return 'about one full Moon across'
+
+  return `about ${numberWord(moons)} full Moons across`
 }
 
 
@@ -50,7 +59,7 @@ function numberWord(n) {
 export function summary(contents, wcs) {
   const { width } = fieldOf(wcs)
   const size = contents.close
-    ? `just ${width.toFixed(1)}° wide, about ${numberWord(Math.round(width / MOON_WIDTH))} full Moons across`
+    ? `just ${width.toFixed(1)}° wide, ${moonWords(width)}`
     : `about ${Math.round(width / 5) * 5}° wide`
   const around = contents.main ?? (contents.deep[0] ? `the ${contents.deep[0].name}` : contents.host)
 

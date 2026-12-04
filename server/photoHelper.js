@@ -8,7 +8,7 @@ const MAX_BYTES = 6 * 1024 * 1024
 
 
 
-// REPLIES
+// REQUESTS AND REPLIES
 
 function reply(res, status, data) {
   res.statusCode = status
@@ -47,6 +47,8 @@ function route(astrometry, key) {
     const url = new URL(req.url, 'http://localhost')
 
     if (req.method === 'POST' && url.pathname === '/send') {
+      if (req.headers['content-type'] !== 'image/jpeg') return reply(res, 415, { reason: 'notjpeg' })
+
       const body = await readBody(req)
 
       if (!body) return reply(res, 413, { reason: 'big' })

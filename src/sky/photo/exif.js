@@ -16,7 +16,7 @@ function textAt(view, start, count) {
 
   let text = ''
 
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < count; i += 1) {
     const code = view.getUint8(start + i)
     if (code === 0) break
     text += String.fromCharCode(code)
@@ -48,7 +48,7 @@ function entriesOf(view, tiff, little, ifd) {
 
   const count = view.getUint16(start, little)
 
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < count; i += 1) {
     const entry = start + 2 + i * 12
     if (entry + 12 > view.byteLength) break
 

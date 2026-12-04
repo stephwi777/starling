@@ -94,6 +94,7 @@ function PhotoResult({ answer, photoUrl, taken, observer, timeZone, advanced, on
   const [picked, setPicked] = useState(null)
   const [when, setWhen] = useState(null)
   const [photoRead, setPhotoRead] = useState(null)
+  const [saveFailed, setSaveFailed] = useState(false)
   const bright = isBright ?? (photoRead?.src === photoUrl ? photoRead.isBright : NOTHING_BRIGHT)
 
   const contents = useMemo(
@@ -118,7 +119,9 @@ function PhotoResult({ answer, photoUrl, taken, observer, timeZone, advanced, on
   function save() {
     if (!photo.current) return
 
-    savePicture({ photo: photo.current, scale: wcs.width / photo.current.naturalWidth, contents, kept })
+    setSaveFailed(false)
+    savePicture({ photo: photo.current, scale: wcs.width / photo.current.naturalWidth, contents, kept, shownWidth: width })
+      .catch(() => setSaveFailed(true))
   }
 
   return (
@@ -144,6 +147,7 @@ function PhotoResult({ answer, photoUrl, taken, observer, timeZone, advanced, on
             <PressButton onClick={save}>Save picture</PressButton>
             <button type="button" className="ph-quiet soft-button" onClick={onAgain}>Try another photo</button>
           </div>
+          <p className="ph-save-note" role="status">{saveFailed && 'Couldn’t save the picture. Try again?'}</p>
         </div>
       </Card>
 

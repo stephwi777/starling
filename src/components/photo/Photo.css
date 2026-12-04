@@ -413,6 +413,15 @@
   margin-top: 16px;
 }
 
+.ph-save-note {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.ph-save-note:not(:empty) {
+  margin-top: 12px;
+}
+
 
 
 /* PHOTO */

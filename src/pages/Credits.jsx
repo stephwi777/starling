@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import Stars from '../components/Stars.jsx'
-import samples from '../sky/photo/samples.json'
 import './Credits.css'
 
 
@@ -146,9 +145,9 @@ const sources = [
     use: 'Finds the stars in your photos for the Photo star finder.',
     credits: [
       { text: 'Run by the Canadian Astronomy Data Centre, NRC Canada', href: 'https://nova.astrometry.net' },
-      { text: 'Orion over a dune: Great Sand Dunes National Park and Preserve, public domain', href: samples[0].credit.page },
-      { text: 'Jupiter and the Milky Way: Joshua Tree National Park, public domain', href: samples[1].credit.page },
-      { text: 'The Pleiades: Stephen Rahn, CC0', href: samples[2].credit.page },
+      { text: 'Orion over a dune: Great Sand Dunes National Park and Preserve, public domain', href: 'https://commons.wikimedia.org/wiki/File:The_Constellation_Orion_over_a_Dune_Ridge_(52547949146).jpg' },
+      { text: 'Jupiter and the Milky Way: Joshua Tree National Park, public domain', href: 'https://commons.wikimedia.org/wiki/File:Milky_Way,_Jupiter,_and_night_sky_over_Queen_Valley_(50836084491).jpg' },
+      { text: 'The Pleiades: Stephen Rahn, CC0', href: 'https://commons.wikimedia.org/wiki/File:The_Pleiades_Star_Cluster_(48824393137).jpg' },
     ],
   },
 ]

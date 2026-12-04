@@ -21,6 +21,13 @@ function wordsFor(id) {
   return summary(contents, wcs)
 }
 
+function closeUp(shrink) {
+  const sample = samples.find((item) => item.id === 'pleiades')
+  const { wcs } = sample.answer
+
+  return { ...wcs, cd: wcs.cd.map((row) => row.map((value) => value / shrink)) }
+}
+
 describe('summary', () => {
   it('describes the Orion photo', () => {
     expect(wordsFor('orion')).toBe('Your photo shows a patch of sky about 65° wide, around Orion.')
@@ -32,6 +39,18 @@ describe('summary', () => {
 
   it('describes the Pleiades photo', () => {
     expect(wordsFor('pleiades')).toBe('Your photo shows a patch of sky just 2.8° wide, about five full Moons across, around the Pleiades.')
+  })
+
+  it('says one full Moon for a telescope frame about a Moon wide', () => {
+    const contents = { close: true, main: 'Taurus', deep: [] }
+
+    expect(summary(contents, closeUp(5))).toBe('Your photo shows a patch of sky just 0.6° wide, about one full Moon across, around Taurus.')
+  })
+
+  it('says smaller than the full Moon for a tiny frame', () => {
+    const contents = { close: true, main: 'Taurus', deep: [] }
+
+    expect(summary(contents, closeUp(20))).toBe('Your photo shows a patch of sky just 0.1° wide, smaller than the full Moon, around Taurus.')
   })
 })
 
@@ -52,6 +71,7 @@ describe('small words', () => {
 
   it('writes hours', () => {
     expect(hours(2.5)).toBe('2h 30m')
+    expect(hours(2.9999)).toBe('3h 0m')
   })
 
   it('has a sentence for every failure', () => {

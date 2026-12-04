@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react'
 import samples from '../../sky/photo/samples.json'
-import { START, photoReducer } from '../../sky/photo/flow.js'
+import { START, afterCheck, photoReducer } from '../../sky/photo/flow.js'
 import { readExif, widthHint } from '../../sky/photo/exif.js'
 import { shrinkPhoto } from '../../sky/photo/shrink.js'
 
@@ -10,8 +10,6 @@ import { shrinkPhoto } from '../../sky/photo/shrink.js'
 
 const HELPER = `${import.meta.env.BASE_URL}photo-helper/`
 const CHECK_EVERY = 5000
-const STEPS = { waiting: 1, matching: 2 }
-const DONE_TITLE = 'Found your stars! | Starling'
 
 
 
@@ -28,7 +26,11 @@ async function askHelper(url, options) {
 
   const body = (await response.json().catch(() => null)) ?? {}
 
-  return { ok: response.ok, body }
+  return { ok: response.ok, status: response.status, body }
+}
+
+function missed(error) {
+  return { ok: false, status: 0, body: { reason: error.message } }
 }
 
 function sendUrl(exif) {
@@ -61,7 +63,7 @@ export function usePhotoFinder() {
       const exif = readExif(await file.arrayBuffer())
       const shrunk = await shrinkPhoto(file)
 
-      if (run.current !== mine) return shrunk.bitmap.close()
+      if (run.current !== mine) return
 
       dispatch({ type: 'choose', photo: { url: URL.createObjectURL(file), ...shrunk, exif } })
     } catch {
@@ -84,20 +86,15 @@ export function usePhotoFinder() {
       if (isMine()) dispatch({ type: 'fail', reason })
     }
 
-    async function check(ticket) {
-      try {
-        const { ok, body } = await askHelper(`${HELPER}check?ticket=${encodeURIComponent(ticket)}`)
+    async function check(ticket, misses) {
+      const reply = await askHelper(`${HELPER}check?ticket=${encodeURIComponent(ticket)}`).catch(missed)
 
-        if (!isMine()) return
-        if (!ok) return fail('busy')
-        if (body.step === 'done') return dispatch({ type: 'done', ticket, answer: body.answer })
-        if (body.step === 'failed') return fail(body.reason)
+      if (!isMine()) return
 
-        dispatch({ type: 'progress', ticket, step: STEPS[body.step] ?? 1 })
-        timer.current = setTimeout(() => check(ticket), CHECK_EVERY)
-      } catch (error) {
-        fail(error.message === 'offline' ? 'offline' : 'busy')
-      }
+      const next = afterCheck(reply, ticket, misses)
+
+      if (next.action) dispatch(next.action)
+      if (next.misses !== undefined) timer.current = setTimeout(() => check(ticket, next.misses), CHECK_EVERY)
     }
 
     try {
@@ -107,7 +104,7 @@ export function usePhotoFinder() {
       if (!ok) return fail(body.reason ?? 'busy')
 
       dispatch({ type: 'ticket', ticket: body.ticket })
-      timer.current = setTimeout(() => check(body.ticket), CHECK_EVERY)
+      timer.current = setTimeout(() => check(body.ticket, 0), CHECK_EVERY)
     } catch (error) {
       fail(error.message === 'offline' ? 'offline' : 'busy')
     }
@@ -134,27 +131,14 @@ export function usePhotoFinder() {
   }, [stopWaiting])
 
   const url = state.photo?.url
-  const bitmap = state.photo?.bitmap
 
   useEffect(() => {
     return () => {
       if (url) URL.revokeObjectURL(url)
-      bitmap?.close()
     }
-  }, [url, bitmap])
+  }, [url])
 
   useEffect(() => stopWaiting, [stopWaiting])
-
-  useEffect(() => {
-    if (state.screen !== 'result') return
-
-    const before = document.title
-    document.title = DONE_TITLE
-
-    return () => {
-      document.title = before
-    }
-  }, [state.screen])
 
   return { state, choose, send, cancel, stop, again, openSample }
 }

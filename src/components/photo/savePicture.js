@@ -1,3 +1,7 @@
+import { LABEL_KINDS, savedSpot } from '../../sky/photo/labels.js'
+
+
+
 // SETTINGS
 
 const LINE_COLOR = '#55bcab'
@@ -5,13 +9,6 @@ const GLOW_COLOR = '#0d0f28'
 const MARK_COLOR = 'rgba(246, 234, 208, 0.85)'
 const MAX_AREA = 16777216
 const FILE_NAME = 'starling-photo.jpg'
-
-const LABEL_LOOKS = {
-  con: { color: '#55bcab', size: 0.015, weight: 700 },
-  star: { color: '#b4b6dc', size: 0.013, weight: 700 },
-  planet: { color: '#eef0fb', size: 0.016, weight: 900 },
-  deep: { color: '#8f86d6', size: 0.013, weight: 700 },
-}
 
 
 
@@ -31,20 +28,23 @@ function drawLines(context, contents, ratio, width) {
   context.restore()
 }
 
-function drawLabels(context, contents, kept, width, height) {
+function drawLabels(context, contents, kept, shownWidth) {
+  const { width, height } = context.canvas
+
   context.save()
   context.textBaseline = 'middle'
   context.shadowColor = GLOW_COLOR
   context.shadowBlur = width * 0.006
 
   for (const label of contents.labels) {
-    const spot = kept.get(label.id)
-    if (!spot) continue
+    if (!kept.has(label.id)) continue
 
-    const look = LABEL_LOOKS[label.kind]
+    const { x, y, size, align } = savedSpot(kept.get(label.id), width, height, shownWidth)
+    const look = LABEL_KINDS[label.kind]
     context.fillStyle = look.color
-    context.font = `${look.weight} ${Math.round(width * look.size)}px Nunito, sans-serif`
-    context.fillText(label.text, (spot.left / 100) * width, (spot.top / 100) * height)
+    context.font = `${look.weight} ${Math.round(size)}px Nunito, sans-serif`
+    context.textAlign = align
+    context.fillText(label.text, x, y)
   }
 
   context.restore()
@@ -90,7 +90,7 @@ function download(file) {
 
 // MAIN CONTENT
 
-export async function savePicture({ photo, scale, contents, kept }) {
+export async function savePicture({ photo, scale, contents, kept, shownWidth }) {
   const fit = Math.min(1, Math.sqrt(MAX_AREA / (photo.naturalWidth * photo.naturalHeight)))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(photo.naturalWidth * fit)
@@ -99,7 +99,7 @@ export async function savePicture({ photo, scale, contents, kept }) {
   const context = canvas.getContext('2d')
   context.drawImage(photo, 0, 0, canvas.width, canvas.height)
   drawLines(context, contents, fit / scale, canvas.width)
-  drawLabels(context, contents, kept, canvas.width, canvas.height)
+  drawLabels(context, contents, kept, shownWidth)
   drawMark(context, canvas.width, canvas.height)
 
   const file = new File([await jpegOf(canvas)], FILE_NAME, { type: 'image/jpeg' })

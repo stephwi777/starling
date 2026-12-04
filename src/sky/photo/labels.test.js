@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { fitLabels } from './labels.js'
+import samples from './samples.json'
+import { photoContents } from './contents.js'
+import { LABEL_KINDS, fitLabels, savedSpot } from './labels.js'
 
 
 
@@ -36,5 +38,63 @@ describe('fitLabels', () => {
     const textWidth = 'Orion'.length * 14 * 0.46 + 4
 
     expect(placed.get('Orion').left).toBeCloseTo(((500 - textWidth / 2) / 1000) * 100)
+  })
+
+  it('anchors each label at the side it was placed on', () => {
+    const placed = fitLabels([label('Vega', 'named', 1000, 500), label('Deneb', 'named', 1000, 500, 2), label('Orion', 'con', 1000, 800)], 1000, 2000, 1000)
+
+    expect(placed.get('Vega')).toMatchObject({ x: 51.6, align: 'left' })
+    expect(placed.get('Deneb')).toMatchObject({ x: 48.4, align: 'right' })
+    expect(placed.get('Orion')).toMatchObject({ x: 50, align: 'center' })
+  })
+})
+
+
+
+// SAVED PICTURE
+
+describe('savedSpot', () => {
+  it('grows the gap and the text with the picture', () => {
+    const spot = { left: 51.6, top: 50, size: 13, x: 51.6, align: 'left' }
+
+    expect(savedSpot(spot, 4000, 2000, 1000)).toEqual({ x: 2064, y: 1000, size: 52, align: 'left' })
+  })
+
+  it('ends a left-side label one gap before its star', () => {
+    const placed = fitLabels([label('Vega', 'named', 1000, 500), label('Deneb', 'named', 1000, 500, 2)], 800, 2000, 1000)
+    const saved = savedSpot(placed.get('Deneb'), 4000, 2000, 800)
+
+    expect(saved.align).toBe('right')
+    expect(saved.x).toBeCloseTo(2000 - 16 * (4000 / 800))
+  })
+
+  it('centers a constellation name on its point', () => {
+    const placed = fitLabels([label('Orion', 'con', 1000, 500)], 1000, 2000, 1000)
+
+    expect(savedSpot(placed.get('Orion'), 3000, 1500, 1000)).toMatchObject({ x: 1500, y: 750, align: 'center' })
+  })
+})
+
+
+
+// LABEL KINDS
+
+describe('label kinds', () => {
+  it('has a size, weight and color for every kind the samples make', () => {
+    for (const sample of samples) {
+      const contents = photoContents({
+        wcs: sample.answer.wcs,
+        annotations: sample.answer.annotations,
+        taken: new Date(sample.taken),
+        observer: sample.observer,
+        isBright: () => true,
+      })
+
+      for (const { kind } of contents.labels) {
+        expect(LABEL_KINDS[kind]).toMatchObject({ size: expect.any(Number), weight: expect.any(Number), color: expect.any(String) })
+      }
+
+      expect(fitLabels(contents.labels, 900, sample.answer.wcs.width, sample.answer.wcs.height).size).toBeGreaterThan(0)
+    }
   })
 })

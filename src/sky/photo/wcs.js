@@ -17,8 +17,8 @@ function termsOf(header, name) {
 
   const terms = []
 
-  for (let p = 0; p <= order; p++) {
-    for (let q = 0; p + q <= order; q++) {
+  for (let p = 0; p <= order; p += 1) {
+    for (let q = 0; p + q <= order; q += 1) {
       const coef = header[`${name}_${p}_${q}`]
       if (coef) terms.push([p, q, coef])
     }

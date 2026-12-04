@@ -5,10 +5,11 @@ import { handler } from './photoHelper.js'
 
 // FAKE REQUEST AND RESPONSE
 
-function request(method, url, body = Buffer.alloc(0)) {
+function request(method, url, body = Buffer.alloc(0), type = 'image/jpeg') {
   return {
     method,
     url,
+    headers: { 'content-type': type },
     async *[Symbol.asyncIterator]() {
       yield body
     },
@@ -59,6 +60,25 @@ const broken = {
 // SEND ROUTE
 
 describe('send route', () => {
+  it('refuses anything that is not a JPEG', async () => {
+    let sent = false
+    const astrometry = {
+      send: async () => {
+        sent = true
+        return '1'
+      },
+    }
+
+    for (const type of ['text/plain', 'multipart/form-data; boundary=x', null]) {
+      const res = await run(astrometry, 'k', request('POST', '/send', Buffer.alloc(10), type))
+
+      expect(res.statusCode).toBe(415)
+      expect(JSON.parse(res.body)).toEqual({ reason: 'notjpeg' })
+    }
+
+    expect(sent).toBe(false)
+  })
+
   it('refuses a body over 6 MB', async () => {
     const res = await run(working, 'k', request('POST', '/send', Buffer.alloc(7 * 1024 * 1024)))
 
@@ -152,6 +172,7 @@ describe('dropped uploads', () => {
     const req = {
       method: 'POST',
       url: '/send',
+      headers: { 'content-type': 'image/jpeg' },
       async *[Symbol.asyncIterator]() {
         yield Buffer.alloc(10)
         throw new Error('aborted')

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import samples from './samples.json'
 
@@ -32,6 +33,12 @@ describe('sample photos', () => {
         expect(item.y).toBeLessThan(answer.wcs.height)
       }
     }
+  })
+
+  it('credits each photo on the Credits page', () => {
+    const credits = readFileSync(new URL('../../pages/Credits.jsx', import.meta.url), 'utf8')
+
+    for (const { credit } of samples) expect(credits).toContain(`href: '${credit.page}'`)
   })
 
   it('stores the Pleiades scale', () => {

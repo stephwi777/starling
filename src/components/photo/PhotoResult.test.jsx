@@ -54,6 +54,10 @@ test('the groups come in order, with no Planets group when there are none', () =
   expect(html).not.toContain('<h3>Planets</h3>')
 })
 
+test('an empty status line waits under Save picture to say if saving fails', () => {
+  expect(result(orion)).toContain('<p class="ph-save-note" role="status"></p>')
+})
+
 test('the Lines switch starts on', () => {
   expect(result(orion)).toMatch(/<button[^>]*class="ph-switch"[^>]*aria-pressed="true"/)
 })

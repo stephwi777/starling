@@ -29,8 +29,9 @@ export async function shrinkPhoto(file) {
   canvas.width = width
   canvas.height = height
   canvas.getContext('2d').drawImage(bitmap, 0, 0, width, height)
+  bitmap.close()
 
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9))
 
-  return { bitmap, blob, width, height, scale }
+  return { blob, width, height, scale }
 }
