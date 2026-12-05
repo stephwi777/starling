@@ -47,6 +47,7 @@
 /* HOME */
 
 .home-dot {
+  z-index: 3;
   width: 18px;
   height: 18px;
   border: var(--mark-edge) solid var(--zenith);
@@ -58,6 +59,10 @@
 
 
 /* SPOT */
+
+.spot-pin {
+  z-index: 3;
+}
 
 .spot-pin svg {
   display: block;
@@ -93,6 +98,67 @@
   40% {
     opacity: 1;
   }
+}
+
+
+
+/* PLACES */
+
+.place-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.place-icon svg {
+  display: block;
+  width: 22px;
+  max-width: none;
+  height: 22px;
+  overflow: visible;
+  fill: var(--teal);
+  stroke: var(--zenith);
+  stroke-width: calc(var(--mark-edge) * 2);
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.45));
+  pointer-events: none;
+}
+
+.place-icon path {
+  vector-effect: non-scaling-stroke;
+  pointer-events: visiblePainted;
+}
+
+.place-icon .cut {
+  fill: var(--zenith);
+  stroke: none;
+}
+
+.place-icon[aria-current="true"] {
+  z-index: 1;
+}
+
+.place-icon[aria-current="true"] svg {
+  width: 32px;
+  height: 32px;
+}
+
+.place-icon:hover,
+.place-icon:focus-visible {
+  z-index: 2;
+}
+
+.place-icon:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: -2px;
 }
 
 

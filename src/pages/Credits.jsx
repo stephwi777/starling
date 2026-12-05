@@ -128,13 +128,16 @@ const sources = [
     tone: 'light',
     size: '360px',
     name: 'MapLibre, OpenFreeMap and OpenStreetMap',
-    use: 'The Sky map, Earth’s city lights at night, and nearby observatories.',
+    use: 'The Sky map, Earth’s city lights at night, certified dark sky places, and nearby observatories.',
     credits: [
       { text: 'MapLibre GL JS, BSD 3-Clause License', href: 'https://maplibre.org' },
       { text: 'Map: OpenFreeMap © OpenMapTiles', href: 'https://openfreemap.org' },
       { text: 'Black Marble, NASA Earth Observatory', href: 'https://earthobservatory.nasa.gov/features/NightLights' },
       { text: 'Night lights imagery from NASA GIBS', href: 'https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api' },
       { text: '© OpenStreetMap contributors, ODbL', href: 'https://www.openstreetmap.org/copyright' },
+      { text: 'Certified place facts from DarkSky International', href: 'https://darksky.org/what-we-do/international-dark-sky-places/' },
+      { text: 'Place positions: Wikidata, CC0', href: 'https://www.wikidata.org' },
+      { text: 'Positions found with Nominatim, from OpenStreetMap data', href: 'https://nominatim.org' },
     ],
   },
 ]

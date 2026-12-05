@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { coordinates, fromHome, usesMiles } from './spotWords.js'
+import { awayFrom, coordinates, fromHome, usesMiles } from './spotWords.js'
 
 
 
@@ -26,4 +26,10 @@ test('distance from home comes with a direction, in the home’s units', () => {
   expect(fromHome(stLouis, { latitude: 37.83, longitude: -90.2 })).toBe('55 mi south of home')
   expect(fromHome(lyon, { latitude: 45.76, longitude: 5.84 })).toBe('78 km east of home')
   expect(fromHome(stLouis, { latitude: 38.631, longitude: -90.2 })).toBe('At home')
+})
+
+test('distance takes the short way round the 180° line', () => {
+  const auckland = { country: 'NZ', latitude: -36.85, longitude: 174.76 }
+
+  expect(awayFrom(auckland, { latitude: -19.05, longitude: -169.87 })).toEqual({ distance: 2482, unit: 'km', direction: 'northeast' })
 })

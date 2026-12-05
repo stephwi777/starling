@@ -1,20 +1,7 @@
 import { STEPS } from '../../map/darkScale.js'
-import { NIGHT_STOPS, STEP_ALPHAS, STEP_COLORS } from '../../map/lightSteps.js'
-import { paletteFor, toRed } from '../../map/baseStyle.js'
-
-
-
-// HELPERS
-
-function swatch(step, light) {
-  const land = paletteFor(light).land
-
-  if (!STEP_COLORS[step]) return land
-
-  const color = light === 'red' ? toRed(STEP_COLORS[step]) : STEP_COLORS[step]
-
-  return `color-mix(in srgb, ${color} ${Math.round((STEP_ALPHAS[step] / 255) * 100)}%, ${land})`
-}
+import { NIGHT_STOPS } from '../../map/lightSteps.js'
+import { toRed } from '../../map/baseStyle.js'
+import { swatch } from '../../map/swatch.js'
 
 
 

@@ -6,18 +6,24 @@ import source from '../map/openfreemap-dark.json'
 import { starlingStyle } from '../map/baseStyle.js'
 import { startLayers } from '../map/layers.js'
 import { readMapAddress, writeMapAddress } from '../map/mapAddress.js'
-import { goesHome, mapPadding, motionOff, moveMap, startView } from '../map/view.js'
+import { TOWN_ZOOM, goesHome, mapPadding, motionOff, moveMap, startView } from '../map/view.js'
 import { areaView } from '../map/areaView.js'
 import { holdStill } from '../map/stillMap.js'
 import { skyStepAt } from '../map/lightTiles.js'
 import { spotClouds } from '../map/spotClouds.js'
 import { spotClicks } from '../map/spotClicks.js'
+import { CHECKING, HOLD, spotOnShow } from '../map/spotHold.js'
+import { findPlace, kindWord } from '../map/placeWords.js'
+import { placeTonight } from '../map/placeSky.js'
+import certified from '../map/places/certified.json'
 import useMedia from '../hooks/useMedia.js'
 import MapCanvas from '../components/map/MapCanvas.jsx'
 import MapButtons from '../components/map/MapButtons.jsx'
 import MapPanel from '../components/map/MapPanel.jsx'
 import ListView from '../components/map/ListView.jsx'
 import SpotView from '../components/map/SpotView.jsx'
+import PlaceView from '../components/map/PlaceView.jsx'
+import { showPlaces } from '../components/map/placeMarkers.js'
 import { addSpotMarker } from '../components/map/spotMarker.js'
 import LayersMenu from '../components/map/LayersMenu.jsx'
 import LightScale from '../components/map/LightScale.jsx'
@@ -29,6 +35,7 @@ import './SkyMap.css'
 // SETTINGS
 
 const PHONE = '(width < 700px)'
+const PLACES = certified.map(place => ({ ...place, kindName: kindWord(place.kind) }))
 
 
 
@@ -40,7 +47,8 @@ function SkyMap() {
   const location = useLocation()
   const navigate = useNavigate()
   const [address] = useState(() => readMapAddress(location.search))
-  const [view] = useState(() => startView({ place, isSample, at: address.at }))
+  const [linked] = useState(() => findPlace(PLACES, address.place))
+  const [view] = useState(() => (linked && !address.at ? { center: [linked.longitude, linked.latitude], zoom: TOWN_ZOOM } : startView({ place, isSample, at: address.at })))
   const [layers, setLayers] = useState(() => startLayers(address.layers))
   const [lightsView, setLightsView] = useState('night')
   const [map, setMap] = useState(null)
@@ -59,16 +67,30 @@ function SkyMap() {
   const toggled = useRef(false)
   const moved = useRef(false)
   const [spot, setSpot] = useState(null)
-  const [spotSky, setSpotSky] = useState({ id: null, step: undefined, clouds: 'Checking…' })
+  const [spotSky, setSpotSky] = useState({ id: null, step: undefined, clouds: CHECKING })
+  const [held, setHeld] = useState(null)
+  const [waited, setWaited] = useState(null)
+  const shown = spot ? spotOnShow({ latest: { spot, step: spotSky.step, clouds: spotSky.clouds }, held, waited: waited === spot.id }) : null
+  const holdTimer = useRef(null)
   const spotCount = useRef(0)
   const spotAsk = useRef(null)
   const spotOpener = useRef(null)
   const spotBack = useRef(null)
   const clicks = useRef(null)
+  const [chosen, setChosen] = useState(linked)
+  const [placeClouds, setPlaceClouds] = useState({ id: null, clouds: CHECKING })
+  const tonight = useMemo(() => (chosen ? placeTonight(chosen, new Date()) : null), [chosen])
+  const placeOpener = useRef(null)
+  const placeBack = useRef(null)
+  const placeFocus = useRef(false)
+  const placeChooser = useRef(null)
+  const placeMarks = useRef(null)
+  const chosenNow = useRef(linked)
+  const home = isSample ? null : place
 
   useEffect(() => {
-    navigate({ search: writeMapAddress({ layers, place: address.place }) }, { replace: true })
-  }, [layers, location.search])
+    navigate({ search: writeMapAddress({ layers, place: chosen?.id ?? null }) }, { replace: true })
+  }, [layers, chosen, location.search])
 
   useEffect(() => {
     if (!map || !lib || isSample) return
@@ -96,7 +118,7 @@ function SkyMap() {
     if (!map || placeKey === shownKey.current) return
 
     shownKey.current = placeKey
-    if (goesHome({ isSample, linked: Boolean(address.at), moved: moved.current })) moveMap(map, startView({ place, isSample, at: null }), motionOff(), room())
+    if (goesHome({ isSample, linked: Boolean(address.at || linked), moved: moved.current })) moveMap(map, startView({ place, isSample, at: null }), motionOff(), room())
   }, [map, placeKey])
 
   useEffect(() => {
@@ -111,9 +133,55 @@ function SkyMap() {
     if (spot) spotBack.current?.focus({ preventScroll: true })
   }, [spot])
 
+  useEffect(() => {
+    if (!map || !lib || !layers.places) return
+
+    const marks = showPlaces(lib, map, PLACES, { home, chosen: chosenNow.current, onChoose: (picked, from) => placeChooser.current(picked, from) })
+
+    placeMarks.current = marks
+
+    return () => {
+      marks.remove()
+      placeMarks.current = null
+    }
+  }, [map, lib, layers.places, home])
+
+  useEffect(() => {
+    chosenNow.current = chosen
+    placeMarks.current?.update(chosen)
+  }, [chosen])
+
+  useEffect(() => {
+    if (!chosen) return
+
+    const ask = new AbortController()
+
+    spotClouds(chosen, new Date(), { signal: ask.signal }).then(clouds => setPlaceClouds({ id: chosen.id, clouds }), () => {})
+
+    return () => ask.abort()
+  }, [chosen])
+
+  useEffect(() => {
+    if (!placeFocus.current) return
+
+    placeFocus.current = false
+
+    if (chosen) {
+      placeBack.current?.focus({ preventScroll: true })
+      return
+    }
+
+    const from = placeOpener.current
+    const row = from?.id ? document.querySelector(`.map-place[data-place="${from.id}"]`) : null
+    const back = from?.element?.isConnected ? from.element : row
+
+    ;(back ?? map?.getCanvas())?.focus({ preventScroll: true })
+  }, [chosen, map])
+
   useEffect(() => () => {
     spotAsk.current?.abort()
     clicks.current?.stop()
+    clearTimeout(holdTimer.current)
   }, [])
 
   useEffect(() => {
@@ -132,6 +200,7 @@ function SkyMap() {
 
     spotAsk.current?.abort()
     setSpot(null)
+    setChosen(null)
   }
 
   function showTown(town) {
@@ -148,8 +217,12 @@ function SkyMap() {
 
     spotAsk.current?.abort()
     spotAsk.current = ask
+    clearTimeout(holdTimer.current)
+    holdTimer.current = setTimeout(() => setWaited(id), HOLD)
+    setHeld(chosen ? null : shown)
+    setChosen(null)
     setSpot(next)
-    setSpotSky({ id, step: undefined, clouds: 'Checking…' })
+    setSpotSky({ id, step: undefined, clouds: CHECKING })
     setExpanded(true)
     setOpen(true)
 
@@ -163,6 +236,32 @@ function SkyMap() {
     spotAsk.current?.abort()
     setSpot(null)
     map?.getCanvas().focus()
+  }
+
+  function choosePlace(picked, element = null) {
+    const next = picked && findPlace(PLACES, picked.id)
+
+    if (!next) return
+
+    spotAsk.current?.abort()
+    clearTimeout(holdTimer.current)
+    setSpot(null)
+    setHeld(null)
+    placeOpener.current = { id: next.id, element }
+    placeFocus.current = true
+    moved.current = true
+    setChosen(next)
+    setOpen(true)
+    setExpanded(true)
+
+    if (map) moveMap(map, { center: [next.longitude, next.latitude], zoom: Math.max(map.getZoom(), TOWN_ZOOM) }, motionOff(), mapPadding({ sheet, open: true }))
+  }
+
+  placeChooser.current = choosePlace
+
+  function closePlace() {
+    placeFocus.current = true
+    setChosen(null)
   }
 
   function room() {
@@ -212,14 +311,16 @@ function SkyMap() {
         )}
 
         <MapPanel sheet={sheet} open={open} expanded={expanded} onClose={() => toggle(false)} onExpand={() => setExpanded(!expanded)} closeRef={closeButton}>
-          {spot ? (
-            <SpotView spot={spot} step={spotSky.step} clouds={spotSky.clouds} home={isSample ? null : place} advanced={mode === 'advanced'} onBack={closeSpot} backRef={spotBack} />
+          {shown ? (
+            <SpotView spot={shown.spot} step={shown.step} clouds={shown.clouds} home={home} advanced={mode === 'advanced'} onBack={closeSpot} backRef={spotBack} />
+          ) : chosen ? (
+            <PlaceView place={chosen} home={home} clouds={placeClouds.id === chosen.id ? placeClouds.clouds : CHECKING} tonight={tonight} advanced={mode === 'advanced'} onBack={closePlace} backRef={placeBack} />
           ) : (
-            <ListView isSample={isSample} placeName={place.name} homeStep={homeStep} onSetPlace={openPicker} onTown={showTown} onPlace={() => {}} />
+            <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={PLACES} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} />
           )}
         </MapPanel>
 
-        <p className="visually-hidden" aria-live="polite">{spot ? 'Showing this spot' : ''}</p>
+        <p className="visually-hidden" aria-live="polite">{spot ? 'Showing this spot' : chosen ? `Showing ${chosen.name}` : ''}</p>
 
 
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { readyLayers } from '../../map/layers.js'
 import useExit from '../ui/useExit.js'
 import LightScale from './LightScale.jsx'
+import { ICON_KEY } from './placeIcons.js'
 
 
 
@@ -51,6 +52,13 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', onChange, 
         <span className="home-dot" aria-hidden="true" />
         Your location
       </p>
+
+      {layers.places && ICON_KEY.map(({ group, name, icon }) => (
+        <p key={group} className="map-key">
+          <span className="place-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
+          {name}
+        </p>
+      ))}
 
       {layers.lights && (
         <>

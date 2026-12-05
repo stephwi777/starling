@@ -1,3 +1,4 @@
+import { markerOptions } from '../../map/markerOptions.js'
 import { shortName } from '../../place/placeNames.js'
 
 
@@ -15,5 +16,5 @@ export function addHomeMarker(maplibregl, map, place) {
   dot.setAttribute('role', 'img')
   dot.setAttribute('aria-label', `Your location: ${shortName(place)}`)
 
-  return new maplibregl.Marker({ element: dot }).setLngLat([place.longitude, place.latitude]).addTo(map)
+  return new maplibregl.Marker(markerOptions({ element: dot })).setLngLat([place.longitude, place.latitude]).addTo(map)
 }

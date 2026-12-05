@@ -1,3 +1,4 @@
+import { markerOptions } from '../../map/markerOptions.js'
 import { PIN_PATH } from '../ui/pinPath.js'
 
 
@@ -16,5 +17,5 @@ export function addSpotMarker(maplibregl, map, spot) {
   pin.setAttribute('aria-label', 'This spot')
   pin.innerHTML = spotPinMarkup()
 
-  return new maplibregl.Marker({ element: pin, anchor: 'bottom' }).setLngLat([spot.longitude, spot.latitude]).addTo(map)
+  return new maplibregl.Marker(markerOptions({ element: pin, anchor: 'bottom' })).setLngLat([spot.longitude, spot.latitude]).addTo(map)
 }

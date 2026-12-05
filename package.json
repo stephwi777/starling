@@ -13,7 +13,8 @@
     "deploy": "gh-pages -d dist",
     "catalog": "node scripts/build-catalog.mjs",
     "dome-sky": "node scripts/build-dome-sky.mjs",
-    "country-bounds": "node scripts/build-country-bounds.mjs"
+    "country-bounds": "node scripts/build-country-bounds.mjs",
+    "places-certified": "node scripts/build-certified.mjs"
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19",

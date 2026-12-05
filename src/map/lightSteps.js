@@ -5,6 +5,8 @@ import { toRed } from './baseStyle.js'
 // SETTINGS
 
 export const TILE = 256
+export const NIGHT_LIGHTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8'
+export const BLUR = { local: [0.11, 0.8, 40], wide: [0.44, 3.2, 84] }
 
 export const STEP_COLORS = {
   2: '#2b2a72',
@@ -40,7 +42,7 @@ export function stepFor(value) {
   return step
 }
 
-function lightOf(pixels, i) {
+export function lightOf(pixels, i) {
   return Math.max(0, (pixels[i] - BLUE_LAND * pixels[i + 2]) * WARM)
 }
 
@@ -96,6 +98,30 @@ export function blurPlane(plane, side, sigma) {
   const weights = kernel(sigma)
 
   return pass(pass(plane, side, weights, 1), side, weights, side)
+}
+
+export function blurSize([size, low, high], z) {
+  return clamp(size * 2 ** z, low, high)
+}
+
+export function lightNear(plane, side, px, py, sigma) {
+  const weights = kernel(sigma)
+  const reach = (weights.length - 1) / 2
+  let sum = 0
+
+  for (let j = 0; j < weights.length; j++) {
+    const y = py + j - reach
+
+    if (y < 0 || y >= side) continue
+
+    for (let i = 0; i < weights.length; i++) {
+      const x = px + i - reach
+
+      if (x >= 0 && x < side) sum += weights[j] * weights[i] * plane[y * side + x]
+    }
+  }
+
+  return sum
 }
 
 export function blurLight(pixels, side, sigma) {

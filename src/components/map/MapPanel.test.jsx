@@ -1,8 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router'
 import { expect, test } from 'vitest'
 import MapPanel from './MapPanel.jsx'
 import ListView from './ListView.jsx'
+import StepPill from './StepPill.jsx'
+import { swatch } from '../../map/swatch.js'
 
 
 
@@ -10,7 +13,16 @@ import ListView from './ListView.jsx'
 
 const none = () => {}
 const panel = props => renderToStaticMarkup(<MapPanel open expanded={false} onClose={none} onExpand={none} {...props}>x</MapPanel>)
-const list = isSample => renderToStaticMarkup(<ListView isSample={isSample} onSetPlace={none} onTown={none} onPlace={none} />)
+const list = isSample => renderToStaticMarkup(<MemoryRouter><ListView isSample={isSample} onSetPlace={none} onTown={none} onPlace={none} /></MemoryRouter>)
+const stLouis = { name: 'St. Louis', country: 'US', latitude: 38.63, longitude: -90.2 }
+const hawn = { id: 'hawn', name: 'Hawn State Park', kind: 'park', latitude: 37.83, longitude: -90.2, step: 3 }
+const stacy = { id: 'stacy', name: 'Stacy Park', kind: 'urban', latitude: 38.6708, longitude: -90.3922, step: 8 }
+const bigBend = { id: 'big-bend', name: 'Big Bend National Park', kind: 'park', latitude: 29.25, longitude: -103.25, step: 1 }
+const near = props => renderToStaticMarkup(
+  <MemoryRouter>
+    <ListView isSample={false} placeName="St. Louis" home={stLouis} homeStep={8} places={[]} onSetPlace={none} onTown={none} onPlace={none} onChoose={none} {...props} />
+  </MemoryRouter>,
+)
 
 
 
@@ -70,14 +82,14 @@ test('star parties open NASA’s Night Sky Network in a new tab, with the site�
 })
 
 test('with a place set, the list opens with how dark the sky is at home', () => {
-  const html = renderToStaticMarkup(<ListView isSample={false} placeName="St. Louis" homeStep={8} onSetPlace={none} onTown={none} onPlace={none} />)
+  const html = renderToStaticMarkup(<MemoryRouter><ListView isSample={false} placeName="St. Louis" homeStep={8} onSetPlace={none} onTown={none} onPlace={none} /></MemoryRouter>)
 
   expect(html).toContain('<p class="map-home-sky">Your sky in St. Louis is bright (8 of 9), so you’ll see about 200 stars and no Milky Way.</p>')
 })
 
 test('while the step is unknown or failed, or with no place set, there is no sky line', () => {
-  expect(renderToStaticMarkup(<ListView isSample={false} placeName="St. Louis" homeStep={null} onSetPlace={none} onTown={none} onPlace={none} />)).not.toContain('map-home-sky')
-  expect(renderToStaticMarkup(<ListView isSample placeName="Anywhere" homeStep={3} onSetPlace={none} onTown={none} onPlace={none} />)).not.toContain('map-home-sky')
+  expect(renderToStaticMarkup(<MemoryRouter><ListView isSample={false} placeName="St. Louis" homeStep={null} onSetPlace={none} onTown={none} onPlace={none} /></MemoryRouter>)).not.toContain('map-home-sky')
+  expect(renderToStaticMarkup(<MemoryRouter><ListView isSample placeName="Anywhere" homeStep={3} onSetPlace={none} onTown={none} onPlace={none} /></MemoryRouter>)).not.toContain('map-home-sky')
 })
 
 
@@ -145,4 +157,54 @@ test('“How the scale works” wears the site’s chevron, which turns when it 
 test('This spot fills the panel and its back arrow is a bare teal circle', () => {
   expect(css).toMatch(/\.map-spot\s*{[^}]*padding: 0;/)
   expect(css).toMatch(/\.map-spot-back\s*{[^}]*border: 0;[^}]*background: none;/)
+})
+
+
+
+// PLACES NEAR YOU
+
+test('with a place set, the list opens with the answer and the nearest places', () => {
+  const html = near({ places: [hawn, stacy] })
+
+  expect(html).toContain('<p class="map-answer">The nearest dark sky is Hawn State Park, 55 miles south.</p>')
+  expect(html).toContain('<h2>Stargazing places near you</h2>')
+  expect(html.indexOf('Stacy Park')).toBeLessThan(html.indexOf('Hawn State Park</strong>'))
+  expect(html).toContain('Dark sky park · 55 mi south')
+  expect(html).toContain('Dark · 3 of 9')
+})
+
+test('only the 12 nearest show until Show more', () => {
+  const many = Array.from({ length: 15 }, (_, i) => ({ ...hawn, id: `p${i}`, name: `Place ${i}`, latitude: 38 - i * 0.1 }))
+
+  expect(near({ places: many }).match(/class="map-place"/g)).toHaveLength(12)
+  expect(near({ places: many })).toContain('Show 3 more')
+})
+
+test('with nothing within 300 miles, the list says so', () => {
+  expect(near({ places: [bigBend] })).toContain('No certified dark sky places within 300 miles yet.')
+})
+
+test('a small Suggest link sits at the end, opening Contact with the topic set', () => {
+  expect(near({})).toContain('href="/contact?topic=suggestion"')
+  expect(near({})).toContain('Suggest a place we missed')
+})
+
+test('with no place set there is no answer and no nearby list', () => {
+  const html = near({ isSample: true, home: null })
+
+  expect(html).not.toContain('map-answer')
+  expect(html).not.toContain('Stargazing places near you')
+})
+
+test('the pill shows the step in words beside its color as it looks on the map, or nothing when unknown', () => {
+  expect(renderToStaticMarkup(<StepPill step={7} />)).toBe(`<span class="map-pill"><i style="background:${swatch(7, 'normal')}"></i>Bright · 7 of 9</span>`)
+  expect(renderToStaticMarkup(<StepPill step={null} />)).toBe('')
+})
+
+test('a place row’s light pollution pill keeps its color dot to the left of its words', () => {
+  const css = readFileSync('src/components/map/MapPanel.css', 'utf8')
+  const stacked = css.match(/\.map-place > span:not\(([^)]*)\) \{[^}]*display: grid/)
+
+  expect(stacked).not.toBeNull()
+  expect(stacked[1]).toContain('.map-pill')
 })

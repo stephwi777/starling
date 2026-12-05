@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import Stars from '../components/Stars.jsx'
 import './Contact.css'
 
@@ -17,6 +18,8 @@ const errors = {
   message: 'Please write a message.',
 }
 
+const TOPICS = { suggestion: 'Suggestion or feedback' }
+
 
 
 // CONTACT
@@ -25,6 +28,8 @@ function Contact() {
   const [invalid, setInvalid] = useState({})
   const [announcement, setAnnouncement] = useState('')
   const [status, setStatus] = useState('idle')
+  const [params] = useSearchParams()
+  const topic = TOPICS[params.get('topic')] ?? ''
 
   function check(field, announce) {
     const isInvalid = field.matches(':user-invalid')
@@ -141,6 +146,7 @@ function Contact() {
                   <select
                     id="topic"
                     name="topic"
+                    defaultValue={topic}
                     required
                     aria-invalid={invalid.topic ?? false}
                     aria-describedby={invalid.topic ? 'topic-error' : undefined}

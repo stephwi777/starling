@@ -28,3 +28,6 @@ dist-ssr
 
 # Downloaded sky data (rebuild with the catalog script)
 data/raw
+
+# Night-light tiles the places scripts download
+.cache/

@@ -1,14 +1,12 @@
-import { TILE, allAround, blurLight, paintSteps, stepAt, stepsFromPixels, tilePoint } from './lightSteps.js'
+import { BLUR, NIGHT_LIGHTS, TILE, allAround, blurLight, blurSize, paintSteps, stepAt, stepsFromPixels, tilePoint } from './lightSteps.js'
 import { PROTOCOL, readTileUrl } from './lightUrls.js'
 
 
 
 // SETTINGS
 
-const NIGHT_LIGHTS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8'
 const SPOT_ZOOM = 7
 const KEEP = 256
-const BLUR = { local: [0.11, 0.8, 40], wide: [0.44, 3.2, 84] }
 const TINT = { normal: 'rgb(36 31 94 / 0.55)', red: 'rgb(70 12 10 / 0.55)' }
 
 const images = new Map()
@@ -93,7 +91,7 @@ async function makeSteps(z, x, y) {
 
   around.forEach((image, i) => image && sharpPen.drawImage(image, (i % 3) * TILE, Math.floor(i / 3) * TILE))
 
-  const [local, wide] = [BLUR.local, BLUR.wide].map(([size, low, high]) => softened(sharp, clamp(size * 2 ** z, low, high)))
+  const [local, wide] = [BLUR.local, BLUR.wide].map(blur => softened(sharp, blurSize(blur, z)))
 
   return stepsFromPixels(local, wide, sharpPen.getImageData(TILE, TILE, TILE, TILE).data)
 }

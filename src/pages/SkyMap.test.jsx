@@ -116,3 +116,18 @@ test('the scale chip stays in the left corner, on top of the open panel, and mov
 test('if the map can’t load, the stage says so in words', () => {
   expect(renderToStaticMarkup(<MapFailed />)).toContain('The map can’t load on this device. Search still works.')
 })
+
+
+
+// PLACE LINKS
+
+test('a link to a certified place opens its place view', () => {
+  expect(page('?place=stacy-park-urban-night-sky-place', false)).toContain('<h2 id="place-title">Stacy Park</h2>')
+})
+
+test('a link to a place that doesn’t exist opens the map plainly', () => {
+  const html = page('?place=nope', false)
+
+  expect(html).not.toContain('place-title')
+  expect(html).toContain('Stargazing places near you')
+})

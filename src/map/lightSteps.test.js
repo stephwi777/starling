@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { toRed } from './baseStyle.js'
-import { TILE, allAround, blurLight, blurPlane, paintSteps, skyLight, stepAt, stepFor, stepsFromPixels, tilePoint } from './lightSteps.js'
+import { TILE, allAround, blurLight, blurPlane, lightNear, paintSteps, skyLight, stepAt, stepFor, stepsFromPixels, tilePoint } from './lightSteps.js'
 
 
 
@@ -139,4 +139,20 @@ test('a step is read from the tile, and missing tiles give no step', () => {
 
   expect(stepAt(steps, 2, 3)).toBe(7)
   expect(stepAt(null, 2, 3)).toBeNull()
+})
+
+
+
+// ONE PIXEL
+
+test('the glow at one pixel matches the full blur at that pixel', () => {
+  const side = 64
+  const plane = new Float32Array(side * side)
+  plane[20 * side + 30] = 1000
+  plane[40 * side + 10] = 400
+  const full = blurPlane(plane, side, 5)
+
+  for (const [x, y] of [[30, 20], [33, 24], [10, 40], [50, 50]]) {
+    expect(lightNear(plane, side, x, y, 5)).toBeCloseTo(full[y * side + x], 3)
+  }
 })

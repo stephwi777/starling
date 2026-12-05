@@ -1,0 +1,415 @@
+{
+  "aehai-kalahari-heritage-park-dark-sky-sanctuary": {
+    "latitude": -26.4726,
+    "longitude": 20.6124,
+    "country": "ZA"
+  },
+  "aenos-national-park-dark-sky-park": {
+    "latitude": 38.1607,
+    "longitude": 20.6396,
+    "country": "GR"
+  },
+  "alnufud-itba": {
+    "latitude": 26.9921,
+    "longitude": 41.4893,
+    "country": "SA"
+  },
+  "alula-manara-and-algharameel-nature-reserves": {
+    "latitude": 26.5589,
+    "longitude": 37.9597,
+    "country": "SA"
+  },
+  "amc-maine-woods-dark-sky-park": {
+    "latitude": 45.4617,
+    "longitude": -69.3155,
+    "country": "US"
+  },
+  "aoraki-mackenzie-dark-sky-reserve": {
+    "latitude": -44.0045,
+    "longitude": 170.4777,
+    "country": "NZ"
+  },
+  "aotea-great-barrier-island-dark-sky-sanctuary": {
+    "latitude": -36.1994,
+    "longitude": 175.4173,
+    "country": "NZ"
+  },
+  "apache-junction-municipal-complex": {
+    "latitude": 33.4235,
+    "longitude": -111.5429,
+    "country": "US"
+  },
+  "artis-park": {
+    "latitude": 52.3662,
+    "longitude": 4.9165,
+    "country": "NL"
+  },
+  "beaver-island-state-wildlife-research-area": {
+    "latitude": 45.6661,
+    "longitude": -85.5544,
+    "country": "US"
+  },
+  "beverly-shores-indiana-dark-sky-community": {
+    "latitude": 41.6925,
+    "longitude": -86.9775,
+    "country": "US"
+  },
+  "big-park-village-of-oak-creek-dark-sky-community": {
+    "latitude": 34.7795,
+    "longitude": -111.7624,
+    "country": "US"
+  },
+  "bisei-town-ibara-city-dark-sky-community": {
+    "latitude": 34.6724,
+    "longitude": 133.5445,
+    "country": "JP"
+  },
+  "bodmin-moor-dark-sky-park": {
+    "latitude": 50.5973,
+    "longitude": -4.622,
+    "country": "GB"
+  },
+  "bon-accord-dark-sky-community": {
+    "latitude": 53.8365,
+    "longitude": -113.4124,
+    "country": "CA"
+  },
+  "borrego-springs-dark-sky-community": {
+    "latitude": 33.2549,
+    "longitude": -116.3569,
+    "country": "US"
+  },
+  "boundary-waters-canoe-area-dark-sky-sanctuary": {
+    "latitude": 47.9016,
+    "longitude": -91.8572,
+    "country": "US"
+  },
+  "castle-valley": {
+    "latitude": 38.6394,
+    "longitude": -109.409,
+    "country": "US"
+  },
+  "city-of-blanco-texas-dark-sky-community": {
+    "latitude": 30.1007,
+    "longitude": -98.4221,
+    "country": "US"
+  },
+  "cottonwood-canyon-state-park": {
+    "latitude": 45.4699,
+    "longitude": -120.4426,
+    "country": "US"
+  },
+  "de-boschplaat-dark-sky-park": {
+    "latitude": 53.4274,
+    "longitude": 5.4326,
+    "country": "NL"
+  },
+  "desengano-dark-sky-park": {
+    "latitude": -21.8564,
+    "longitude": -41.8321,
+    "country": "BR"
+  },
+  "dr-lawless-dark-sky-park": {
+    "latitude": 41.8988,
+    "longitude": -85.8523,
+    "country": "US"
+  },
+  "dripping-springs-dark-sky-community": {
+    "latitude": 30.1902,
+    "longitude": -98.0867,
+    "country": "US"
+  },
+  "elan-valley-dark-sky-park": {
+    "latitude": 52.2741,
+    "longitude": -3.5634,
+    "country": "GB"
+  },
+  "flagstaff-arizona-dark-sky-community": {
+    "latitude": 35.1988,
+    "longitude": -111.6518,
+    "country": "US"
+  },
+  "gabriela-mistral-dark-sky-sanctuary": {
+    "latitude": -30.1695,
+    "longitude": -70.8067,
+    "country": "CL"
+  },
+  "greater-big-bend-international-dark-sky-reserve": {
+    "latitude": 30.6758,
+    "longitude": -104.0206,
+    "country": "US"
+  },
+  "gunnison-gorge-national-conservation-area": {
+    "latitude": 38.7025,
+    "longitude": -107.7947,
+    "country": "US"
+  },
+  "headlands-dark-sky-park": {
+    "latitude": 45.7777,
+    "longitude": -84.7793,
+    "country": "US"
+  },
+  "hehuan-mountain-dark-sky-park": {
+    "latitude": 24.1426,
+    "longitude": 121.2712,
+    "country": "TW"
+  },
+  "homer-glen-illinois-dark-sky-community": {
+    "latitude": 41.6,
+    "longitude": -87.9381,
+    "country": "US"
+  },
+  "huanglong-international-dark-sky-park": {
+    "latitude": 32.7806,
+    "longitude": 103.9282,
+    "country": "CN"
+  },
+  "island-of-anholt": {
+    "latitude": 56.7128,
+    "longitude": 11.562,
+    "country": "DK"
+  },
+  "isle-of-rum": {
+    "latitude": 57.0154,
+    "longitude": -6.2807,
+    "country": "GB"
+  },
+  "joya-la-barreta-ecological-park": {
+    "latitude": 20.8283,
+    "longitude": -100.5067,
+    "country": "MX"
+  },
+  "kaibab-paiute-indian-reservation-dark-sky-community": {
+    "latitude": 36.9134,
+    "longitude": -112.694,
+    "country": "US"
+  },
+  "kerry-dark-sky-reserve": {
+    "latitude": 51.8249,
+    "longitude": -10.2742,
+    "country": "IE"
+  },
+  "keweenaw-michigan-dark-sky-park": {
+    "latitude": 47.4617,
+    "longitude": -87.9153,
+    "country": "US"
+  },
+  "kozushima-island-dark-sky-park": {
+    "latitude": 34.2061,
+    "longitude": 139.1349,
+    "country": "JP"
+  },
+  "kyrtiz-ruppiner-heath": {
+    "latitude": 53.0128,
+    "longitude": 12.6475,
+    "country": "DE"
+  },
+  "lalashan-rra": {
+    "latitude": 24.7304,
+    "longitude": 121.4341,
+    "country": "TW"
+  },
+  "lauwersmeer-national-park-dark-sky-park": {
+    "country": "NL"
+  },
+  "massacre-rim-wilderness-study-area-dark-sky-sanctuary": {
+    "latitude": 41.6528,
+    "longitude": -119.6016,
+    "country": "US"
+  },
+  "mayland-earth-to-sky-park-dark-sky-park": {
+    "latitude": 35.9305,
+    "longitude": -82.1825,
+    "country": "US"
+  },
+  "mayo-dark-sky-park": {
+    "latitude": 54.0243,
+    "longitude": -9.8232,
+    "country": "IE"
+  },
+  "minami-rokuroshi": {
+    "latitude": 36.0224,
+    "longitude": 136.598,
+    "country": "JP"
+  },
+  "mon-and-nyord-dark-sky-community": {
+    "latitude": 54.9698,
+    "longitude": 12.4249,
+    "country": "DK"
+  },
+  "mon-and-nyord-dark-sky-park": {
+    "latitude": 54.967,
+    "longitude": 12.5485,
+    "country": "DK"
+  },
+  "natur-und-sternenpark-nossentiner-schwinzer-heide": {
+    "latitude": 53.5392,
+    "longitude": 12.2628,
+    "country": "DE"
+  },
+  "north-fork-park-dark-sky-park": {
+    "latitude": 41.3867,
+    "longitude": -111.9249,
+    "country": "US"
+  },
+  "northumberland-national-park-and-kielder-water-forest-dark-sky-park": {
+    "latitude": 55.2319,
+    "longitude": -2.6163,
+    "country": "GB"
+  },
+  "nucla-and-naturita-colorado-dark-sky-community": {
+    "latitude": 38.2694,
+    "longitude": -108.5479,
+    "country": "US"
+  },
+  "observatory-park-at-turner-farm": {
+    "latitude": 38.9963,
+    "longitude": -77.3122,
+    "country": "US"
+  },
+  "om-dark-sky-park-and-observatory-dark-sky-park": {
+    "latitude": 54.7109,
+    "longitude": -6.8961,
+    "country": "GB"
+  },
+  "oregon-caves-national-monument-and-preserve": {
+    "latitude": 42.0951,
+    "longitude": -123.403,
+    "country": "US"
+  },
+  "oregon-outback-international-dark-sky-sanctuary-oregon": {
+    "latitude": 43.2377,
+    "longitude": -120.6876,
+    "country": "US"
+  },
+  "oxford-forest-conservation-area-new-zealand": {
+    "latitude": -43.2946,
+    "longitude": 172.2011,
+    "country": "NZ"
+  },
+  "pellworm-star-island-dark-sky-community": {
+    "latitude": 54.5218,
+    "longitude": 8.6385,
+    "country": "DE"
+  },
+  "petrova-gora-biljeg-dark-sky-park": {
+    "latitude": 45.2158,
+    "longitude": 15.7585,
+    "country": "HR"
+  },
+  "pic-du-midi-dark-sky-reserve": {
+    "latitude": 42.9368,
+    "longitude": 0.1416,
+    "country": "FR"
+  },
+  "pickett-memorial-and-pogue-creek-canyon-dark-sky-park": {
+    "latitude": 36.5559,
+    "longitude": -84.7963,
+    "country": "US"
+  },
+  "pisgah-astronomical-research-institute-dark-sky-park": {
+    "latitude": 35.1437,
+    "longitude": -82.822,
+    "country": "US"
+  },
+  "ramon-crater-nature-reserve-dark-sky-park": {
+    "latitude": 30.612,
+    "longitude": 34.8012,
+    "country": "IL"
+  },
+  "regional-natural-park-of-morvan": {
+    "latitude": 47.2717,
+    "longitude": 4.0898,
+    "country": "FR"
+  },
+  "sark-dark-sky-community": {
+    "latitude": 49.4352,
+    "longitude": -2.3596,
+    "country": "GG"
+  },
+  "sedona-arizona-dark-sky-community": {
+    "latitude": 34.8689,
+    "longitude": -111.7614,
+    "country": "US"
+  },
+  "shield-ranch-barton-creek": {
+    "latitude": 30.3064,
+    "longitude": -97.978,
+    "country": "US"
+  },
+  "snowdonia-national-park-dark-sky-reserve": {
+    "latitude": 53.0685,
+    "longitude": -4.0762,
+    "country": "GB"
+  },
+  "starepark-petschent-putscheid-luxembourg": {
+    "latitude": 49.9531,
+    "longitude": 6.1353,
+    "country": "LU"
+  },
+  "stephen-c-foster-state-park-dark-sky-park": {
+    "latitude": 30.8232,
+    "longitude": -82.3648,
+    "country": "US"
+  },
+  "the-jump-up-dark-sky-sanctuary": {
+    "latitude": -22.4791,
+    "longitude": 143.1828,
+    "country": "AU"
+  },
+  "tomintoul-glenlivet-cairngorms-dark-sky-park": {
+    "latitude": 57.2519,
+    "longitude": -3.3793,
+    "country": "GB"
+  },
+  "top-of-the-pines-dark-sky-park": {
+    "latitude": 38.1086,
+    "longitude": -107.7923,
+    "country": "US"
+  },
+  "ubaru-camp-and-retreat-center-dark-sky-park": {
+    "latitude": 30.1784,
+    "longitude": -99.375,
+    "country": "US"
+  },
+  "vrani-kamen-dark-sky-park": {
+    "latitude": 45.6017,
+    "longitude": 17.3972,
+    "country": "HR"
+  },
+  "warrumbungle-dark-sky-park": {
+    "latitude": -31.2491,
+    "longitude": 148.9703,
+    "country": "AU"
+  },
+  "weisbach-nature-park-and-municipality": {
+    "latitude": 47.522,
+    "longitude": 12.7526,
+    "country": "AT"
+  },
+  "westcliffe-and-silver-cliff-dark-sky-community": {
+    "latitude": 38.1347,
+    "longitude": -105.4658,
+    "country": "US"
+  },
+  "winklmoosalm-dark-sky-park": {
+    "latitude": 47.6577,
+    "longitude": 12.5823,
+    "country": "DE"
+  },
+  "winton-dark-sky-community": {
+    "latitude": -22.3845,
+    "longitude": 143.0365,
+    "country": "AU"
+  },
+  "yeongyang-firefly-eco-park-dark-sky-park": {
+    "latitude": 36.765,
+    "longitude": 129.2026,
+    "country": "KR"
+  },
+  "zselic-national-landscape-protection-area-dark-sky-park": {
+    "latitude": 46.2031,
+    "longitude": 17.8815,
+    "country": "HU"
+  }
+}

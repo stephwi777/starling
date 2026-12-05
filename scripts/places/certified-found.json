@@ -1,0 +1,1190 @@
+{
+  "aehai-kalahari-heritage-park-dark-sky-sanctuary": {
+    "timeZone": "Africa/Johannesburg"
+  },
+  "aenos-national-park-dark-sky-park": {
+    "timeZone": "Europe/Athens"
+  },
+  "albanya-dark-sky-park": {
+    "timeZone": "Europe/Madrid"
+  },
+  "alnufud-itba": {
+    "timeZone": "Asia/Riyadh"
+  },
+  "alpes-azur-mercantour-dark-sky-reserve": {
+    "latitude": 44.0944864,
+    "longitude": 6.9900479,
+    "country": "FR",
+    "timeZone": "Europe/Paris"
+  },
+  "alula-manara-and-algharameel-nature-reserves": {
+    "timeZone": "Asia/Riyadh"
+  },
+  "amc-maine-woods-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "antelope-island-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "antelope-oregon": {
+    "latitude": 44.9104912,
+    "longitude": -120.722746,
+    "country": "US",
+    "timeZone": "America/Los_Angeles"
+  },
+  "anza-borrego-dark-sky-park": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "aoraki-mackenzie-dark-sky-reserve": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "aotea-great-barrier-island-dark-sky-sanctuary": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "apache-junction-municipal-complex": {
+    "timeZone": "America/Phoenix"
+  },
+  "arches-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "arkaroola-wilderness-sanctuary-dark-sky-sanctuary": {
+    "latitude": -30.3116202,
+    "longitude": 139.3362146,
+    "country": "AU",
+    "timeZone": "Australia/Adelaide"
+  },
+  "artis-park": {
+    "timeZone": "Europe/Amsterdam"
+  },
+  "badlands-national-park": {
+    "latitude": 43.7489855,
+    "longitude": -101.9417494,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "bavarian-forest-national-park": {
+    "latitude": 48.9945859,
+    "longitude": 13.379929,
+    "country": "DE",
+    "timeZone": "Europe/Berlin"
+  },
+  "beaver-island-state-wildlife-research-area": {
+    "timeZone": "America/Detroit"
+  },
+  "bee-cave-dark-sky-community": {
+    "latitude": 30.3083887,
+    "longitude": -97.9399343,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "beverly-shores-indiana-dark-sky-community": {
+    "timeZone": "America/Chicago"
+  },
+  "big-bend-national-park-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "big-bend-ranch-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "big-cypress-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "big-park-village-of-oak-creek-dark-sky-community": {
+    "timeZone": "America/Phoenix"
+  },
+  "bisbee-arizona": {
+    "latitude": 31.4417165,
+    "longitude": -109.9159946,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "bisei-town-ibara-city-dark-sky-community": {
+    "timeZone": "Asia/Tokyo"
+  },
+  "black-canyon-of-the-gunnison-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "black-gap-dark-sky-sanctuary": {
+    "latitude": 29.561265,
+    "longitude": -102.887032,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "black-mesa-state-park": {
+    "latitude": 36.8459034,
+    "longitude": -102.8790848,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "bluff-utah": {
+    "latitude": 37.2942295,
+    "longitude": -109.5511803,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "bodmin-moor-dark-sky-park": {
+    "timeZone": "Europe/London"
+  },
+  "bon-accord-dark-sky-community": {
+    "timeZone": "America/Edmonton"
+  },
+  "borrego-springs-dark-sky-community": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "boundary-waters-canoe-area-dark-sky-sanctuary": {
+    "timeZone": "America/Chicago"
+  },
+  "brecon-beacons-national-park-dark-sky-reserve": {
+    "latitude": 51.8916217,
+    "longitude": -3.4932145,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "browns-canyon-national-monument": {
+    "latitude": 38.7002984,
+    "longitude": -106.0143508,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "bruneau-dunes-state-park": {
+    "latitude": 42.8909006,
+    "longitude": -115.7027954,
+    "country": "US",
+    "timeZone": "America/Boise"
+  },
+  "bryce-canyon-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "buffalo-national-river-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "bukk-national-park-dark-sky-park": {
+    "timeZone": "Europe/Budapest"
+  },
+  "camp-verde-dark-sky-park": {
+    "latitude": 34.5636358,
+    "longitude": -111.854317,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "canyonlands-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "cape-lookout-national-seashore-dark-sky-park": {
+    "latitude": 34.830777,
+    "longitude": -76.342067,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "capitol-reef-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "caprock-canyons-state-park-texas": {
+    "latitude": 34.4445119,
+    "longitude": -101.0534766,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "capulin-volcano-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "carrickalinga": {
+    "latitude": -35.4240364,
+    "longitude": 138.3244028,
+    "country": "AU",
+    "timeZone": "Australia/Adelaide"
+  },
+  "castle-valley": {
+    "timeZone": "America/Denver"
+  },
+  "cedar-breaks-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "central-idaho-dark-sky-reserve": {
+    "timeZone": "America/Boise"
+  },
+  "cevennes-dark-sky-reserve": {
+    "timeZone": "Europe/Paris"
+  },
+  "chaco-culture-national-historic-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "cherry-springs-state-park-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "chimney-rock-national-monument": {
+    "latitude": 37.184164,
+    "longitude": -107.312004,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "chiricahua-national-monument-dark-sky-park": {
+    "latitude": 32.0139728,
+    "longitude": -109.3475406,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "city-of-blanco-texas-dark-sky-community": {
+    "timeZone": "America/Chicago"
+  },
+  "city-of-rocks-dark-sky-park": {
+    "latitude": 42.0724955,
+    "longitude": -113.7061642,
+    "country": "US",
+    "timeZone": "America/Boise"
+  },
+  "clayton-lake-state-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "coll-dark-sky-community": {
+    "timeZone": "Europe/London"
+  },
+  "copper-breaks-state-park-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "cosmic-campground-dark-sky-place": {
+    "timeZone": "America/Denver"
+  },
+  "cottonwood-arizona-dark-sky-community": {
+    "latitude": 34.7475612,
+    "longitude": -112.0272397,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "cottonwood-canyon-state-park": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "cranborne-chase-dark-sky-reserve": {
+    "timeZone": "Europe/London"
+  },
+  "craters-of-the-moon-national-monument-dark-sky-park": {
+    "latitude": 43.4050421,
+    "longitude": -113.5060838,
+    "country": "US",
+    "timeZone": "America/Boise"
+  },
+  "crestone-colorado-dark-sky-community": {
+    "latitude": 37.995443,
+    "longitude": -105.6991929,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "curecanti-national-recreation-area-dark-sky-park": {
+    "latitude": 38.4524429,
+    "longitude": -107.3694713,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "dark-sky-park-bulbjerg": {
+    "latitude": 57.15347,
+    "longitude": 8.962361,
+    "country": "DK",
+    "timeZone": "Europe/Copenhagen"
+  },
+  "de-boschplaat-dark-sky-park": {
+    "timeZone": "Europe/Amsterdam"
+  },
+  "dead-horse-point-state-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "death-valley-national-park-dark-sky-park": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "desengano-dark-sky-park": {
+    "timeZone": "America/Sao_Paulo"
+  },
+  "devils-river-state-natural-area-dark-sky-sanctuary": {
+    "latitude": 29.9352097,
+    "longitude": -100.9336075,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "dinosaur-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "dr-lawless-dark-sky-park": {
+    "timeZone": "America/Detroit"
+  },
+  "dripping-springs-dark-sky-community": {
+    "timeZone": "America/Chicago"
+  },
+  "east-canyon-state-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "eifel-national-park-dark-sky-park": {
+    "timeZone": "Europe/Berlin"
+  },
+  "eisenwurzen": {
+    "latitude": 47.692819,
+    "longitude": 14.617209,
+    "country": "AT",
+    "timeZone": "Europe/Vienna"
+  },
+  "eiweiler-star-village": {
+    "latitude": 49.5520421,
+    "longitude": 7.0147291,
+    "country": "DE",
+    "timeZone": "Europe/Berlin"
+  },
+  "el-morro-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "elan-valley-dark-sky-park": {
+    "timeZone": "Europe/London"
+  },
+  "enchanted-rock-state-natural-area-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "exmoor-national-park-dark-sky-place": {
+    "timeZone": "Europe/London"
+  },
+  "fiordland-national-park": {
+    "latitude": -45.2915528,
+    "longitude": 167.4879931,
+    "country": "NZ",
+    "timeZone": "Pacific/Auckland"
+  },
+  "flagstaff-area-national-monuments-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "flagstaff-arizona-dark-sky-community": {
+    "timeZone": "America/Phoenix"
+  },
+  "florissant-fossil-beds-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "fort-union-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "fountain-hills-arizona-dark-sky-community": {
+    "latitude": 33.6117105,
+    "longitude": -111.717361,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "fredericksburg-texas-dark-sky-community": {
+    "latitude": 30.2765062,
+    "longitude": -98.8735541,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "fremont-indian-state-park-dark-sky-park": {
+    "latitude": 38.5792115,
+    "longitude": -112.3214476,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "frisco-colorado": {
+    "latitude": 39.5755443,
+    "longitude": -106.0988413,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "fry-family-park-urban-night-sky-place": {
+    "latitude": 40.6659723,
+    "longitude": -81.3402655,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "fulda-dark-sky-community": {
+    "latitude": 50.5514658,
+    "longitude": 9.6762161,
+    "country": "DE",
+    "timeZone": "Europe/Berlin"
+  },
+  "gabriela-mistral-dark-sky-sanctuary": {
+    "timeZone": "America/Santiago"
+  },
+  "galloway-forest-park-dark-sky-park": {
+    "timeZone": "Europe/London"
+  },
+  "gantrisch-dark-sky-zone-switzerland": {
+    "latitude": 46.8151171,
+    "longitude": 7.3413923,
+    "country": "CH",
+    "timeZone": "Europe/Zurich"
+  },
+  "geauga-observatory-park-dark-sky-park": {
+    "latitude": 41.5847879,
+    "longitude": -81.0806387,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "goblin-valley-state-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "golden-gate-canyon-state-park": {
+    "latitude": 39.830854,
+    "longitude": -105.4104738,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "goosenecks-state-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "gower-national-landscape-wales": {
+    "latitude": 51.6031755,
+    "longitude": -4.1565138,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "grand-canyon-national-park-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "grand-canyon-parashant-national-monument-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "great-basin-national-park-dark-sky-park": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "great-sand-dunes-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "greater-big-bend-international-dark-sky-reserve": {
+    "timeZone": "America/Chicago"
+  },
+  "groveland-florida-dark-sky-community": {
+    "latitude": 28.5603782,
+    "longitude": -81.8565996,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "gunnison-gorge-national-conservation-area": {
+    "timeZone": "America/Denver"
+  },
+  "hawthorn-woods-illinois-dark-sky-community": {
+    "latitude": 42.217407,
+    "longitude": -88.054359,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "headlands-dark-sky-park": {
+    "timeZone": "America/Detroit"
+  },
+  "hehuan-mountain-dark-sky-park": {
+    "timeZone": "Asia/Taipei"
+  },
+  "helper-utah-dark-sky-community": {
+    "latitude": 39.6867385,
+    "longitude": -110.8547199,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "homer-glen-illinois-dark-sky-community": {
+    "timeZone": "America/Chicago"
+  },
+  "horseshoe-bay-texas-dark-sky-community": {
+    "latitude": 30.5442091,
+    "longitude": -98.3669797,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "hortobagy-national-park-dark-sky-park": {
+    "timeZone": "Europe/Budapest"
+  },
+  "hovenweep-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "huanglong-international-dark-sky-park": {
+    "timeZone": "Asia/Shanghai"
+  },
+  "iriomote-ishigaki-national-park-dark-sky-park": {
+    "timeZone": "Asia/Tokyo"
+  },
+  "island-of-anholt": {
+    "timeZone": "Europe/Copenhagen"
+  },
+  "isle-of-rum": {
+    "timeZone": "Europe/London"
+  },
+  "jackson-hole-airport": {
+    "latitude": 43.6027706,
+    "longitude": -110.7352436,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "jackson-lake-state-park-dark-sky-park": {
+    "latitude": 40.3812572,
+    "longitude": -104.0799026,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "james-river-state-park-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "jonestown-texas": {
+    "latitude": 30.469023,
+    "longitude": -97.918744,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "jordanelle-state-park-dark-sky-park": {
+    "latitude": 40.6260708,
+    "longitude": -111.4138054,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "joshua-tree-national-park-dark-sky-park": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "joya-la-barreta-ecological-park": {
+    "timeZone": "America/Mexico_City"
+  },
+  "julian-dark-sky-community": {
+    "latitude": 33.078264,
+    "longitude": -116.602422,
+    "country": "US",
+    "timeZone": "America/Los_Angeles"
+  },
+  "kaibab-paiute-indian-reservation-dark-sky-community": {
+    "timeZone": "America/Phoenix"
+  },
+  "kaikoura-international-dark-sky-sanctuary": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "karlu-karlu-australia": {
+    "latitude": -20.5615972,
+    "longitude": 134.264943,
+    "country": "AU",
+    "timeZone": "Australia/Darwin"
+  },
+  "kartchner-caverns-state-park-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "katahdin-woods-and-waters-dark-sky-sanctuary": {
+    "timeZone": "America/New_York"
+  },
+  "kawarau-gibbston-dark-sky-park": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "kerry-dark-sky-reserve": {
+    "timeZone": "Europe/Dublin"
+  },
+  "ketchum-dark-sky-community": {
+    "latitude": 43.680741,
+    "longitude": -114.363662,
+    "country": "US",
+    "timeZone": "America/Boise"
+  },
+  "keweenaw-michigan-dark-sky-park": {
+    "timeZone": "America/Detroit"
+  },
+  "kissimmee-prairie-preserve-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "kozushima-island-dark-sky-park": {
+    "timeZone": "Asia/Tokyo"
+  },
+  "kyrtiz-ruppiner-heath": {
+    "timeZone": "Europe/Berlin"
+  },
+  "lake-fork-earth-and-sky-center-dark-sky-park": {
+    "latitude": 38.0350587,
+    "longitude": -107.3140686,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "lakewood-village-texas-dark-sky-community": {
+    "latitude": 33.143436,
+    "longitude": -96.971983,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "lalashan-rra": {
+    "timeZone": "Asia/Taipei"
+  },
+  "landes-de-gascogne-regional-natural-park": {
+    "latitude": 44.4909554,
+    "longitude": -0.7912276,
+    "country": "FR",
+    "timeZone": "Europe/Paris"
+  },
+  "lapalala-wilderness-nature-reserve": {
+    "latitude": -23.8139911,
+    "longitude": 28.31012,
+    "country": "ZA",
+    "timeZone": "Africa/Johannesburg"
+  },
+  "lauwersmeer-national-park-dark-sky-park": {
+    "timeZone": "Europe/Amsterdam"
+  },
+  "liberty-hill-texas": {
+    "latitude": 30.6639738,
+    "longitude": -97.9218258,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "lost-trail-national-wildlife-refuge-dark-sky-sanctuary": {
+    "latitude": 48.1892014,
+    "longitude": -114.9122944,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "lyndon-b-johnson-national-historical-park-dark-sky-park": {
+    "latitude": 30.2508201,
+    "longitude": -98.6240739,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "mammoth-cave-national-park-dark-sky-park": {
+    "latitude": 37.1841693,
+    "longitude": -86.122991,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "mando": {
+    "latitude": 55.273492,
+    "longitude": 8.53904,
+    "country": "DK",
+    "timeZone": "Europe/Copenhagen"
+  },
+  "massacre-rim-wilderness-study-area-dark-sky-sanctuary": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "mayland-earth-to-sky-park-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "mayo-dark-sky-park": {
+    "timeZone": "Europe/Dublin"
+  },
+  "medicine-rocks-state-park-dark-sky-sanctuary": {
+    "latitude": 46.0444439,
+    "longitude": -104.4713374,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "merritt-reservoir-dark-sky-park": {
+    "latitude": 42.6024658,
+    "longitude": -100.8948489,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "mesa-verde-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "middle-fork-river-forest-preserve-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "milton-reimers-ranch-park-dark-sky-park": {
+    "latitude": 30.3676447,
+    "longitude": -98.1219701,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "minami-rokuroshi": {
+    "timeZone": "Asia/Tokyo"
+  },
+  "moffat-dark-sky-community": {
+    "timeZone": "Europe/London"
+  },
+  "mon-and-nyord-dark-sky-community": {
+    "timeZone": "Europe/Copenhagen"
+  },
+  "mon-and-nyord-dark-sky-park": {
+    "timeZone": "Europe/Copenhagen"
+  },
+  "mont-megantic-dark-sky-reserve": {
+    "timeZone": "America/Toronto"
+  },
+  "moores-reserve-south-downs-dark-sky-reserve": {
+    "latitude": 50.9634323,
+    "longitude": -0.8806756,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "namibrand-dark-sky-reserve": {
+    "timeZone": "Africa/Windhoek"
+  },
+  "naseby-new-zealand": {
+    "latitude": -45.0238186,
+    "longitude": 170.1471234,
+    "country": "NZ",
+    "timeZone": "Pacific/Auckland"
+  },
+  "natur-und-sternenpark-nossentiner-schwinzer-heide": {
+    "timeZone": "Europe/Berlin"
+  },
+  "natural-bridge-state-park-dark-sky-park": {
+    "latitude": 37.6285465,
+    "longitude": -79.5437403,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "natural-bridges-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "naturpark-attersee-traunsee-dark-sky-park": {
+    "latitude": 47.8310493,
+    "longitude": 13.549208,
+    "country": "AT",
+    "timeZone": "Europe/Vienna"
+  },
+  "newport-state-park-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "niue-dark-sky-community": {
+    "latitude": -19.0534159,
+    "longitude": -169.919199,
+    "country": "NU",
+    "timeZone": "Pacific/Niue"
+  },
+  "niue-dark-sky-sanctuary": {
+    "latitude": -19.0534159,
+    "longitude": -169.919199,
+    "country": "NU",
+    "timeZone": "Pacific/Niue"
+  },
+  "north-fork-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "north-ronaldsay-island-dark-sky-community": {
+    "latitude": 59.3703347,
+    "longitude": -2.426261,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "north-york-moors-national-park-dark-sky-reserve": {
+    "latitude": 54.3773416,
+    "longitude": -0.8879868,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "northumberland-national-park-and-kielder-water-forest-dark-sky-park": {
+    "timeZone": "Europe/London"
+  },
+  "norwood-colorado-dark-sky-community": {
+    "latitude": 38.1305461,
+    "longitude": -108.292303,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "nucla-and-naturita-colorado-dark-sky-community": {
+    "timeZone": "America/Denver"
+  },
+  "obed-wild-and-scenic-river-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "observatory-park-at-turner-farm": {
+    "timeZone": "America/New_York"
+  },
+  "old-snowmass-colorado": {
+    "latitude": 39.3307038,
+    "longitude": -106.9854636,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "om-dark-sky-park-and-observatory-dark-sky-park": {
+    "timeZone": "Europe/London"
+  },
+  "oracle-state-park-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "oregon-caves-national-monument-and-preserve": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "oregon-outback-international-dark-sky-sanctuary-oregon": {
+    "timeZone": "America/Los_Angeles"
+  },
+  "organ-pipe-cactus-national-monument": {
+    "latitude": 31.9548142,
+    "longitude": -112.8011351,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "ovre-pasvik-national-park": {
+    "latitude": 69.1166764,
+    "longitude": 28.9010346,
+    "country": "NO",
+    "timeZone": "Europe/Oslo"
+  },
+  "oxford-forest-conservation-area-new-zealand": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "palm-beach-headland": {
+    "latitude": -33.5924523,
+    "longitude": 151.3229081,
+    "country": "AU",
+    "timeZone": "Australia/Sydney"
+  },
+  "palos-preserves-urban-night-sky-place": {
+    "latitude": 41.7090584,
+    "longitude": -87.8772589,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "paonia-colorado": {
+    "latitude": 38.8702522,
+    "longitude": -107.5912371,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "parc-du-mont-bellevue-urban-night-sky-place": {
+    "latitude": 45.3774603,
+    "longitude": -71.916514,
+    "country": "CA",
+    "timeZone": "America/Toronto"
+  },
+  "parc-national-du-mont-tremblant": {
+    "latitude": 46.4151873,
+    "longitude": -74.4400494,
+    "country": "CA",
+    "timeZone": "America/Toronto"
+  },
+  "pellworm-star-island-dark-sky-community": {
+    "timeZone": "Europe/Berlin"
+  },
+  "petrified-forest-national-park-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "petrova-gora-biljeg-dark-sky-park": {
+    "timeZone": "Europe/Zagreb"
+  },
+  "pic-du-midi-dark-sky-reserve": {
+    "timeZone": "Europe/Paris"
+  },
+  "pickett-memorial-and-pogue-creek-canyon-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "pipe-spring-national-monument-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "pisgah-astronomical-research-institute-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "pitcairn-islands-dark-sky-sanctuary": {
+    "timeZone": "Pacific/Pitcairn"
+  },
+  "presteigne-norton-dark-sky-community-wales": {
+    "latitude": 52.2926561,
+    "longitude": -3.0305278,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "prineville-reservoir-state-park-dark-sky-park": {
+    "latitude": 44.126421,
+    "longitude": -120.7236981,
+    "country": "US",
+    "timeZone": "America/Los_Angeles"
+  },
+  "quetico-provincial-park-dark-sky-park": {
+    "latitude": 48.3674067,
+    "longitude": -91.4666173,
+    "country": "CA",
+    "timeZone": "America/Atikokan"
+  },
+  "rainbow-bridge-national-monument-dark-sky-sanctuary": {
+    "timeZone": "America/Denver"
+  },
+  "ramon-crater-nature-reserve-dark-sky-park": {
+    "timeZone": "Asia/Jerusalem"
+  },
+  "rappahannock-county-park-dark-sky-park": {
+    "latitude": 38.7109584,
+    "longitude": -78.1522906,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "regional-natural-park-of-millevaches-dark-sky-reserve": {
+    "latitude": 45.6424186,
+    "longitude": 2.0947382,
+    "country": "FR",
+    "timeZone": "Europe/Paris"
+  },
+  "regional-natural-park-of-morvan": {
+    "timeZone": "Europe/Paris"
+  },
+  "regional-natural-park-of-vercors": {
+    "latitude": 45.1298013,
+    "longitude": 5.5879709,
+    "country": "FR",
+    "timeZone": "Europe/Paris"
+  },
+  "rhon-dark-sky-reserve": {
+    "latitude": 50.492395,
+    "longitude": 10.0331925,
+    "country": "DE",
+    "timeZone": "Europe/Berlin"
+  },
+  "ridgway-colorado-dark-sky-community": {
+    "latitude": 38.1527685,
+    "longitude": -107.761726,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "rio-hurtado-chile": {
+    "latitude": -30.452222,
+    "longitude": -70.6801885,
+    "country": "CL",
+    "timeZone": "America/Santiago"
+  },
+  "river-murray-dark-sky-reserve": {
+    "latitude": -34.6710358,
+    "longitude": 139.2634047,
+    "country": "AU",
+    "timeZone": "Australia/Adelaide"
+  },
+  "rockport-state-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "saguaro-national-park": {
+    "latitude": 32.1683758,
+    "longitude": -110.6183452,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "salinas-pueblo-missions-national-monument-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "sark-dark-sky-community": {
+    "timeZone": "Europe/Guernsey"
+  },
+  "sedona-arizona-dark-sky-community": {
+    "timeZone": "America/Phoenix"
+  },
+  "shenzhen-fairy-lake-botanical-garden": {
+    "latitude": 22.5807888,
+    "longitude": 114.1757386,
+    "country": "CN",
+    "timeZone": "Asia/Shanghai"
+  },
+  "shield-ranch-barton-creek": {
+    "timeZone": "America/Chicago"
+  },
+  "sinks-canyon-state-park": {
+    "latitude": 42.7523066,
+    "longitude": -108.8054351,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "sisters-oregon": {
+    "latitude": 44.2916661,
+    "longitude": -121.5441982,
+    "country": "US",
+    "timeZone": "America/Los_Angeles"
+  },
+  "sky-meadows-state-park-dark-sky-park": {
+    "latitude": 38.9909767,
+    "longitude": -77.9589128,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "snow-canyon-state-park": {
+    "latitude": 37.1956975,
+    "longitude": -113.6495235,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "snowdonia-national-park-dark-sky-reserve": {
+    "timeZone": "Europe/London"
+  },
+  "sopotnia-wielka": {
+    "latitude": 49.5927368,
+    "longitude": 19.2956813,
+    "country": "PL",
+    "timeZone": "Europe/Warsaw"
+  },
+  "south-llano-river-state-park-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "spiekeroog-star-island-dark-sky-community": {
+    "latitude": 53.7702861,
+    "longitude": 7.6936148,
+    "country": "DE",
+    "timeZone": "Europe/Berlin"
+  },
+  "springdale-utah-dark-sky-community": {
+    "latitude": 37.1938938,
+    "longitude": -112.9933274,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "stacy-park-urban-night-sky-place": {
+    "latitude": 38.6704698,
+    "longitude": -90.3899333,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "starepark-petschent-putscheid-luxembourg": {
+    "timeZone": "Europe/Luxembourg"
+  },
+  "staunton-river-state-park-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "steinaker-state-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "stephen-c-foster-state-park-dark-sky-park": {
+    "timeZone": "America/New_York"
+  },
+  "stewart-island-rakiura-dark-sky-sanctuary": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "sunshine-coast": {
+    "latitude": -26.6544338,
+    "longitude": 153.0933668,
+    "country": "AU",
+    "timeZone": "Australia/Brisbane"
+  },
+  "syrjavaara-finland": {
+    "latitude": 63.7254285,
+    "longitude": 28.7717697,
+    "country": "FI",
+    "timeZone": "Europe/Helsinki"
+  },
+  "tahuna-glenorchy": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "teton-county": {
+    "latitude": 43.4810954,
+    "longitude": -110.7599422,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "the-city-of-moab": {
+    "latitude": 38.5733532,
+    "longitude": -109.546423,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "the-jump-up-dark-sky-sanctuary": {
+    "timeZone": "Australia/Brisbane"
+  },
+  "thorington-street-suffolk": {
+    "latitude": 51.9813409,
+    "longitude": 0.9248915,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "thousand-hills-state-park": {
+    "latitude": 40.1757188,
+    "longitude": -92.6446142,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "timpanogos-cave-national-monument-urban-night-sky-place": {
+    "timeZone": "America/Denver"
+  },
+  "tomintoul-glenlivet-cairngorms-dark-sky-park": {
+    "timeZone": "Europe/London"
+  },
+  "top-of-the-pines-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "torrey-utah-dark-sky-community": {
+    "latitude": 38.2997368,
+    "longitude": -111.42047,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "town-of-breckenridge-colorado": {
+    "latitude": 39.4826233,
+    "longitude": -106.047949,
+    "country": "US",
+    "timeZone": "America/Denver"
+  },
+  "tubac": {
+    "latitude": 31.61259,
+    "longitude": -111.0459238,
+    "country": "US",
+    "timeZone": "America/Phoenix"
+  },
+  "tumacacori-national-historical-park-dark-sky-park": {
+    "timeZone": "America/Phoenix"
+  },
+  "ubaru-camp-and-retreat-center-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "valle-de-oro-national-wildlife-refuge-urban-night-sky-place": {
+    "timeZone": "America/Denver"
+  },
+  "valles-caldera-national-preserve-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "voyageurs-national-park-dark-sky-park": {
+    "timeZone": "America/Chicago"
+  },
+  "vrani-kamen-dark-sky-park": {
+    "timeZone": "Europe/Zagreb"
+  },
+  "wai-iti-dark-sky-park": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "wairarapa-dark-sky-reserve": {
+    "timeZone": "Pacific/Auckland"
+  },
+  "warrumbungle-dark-sky-park": {
+    "timeZone": "Australia/Sydney"
+  },
+  "waterton-glacier-international-peace-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "watoga-state-park-dark-sky-park": {
+    "latitude": 38.1024942,
+    "longitude": -80.1559594,
+    "country": "US",
+    "timeZone": "America/New_York"
+  },
+  "weisbach-nature-park-and-municipality": {
+    "timeZone": "Europe/Vienna"
+  },
+  "west-penwith-dark-sky-park": {
+    "latitude": 50.1238342,
+    "longitude": -5.6826982,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "westcliffe-and-silver-cliff-dark-sky-community": {
+    "timeZone": "America/Denver"
+  },
+  "westhavelland-dark-sky-reserve": {
+    "latitude": 52.6703726,
+    "longitude": 12.4321908,
+    "country": "DE",
+    "timeZone": "Europe/Berlin"
+  },
+  "wimberley-valley-texas-dark-sky-community": {
+    "latitude": 29.9968206,
+    "longitude": -98.0954071,
+    "country": "US",
+    "timeZone": "America/Chicago"
+  },
+  "winklmoosalm-dark-sky-park": {
+    "timeZone": "Europe/Berlin"
+  },
+  "winton-dark-sky-community": {
+    "timeZone": "Australia/Brisbane"
+  },
+  "xichong-shenzhen-dark-sky-community": {
+    "latitude": 22.4817766,
+    "longitude": 114.5287189,
+    "country": "CN",
+    "timeZone": "Asia/Shanghai"
+  },
+  "yeongyang-firefly-eco-park-dark-sky-park": {
+    "timeZone": "Asia/Seoul"
+  },
+  "ynys-enlli-bardsey-island-dark-sky-sanctuary": {
+    "latitude": 52.756892,
+    "longitude": -4.7886019,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "yorkshire-dales-national-park-dark-sky-reserve": {
+    "latitude": 54.3072981,
+    "longitude": -2.1046023,
+    "country": "GB",
+    "timeZone": "Europe/London"
+  },
+  "zhangwu": {
+    "latitude": 42.5279448,
+    "longitude": 122.4936805,
+    "country": "CN",
+    "timeZone": "Asia/Shanghai"
+  },
+  "zion-national-park-dark-sky-park": {
+    "timeZone": "America/Denver"
+  },
+  "zselic-national-landscape-protection-area-dark-sky-park": {
+    "timeZone": "Europe/Budapest"
+  }
+}
