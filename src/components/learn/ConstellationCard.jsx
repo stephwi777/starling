@@ -10,7 +10,7 @@ function ConstellationCard({ constellation }) {
 
   return (
     <section className="learn-con" aria-labelledby="con-h">
-      <h2 id="con-h">This month's constellation</h2>
+      <h2 id="con-h">This month’s constellation</h2>
 
       <SkyIcon object={constellation} />
       <h3>{constellation.name}</h3>
