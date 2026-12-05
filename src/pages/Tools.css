@@ -103,6 +103,12 @@
   font-weight: 800;
 }
 
+.passes-station {
+  offset-path: path('M30 128 Q150 14 270 112');
+  offset-rotate: auto;
+  offset-distance: 63.68%;
+}
+
 @media (max-width: 600px) {
   .tool-art {
     aspect-ratio: 2 / 1;
@@ -167,5 +173,181 @@
       animation-timeline: view();
       animation-range: entry 0% entry 140px;
     }
+  }
+
+
+
+  /* SCENE HOVER */
+
+  /* Space station passes: PassesScene drives offset-distance and opacity
+     directly as inline styles (via a plain transition, timing swapped per
+     leg), so hovering off always continues from wherever it currently is
+     instead of jumping back to a fixed frame first. */
+
+  :root:not(.still) :is(.ss-sun-rays, .ss-earth, .ss-saturn, .ss-mars) {
+    transition: transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  :root:not(.still) .ss-sun-rays {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .ss-sun-rays {
+    transform: rotate(26deg);
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .ss-earth {
+    transform: translateY(-4px);
+    transition-delay: 0s;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .ss-saturn {
+    transform: translateY(-4px);
+    transition-delay: 0.12s;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .ss-mars {
+    transform: translateY(-4px);
+    transition-delay: 0.24s;
+  }
+
+  :root:not(.still) :is(.aurora-back, .aurora-mid) {
+    transition: transform 2.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 2.2s ease;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .aurora-back {
+    transform: translateX(10px);
+    opacity: 0.62;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .aurora-mid {
+    transform: translateX(-12px);
+    opacity: 0.78;
+  }
+
+  :root:not(.still) .sc-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 2s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 2s ease;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .sc-glow {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+
+  :root:not(.still) .sc-bow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.6s ease;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .sc-bow {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  :root:not(.still) .al-bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .al-bar {
+    transform: scaleX(1.14);
+  }
+
+  @keyframes paper-nudge {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    70% { transform: rotate(2deg); }
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .paper-nudge {
+    animation: paper-nudge 0.7s ease-in-out;
+  }
+
+  @keyframes moon-halo-glow {
+    0%, 100% { opacity: 0.08; transform: scale(1); }
+    45% { opacity: 0.14; transform: scale(1.03); }
+  }
+
+  :root:not(.still) .mm-moon-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .mm-moon-halo {
+    animation: moon-halo-glow 1.4s ease-in-out;
+  }
+
+  @keyframes ray-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  :root:not(.still) .sun-ray-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.4s ease-out;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .sun-ray-pulse {
+    animation: ray-pulse 1.3s ease-in-out;
+  }
+
+  :root:not(.still) .sun-flares {
+    transition: opacity 1.8s ease;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .sun-flares {
+    opacity: 0.55;
+  }
+
+  :root:not(.still) .photo-arrow {
+    transition: transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .photo-arrow {
+    transform: translateX(5px);
+  }
+
+  @keyframes photo-row-in {
+    0% { transform: translateX(-6px); opacity: 0.5; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  /* The transition has nothing to do while the keyframe above is running
+     (animations win), but it takes over the instant hovering off removes
+     that keyframe early, easing the row on to its resting look instead of
+     snapping there. */
+  :root:not(.still) .photo-row {
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .photo-row {
+    animation: photo-row-in 0.6s ease-out both;
+  }
+
+  :root:not(.still) .map-city-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .map-city-glow {
+    transform: scale(1.55);
+  }
+
+  :root:not(.still) .map-dark-place {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .map-dark-place {
+    transform: scale(1.6);
   }
 }

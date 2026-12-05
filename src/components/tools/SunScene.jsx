@@ -12,7 +12,7 @@ function SunScene() {
       <rect width="320" height="200" fill="var(--raised)" />
 
       <g transform="translate(160 100)">
-        <g stroke="var(--beak)" strokeWidth="7" strokeLinecap="round">
+        <g className="sun-ray-pulse" stroke="var(--beak)" strokeWidth="7" strokeLinecap="round">
           {RAYS.map(angle => {
             const a = (angle * Math.PI) / 180
 
@@ -22,7 +22,7 @@ function SunScene() {
 
         <circle r="40" fill="var(--beak)" />
 
-        <g fill="var(--bronze)" opacity="0.35">
+        <g className="sun-flares" fill="var(--bronze)" opacity="0.35">
           <circle cx="-12" cy="-12" r="6" />
           <circle cx="-4" cy="-8" r="3" />
           <circle cx="16" cy="14" r="4.5" />

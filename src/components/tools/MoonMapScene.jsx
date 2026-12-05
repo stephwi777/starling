@@ -10,7 +10,8 @@ function MoonMapScene() {
       <rect width="320" height="200" fill="var(--raised)" />
 
       <g transform="translate(160 100)">
-        <circle r="66" fill="var(--moon)" opacity="0.08" />
+        <circle className="mm-moon-halo" r="66" fill="var(--moon)" opacity="0.08" />
+
         <MoonShape angle={130} r={54} shadow="var(--moon-shadow)" />
 
         <g fill="var(--crater)">

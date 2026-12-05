@@ -11,5 +11,5 @@ test('the tile is decorative, with the station resting on its dashed arc', () =>
 
   expect(html).toMatch(/^<svg[^>]*aria-hidden="true"/)
   expect(html).toContain('d="M30 128 Q150 14 270 112"')
-  expect(html).toContain('transform="translate(183.6 67.9) rotate(10.2)"')
+  expect(html).toContain('<g class="passes-station">')
 })

@@ -6,10 +6,12 @@ import { MoonIcon, PlanetIcon } from '../sky-icons/planets.jsx'
 
 const RAYS = [0, 45, 90, 135, 180, 225, 270, 315]
 
+const BAR_WIDTHS = [50, 44]
+
 const ROWS = [
-  { y: 62, body: 'Sun', bars: [54, 46] },
-  { y: 102, body: 'Moon', bars: [46, 54] },
-  { y: 142, body: 'Jupiter', bars: [50, 42] },
+  { y: 62, body: 'Sun' },
+  { y: 102, body: 'Moon' },
+  { y: 142, body: 'Jupiter' },
 ]
 
 
@@ -47,11 +49,11 @@ function AlmanacScene() {
       <rect width="320" height="200" fill="var(--raised)" />
       <rect x="56" y="30" width="208" height="140" rx="18" fill="var(--high)" />
       <path d="M76 82 H244 M76 122 H244" stroke="var(--raised)" strokeWidth="3" />
-      {ROWS.map(row => (
+      {ROWS.map((row, i) => (
         <g key={row.body}>
           <g transform={`translate(92 ${row.y})`}><Body name={row.body} /></g>
-          <rect x="122" y={row.y - 6} width={row.bars[0]} height="12" rx="6" fill="var(--mist)" />
-          <rect x="186" y={row.y - 6} width={row.bars[1]} height="12" rx="6" fill="var(--lilac)" />
+          <rect className="al-bar" style={{ animationDelay: `${i * 0.12}s` }} x="122" y={row.y - 6} width={BAR_WIDTHS[0]} height="12" rx="6" fill="var(--mist)" />
+          <rect className="al-bar" style={{ animationDelay: `${i * 0.12}s` }} x="186" y={row.y - 6} width={BAR_WIDTHS[1]} height="12" rx="6" fill="var(--lilac)" />
         </g>
       ))}
     </svg>
