@@ -1,48 +1,39 @@
 // SHAPES
 
-const TWINKLE = 'M0 -6 Q1 -1 6 0 Q1 1 0 6 Q-1 1 -6 0 Q-1 -1 0 -6 Z'
-const PINE = 'M30 0 L42 22 L36 22 L48 44 L40 44 L54 70 L34 70 L34 84 L26 84 L26 70 L6 70 L20 44 L12 44 L24 22 L18 22 Z'
-
-const ORION = {
-  meissa: { x: 14, y: -12, r: 1.4, color: 'var(--frost)' },
-  betelgeuse: { x: 0, y: 0, r: 2.8, color: 'var(--star-orange)' },
-  bellatrix: { x: 30, y: 3, r: 2, color: 'var(--frost)' },
-  alnitak: { x: 11, y: 30, r: 1.8, color: 'var(--frost)' },
-  alnilam: { x: 16, y: 28, r: 1.8, color: 'var(--frost)' },
-  mintaka: { x: 21, y: 26, r: 1.8, color: 'var(--frost)' },
-  saiph: { x: 6, y: 54, r: 1.8, color: 'var(--frost)' },
-  rigel: { x: 34, y: 50, r: 2.8, color: 'var(--star-blue)' },
-}
-
-const ORION_LINES = [
-  ['betelgeuse', 'meissa', 'bellatrix'],
-  ['betelgeuse', 'alnitak', 'alnilam', 'mintaka', 'bellatrix'],
-  ['alnitak', 'saiph'],
-  ['mintaka', 'rigel'],
-]
+const HOUSE = [[90, 58, 2.8], [69, 78, 2], [111, 78, 2.2], [71, 112, 2], [109, 112, 2], [86, 112, 1.4], [86, 97, 1.4]]
+const HOUSE_LINES = 'M69 78 L90 58 L111 78 L109 112 L71 112 Z M86 112 L86 97'
 
 
 
 // PARTS
 
-function Stars({ list }) {
-  return list.map(([x, y, r]) => <circle key={`${x}${y}`} cx={x} cy={y} r={r} fill="var(--frost)" />)
-}
-
-function Orion({ x, y, scale, traced = true }) {
-  const at = name => [x + ORION[name].x * scale, y + ORION[name].y * scale]
-  const lines = ORION_LINES.map(names => `M${names.map(name => at(name).join(' ')).join(' L')}`).join(' ')
-
+function Print() {
   return (
     <g>
-      {traced && <path d={lines} fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />}
-      {Object.keys(ORION).map(name => <circle key={name} cx={at(name)[0]} cy={at(name)[1]} r={ORION[name].r * Math.min(scale, 1.2)} fill={ORION[name].color} />)}
+      <rect x="40" y="39" width="108" height="132" rx="6" fill="var(--snow-shade)" />
+      <rect x="36" y="34" width="108" height="132" rx="6" fill="var(--moon)" />
+      <rect x="44" y="42" width="92" height="92" rx="3" fill="var(--zenith)" />
+      <circle cx="56" cy="122" r="0.9" fill="var(--frost)" opacity="0.5" />
+      <circle cx="126" cy="54" r="1" fill="var(--frost)" opacity="0.6" />
+      <path d={HOUSE_LINES} fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      {HOUSE.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={i === 0 ? 'var(--star-warm)' : 'var(--frost)'} />)}
+      <path d="M74 150H106" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" opacity="0.22" />
     </g>
   )
 }
 
-function Pine({ x, y, scale }) {
-  return <path d={PINE} transform={`translate(${x} ${y}) scale(${scale})`} fill="var(--ink)" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+function List() {
+  return (
+    <g>
+      <rect x="190" y="56" width="102" height="88" rx="18" fill="var(--high)" />
+      <path d="M204 79L208 73L212 77" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M220 76H270" stroke="var(--mist)" strokeWidth="4" strokeLinecap="round" opacity="0.6" />
+      <circle cx="208" cy="100" r="3.4" fill="var(--star-orange)" />
+      <path d="M220 100H258" stroke="var(--mist)" strokeWidth="4" strokeLinecap="round" opacity="0.4" />
+      <circle cx="208" cy="124" r="3.4" fill="var(--star-blue)" />
+      <path d="M220 124H264" stroke="var(--mist)" strokeWidth="4" strokeLinecap="round" opacity="0.4" />
+    </g>
+  )
 }
 
 
@@ -53,21 +44,9 @@ function PhotoScene() {
   return (
     <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="320" height="200" fill="var(--raised)" />
-      <Stars list={[[118, 30, 1.2], [150, 76, 1.2], [268, 26, 1.6], [300, 62, 1.2]]} />
-      <path d={TWINKLE} transform="translate(116 92)" fill="var(--star-warm)" />
-      <Orion x={44} y={46} scale={0.9} traced={false} />
-      <path d="M0 142c46-20 98-24 150-14s104 6 170-14v86H0z" fill="var(--far-hills)" />
-      <path d="M0 140c90-14 210-14 320-2v22H0z" fill="var(--snow)" opacity="0.22" />
-      <path d="M0 164c60-14 120-14 180-4s100 6 140-6v46H0z" fill="var(--snow)" />
-      <Pine x={24} y={118} scale={0.52} />
-      <g transform="rotate(8 196 108)">
-        <rect x="146" y="40" width="108" height="126" rx="6" fill="var(--snow-shade)" transform="translate(4 5)" />
-        <rect x="146" y="40" width="108" height="126" rx="6" fill="var(--moon)" />
-        <rect x="154" y="48" width="92" height="88" rx="3" fill="var(--zenith)" />
-        <Stars list={[[166, 124, 1], [236, 58, 1.1]]} />
-        <Orion x={181} y={64} scale={1.1} />
-        <text x="200" y="157" fill="var(--ink)" fontFamily="var(--font-display)" fontSize="15" fontWeight="600" textAnchor="middle">Orion</text>
-      </g>
+      <Print />
+      <path d="M158 100H180 M174 94L181 100L174 106" fill="none" stroke="var(--mist)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.8" />
+      <List />
     </svg>
   )
 }
