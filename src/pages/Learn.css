@@ -43,11 +43,37 @@
   padding: 24px 28px 28px;
 }
 
+@media (min-width: 760px) {
+  .learn-apod {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .learn-apod-meta {
+    grid-column: 1 / -1;
+  }
+}
+
 .learn-apod img {
   display: block;
   width: 100%;
   border-radius: var(--radius-tile);
   margin-bottom: 16px;
+}
+
+@media (min-width: 760px) {
+  .learn-apod img {
+    margin-bottom: 0;
+  }
+}
+
+.learn-apod-meta {
+  color: var(--mist);
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-bottom: 12px;
 }
 
 .learn-apod h3 {
@@ -64,6 +90,10 @@
   font-size: 0.9rem;
 }
 
+.learn-apod-credit a {
+  color: var(--teal);
+}
+
 
 
 /* THIS MONTH'S CONSTELLATION */
@@ -74,9 +104,25 @@
   padding: 24px 28px 28px;
 }
 
+@media (min-width: 760px) {
+  .learn-con {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 24px;
+    align-items: center;
+  }
+}
+
 .learn-con svg.sky-icon {
   width: 120px;
   height: 120px;
+}
+
+@media (min-width: 760px) {
+  .learn-con svg.sky-icon {
+    width: 200px;
+    height: 200px;
+  }
 }
 
 .learn-con h3 {
@@ -133,9 +179,16 @@
 
 .learn-guide {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   border-radius: var(--radius-tile);
   background: var(--high);
   padding: 20px 22px 22px;
+}
+
+.learn-guide .well {
+  margin-bottom: 8px;
 }
 
 .learn-guide h3 {
@@ -143,9 +196,17 @@
 }
 
 .learn-guide p {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--mist);
   line-height: 1.45;
+}
+
+.learn-guide-tag {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.8rem;
+  color: var(--teal);
+  font-weight: 800;
 }
 
 .learn-guide a {

@@ -25,4 +25,14 @@ test('outbound links open in a new tab and are marked as leaving Starling', () =
   expect(html).toContain('href="https://earthsky.org"')
   expect(html).toContain('target="_blank"')
   expect(html).toContain('rel="noopener noreferrer"')
+  expect(html).toContain('↗')
+  expect(html).toContain('opens in a new tab')
+})
+
+test('a tool-linking guide says where it goes, a plain guide just says Guide', () => {
+  const html = page()
+  expect(html).toContain('Opens the Moon map')
+  expect(html).toContain('Opens Printables')
+  expect(html).toContain('Opens the Map')
+  expect(html).toContain('>Guide<')
 })

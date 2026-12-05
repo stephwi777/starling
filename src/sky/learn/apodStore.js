@@ -32,9 +32,12 @@ function writeCache(storage, apod) {
 
 // LOADING
 
+const APOD_ZONE = 'America/New_York'
+const apodDay = new Intl.DateTimeFormat('en-CA', { timeZone: APOD_ZONE })
+
 export async function loadApod({ fetcher = globalThis.fetch, storage, now = new Date() } = {}) {
   const cached = readCache(storage)
-  const today = now.toISOString().slice(0, 10)
+  const today = apodDay.format(now)
 
   if (cached && cached.apod.date === today) return { apod: cached.apod, status: 'ready' }
 

@@ -1,7 +1,11 @@
-// VIDEO LINK
+// APOD LINKS
 
-function videoUrl(date) {
+function apodPageUrl(date) {
   return `https://apod.nasa.gov/apod/ap${date.replace(/-/g, '').slice(2)}.html`
+}
+
+function apodDateLine(date) {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 }
 
 
@@ -18,12 +22,17 @@ function ApodCard({ apod, status }) {
 
       {status === 'ready' && (
         <>
-          {apod.media_type === 'image'
-            ? <img src={apod.url} alt={apod.title} />
-            : <p><a href={videoUrl(apod.date)} target="_blank" rel="noopener noreferrer">Watch today’s video at apod.nasa.gov ↗</a></p>}
+          <p className="learn-apod-meta">{apodDateLine(apod.date)} · NASA</p>
+          {apod.media_type === 'image' && <img src={apod.url} alt={apod.title} />}
           <h3>{apod.title}</h3>
           <p>{apod.explanation}</p>
-          {apod.copyright && <p className="learn-apod-credit">Image credit: {apod.copyright}</p>}
+          <p className="learn-apod-credit">
+            {apod.copyright && `Image credit: ${apod.copyright} · `}
+            <a href={apodPageUrl(apod.date)} target="_blank" rel="noopener noreferrer">
+              via APOD<span aria-hidden="true"> ↗</span>
+            </a>
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </p>
         </>
       )}
     </section>

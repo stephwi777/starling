@@ -5,19 +5,29 @@ import ApodCard from './ApodCard.jsx'
 const IMAGE = { date: '2026-12-05', title: 'Rho Ophiuchi', explanation: 'A nearby star-forming cloud.', url: 'https://apod.nasa.gov/img.jpg', media_type: 'image', copyright: 'J. Doe' }
 const VIDEO = { date: '2026-12-05', title: 'A Night-Sky Timelapse', explanation: 'Stars wheel overhead.', url: 'https://www.youtube.com/embed/xyz', media_type: 'video' }
 
-test('shows the picture, title, explanation and credit', () => {
+test('shows the picture, title, explanation, date and credit', () => {
   const html = renderToStaticMarkup(<ApodCard apod={IMAGE} status="ready" />)
   expect(html).toContain('Rho Ophiuchi')
   expect(html).toContain('A nearby star-forming cloud.')
   expect(html).toContain('src="https://apod.nasa.gov/img.jpg"')
+  expect(html).toContain('Dec 5, 2026')
   expect(html).toContain('J. Doe')
+})
+
+test('the APOD credit link is always present and marked as leaving Starling, even with no copyright holder', () => {
+  const html = renderToStaticMarkup(<ApodCard apod={VIDEO} status="ready" />)
+  expect(html).toContain('href="https://apod.nasa.gov/apod/ap261205.html"')
+  expect(html).toContain('target="_blank"')
+  expect(html).toContain('rel="noopener noreferrer"')
+  expect(html).toContain('↗')
+  expect(html).toContain('opens in a new tab')
 })
 
 test('a video does not get embedded, just linked out', () => {
   const html = renderToStaticMarkup(<ApodCard apod={VIDEO} status="ready" />)
   expect(html).not.toContain('<iframe')
+  expect(html).not.toContain('<img')
   expect(html).toContain('A Night-Sky Timelapse')
-  expect(html).toContain('href="https://apod.nasa.gov/apod/ap261205.html"')
 })
 
 test('loading shows a quiet placeholder, not broken markup', () => {

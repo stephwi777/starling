@@ -48,3 +48,13 @@ test('a failed request with nothing cached reports failure', async () => {
 
   expect(result).toEqual({ apod: null, status: 'failed' })
 })
+
+test('today follows APOD’s own US Eastern day, not UTC', async () => {
+  const stillEvening = new Date('2026-12-06T02:00:00Z') // 9pm Eastern on Dec 5
+  const storage = memory({ apod: APOD }) // apod.date is 2026-12-05
+  const network = fetcher()
+  const result = await loadApod({ fetcher: network.fetch, storage, now: stillEvening })
+
+  expect(network.calls).toHaveLength(0)
+  expect(result).toEqual({ apod: APOD, status: 'ready' })
+})
