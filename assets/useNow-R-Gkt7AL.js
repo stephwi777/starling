@@ -1,0 +1,1 @@
+import{B as e,R as t}from"./jsx-runtime-rBjj74oe.js";var n=e(t(),1);function r(e=6e5){let[t,r]=(0,n.useState)(()=>new Date);return(0,n.useEffect)(()=>{let t=()=>r(new Date),n=()=>{document.hidden||t()},i=setInterval(t,e);return document.addEventListener(`visibilitychange`,n),()=>{clearInterval(i),document.removeEventListener(`visibilitychange`,n)}},[e]),t}export{r as t};

@@ -1,0 +1,1 @@
+/* empty css           */import{t as e}from"./jsx-runtime-rBjj74oe.js";var t=e();function n({children:e}){return(0,t.jsx)(`span`,{className:`well`,"aria-hidden":`true`,children:e})}export{n as t};

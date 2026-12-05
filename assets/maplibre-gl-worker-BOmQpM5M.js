@@ -1,0 +1,1 @@
+var e=`/starling/assets/maplibre-gl-worker-A3McAzww.js`;export{e as default};

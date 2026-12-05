@@ -1,0 +1,1 @@
+import{B as e,R as t}from"./jsx-runtime-rBjj74oe.js";var n=e(t(),1),r=(0,n.createContext)(null);function i(){let e=(0,n.useContext)(r);if(!e)throw Error(`usePlace must be used inside PlaceProvider`);return e}export{i as n,r as t};

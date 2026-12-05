@@ -1,0 +1,1 @@
+import{B as e,R as t}from"./jsx-runtime-rBjj74oe.js";var n=e(t(),1);function r(){let[e,t]=(0,n.useState)(!0);return{"data-ring":e?void 0:`off`,onFocus(e){e.target===e.currentTarget&&t(e.target.matches(`:focus-visible`))}}}export{r as t};
