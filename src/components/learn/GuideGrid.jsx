@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import IconWell from '../ui/IconWell.jsx'
 import { ClockIcon, MilkyWayIcon, MoonIcon, PineIcon, SparkleIcon, TelescopeIcon } from '../ui/icons.jsx'
 import { GUIDES, MORE_LINKS } from './guideList.js'
@@ -33,9 +32,8 @@ function GuideGrid() {
             return (
               <li key={guide.title} className="learn-guide">
                 <IconWell><Icon /></IconWell>
-                <h3>{guide.to ? <Link to={guide.to}>{guide.title}</Link> : guide.title}</h3>
+                <h3>{guide.title}</h3>
                 <p>{guide.text}</p>
-                <span className="learn-guide-tag">{guide.tag ?? 'Guide'}</span>
               </li>
             )
           })}
@@ -49,7 +47,7 @@ function GuideGrid() {
           {MORE_LINKS.map(link => (
             <li key={link.href}>
               <a href={link.href} target="_blank" rel="noopener noreferrer">
-                <strong>{link.title}<span aria-hidden="true"> ↗</span></strong>
+                <strong>{link.title}<span aria-hidden="true">{' ↗'}</span></strong>
                 <span>{link.text}</span>
               </a>
               <span className="visually-hidden"> (opens in a new tab)</span>

@@ -241,44 +241,6 @@
   line-height: 1.45;
 }
 
-.learn-guide-tag {
-  margin-top: auto;
-  padding-top: 12px;
-  font-size: 0.8rem;
-  color: var(--teal);
-  font-weight: 800;
-}
-
-.learn-guide a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.learn-guide a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.learn-guide:has(a):hover {
-  background: color-mix(in srgb, var(--high) 85%, var(--raised));
-}
-
-.learn-guide:has(a:focus-visible) {
-  outline: 3px solid var(--beak);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root:not(.still) .learn-guide:has(a) {
-    transition: scale 0.35s cubic-bezier(0.3, 1.3, 0.6, 1), background-color 90ms ease-out;
-  }
-
-  :root:not(.still) .learn-guide:has(a):active {
-    scale: 0.985;
-    transition-duration: 0.1s, 90ms;
-  }
-}
 
 
 

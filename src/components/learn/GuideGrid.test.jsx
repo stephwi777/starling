@@ -13,26 +13,26 @@ test('every guide title and text appears', () => {
   expect(html).toContain('Common sky myths')
 })
 
-test('the three tool-linking guides are real links', () => {
+test('guides are plain content, not links to other tools', () => {
   const html = page()
-  expect(html).toContain('href="/tools/moon-map"')
-  expect(html).toContain('href="/tools/printables"')
-  expect(html).toContain('href="/map"')
+  const guides = html.slice(0, html.indexOf('More to explore'))
+  expect(guides).not.toContain('<a ')
+  expect(html).not.toContain('href="/tools/moon-map"')
+  expect(html).not.toContain('href="/tools/printables"')
+  expect(html).not.toContain('href="/map"')
+})
+
+test('points to top-tier educational astronomy sites', () => {
+  const html = page()
+  expect(html).toContain('href="https://science.nasa.gov"')
+  expect(html).toContain('href="https://stardate.org"')
+  expect(html).toContain('href="https://astrosociety.org"')
 })
 
 test('outbound links open in a new tab and are marked as leaving Starling', () => {
   const html = page()
-  expect(html).toContain('href="https://earthsky.org"')
   expect(html).toContain('target="_blank"')
   expect(html).toContain('rel="noopener noreferrer"')
   expect(html).toContain('↗')
   expect(html).toContain('opens in a new tab')
-})
-
-test('a tool-linking guide says where it goes, a plain guide just says Guide', () => {
-  const html = page()
-  expect(html).toContain('Opens the Moon map')
-  expect(html).toContain('Opens Printables')
-  expect(html).toContain('Opens the Map')
-  expect(html).toContain('>Guide<')
 })
