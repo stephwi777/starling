@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import samples from '../../sky/photo/samples.json'
 import { photoContents } from '../../sky/photo/contents.js'
 import { altText } from '../../sky/photo/words.js'
+import SkyIcon from '../sky-icons/SkyIcon.jsx'
 import PhotoResult from './PhotoResult.jsx'
 
 
@@ -34,6 +35,10 @@ function featuredOf(html) {
   return html.slice(start, html.indexOf('</div>', start))
 }
 
+function withoutIds(html) {
+  return html.replace(/id="[^"]*"/g, 'id=""').replace(/url\(#[^)]*\)/g, 'url()')
+}
+
 
 
 // ORION
@@ -56,6 +61,14 @@ test('the groups come in order, with no Planets group when there are none', () =
 
 test('an empty status line waits under Save picture to say if saving fails', () => {
   expect(result(orion)).toContain('<p class="ph-save-note" role="status"></p>')
+})
+
+test('the featured constellation shows its own figure, drawn in teal', () => {
+  const featured = featuredOf(result(orion))
+
+  expect(featured).toContain('<strong>Orion</strong>')
+  expect(featured).toContain('class="sky-icon"')
+  expect(featured).toContain('stroke="var(--teal)"')
 })
 
 test('the Lines switch starts on', () => {
@@ -97,6 +110,12 @@ test('planets come first, and the featured card starts on Jupiter', () => {
   expect(html.indexOf('<h3>Planets</h3>')).toBeGreaterThan(-1)
   expect(html.indexOf('<h3>Planets</h3>')).toBeLessThan(html.indexOf('<h3>Constellations</h3>'))
   expect(featuredOf(html)).toContain('<strong>Jupiter</strong>')
+})
+
+test('the featured planet uses the same icon as the rest of Starling', () => {
+  const icon = renderToStaticMarkup(<SkyIcon object={{ kind: 'planet', name: 'Jupiter' }} />)
+
+  expect(withoutIds(featuredOf(result(jupiter)))).toContain(withoutIds(icon))
 })
 
 test('before the photo’s pixels are read, stars and planets are left out', () => {

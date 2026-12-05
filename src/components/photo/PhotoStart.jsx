@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import samples from '../../sky/photo/samples.json'
 import Card from '../ui/Card.jsx'
 import IconWell from '../ui/IconWell.jsx'
-import { ManyStarsGlyph, PhotoGlyph, SteadyGlyph, TreeGlyph } from './photoGlyphs.jsx'
+import { ClearIcon } from '../ui/icons.jsx'
+import { HorizonGlyph, PhotoGlyph, SteadyGlyph } from './photoGlyphs.jsx'
 import './Photo.css'
 
 
@@ -82,9 +83,9 @@ function PhotoStart({ helper, onChoose, onSample }) {
       <Card className="ph-tips" labelledBy="ph-tips">
         <h2 id="ph-tips">What works best</h2>
         <ul>
-          <li><IconWell><ManyStarsGlyph /></IconWell><span className="row-text"><strong>Lots of stars</strong><small>Night mode on phones helps a lot.</small></span></li>
+          <li><IconWell><ClearIcon /></IconWell><span className="row-text"><strong>Lots of stars</strong><small>Night mode on phones helps a lot.</small></span></li>
           <li><IconWell><SteadyGlyph /></IconWell><span className="row-text"><strong>A steady shot</strong><small>So stars are dots, not streaks.</small></span></li>
-          <li><IconWell><TreeGlyph /></IconWell><span className="row-text"><strong>Mostly sky</strong><small>Trees and roofs at the edges are fine!</small></span></li>
+          <li><IconWell><HorizonGlyph /></IconWell><span className="row-text"><strong>Mostly sky</strong><small>Trees and roofs at the edges are fine!</small></span></li>
         </ul>
       </Card>
 

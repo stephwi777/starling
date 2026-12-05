@@ -2,7 +2,8 @@ import { FAIL_WORDS } from '../../sky/photo/words.js'
 import Card from '../ui/Card.jsx'
 import IconWell from '../ui/IconWell.jsx'
 import PressButton from '../ui/PressButton.jsx'
-import { ManyStarsGlyph, SteadyGlyph, TreeGlyph } from './photoGlyphs.jsx'
+import { ClearIcon } from '../ui/icons.jsx'
+import { HorizonGlyph, SteadyGlyph } from './photoGlyphs.jsx'
 import './Photo.css'
 
 
@@ -29,9 +30,9 @@ function PhotoFail({ reason, photo, onAgain }) {
           <>
             <p>It happens a lot with night photos! It usually means:</p>
             <ul>
-              <li><IconWell><ManyStarsGlyph /></IconWell><span className="row-text"><strong>Too few stars showed up</strong><small>Try Night mode, or a longer exposure.</small></span></li>
+              <li><IconWell><ClearIcon /></IconWell><span className="row-text"><strong>Too few stars showed up</strong><small>Try Night mode, or a longer exposure.</small></span></li>
               <li><IconWell><SteadyGlyph /></IconWell><span className="row-text"><strong>The stars are streaks</strong><small>Lean the phone on something steady.</small></span></li>
-              <li><IconWell><TreeGlyph /></IconWell><span className="row-text"><strong>Clouds, haze, or lots of ground</strong><small>Point a little higher next time.</small></span></li>
+              <li><IconWell><HorizonGlyph /></IconWell><span className="row-text"><strong>Clouds, haze, or lots of ground</strong><small>Point a little higher next time.</small></span></li>
             </ul>
           </>
         ) : (

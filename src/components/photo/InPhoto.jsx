@@ -1,13 +1,14 @@
-import { SKY_SHAPES, SKY_STARS } from '../../sky/catalog/sky.js'
+import { SKY_DEEP, SKY_SHAPES, SKY_STARS } from '../../sky/catalog/sky.js'
 import IconWell from '../ui/IconWell.jsx'
-import { KindGlyph } from './photoGlyphs.jsx'
+import SkyIcon from '../sky-icons/SkyIcon.jsx'
+import { FigureIcon } from '../sky-icons/figures.jsx'
 
 
 
 // SETTINGS
 
 const SHOWN_STARS = 8
-const STAR_TINTS = new Map(SKY_STARS.map((star) => [star.id, star.tint]))
+const CATALOG = { con: SKY_SHAPES, named: SKY_STARS, deep: SKY_DEEP }
 
 
 
@@ -42,8 +43,32 @@ function chipsOf(group) {
   return group.kind === 'named' ? group.items.slice(0, SHOWN_STARS) : group.items
 }
 
-function tintOf(kind, item) {
-  return kind === 'planet' ? item.name : STAR_TINTS.get(item.id)
+
+
+// ICON
+
+function iconOf(kind, item) {
+  const known = CATALOG[kind]?.find((one) => one.id === item.id)
+
+  if (kind === 'planet') return { kind: item.id === 'Moon' ? 'moon' : 'planet', name: item.name }
+  if (kind === 'named') return { kind: 'star', tint: known?.tint, mag: item.mag }
+  if (kind === 'deep') return known ?? { kind: 'nebula', id: item.id }
+
+  return known
+}
+
+function FeatureIcon({ kind, item }) {
+  const object = iconOf(kind, item)
+
+  if (kind === 'con') {
+    return (
+      <svg className="sky-icon" viewBox="-13 -13 26 26" aria-hidden="true">
+        {object?.figure && <FigureIcon figure={object.figure} line="var(--teal)" />}
+      </svg>
+    )
+  }
+
+  return <SkyIcon object={object} moonAngle={item.angle} />
 }
 
 
@@ -59,7 +84,7 @@ function InPhoto({ contents, picked, onPick }) {
     <>
       {featured && (
         <div className="ph-feature" aria-live="polite">
-          <IconWell><KindGlyph kind={featured.kind} tint={tintOf(featured.kind, featured.item)} /></IconWell>
+          <IconWell><FeatureIcon kind={featured.kind} item={featured.item} /></IconWell>
           <span className="row-text"><strong>{featured.item.name}</strong><small>{featured.item.hint}</small></span>
         </div>
       )}

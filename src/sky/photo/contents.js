@@ -173,7 +173,7 @@ function planetsIn(wcs, taken, observer, isBright) {
     const point = place(wcs, sky.ra, sky.dec)
     if (!isInside(wcs, point) || !isBright(point.x, point.y)) continue
 
-    planets.push({ id: body, name: body, hint: PLANET_LINES[body], point, mag: Astronomy.Illumination(body, taken).mag })
+    planets.push({ id: body, name: body, hint: PLANET_LINES[body], point, mag: Astronomy.Illumination(body, taken).mag, angle: body === 'Moon' ? Astronomy.MoonPhase(taken) : null })
   }
 
   return planets.sort(byMag)
