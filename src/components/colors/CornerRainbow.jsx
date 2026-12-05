@@ -80,8 +80,6 @@ function CornerRainbow() {
 
         <g className="bow-turn">
           <g mask="url(#colors-bow-mask)">
-            <circle className="bow-later" cx={CX} cy={CY} r={R - BAND * 5.5} fill="url(#colors-bow-inside)" />
-            <g className="bow-glow" opacity="0.45" filter="url(#colors-bow-glow)"><Arcs r={R + BAND * 0.5} band={BAND * 1.4} /></g>
             <g opacity="0.78" filter="url(#colors-bow-crisp)"><Arcs r={R} band={BAND} /></g>
           </g>
         </g>

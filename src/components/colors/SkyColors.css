@@ -67,29 +67,9 @@
   animation: bow-draw 3.2s cubic-bezier(0.3, 0.6, 0.3, 1) backwards;
 }
 
-.colors-page .bow-later {
-  animation: bow-fade 2.4s ease-out 2.2s backwards;
-}
-
-.colors-page .bow-glow {
-  animation: bow-breathe 5s ease-in-out 3.4s infinite alternate;
-}
-
 @keyframes bow-draw {
   from {
     stroke-dashoffset: 1;
-  }
-}
-
-@keyframes bow-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes bow-breathe {
-  to {
-    opacity: 0.2;
   }
 }
 
@@ -112,23 +92,31 @@
 }
 
 .colors-page .highlight-words {
-  padding: clamp(20px, 3vw, 32px);
+  padding: clamp(24px, 4vw, 44px);
 }
 
 .colors-page .highlight-words h2 {
   color: var(--moon);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 .colors-page .highlight-when {
-  margin: 10px 0 6px;
-  font-size: 1.15rem;
-  font-weight: 800;
+  max-width: 34ch;
+  margin-top: 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
   text-wrap: balance;
 }
 
 .colors-page .highlight-why {
+  max-width: 40ch;
+  margin-top: 14px;
   color: var(--mist);
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .colors-page .highlight-retry {

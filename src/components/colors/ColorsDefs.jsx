@@ -64,16 +64,6 @@ function ColorsDefs() {
           <stop offset="1" stopColor="#000" />
         </linearGradient>
 
-        <radialGradient id="colors-bow-inside">
-          <stop offset="0.6" stopColor="var(--frost)" stopOpacity="0" />
-          <stop offset="0.97" stopColor="var(--frost)" stopOpacity="0.07" />
-          <stop offset="1" stopColor="var(--frost)" stopOpacity="0" />
-        </radialGradient>
-
-        <filter id="colors-bow-glow" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="12" />
-        </filter>
-
         <filter id="colors-bow-crisp" x="-10%" y="-10%" width="120%" height="120%">
           <feGaussianBlur stdDeviation="0.5" />
         </filter>
