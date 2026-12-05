@@ -1,0 +1,30 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { expect, test } from 'vitest'
+import ApodCard from './ApodCard.jsx'
+
+const IMAGE = { date: '2026-12-05', title: 'Rho Ophiuchi', explanation: 'A nearby star-forming cloud.', url: 'https://apod.nasa.gov/img.jpg', media_type: 'image', copyright: 'J. Doe' }
+const VIDEO = { date: '2026-12-05', title: 'A Night-Sky Timelapse', explanation: 'Stars wheel overhead.', url: 'https://www.youtube.com/embed/xyz', media_type: 'video' }
+
+test('shows the picture, title, explanation and credit', () => {
+  const html = renderToStaticMarkup(<ApodCard apod={IMAGE} status="ready" />)
+  expect(html).toContain('Rho Ophiuchi')
+  expect(html).toContain('A nearby star-forming cloud.')
+  expect(html).toContain('src="https://apod.nasa.gov/img.jpg"')
+  expect(html).toContain('J. Doe')
+})
+
+test('a video does not get embedded, just linked out', () => {
+  const html = renderToStaticMarkup(<ApodCard apod={VIDEO} status="ready" />)
+  expect(html).not.toContain('<iframe')
+  expect(html).toContain('A Night-Sky Timelapse')
+  expect(html).toContain('href="https://apod.nasa.gov/apod/ap261205.html"')
+})
+
+test('loading shows a quiet placeholder, not broken markup', () => {
+  expect(renderToStaticMarkup(<ApodCard apod={null} status="loading" />)).toContain('Loading today’s picture')
+})
+
+test('a failed request gets a friendly message, not an error', () => {
+  const html = renderToStaticMarkup(<ApodCard apod={null} status="failed" />)
+  expect(html).toContain('Couldn’t reach today’s picture right now.')
+})
