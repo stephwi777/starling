@@ -5,6 +5,7 @@ import { upTonight } from '../../sky/upTonight.js'
 import { SparkleIcon } from '../ui/icons.jsx'
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
 import TileLink from './TileLink.jsx'
+import { PassRow } from '../passes/PassUpTonight.jsx'
 
 
 
@@ -29,8 +30,9 @@ function Row({ name, object, note, gear, moonAngle }) {
 
 // UP TONIGHT CARD
 
-function UpTonightCard({ sky, place, link, panelClose }) {
+function UpTonightCard({ sky, place, link, panelClose, pass = null }) {
   const { picks, total, empty } = upTonight(sky, place.timeZone)
+  const shown = pass ? picks.slice(0, 3) : picks
 
   return (
     <Card labelledBy="up-title" className="up-card">
@@ -42,12 +44,13 @@ function UpTonightCard({ sky, place, link, panelClose }) {
 
       <TileLink id="up-title" to="up" link={link} panelClose={panelClose} />
 
-      {empty ? (
+      {empty && !pass ? (
         <p className="card-note">{empty}</p>
       ) : (
         <>
           <ul className="up-list">
-            {picks.map(({ key, ...pick }) => <Row key={key} {...pick} moonAngle={sky.night.moonAngle} />)}
+            {pass && <PassRow pass={pass} />}
+            {shown.map(({ key, ...pick }) => <Row key={key} {...pick} moonAngle={sky.night.moonAngle} />)}
           </ul>
 
           <ul className="up-list up-ghosts" aria-hidden="true">

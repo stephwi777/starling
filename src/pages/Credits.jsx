@@ -81,10 +81,12 @@ const sources = [
     tone: 'dark',
     size: '300px',
     name: 'Astronomy Engine',
-    use: 'Finds where everything is in your sky.',
+    use: 'Finds where everything is in your sky, space stations included.',
     credits: [
       { text: 'MIT License, by Don Cross', href: 'https://github.com/cosinekitty/astronomy' },
       { text: 'Star lists: d3-celestial, BSD', href: 'https://github.com/ofrohn/d3-celestial' },
+      { text: 'Space station orbits: CelesTrak', href: 'https://celestrak.org' },
+      { text: 'Orbit math: satellite.js, MIT', href: 'https://github.com/shashwatak/satellite-js' },
     ],
   },
   {

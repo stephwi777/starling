@@ -7,6 +7,7 @@ import SkyColorsScene from './SkyColorsScene.jsx'
 import AlmanacScene from './AlmanacScene.jsx'
 import SolarSystemScene from './SolarSystemScene.jsx'
 import PhoneScene from './PhoneScene.jsx'
+import PassesScene from './PassesScene.jsx'
 
 
 
@@ -35,7 +36,7 @@ export const TOOL_GROUPS = [
     id: 'catch',
     title: 'Catch something special',
     tools: [
-      tool('passes', 'Space station passes', 'See when the station flies over you!'),
+      { ...tool('passes', 'Space station passes', 'See when the station flies over you!'), ready: true, Scene: PassesScene },
       { ...tool('aurora', 'Aurora', 'Could you catch an aurora tonight?'), ready: true, Scene: AuroraScene },
       { ...tool('sky-colors', 'Sky colors', 'Sunsets, rainbows, moonbows and halos: here’s when to look!'), ready: true, Scene: SkyColorsScene },
     ],

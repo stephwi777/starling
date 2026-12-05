@@ -8,6 +8,26 @@
   text-align: center;
 }
 
+.up-pass {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 16px 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-well);
+  background: var(--raised);
+  font-weight: 700;
+}
+
+.up-pass svg {
+  flex: none;
+}
+
+.up-pass a {
+  color: var(--teal);
+  font-weight: 900;
+}
+
 
 
 /* FILTERS */

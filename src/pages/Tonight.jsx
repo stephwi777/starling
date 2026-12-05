@@ -4,6 +4,8 @@ import { usePlace } from '../place/usePlace.js'
 import { useForecast } from '../sky/useForecast.js'
 import { useNight } from '../sky/useNight.js'
 import { useNow } from '../sky/useNow.js'
+import { usePasses } from '../sky/passes/usePasses.js'
+import { tonightPass } from '../sky/passes/passWords.js'
 import useStickyHeads from '../hooks/useStickyHeads.js'
 import { useTonightSky } from '../sky/useTonightSky.js'
 import { dayName } from '../sky/words.js'
@@ -48,6 +50,8 @@ function Tonight() {
   const panel = useMatch('/tonight/:panel')?.params.panel
   const links = { moon: moonLink, clouds: cloudsLink, darkness: darknessLink, seeing: seeingLink, up: upLink }
   const look = useTonightSky({ sky, place, now })
+  const { passes } = usePasses(place, now)
+  const pass = tonightPass(passes, now, place.timeZone)
 
   return (
     <main className="tonight">
@@ -78,7 +82,7 @@ function Tonight() {
 
         <div className="tonight-cards">
           <NightsCard place={place} forecast={forecast} now={now} />
-          <UpTonightCard sky={sky} place={place} link={upLink} panelClose={panelClose} />
+          <UpTonightCard sky={sky} place={place} link={upLink} panelClose={panelClose} pass={pass} />
         </div>
 
         <div className="veil" aria-hidden="true" />
@@ -88,7 +92,7 @@ function Tonight() {
 
       {/* PANELS */}
 
-      <Outlet context={{ place, now, sky, forecast, links, registerClose }} />
+      <Outlet context={{ place, now, sky, forecast, links, registerClose, tonightPass: pass }} />
     </main>
   )
 }

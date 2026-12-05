@@ -93,3 +93,11 @@ test('the Solar system view is ready, with its own scene', () => {
   expect(solar.Scene).toBeTypeOf('function')
   expect(solar.to).toBe('/tools/solar-system')
 })
+
+test('Space station passes is ready, with its own scene', () => {
+  const passes = TOOLS.find(tool => tool.id === 'passes')
+
+  expect(passes.ready).toBe(true)
+  expect(passes.Scene).toBeTypeOf('function')
+  expect(passes.to).toBe('/tools/passes')
+})

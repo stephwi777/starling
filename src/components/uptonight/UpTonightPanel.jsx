@@ -6,6 +6,7 @@ import { clock } from '../../sky/words.js'
 import Popover from '../panel/Popover.jsx'
 import UpFilters from './UpFilters.jsx'
 import UpGroup, { FIRST } from './UpGroup.jsx'
+import { PassLine } from '../passes/PassUpTonight.jsx'
 import './UpTonightPanel.css'
 
 
@@ -33,7 +34,7 @@ function emptyWords({ query, type }, now, timeZone) {
 // UP TONIGHT PANEL
 
 function UpTonightPanel() {
-  const { place, now, sky, links, registerClose } = useOutletContext()
+  const { place, now, sky, links, registerClose, tonightPass } = useOutletContext()
   const tz = place.timeZone
   const list = useMemo(() => upList(sky, now, tz), [sky, now, tz])
   const [filters, setFilters] = useState({ gear: 2, type: 'all', query: '' })
@@ -57,6 +58,7 @@ function UpTonightPanel() {
   return (
     <Popover title="Up tonight" titleId="up-panel-title" link={links.up} registerClose={registerClose}>
       <p className="up-count-line" aria-live="polite">{rows.length} things to see with {GEAR_WORDS[filters.gear]}</p>
+      {tonightPass && <PassLine pass={tonightPass} />}
 
 
 

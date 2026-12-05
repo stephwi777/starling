@@ -27,6 +27,7 @@ const StarDome = lazy(() => import('./pages/StarDome.jsx'))
 const Almanac = lazy(() => import('./pages/Almanac.jsx'))
 const SolarSystem = lazy(() => import('./pages/SolarSystem.jsx'))
 const SkyMap = lazy(() => import('./pages/SkyMap.jsx'))
+const Passes = lazy(() => import('./pages/Passes.jsx'))
 const MoonPanel = lazy(() => import('./components/moon/MoonPanel.jsx'))
 const CloudsPanel = lazy(() => import('./components/clouds/CloudsPanel.jsx'))
 const DarknessPanel = lazy(() => import('./components/darkness/DarknessPanel.jsx'))
@@ -72,6 +73,7 @@ function App() {
         <Route path="tools/phone" element={<StarDome phone />} />
         <Route path="tools/solar-system" element={<SolarSystem />} />
         <Route path="tools/almanac" element={<Almanac />} />
+        <Route path="tools/passes" element={<Passes />} />
         <Route path="about" element={<About />} />
         <Route path="credits" element={<Credits />} />
         <Route path="contact" element={<Contact />} />
