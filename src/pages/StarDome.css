@@ -7,6 +7,10 @@
   background: var(--zenith);
 }
 
+.dome-dim .dome-canvas {
+  filter: brightness(0.55);
+}
+
 
 
 /* FLOATING CONTROLS */
@@ -113,6 +117,37 @@ button.dome-pill:hover,
 
 
 
+/* FOLLOWING */
+
+.dome-follow[aria-pressed="true"],
+.dome-follow[aria-pressed="true"]:hover {
+  background: var(--teal);
+  color: var(--ink);
+}
+
+.dome-follow[aria-pressed="true"] svg rect {
+  fill: var(--ink);
+}
+
+.dome-follow[aria-pressed="true"] svg circle {
+  fill: var(--teal);
+}
+
+.dome-badge {
+  padding-left: 12px;
+}
+
+.dome-badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+.dome-shaky {
+  background: var(--raised);
+}
+
+
+
 /* TITLE */
 
 .dome-title {
@@ -193,6 +228,44 @@ button.dome-pill:hover,
   font-size: 0.95rem;
   font-weight: 700;
   text-align: center;
+}
+
+.dome-wrap {
+  display: block;
+  width: min(340px, 100%);
+  padding: 10px 18px;
+  border-radius: 22px;
+}
+
+.dome-under .follow-note {
+  position: static;
+  max-width: 100%;
+  translate: none;
+}
+
+.dome-under .follow-note > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+
+
+/* NARROW */
+
+@media (max-width: 419px) {
+  .dome-title-short {
+    padding: 2px;
+  }
+
+  .dome-title-short h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 

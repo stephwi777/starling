@@ -103,11 +103,12 @@ const sources = [
     tone: 'light',
     size: '345px',
     name: 'NOAA Space Weather Prediction Center',
-    use: 'The Kp index and live aurora forecast for the Aurora tool, plus today’s sunspots and flares.',
+    use: 'The Kp index and live aurora forecast for the Aurora tool, plus today’s sunspots and flares, and magnetic north for Phone sky view.',
     credits: [
       { text: 'Public domain, U.S. government work', href: 'https://www.swpc.noaa.gov' },
       { text: 'Coastlines: Natural Earth, public domain', href: 'https://www.naturalearthdata.com' },
       { text: 'Globe drawing: d3-geo, d3-contour, ISC', href: 'https://d3js.org' },
+      { text: 'World Magnetic Model 2025: NOAA NCEI, public domain', href: 'https://www.ncei.noaa.gov/products/world-magnetic-model' },
     ],
   },
   {

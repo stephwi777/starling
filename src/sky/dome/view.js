@@ -34,9 +34,12 @@ export function altAzOf(v) {
 export function camera(view, width, height) {
   const az = view.az * RAD
   const alt = view.alt * RAD
+  const rho = (view.roll ?? 0) * RAD
   const forward = direction(view.az, view.alt)
-  const right = [-Math.sin(az), Math.cos(az), 0]
-  const up = [-Math.sin(alt) * Math.cos(az), -Math.sin(alt) * Math.sin(az), Math.cos(alt)]
+  const right0 = [-Math.sin(az), Math.cos(az), 0]
+  const up0 = [-Math.sin(alt) * Math.cos(az), -Math.sin(alt) * Math.sin(az), Math.cos(alt)]
+  const right = right0.map((v, i) => v * Math.cos(rho) + up0[i] * Math.sin(rho))
+  const up = up0.map((v, i) => v * Math.cos(rho) - right0[i] * Math.sin(rho))
 
   return { forward, right, up, scale: stereoScale(view.fov, width), cx: width / 2, cy: height / 2 }
 }

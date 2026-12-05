@@ -10,6 +10,11 @@ test('the Star dome fills the screen, with or without a trailing slash', () => {
   expect(isFullScreen('/tools/dome/')).toBe(true)
 })
 
+test('the phone sky view fills the screen too', () => {
+  expect(isFullScreen('/tools/phone')).toBe(true)
+  expect(isFullScreen('/tools/phone/')).toBe(true)
+})
+
 test('other pages keep the header and footer', () => {
   expect(isFullScreen('/tools')).toBe(false)
   expect(isFullScreen('/')).toBe(false)

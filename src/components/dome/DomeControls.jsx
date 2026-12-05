@@ -24,6 +24,9 @@ const ICONS = {
   search: <><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M15.5 15.5 L20.5 20.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></>,
   layers: <><path d="M12 4 L21 9 L12 14 L3 9 Z" fill="var(--teal)" /><path d="M5.5 13 L3 14.5 L12 19.5 L21 14.5 L18.5 13" fill="none" stroke="var(--lilac)" strokeWidth="2.4" strokeLinejoin="round" /></>,
   list: <><circle cx="5" cy="7" r="2" fill="var(--beak)" /><circle cx="5" cy="12" r="2" fill="var(--teal)" /><circle cx="5" cy="17" r="2" fill="var(--lilac)" /><path d="M10 7 H20 M10 12 H20 M10 17 H17" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></>,
+  phone: <><rect x="7" y="3" width="10" height="18" rx="3" fill="var(--teal)" /><circle cx="12" cy="10" r="2.4" fill="var(--ink)" /></>,
+  check: <><circle cx="12" cy="12" r="10" fill="var(--teal)" /><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--ink)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></>,
+  shaky: <><circle cx="12" cy="12" r="10" fill="var(--bronze)" /><path d="M5.5 13 Q8 8 10 12 T14.5 12 T18.5 11" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" /></>,
 }
 
 function Icon({ name }) {
@@ -46,8 +49,9 @@ function CompassDial({ az }) {
 
 // CONTROLS
 
-function DomeControls({ layout, view, time, timeLine, narrow, gear, onFind, onLayers, onList, onTurn, onTime, onGear, children }) {
+function DomeControls({ layout, view, time, timeLine, narrow, gear, canFollow, following, badge, onFind, onLayers, onList, onTurn, onTime, onGear, onFollow, onBadge, children }) {
   const full = layout === 'full'
+  const follow = layout === 'following'
   const facing = wideCompass(view.az)
 
   const compass = (
@@ -57,12 +61,20 @@ function DomeControls({ layout, view, time, timeLine, narrow, gear, onFind, onLa
     </button>
   )
 
+  const showsFollow = canFollow && (full || follow)
+
+  const followPill = canFollow && (
+    <button className="dome-pill dome-follow" type="button" aria-label="Follow my phone" aria-pressed={following} onClick={onFollow}>
+      <Icon name="phone" />{following ? 'Following' : 'Follow'}
+    </button>
+  )
+
   return (
     <>
       {/* TOP */}
 
       <div className="dome-float dome-top-left">
-        <div className="dome-pill dome-title"><ToolTitle>Star dome</ToolTitle></div>
+        <div className={showsFollow ? 'dome-pill dome-title dome-title-short' : 'dome-pill dome-title'}><ToolTitle>Star dome</ToolTitle></div>
       </div>
 
       {full && !narrow && (
@@ -71,9 +83,21 @@ function DomeControls({ layout, view, time, timeLine, narrow, gear, onFind, onLa
         </div>
       )}
 
+      {full && !narrow && canFollow && (
+        <div className="dome-float dome-top-right">{followPill}</div>
+      )}
+
       {full && narrow && (
         <div className="dome-float dome-top-right">
+          {followPill}
           <button className="dome-round" type="button" aria-label="Find something" onClick={onFind}><Icon name="search" /></button>
+        </div>
+      )}
+
+      {follow && (
+        <div className="dome-float dome-top-right">
+          {followPill}
+          <button className="dome-round" type="button" aria-label="In view now list" onClick={onList}><Icon name="list" /></button>
         </div>
       )}
 
@@ -93,16 +117,32 @@ function DomeControls({ layout, view, time, timeLine, narrow, gear, onFind, onLa
         </div>
       )}
 
-      {!narrow && <div className="dome-float dome-bottom-middle">{compass}</div>}
+      {follow && (
+        <>
+          <div className="dome-float dome-bottom-left">
+            <button className="dome-pill" type="button" onClick={onFind}><Icon name="search" />Find</button>
+          </div>
 
-      <div className="dome-float dome-bottom-right">
-        {narrow && compass}
-        <button className="dome-pill dome-time" type="button" onClick={onTime}>
-          <strong>{time}</strong>
-          {timeLine && <small>{timeLine}</small>}
-          <span className="visually-hidden">, change the time</span>
-        </button>
-      </div>
+          <div className="dome-float dome-bottom-right">
+            <button className={`dome-pill dome-badge${badge?.shaky ? ' dome-shaky' : ''}`} type="button" aria-label={badge?.shaky ? 'Compass shaky. Tap for help' : 'Compass is steady. Tap for help'} onClick={onBadge}>
+              <Icon name={badge?.shaky ? 'shaky' : 'check'} />{badge?.shaky ? 'Compass shaky' : 'Compass'}
+            </button>
+          </div>
+        </>
+      )}
+
+      {full && !narrow && <div className="dome-float dome-bottom-middle">{compass}</div>}
+
+      {full && (
+        <div className="dome-float dome-bottom-right">
+          {narrow && compass}
+          <button className="dome-pill dome-time" type="button" onClick={onTime}>
+            <strong>{time}</strong>
+            {timeLine && <small>{timeLine}</small>}
+            <span className="visually-hidden">, change the time</span>
+          </button>
+        </div>
+      )}
     </>
   )
 }

@@ -25,6 +25,26 @@ test('unproject undoes project', () => {
   unproject(cam, x, y).forEach((value, i) => expect(value).toBeCloseTo(v[i], 9))
 })
 
+test('roll 0 keeps the old camera', () => {
+  expect(camera({ az: 40, alt: 30, fov: 60, roll: 0 }, 400, 800)).toEqual(camera({ az: 40, alt: 30, fov: 60 }, 400, 800))
+})
+
+test('a 90° roll moves a point above the center to the right of it', () => {
+  const cam = camera({ az: 0, alt: 0, fov: 60, roll: 90 }, 400, 800)
+  const [x, y] = project(cam, direction(0, 10))
+
+  expect(x).toBeGreaterThan(200)
+  expect(y).toBeCloseTo(400, 6)
+})
+
+test('unproject still undoes project with roll', () => {
+  const cam = camera({ az: 200, alt: 50, fov: 45, roll: -33 }, 390, 844)
+  const v = direction(210, 55)
+  const [x, y] = project(cam, v)
+
+  unproject(cam, x, y).forEach((n, i) => expect(n).toBeCloseTo(v[i], 9))
+})
+
 test('looking straight up or down never gives NaN, and the point behind you is hidden', () => {
   for (const alt of [90, -90]) {
     const cam = camera({ az: 0, alt, fov: 200 }, 375, 812)

@@ -101,3 +101,58 @@ test('the gear pill shows the chosen setup and its field', () => {
 test('no gear pill shows without gear', () => {
   expect(draw()).not.toContain(' · ')
 })
+
+
+
+// FOLLOWING
+
+const followed = { layout: 'following', canFollow: true, following: true, badge: { shaky: false }, onFollow: none, onBadge: none }
+
+test('following shows only Find, In view now, the badge and the Following pill', () => {
+  const html = draw(followed)
+
+  expect(html).toContain('aria-label="Follow my phone" aria-pressed="true"')
+  expect(html).toContain('>Following<')
+  expect(html).toContain('aria-label="In view now list"')
+  expect(html).toContain('>Find<')
+  expect(html).toContain('aria-label="Compass is steady. Tap for help"')
+  expect(html).toContain('Compass</button>')
+  expect(html).not.toContain('Layers')
+  expect(html).not.toContain('change the time')
+  expect(html).not.toContain('dome-compass')
+})
+
+test('a shaky compass says so in words', () => {
+  const html = draw({ ...followed, badge: { shaky: true } })
+
+  expect(html).toContain('Compass shaky')
+  expect(html).toContain('aria-label="Compass shaky. Tap for help"')
+})
+
+test('the full dome on a phone offers Follow first; computers see it too when it can follow, never otherwise', () => {
+  const phone = draw({ canFollow: true, following: false, onFollow: none })
+
+  expect(phone).toContain('aria-pressed="false"')
+  expect(phone).toContain('>Follow<')
+  expect(phone.indexOf('Follow my phone')).toBeLessThan(phone.indexOf('Find something'))
+  expect(draw({ canFollow: true, following: false, onFollow: none, narrow: false })).toContain('Follow my phone')
+  expect(draw({ canFollow: false })).not.toContain('Follow my phone')
+})
+
+test('the following pill and badge are styled with theme colors', () => {
+  const css = readFileSync(new URL('../../pages/StarDome.css', import.meta.url), 'utf8')
+
+  expect(css).toMatch(/\.dome-follow\[aria-pressed="true"\]:hover \{[^}]*var\(--teal\)[^}]*var\(--ink\)/)
+  expect(css).toContain('.dome-badge')
+})
+
+test('with the Follow pill showing, the title can shrink to its back circle on narrow phones', () => {
+  const css = readFileSync(new URL('../../pages/StarDome.css', import.meta.url), 'utf8')
+
+  expect(draw({ canFollow: true, following: false, onFollow: none })).toContain('dome-title dome-title-short')
+  expect(draw({ ...followed })).toContain('dome-title dome-title-short')
+  expect(draw()).not.toContain('dome-title-short')
+  expect(draw({ canFollow: true, layout: 'start' })).not.toContain('dome-title-short')
+  expect(draw({ canFollow: true })).toContain('<h1>Star dome</h1>')
+  expect(css).toMatch(/@media \(max-width: 419px\) \{[^@]*\.dome-title-short h1 \{[^}]*clip-path: inset\(50%\)/)
+})

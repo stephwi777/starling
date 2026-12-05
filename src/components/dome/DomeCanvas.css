@@ -39,6 +39,10 @@
   display: block;
 }
 
+.dome-following .dome-canvas canvas:focus-visible + .dome-aim {
+  display: none;
+}
+
 
 
 /* PLANET ZOOM */

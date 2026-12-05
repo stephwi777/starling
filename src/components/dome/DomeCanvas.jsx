@@ -122,7 +122,7 @@ function sameZooms(a, b) {
 
 // DOME CANVAS
 
-function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPick, label, latitude, morning }) {
+function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPick, onHits, pickCenter, label, latitude, morning }) {
   const box = useRef(null)
   const canvas = useRef(null)
   const hits = useRef([])
@@ -131,6 +131,7 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
   const gesture = useRef(null)
   const viewNow = useRef(view)
   const onViewNow = useRef(onView)
+  const onHitsNow = useRef(onHits)
   const [width, height] = useSize(box)
   const tokens = useTokens()
   const [loaded, setLoaded] = useState(0)
@@ -139,7 +140,8 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
   useEffect(() => {
     viewNow.current = view
     onViewNow.current = onView
-  }, [view, onView])
+    onHitsNow.current = onHits
+  }, [view, onView, onHits])
 
   useEffect(() => {
     let live = true
@@ -199,6 +201,7 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
         return body ? { ...hit, r: Math.max(hit.r, body.radiusPx) } : hit
       })
       setZooms(current => sameZooms(current, zoomed) ? current : zoomed)
+      onHitsNow.current?.(hits.current, width, height)
     }
 
     const frame = requestAnimationFrame(() => draw(moving ? QUICK : 1))
@@ -289,7 +292,7 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
 
     if (event.key === 'Enter') {
       const reach = Math.max(ENTER_REACH, gear ? circleRadius(view.fov, width, gear.field) : 0)
-      const item = pickAtCenter(hits.current, width / 2, height / 2, reach)
+      const item = pickCenter ? pickCenter(hits.current, width, height) : pickAtCenter(hits.current, width / 2, height / 2, reach)
 
       if (item) {
         event.preventDefault()

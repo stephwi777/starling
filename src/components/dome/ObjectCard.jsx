@@ -5,7 +5,7 @@ import SkyIcon from '../sky-icons/SkyIcon.jsx'
 
 // CARD
 
-function ObjectCard({ facts, saved, onSave, onCenter, onClose, moonAngle }) {
+function ObjectCard({ facts, saved, onSave, onCenter, onClose, moonAngle, centerLabel = 'Center it' }) {
   return (
     <DomePanel open title={facts.title} subtitle={facts.kind} onClose={onClose} icon={<span className="dome-well"><SkyIcon object={facts.icon} moonAngle={moonAngle} /></span>}>
       <p className="dome-about">{facts.hint}</p>
@@ -18,7 +18,7 @@ function ObjectCard({ facts, saved, onSave, onCenter, onClose, moonAngle }) {
         ))}
       </dl>
       <div className="dome-actions">
-        <button className="dome-soft dome-yellow" type="button" onClick={onCenter}>Center it</button>
+        <button className="dome-soft dome-yellow" type="button" onClick={onCenter}>{centerLabel}</button>
         <button className="dome-soft" type="button" aria-pressed={Boolean(saved)} onClick={onSave}>{saved ? '♥ Saved' : '♡ Save'}</button>
       </div>
     </DomePanel>

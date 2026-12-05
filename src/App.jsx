@@ -69,6 +69,7 @@ function App() {
         <Route path="tools/aurora" element={<AuroraTool />} />
         <Route path="tools/sky-colors" element={<SkyColors />} />
         <Route path="tools/dome" element={<StarDome />} />
+        <Route path="tools/phone" element={<StarDome phone />} />
         <Route path="tools/solar-system" element={<SolarSystem />} />
         <Route path="tools/almanac" element={<Almanac />} />
         <Route path="about" element={<About />} />

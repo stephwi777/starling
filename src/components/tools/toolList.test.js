@@ -37,6 +37,14 @@ test('the Star dome is ready, with its own scene and page', () => {
   expect(dome.to).toBe('/tools/dome')
 })
 
+test('the phone sky view points at its own page and has its scene, but waits to be ready', () => {
+  const phone = TOOLS.find(tool => tool.id === 'phone')
+
+  expect(phone.to).toBe('/tools/phone')
+  expect(phone.Scene).toBeTypeOf('function')
+  expect(phone.ready).toBe(false)
+})
+
 test('printable charts is ready, with its own scene', () => {
   const printables = TOOLS.find(tool => tool.id === 'printables')
 

@@ -8,7 +8,7 @@ function trimmed(pathname) {
 
 // FULL SCREEN
 
-const FULL_SCREEN = ['/tools/dome']
+const FULL_SCREEN = ['/tools/dome', '/tools/phone']
 
 export function isFullScreen(pathname) {
   return FULL_SCREEN.includes(trimmed(pathname))
