@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { areaHectares, keepPlace, labelPoint, osmKind, osmPlace, withoutDoubles } from './osm.mjs'
+import { applyFixes, areaHectares, keepPlace, labelPoint, osmKind, osmPlace, withoutDoubles } from './osm.mjs'
 import { cellId } from '../../src/map/osmCells.js'
 
 
@@ -225,4 +225,28 @@ test('dark parks count, bright ones only with star nights, observatories always'
   expect(keepPlace({ id: 'b', kind: 'local-park', step: 6 }, new Set(['b']))).toBe(true)
   expect(keepPlace({ id: 'c', kind: 'campground', step: null }, new Set())).toBe(false)
   expect(keepPlace({ id: 'd', kind: 'planetarium', step: 9 }, new Set())).toBe(true)
+})
+
+
+
+// HAND FIXES
+
+const VIEWING = { id: 'dark-sky-viewing-area-40n80w-n6210489917', name: 'Dark Sky Viewing Area', kind: 'observatory', latitude: 44.5593, longitude: -77.1169, source: 'osm', area: 0 }
+
+test('an edit fix renames a place and can change its kind, keeping its id and position', () => {
+  const [fixed] = applyFixes([VIEWING], { edit: { [VIEWING.id]: { name: 'Lennox and Addington Dark Sky Viewing Area', kind: 'viewpoint' } } })
+
+  expect(fixed).toEqual({ ...VIEWING, name: 'Lennox and Addington Dark Sky Viewing Area', kind: 'viewpoint' })
+})
+
+test('drop, move and add fixes still work beside edits', () => {
+  const other = { ...VIEWING, id: 'other-40n80w-n1', name: 'Other' }
+  const fixed = applyFixes([VIEWING, other], {
+    drop: [other.id],
+    move: { [VIEWING.id]: [45.2, -77.4] },
+    add: [{ name: 'Hand Place', kind: 'viewpoint', latitude: 44, longitude: -78 }],
+  })
+
+  expect(fixed.map(place => place.id)).toEqual([`dark-sky-viewing-area-${cellId(45.2, -77.4)}-n6210489917`, `hand-place-${cellId(44, -78)}-hand`])
+  expect(fixed[1]).toMatchObject({ source: 'osm', area: 0, added: true })
 })

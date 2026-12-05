@@ -36,6 +36,18 @@
     }
   ],
   "move": {},
+  "edit": {
+    "dark-sky-viewing-area-45n85w-n6641586555": {
+      "name": "Headlands Dark Sky Viewing Area"
+    },
+    "dark-sky-viewing-area-40n90w-n11047531323": {
+      "name": "Lawless Park Dark Sky Viewing Area"
+    },
+    "dark-sky-viewing-area-40n80w-n6210489917": {
+      "name": "Lennox and Addington Dark Sky Viewing Area",
+      "kind": "viewpoint"
+    }
+  },
   "drop": [
     "schulman-telescope-30n115w-w221552491",
     "1-0-meter-telescope-i52-30n115w-w221552493",

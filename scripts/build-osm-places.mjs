@@ -1,11 +1,10 @@
 import { createReadStream } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createInterface } from 'node:readline'
-import { keepPlace, osmPlace, withoutDoubles } from './places/osm.mjs'
+import { applyFixes, keepPlace, osmPlace, withoutDoubles } from './places/osm.mjs'
 import { withoutDeadLinks } from './places/links.mjs'
 import { cutDown, download, exportPlaces, files } from './places/osmium.mjs'
 import { nightStep } from './places/nightSteps.mjs'
-import { placeId } from './places/certified.mjs'
 import { cellId } from '../src/map/osmCells.js'
 
 
@@ -51,16 +50,6 @@ async function readJson(file) {
 
 const round = value => Math.round(value * 10000) / 10000
 
-function moved(place, [latitude, longitude]) {
-  const id = place.id.replace(/-\d+[ns]\d+[ew]-([nwr]\d+)$/, `-${cellId(latitude, longitude)}-$1`)
-
-  return { ...place, id, latitude, longitude }
-}
-
-function added(place) {
-  return { ...place, id: place.id ?? `${placeId(place.name)}-${cellId(place.latitude, place.longitude)}-hand`, source: 'osm', area: place.area ?? 0, added: true }
-}
-
 
 
 // READ
@@ -101,15 +90,7 @@ async function readPlaces(region) {
 
 
 
-// FIX
-
-function applyFixes(places, fixes) {
-  const dropped = new Set(fixes.drop ?? [])
-  const moves = fixes.move ?? {}
-  const fixed = places.filter(place => !dropped.has(place.id)).map(place => (moves[place.id] ? moved(place, moves[place.id]) : place))
-
-  return [...fixed, ...(fixes.add ?? []).map(added)]
-}
+// STEPS
 
 async function addSteps(places) {
   const ordered = [...places].sort((a, b) => cellId(a.latitude, a.longitude).localeCompare(cellId(b.latitude, b.longitude)) || a.latitude - b.latitude)

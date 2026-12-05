@@ -2425,14 +2425,14 @@
     "id": "oracle-state-park-dark-sky-park",
     "name": "Oracle State Park",
     "kind": "park",
-    "latitude": 32.5911,
-    "longitude": -110.579,
+    "latitude": 32.6196,
+    "longitude": -110.725,
     "country": "US",
     "timeZone": "America/Phoenix",
     "year": 2014,
     "website": "https://azstateparks.com/oracle/",
     "darkSky": "https://darksky.org/places/oracle-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "oregon-caves-national-monument-and-preserve",

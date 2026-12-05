@@ -314,6 +314,32 @@ export function withoutDoubles(places, certified) {
 
 
 
+// HAND FIXES
+
+function moved(place, [latitude, longitude]) {
+  const id = place.id.replace(/-\d+[ns]\d+[ew]-([nwr]\d+)$/, `-${cellId(latitude, longitude)}-$1`)
+
+  return { ...place, id, latitude, longitude }
+}
+
+function added(place) {
+  return { ...place, id: place.id ?? `${placeId(place.name)}-${cellId(place.latitude, place.longitude)}-hand`, source: 'osm', area: place.area ?? 0, added: true }
+}
+
+export function applyFixes(places, fixes) {
+  const dropped = new Set(fixes.drop ?? [])
+  const moves = fixes.move ?? {}
+  const edits = fixes.edit ?? {}
+  const fixed = places
+    .filter(place => !dropped.has(place.id))
+    .map(place => ({ ...place, ...edits[place.id] }))
+    .map(place => (moves[place.id] ? moved(place, moves[place.id]) : place))
+
+  return [...fixed, ...(fixes.add ?? []).map(added)]
+}
+
+
+
 // DARK ENOUGH
 
 export function keepPlace(place, starNightIds) {
