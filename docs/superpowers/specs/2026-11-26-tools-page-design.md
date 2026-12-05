@@ -58,10 +58,12 @@ Update 2026-11-26 after the build (user's request): tiles are grouped by similar
 
 1. **Find your way around the sky:** Star dome, Phone sky view, Photo star finder, Solar system view
 2. **Catch something special:** Space station passes, Aurora, Sky colors
-3. **Plan your night out:** Sky map, Live cloud satellite, Almanac, Printable charts
+3. **Plan your night out:** Sky map, Almanac, Printable charts
 4. **Look closer:** Moon map, The Sun today
 
 Update 2026-11-26 after each tool's own planning session: Star chart was renamed **Star dome** (id `dome`, route `/tools/dome`). Sunset forecast and Moonbow chances merged into **Sky colors** (id `sky-colors`). Live cloud satellite became a Clouds layer on the Sky map; its tile stays and opens `/map?layer=clouds`. Eyepiece view became the Star dome's optional My gear circle, so its tile was removed. Jupiter's moons was scrapped by the user. 13 tiles remain.
+
+Update 2026-12-02 (user's request): the Live cloud satellite tile was removed too, because it opened the same page as the Sky map. The Sky map's line now mentions clouds: "Dark places, light pollution, clouds and the aurora on one map." 12 tiles remain. The user also confirmed Phone sky view and Photo star finder stay separate tools.
 
 **The Sun today** (added 2026-11-26, the user's pick to fill Look closer): today's pictures of the Sun from NASA's Solar Dynamics Observatory (free to use), showing sunspots and flares, with a clear warning never to look at the Sun without a proper solar filter. Ties into the Aurora tool: flares cause auroras a day or two later.
 
@@ -78,7 +80,7 @@ The table below keeps the original build order and sources.
 | 7 | Moon map | Seas and craters you can spot with binoculars. | Claude, from in-the-sky | |
 | 8 | ~~Eyepiece view~~ | | Earlier plan (field-of-view simulator) | Folded into the Star dome as the My gear circle, 2026-11-26 |
 | 9 | Sky map | Dark places, light pollution and the aurora on one map. | User ("ultimate map") | This is the Map page; the tile opens `/map` |
-| 10 | Live cloud satellite | Watch the clouds move in from space. | Claude, from astrospheric | A Clouds layer on the Sky map; the tile opens `/map?layer=clouds` (spec `2026-11-26-satellite-tool-design.md`) |
+| 10 | ~~Live cloud satellite~~ | | Claude, from astrospheric | A Clouds layer on the Sky map; the tile opens `/map?layer=clouds` (spec `2026-11-26-satellite-tool-design.md`) |
 | 11 | Phone sky view | Hold up your phone and see what you're looking at. | User (AR) | Phone compass and tilt plus our catalog; shares the star chart's drawing |
 | 12 | Photo star finder | Share a night photo and we'll name what's in it. | User | astrometry.net's free service; the photo is uploaded to their server, so the page must say so |
 | 13 | Solar system view | See where the planets are around the Sun. | Claude, from in-the-sky | |

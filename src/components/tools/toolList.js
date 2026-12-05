@@ -43,8 +43,7 @@ export const TOOL_GROUPS = [
     id: 'plan',
     title: 'Plan your night out',
     tools: [
-      tool('map', 'Sky map', 'Dark places, light pollution and the aurora on one map.', '/map'),
-      tool('satellite', 'Live cloud satellite', 'Watch the clouds move in from space.', '/map?layer=clouds'),
+      tool('map', 'Sky map', 'Dark places, light pollution, clouds and the aurora on one map.', '/map'),
       { ...tool('almanac', 'Almanac', 'Rise, set and twilight times for any date.'), ready: true, Scene: AlmanacScene },
       { ...tool('printables', 'Printable charts', 'Star wheels and finder charts to print and take outside.'), ready: true, Scene: PrintablesScene },
     ],
