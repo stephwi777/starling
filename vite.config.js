@@ -9,4 +9,5 @@ import { photoHelper } from './server/photoHelper.js'
 export default defineConfig(({ mode }) => ({
   base: '/starling/',
   plugins: [react(), photoHelper({ key: loadEnv(mode, process.cwd(), '').ASTROMETRY_KEY ?? '' })],
+  worker: { format: 'es' },
 }))
