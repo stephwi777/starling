@@ -4,9 +4,9 @@ const HOUSE = [[90, 58, 2.8], [69, 78, 2], [111, 78, 2.2], [71, 112, 2], [109, 1
 const HOUSE_LINES = 'M69 78 L90 58 L111 78 L109 112 L71 112 Z M86 112 L86 97'
 
 const ROWS = [
-  { y: 76, w: 50, color: 'var(--teal)', star: null },
-  { y: 100, w: 38, color: 'var(--mist)', star: 'var(--star-orange)' },
-  { y: 124, w: 44, color: 'var(--mist)', star: 'var(--star-blue)' },
+  { y: 76, w: 50, color: 'var(--teal)', mark: 'target' },
+  { y: 100, w: 38, color: 'var(--mist)', mark: 'var(--star-orange)' },
+  { y: 124, w: 44, color: 'var(--mist)', mark: 'var(--star-blue)' },
 ]
 
 
@@ -31,12 +31,13 @@ function List() {
   return (
     <g>
       <rect x="190" y="56" width="102" height="88" rx="18" fill="var(--high)" />
-      <path d="M204 79L208 73L212 77" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 
       {ROWS.map((row, i) => (
         <g key={row.y} className="photo-row" style={{ animationDelay: `${i * 0.1}s` }}>
-          {row.star && <circle cx="208" cy={row.y} r="3.4" fill={row.star} />}
-          <path d={`M220 ${row.y}H${220 + row.w}`} stroke={row.color} strokeWidth="5.6" strokeLinecap="round" opacity={row.star ? 0.4 : 0.6} />
+          {row.mark === 'target'
+            ? <path d="M204 79L208 73L212 77" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            : <circle cx="208" cy={row.y} r="3.4" fill={row.mark} />}
+          <path d={`M220 ${row.y}H${220 + row.w}`} stroke={row.color} strokeWidth="5.6" strokeLinecap="round" opacity={row.mark === 'target' ? 0.6 : 0.4} />
         </g>
       ))}
     </g>
