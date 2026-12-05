@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import IconWell from '../ui/IconWell.jsx'
 import { PineIcon, SparkleIcon, TelescopeIcon } from '../ui/icons.jsx'
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
+import { useConstellation } from '../../sky/useConstellation.js'
 
 
 
@@ -17,25 +17,6 @@ function starName(name) {
 
 
 // DOORS
-
-function useConstellation(now, place) {
-  const [constellation, setConstellation] = useState(null)
-  const month = `${now.getUTCFullYear()}-${now.getUTCMonth()}`
-
-  useEffect(() => {
-    let current = true
-
-    import('../../sky/monthConstellation.js').then(({ monthConstellation }) => {
-      if (current) setConstellation(monthConstellation(new Date(), place))
-    })
-
-    return () => {
-      current = false
-    }
-  }, [month, place])
-
-  return constellation
-}
 
 function Doors({ now, place }) {
   const constellation = useConstellation(now, place)
