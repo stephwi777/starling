@@ -24,6 +24,13 @@ export function startView({ place, isSample, at }) {
 }
 
 
+export function openingView({ view, opened, at = null }) {
+  if (!opened || at) return view
+
+  return { center: [opened.longitude, opened.latitude], zoom: TOWN_ZOOM }
+}
+
+
 
 // MOVING
 
@@ -43,8 +50,28 @@ export function moveMap(map, target, still, padding = NO_PADDING) {
 
   const { center, zoom } = target
 
+  if (zoom === undefined) {
+    if (still) map.jumpTo({ center, padding })
+    else map.easeTo({ center, padding, duration: FLY })
+    return
+  }
+
   if (still) map.jumpTo({ center, zoom, padding })
   else map.flyTo({ center, zoom, padding, duration: FLY })
+}
+
+
+
+// CHOOSING FROM THE LIST
+
+export function onScreen(point, { width, height }, padding) {
+  return point.x > padding.left + ROOM && point.x < width - padding.right - ROOM && point.y > padding.top + ROOM && point.y < height - padding.bottom - ROOM
+}
+
+export function placeTarget({ center, zoom, seen }) {
+  if (seen && zoom >= HOME_ZOOM) return { center }
+
+  return { center, zoom: Math.max(zoom, HOME_ZOOM) }
 }
 
 

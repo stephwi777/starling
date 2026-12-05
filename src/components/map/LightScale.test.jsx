@@ -27,5 +27,6 @@ test('the Darkness steps scale lists all 9 steps in words, with the colors seen 
   expect(html.match(/<li/g)).toHaveLength(9)
   for (const s of STEPS) expect(html).toContain(`${s.step}<span class="visually-hidden"> ${s.word}</span>`)
   expect(html).toContain(STEP_COLORS[9])
-  expect(html).toContain('Estimated from NASA’s night lights')
+  expect(html).not.toContain('Estimated')
+  expect(html).not.toContain('map-scale-note')
 })

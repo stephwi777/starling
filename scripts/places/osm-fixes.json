@@ -1,0 +1,53 @@
+{
+  "add": [
+    {
+      "id": "broemmelsiek-park-astronomy-viewing-area-35n95w-w404755385",
+      "name": "Broemmelsiek Park Astronomy Viewing Area",
+      "kind": "local-park",
+      "latitude": 38.7229,
+      "longitude": -90.8148
+    },
+    {
+      "name": "Juan Santa Cruz Picnic Area",
+      "kind": "local-park",
+      "latitude": 32.24,
+      "longitude": -111.1655
+    },
+    {
+      "name": "Mount Lemmon SkyCenter",
+      "kind": "observatory",
+      "latitude": 32.4423,
+      "longitude": -110.7891,
+      "website": "https://skycenter.arizona.edu"
+    },
+    {
+      "name": "Flandrau Science Center & Planetarium",
+      "kind": "planetarium",
+      "latitude": 32.2324,
+      "longitude": -110.9477,
+      "website": "https://flandrau.org"
+    },
+    {
+      "name": "Warko Observatory",
+      "kind": "observatory",
+      "latitude": 39.033,
+      "longitude": -94.577,
+      "website": "https://www.askc.org/warko"
+    }
+  ],
+  "move": {},
+  "drop": [
+    "schulman-telescope-30n115w-w221552491",
+    "1-0-meter-telescope-i52-30n115w-w221552493",
+    "1-5-meter-telescope-g96-30n115w-w221552492",
+    "dharma-endowment-foundation-telescope-deft-30n115w-w1091147113",
+    "lemmonsan-optical-astronomy-observatory-loao-30n115w-w221552496",
+    "manner-telescope-30n115w-w221552751",
+    "mount-lemmon-observing-facility-mlof-30n115w-w221552505",
+    "owl-4-30n115w-w1091147111",
+    "phillips-telescope-30n115w-w221552497",
+    "pomenis-astrograph-30n115w-w1091147105",
+    "dbs-security-solutions-ltd-40n80w-n7457099211",
+    "bicentennial-house-40n80w-w8033844"
+  ]
+}

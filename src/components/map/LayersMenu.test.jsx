@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { startLayers } from '../../map/layers.js'
@@ -7,7 +8,8 @@ import LayersMenu, { LayerSwitches } from './LayersMenu.jsx'
 
 // HELPERS
 
-const draw = (layers, lightsView = 'night') => renderToStaticMarkup(<LayerSwitches layers={layers} lightsView={lightsView} onChange={() => {}} onLightsView={() => {}} />)
+const ST_LOUIS = { name: 'St. Louis', country: 'US', latitude: 38.63, longitude: -90.2 }
+const draw = (layers, lightsView = 'night', home = ST_LOUIS) => renderToStaticMarkup(<LayerSwitches layers={layers} lightsView={lightsView} home={home} onChange={() => {}} onLightsView={() => {}} />)
 
 
 
@@ -19,12 +21,42 @@ test('only layers that exist get a switch', () => {
   expect(html).toContain('Light pollution')
   expect(html).toContain('Roads')
   expect(html).toContain('Highways and main roads')
-  for (const later of ['Aurora', 'Clouds', 'Observatories']) expect(html).not.toContain(later)
+  expect(html).toContain('Observatories and planetariums')
+  for (const later of ['Aurora', 'Clouds']) expect(html).not.toContain(later)
 })
 
 test('switches say whether they’re on', () => {
   expect(draw(startLayers([]))).toContain('role="switch" aria-checked="false"')
   expect(draw(startLayers(['roads']))).toContain('role="switch" aria-checked="true"')
+})
+
+test('the key names the new place markers and says when they show', () => {
+  const html = draw(startLayers([]))
+
+  expect(html).toContain('Campground')
+  expect(html).toContain('Observatory or planetarium')
+  expect(html).toContain('Parks, campgrounds, viewpoints and observatories show within 300 miles of your location.')
+  expect(html).not.toContain('zoom in')
+})
+
+test('the key gives the reach in kilometers for a kilometer home, and asks for a location when there is none', () => {
+  expect(draw(startLayers([]), 'night', { name: 'Toronto', country: 'CA', latitude: 43.65, longitude: -79.38 })).toContain('show within 500 kilometers of your location.')
+  expect(draw(startLayers([]), 'night', null)).toContain('Set your location to see parks, campgrounds, viewpoints and observatories near you.')
+})
+
+test('with observatories off, the key leaves out the observatory', () => {
+  const html = draw({ ...startLayers([]), observatories: false })
+
+  expect(html).toContain('Campground')
+  expect(html).not.toContain('Observatory or planetarium')
+})
+
+test('with places off, the key leaves out parks but still says where observatories show', () => {
+  const html = draw({ ...startLayers([]), places: false })
+
+  expect(html).not.toContain('Campground')
+  expect(html).toContain('Observatory or planetarium')
+  expect(html).toContain('show within 300 miles of your location.')
 })
 
 test('the key shows the home dot in words', () => {
@@ -66,4 +98,21 @@ test('the menu starts closed behind its button', () => {
   expect(html).toContain('aria-expanded="false"')
   expect(html).toContain('aria-controls="map-layers"')
   expect(html).not.toContain('role="switch"')
+})
+
+
+
+// KEY LAYOUT
+
+test('key rows are evenly spaced with every picture in the same 24px column, and the card is wide enough for one line each', () => {
+  const css = readFileSync(new URL('./MapPanel.css', import.meta.url), 'utf8')
+
+  expect(css).toMatch(/\.map-layers-card\s*{[^}]*width: min\(340px, calc\(100vw - 24px\)\)/)
+  expect(css).toMatch(/\.map-key \+ \.map-key\s*{[^}]*margin-top: 8px/)
+  expect(css).toMatch(/\.map-key \.place-icon\s*{[^}]*flex: none;[^}]*width: 24px/)
+  expect(css).toMatch(/\.map-key \.home-dot\s*{[^}]*margin-inline: 3px/)
+})
+
+test('the “within 300 miles” note is its own quiet line, not a key row', () => {
+  expect(draw(startLayers([]))).toMatch(/<p class="map-key-note">Parks, campgrounds/)
 })

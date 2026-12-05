@@ -11,9 +11,10 @@ function StepPill({ step, light = 'normal' }) {
   if (!facts) return null
 
   return (
-    <span className="map-pill">
+    <span className="map-step">
       <i style={{ background: swatch(step, light) }} />
-      {`${facts.word} · ${step} of 9`}
+      <span className="visually-hidden">{`${facts.word}, `}</span>
+      {`${step} of 9`}
     </span>
   )
 }

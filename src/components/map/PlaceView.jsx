@@ -1,14 +1,16 @@
 import Chevron from '../ui/Chevron.jsx'
 import { advancedLine, skyFacts } from '../../map/darkScale.js'
-import { directionsUrl, placeLine } from '../../map/placeWords.js'
+import { checkLine, directionsUrl, placeLine, websiteLink } from '../../map/placeWords.js'
 import { coordinates } from '../../map/spotWords.js'
 
 
 
 // PLACE VIEW
 
-function PlaceView({ place, home, clouds, tonight, advanced, onBack, backRef }) {
+function PlaceView({ place, home, clouds, tonight, nights = null, advanced, onBack, backRef }) {
   const facts = skyFacts(place.step)
+  const check = checkLine(place)
+  const site = websiteLink(place)
 
   return (
     <section className="map-spot" aria-labelledby="place-title">
@@ -55,6 +57,19 @@ function PlaceView({ place, home, clouds, tonight, advanced, onBack, backRef }) 
         </div>
       </dl>
 
+      {nights && (
+        <p className="map-place-nights">
+          {nights.line}
+          {' '}
+          <a className="map-link" href={nights.link} target="_blank" rel="noreferrer">
+            Visit the club’s site
+            <Chevron />
+          </a>
+        </p>
+      )}
+
+      {check && <p className="map-place-check">{check}</p>}
+
       {advanced && (
         <div className="map-spot-more">
           {facts && <p>{advancedLine(place.step)}</p>}
@@ -65,10 +80,12 @@ function PlaceView({ place, home, clouds, tonight, advanced, onBack, backRef }) 
 
       <div className="map-place-links">
         <a className="press" href={directionsUrl(place)} target="_blank" rel="noreferrer">Get directions</a>
-        <a className="map-link" href={place.website ?? place.darkSky} target="_blank" rel="noreferrer">
-          Website
-          <Chevron />
-        </a>
+        {site && (
+          <a className="map-link" href={site.href} target="_blank" rel="noreferrer">
+            {site.text}
+            <Chevron />
+          </a>
+        )}
       </div>
     </section>
   )

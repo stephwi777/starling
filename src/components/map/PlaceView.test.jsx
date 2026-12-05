@@ -66,3 +66,36 @@ test('a link to a place that doesn’t exist finds nothing', () => {
   expect(findPlace([stacy], 'old-name')).toBeNull()
   expect(findPlace([stacy], stacy.id)).toBe(stacy)
 })
+
+
+
+// PARKS
+
+const hawnOsm = { id: 'hawn-state-park-35n95w-w33166421', name: 'Hawn State Park', kind: 'state-park', source: 'osm', latitude: 37.83, longitude: -90.2, step: 3 }
+
+test('a park from OpenStreetMap says to check it’s open, and links to its OpenStreetMap page when it has no website', () => {
+  const html = view({ place: hawnOsm })
+
+  expect(html).toContain('Check it’s open at night before you go.')
+  expect(html).toContain('href="https://www.openstreetmap.org/way/33166421"')
+  expect(html).toContain('On OpenStreetMap')
+  expect(html).not.toContain('>Website<')
+})
+
+test('an observatory says to check visiting hours', () => {
+  expect(view({ place: { ...hawnOsm, id: 'hill-35n95w-n7', kind: 'observatory' } })).toContain('Check visiting hours.')
+})
+
+test('a place with star nights shows its line and a link to the club', () => {
+  const html = view({ nights: { line: 'Public stargazing nights a few times a year.', club: 'St. Louis Astronomical Society', link: 'https://nightsky.jpl.nasa.gov/events/slas718/' } })
+
+  expect(html).toContain('Public stargazing nights a few times a year.')
+  expect(html).toContain('href="https://nightsky.jpl.nasa.gov/events/slas718/"')
+  expect(html).toContain('Visit the club’s site')
+})
+
+test('while a park’s time zone is still coming, its Moon and dark times say Checking', () => {
+  const html = view({ place: hawnOsm, tonight: { moon: 'Checking…', dark: 'Checking…' } })
+
+  expect(html.match(/Checking…/g).length).toBeGreaterThanOrEqual(3)
+})

@@ -102,10 +102,13 @@ test('on phones the open credits wrap before the Layers button instead of runnin
   expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.maplibregl-ctrl-bottom-right \.maplibregl-ctrl-attrib\s*{[^}]*max-width: calc\(100vw - 200px\)/)
 })
 
-test('the scale chip stays in the left corner, on top of the open panel, and moves into Layers on phones', () => {
+test('the scale chip shows only for Darkness steps, beside the open panel rather than over it, and moves into Layers on phones', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(code).toMatch(/\{layers\.lights && lightsView === 'steps' && <LightScale/)
   expect(css).toMatch(/\.map-bottom-bar\s*{[^}]*left: 16px;[^}]*z-index: 6;/)
-  expect(css).not.toMatch(/\.map-bottom-bar\[data-panel="closed"\]/)
-  expect(css).toMatch(/\.map-stage:has\(\.map-bottom-bar \.map-scale\) \.map-panel-body\s*{[^}]*padding-bottom/)
+  expect(css).toMatch(/@media \(width >= 700px\)\s*{[^@]*\.map-stage:has\(\.map-panel\[data-state="open"\]\) \.map-bottom-bar\s*{[^}]*bottom: 40px;[^}]*left: 402px/)
+  expect(css).not.toMatch(/padding-bottom: 176px/)
   expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-bottom-bar \.map-scale\s*{[^}]*display: none/)
 })
 
@@ -136,10 +139,11 @@ test('on phones a link to a place opens the sheet tall, so the place is in view'
   }
 })
 
-test('a chosen place sits above the tall phone sheet, both from a link and when picked', () => {
+test('a chosen place sits above the tall phone sheet, from a link, a park that loaded before the map, or a pick', () => {
   const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
 
-  expect(code).toMatch(/jumpTo\(\{ \.\.\.view, padding: linked \? tallRoom\(made\) : room\(\) \}\)/)
+  expect(code).toMatch(/jumpTo\(\{ \.\.\.openingView\(\{ view, opened, at: address\.at \}\), padding: opened \? tallRoom\(made\) : room\(\) \}\)/)
+  expect(code).toMatch(/const opened = chosenNow\.current/)
   expect(code).toMatch(/motionOff\(\), tallRoom\(map\)\)/)
 })
 
@@ -152,4 +156,38 @@ test('a link to a place that doesn’t exist opens the map plainly', () => {
 
   expect(html).not.toContain('place-title')
   expect(html).toContain('Stargazing places near you')
+})
+
+
+
+// PARKS FROM OPENSTREETMAP
+
+test('the page loads only the park squares that reach 500 km of home, which covers 300 miles too', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(code).toMatch(/cellsNear\(home, HOME_REACH_KM\)/)
+  expect(code).toMatch(/const HOME_REACH_KM = 500/)
+  expect(code).not.toMatch(/cellsInView\(/)
+})
+
+test('a shared link to a park loads its square before opening it', () => {
+  expect(readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')).toMatch(/cellOfId\(address\.place\)/)
+})
+
+test('a park link with no home set opens the map plainly while its square loads', () => {
+  const html = page('?place=hawn-state-park-35n95w-w33166421', true)
+
+  expect(html).not.toContain('place-title')
+  expect(html).toContain('Set your location to see places near you')
+})
+
+
+
+// KEYBOARD
+
+test('the zoom and home buttons come before the map, so Tab reaches them without passing every marker', () => {
+  const html = page('', false)
+
+  expect(html.indexOf('class="map-buttons"')).toBeGreaterThan(-1)
+  expect(html.indexOf('class="map-buttons"')).toBeLessThan(html.indexOf('class="map-canvas"'))
 })

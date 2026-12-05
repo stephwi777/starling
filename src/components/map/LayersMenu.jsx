@@ -3,6 +3,7 @@ import { readyLayers } from '../../map/layers.js'
 import useExit from '../ui/useExit.js'
 import LightScale from './LightScale.jsx'
 import { ICON_KEY } from './placeIcons.js'
+import { nearRule } from '../../map/placeWords.js'
 
 
 
@@ -28,7 +29,7 @@ function ViewChoice({ lightsView, onLightsView }) {
   )
 }
 
-export function LayerSwitches({ layers, lightsView, light = 'normal', onChange, onLightsView }) {
+export function LayerSwitches({ layers, lightsView, light = 'normal', home = null, onChange, onLightsView }) {
   return (
     <>
       <ul>
@@ -53,12 +54,14 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', onChange, 
         Your location
       </p>
 
-      {layers.places && ICON_KEY.map(({ group, name, icon }) => (
+      {ICON_KEY.filter(({ layer }) => layers[layer]).map(({ group, name, icon }) => (
         <p key={group} className="map-key">
           <span className="place-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
           {name}
         </p>
       ))}
+
+      {(layers.places || layers.observatories) && <p className="map-key-note">{nearRule(home)}</p>}
 
       {layers.lights && (
         <>
@@ -78,7 +81,7 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', onChange, 
 
 // LAYERS MENU
 
-function LayersMenu({ layers, lightsView, light, onChange, onLightsView, onDismiss }) {
+function LayersMenu({ layers, lightsView, light, home, onChange, onLightsView, onDismiss }) {
   const [open, setOpen] = useState(false)
   const { shown, leaving } = useExit(open)
   const box = useRef(null)
@@ -119,7 +122,7 @@ function LayersMenu({ layers, lightsView, light, onChange, onLightsView, onDismi
       {shown && (
         <div id="map-layers" className={leaving ? 'map-layers-card leaving' : 'map-layers-card'}>
           <h2>Show on the map</h2>
-          <LayerSwitches layers={layers} lightsView={lightsView} light={light} onChange={onChange} onLightsView={onLightsView} />
+          <LayerSwitches layers={layers} lightsView={lightsView} light={light} home={home} onChange={onChange} onLightsView={onLightsView} />
         </div>
       )}
     </div>

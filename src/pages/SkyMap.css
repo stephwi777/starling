@@ -111,6 +111,7 @@
   height: 44px;
   padding: 0;
   border: 0;
+  font-family: var(--font-body);
   border-radius: 50%;
   background: none;
   cursor: pointer;
@@ -142,6 +143,16 @@
   stroke: none;
 }
 
+.place-icon .shape-outdoors,
+.place-icon .shape-camp,
+.place-icon .shape-view {
+  fill: var(--lilac);
+}
+
+.place-icon .shape-dome {
+  fill: var(--bronze);
+}
+
 .place-icon[aria-current="true"] {
   z-index: 1;
 }
@@ -149,6 +160,7 @@
 .place-icon[aria-current="true"] svg {
   width: 32px;
   height: 32px;
+  stroke: var(--beak);
 }
 
 .place-icon:hover,
@@ -156,9 +168,82 @@
   z-index: 2;
 }
 
+.place-icon[data-hover] {
+  z-index: 3;
+}
+
+.place-icon[data-hover] svg {
+  width: 32px;
+  height: 32px;
+}
+
+.place-icon[data-hover]::after,
+.place-icon[aria-current="true"]::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 200px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: var(--frost);
+  box-shadow: var(--map-lift);
+  color: var(--zenith);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .place-icon:focus-visible {
   outline: 3px solid var(--beak);
   outline-offset: -2px;
+}
+
+.place-icon[data-leaving] path {
+  pointer-events: none;
+}
+
+[data-far] .place-icon:not([data-hover], [aria-current="true"]) :is(.shape-outdoors, .shape-camp, .shape-view) {
+  scale: 0.45;
+  stroke-width: var(--mark-edge);
+}
+
+[data-far] .place-icon:not([data-hover], [aria-current="true"]) :is(.shape-outdoors, .shape-camp, .shape-view) .cut {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .place-icon {
+    animation: place-in 0.2s ease-out;
+  }
+
+  :root:not(.still) .place-icon[data-leaving] {
+    animation: place-out 0.2s ease-in forwards;
+  }
+
+  :root:not(.still) .place-icon svg {
+    transition: scale 0.25s ease-out, stroke-width 0.25s ease-out;
+  }
+
+  :root:not(.still) .place-icon .cut {
+    transition: opacity 0.25s ease-out;
+  }
+}
+
+@keyframes place-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes place-out {
+  to {
+    opacity: 0;
+  }
 }
 
 
@@ -239,8 +324,9 @@
 }
 
 @media (width >= 700px) {
-  .map-stage:has(.map-bottom-bar .map-scale) .map-panel-body {
-    padding-bottom: 176px;
+  .map-stage:has(.map-panel[data-state="open"]) .map-bottom-bar {
+    bottom: 40px;
+    left: 402px;
   }
 }
 

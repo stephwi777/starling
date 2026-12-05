@@ -14,7 +14,6 @@ export const STEPS = [
   { step: 9, word: 'Very bright', milkyWay: 'Not visible', stars: 'Under 100', range: 'brighter than 17.80', bortle: 9 },
 ]
 
-const HOW_BRIGHT = { 5: 'somewhat bright', 6: 'bright', 7: 'bright', 8: 'bright', 9: 'very bright' }
 const MILKY_WAY = { 5: 'only a faint Milky Way', 6: 'only a very faint Milky Way', 7: 'no Milky Way', 8: 'no Milky Way', 9: 'no Milky Way' }
 
 
@@ -35,13 +34,13 @@ export function advancedLine(step) {
 
 // HOME SKY
 
-export function homeSkyLine(name, step) {
+export function homeSkyNote(step) {
   const facts = skyFacts(step)
 
   if (!facts) return null
-  if (step <= DARK) return `Your sky is already dark (${step} of 9)! The Milky Way should be easy to see from home.`
+  if (step <= DARK) return 'Already dark! The Milky Way should be easy to see from home.'
 
   const stars = step === 9 ? 'fewer than 100' : facts.stars.toLowerCase()
 
-  return `Your sky in ${name} is ${HOW_BRIGHT[step]} (${step} of 9), so you’ll see ${stars} stars and ${MILKY_WAY[step]}.`
+  return `You’ll see ${stars} stars and ${MILKY_WAY[step]}.`
 }

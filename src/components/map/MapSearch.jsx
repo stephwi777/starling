@@ -13,13 +13,14 @@ const WAIT = 300
 
 // MAP SEARCH
 
-function MapSearch({ places, onTown, onPlace }) {
+function MapSearch({ places, home = null, onTown, onPlace, onStart }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
   const [status, setStatus] = useState('')
   const input = useRef(null)
   const controller = useRef(null)
   const searched = useRef('')
+  const latest = useRef(null)
 
   async function run(text) {
     if (!isNewSearch(text, searched.current)) return
@@ -30,7 +31,7 @@ function MapSearch({ places, onTown, onPlace }) {
     controller.current = current
 
     try {
-      const found = await searchMap(text, { signal: current.signal, places })
+      const found = await searchMap(text, { signal: current.signal, places, home })
       if (current.signal.aborted) return
       setResults(found)
       setStatus(foundMessage(found.length, text))
@@ -47,10 +48,23 @@ function MapSearch({ places, onTown, onPlace }) {
 
     if (!isNewSearch(text, '')) return
 
-    const timer = setTimeout(() => run(text), WAIT)
+    const timer = setTimeout(() => latest.current(text), WAIT)
 
     return () => clearTimeout(timer)
   }, [query])
+
+  useEffect(() => {
+    latest.current = run
+  })
+
+  useEffect(() => {
+    const text = searched.current
+
+    if (!text) return
+
+    searched.current = ''
+    run(text)
+  }, [places])
 
   useEffect(() => () => controller.current?.abort(), [])
 
@@ -67,6 +81,7 @@ function MapSearch({ places, onTown, onPlace }) {
   }
 
   function change(event) {
+    onStart?.()
     setQuery(event.target.value)
 
     if (event.target.value.trim().length < 2) {
@@ -100,7 +115,7 @@ function MapSearch({ places, onTown, onPlace }) {
     <form className="map-search" role="search" onSubmit={submit}>
       <label>
         <SearchGlyph size={20} />
-        <input ref={input} type="search" aria-label="Search a place" placeholder="Search a place" autoComplete="off" value={query} onChange={change} onKeyDown={keyDown} />
+        <input ref={input} onFocus={onStart} type="search" aria-label="Search a place" placeholder="Search a place" autoComplete="off" value={query} onChange={change} onKeyDown={keyDown} />
 
         {query && (
           <button type="button" aria-label="Clear search" onClick={() => { clear(); input.current.focus() }}>

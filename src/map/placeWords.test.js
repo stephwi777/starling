@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { answerLines, kindWord, markerName, nearPlaces, noneNear, placeLine } from './placeWords.js'
+import { checkLine, isNearHome, nearRule, isObservatory, kindWord, markerName, nearObservatories, nearPlaces, noneNear, placeLine, skyPicks } from './placeWords.js'
 
 
 
@@ -8,6 +8,8 @@ import { answerLines, kindWord, markerName, nearPlaces, noneNear, placeLine } fr
 const stLouis = { name: 'St. Louis', country: 'US', latitude: 38.63, longitude: -90.2 }
 const hawn = { id: 'hawn', name: 'Hawn State Park', kind: 'park', latitude: 37.83, longitude: -90.2, step: 3 }
 const stacy = { id: 'stacy', name: 'Stacy Park', kind: 'urban', latitude: 38.6708, longitude: -90.3922, step: 8 }
+const hawnOsm = { id: 'hawn-state-park-35n95w-w1', name: 'Hawn State Park', kind: 'state-park', source: 'osm', latitude: 37.83, longitude: -90.2, step: 3 }
+const observatory = { id: 'hill-observatory-35n95w-n2', name: 'Hill Observatory', kind: 'observatory', source: 'osm', latitude: 38.5, longitude: -90.4, step: 7 }
 const bigBend = { id: 'big-bend', name: 'Big Bend National Park', kind: 'park', latitude: 29.25, longitude: -103.25, step: 1 }
 
 
@@ -38,42 +40,100 @@ test('places near you are the ones within 300 miles, nearest first, bright ones 
 
 
 
-// ANSWER
+// PICKS
 
-test('with a dark place in reach, the answer names it and compares it with home', () => {
-  expect(answerLines({ home: stLouis, homeStep: 8, places: [stacy, hawn, bigBend] })).toEqual({
-    first: 'The nearest dark sky is Hawn State Park, 55 miles south.',
-    second: 'Your sky in St. Louis is bright (8 of 9), so you’ll see about 200 stars and no Milky Way. At Hawn State Park you’d see it easily.',
-  })
+const picked = picks => picks.map(({ label, place }) => [label, place.id])
+
+test('a bright home gets the nearest dark sky and the nearest darkest sky, however far', () => {
+  expect(picked(skyPicks({ home: stLouis, homeStep: 8, places: [stacy, hawn, bigBend] }))).toEqual([['Nearest dark sky', 'hawn'], ['Nearest darkest sky', 'big-bend']])
 })
 
-test('a dark home says so first', () => {
-  expect(answerLines({ home: stLouis, homeStep: 3, places: [hawn] }).first).toBe('Your sky is already dark (3 of 9)! The Milky Way should be easy to see from home.')
+test('the picks prefer parks, forests and certified places people travel to over a small site or lone campground nearer by', () => {
+  const at = (id, kind, step, latitude) => ({ id, name: id, kind, source: 'osm', step, latitude, longitude: -90.2 })
+  const places = [at('historic-site', 'local-park', 4, 38.05), at('state-park', 'state-park', 4, 37.97), at('lone-camp', 'campground', 1, 37.52), at('forest', 'forest', 1, 37.45)]
+
+  expect(picked(skyPicks({ home: stLouis, homeStep: 8, places }))).toEqual([['Nearest dark sky', 'state-park'], ['Nearest darkest sky', 'forest']])
 })
 
-test('with nothing dark within 300 miles, the answer names the nearest one however far', () => {
-  expect(answerLines({ home: stLouis, homeStep: 8, places: [stacy, bigBend] }).first).toBe('The nearest dark sky is far away: Big Bend National Park, 988 miles southwest.')
-  expect(answerLines({ home: stLouis, homeStep: 8, places: [stacy, bigBend] }).second).toBe('Your sky in St. Louis is bright (8 of 9), so you’ll see about 200 stars and no Milky Way.')
+test('with no park or forest dark enough, the picks fall back to any dark place', () => {
+  const site = { id: 'site', name: 'Site', kind: 'local-park', source: 'osm', step: 1, latitude: 38, longitude: -90.2 }
+
+  expect(picked(skyPicks({ home: stLouis, homeStep: 8, places: [site] }))).toEqual([['Nearest dark sky, and the darkest', 'site']])
 })
 
-test('while home’s step is unknown, the answer still names the place, without the home line', () => {
-  expect(answerLines({ home: stLouis, homeStep: null, places: [hawn] })).toEqual({ first: 'The nearest dark sky is Hawn State Park, 55 miles south.', second: null })
+test('when the nearest dark sky is also the darkest, it shows once and says both', () => {
+  expect(picked(skyPicks({ home: stLouis, homeStep: 8, places: [{ ...hawn, step: 1 }, bigBend] }))).toEqual([['Nearest dark sky, and the darkest', 'hawn']])
 })
 
-test('a dark place under a mile from a bright home reads as under a mile, never 0 miles', () => {
-  const next = { ...hawn, latitude: 38.632, longitude: -90.2 }
+test('a dark home skips the nearest dark sky, and the darkest home skips both', () => {
+  expect(picked(skyPicks({ home: stLouis, homeStep: 3, places: [hawn, bigBend] }))).toEqual([['Nearest darkest sky', 'big-bend']])
+  expect(skyPicks({ home: stLouis, homeStep: 1, places: [hawn, bigBend] })).toEqual([])
+})
 
-  expect(answerLines({ home: stLouis, homeStep: 8, places: [next] }).first).toBe('The nearest dark sky is Hawn State Park, under 1 mile away.')
-  expect(answerLines({ home: { ...stLouis, country: 'DE' }, homeStep: 8, places: [next] }).first).toBe('The nearest dark sky is Hawn State Park, under 1 kilometer away.')
+test('while home’s step is unknown, both picks still show', () => {
+  expect(picked(skyPicks({ home: stLouis, homeStep: null, places: [hawn, bigBend] }))).toEqual([['Nearest dark sky', 'hawn'], ['Nearest darkest sky', 'big-bend']])
+})
+
+test('no home or no dark places means no picks', () => {
+  expect(skyPicks({ home: null, homeStep: null, places: [hawn] })).toEqual([])
+  expect(skyPicks({ home: stLouis, homeStep: 8, places: [stacy] })).toEqual([])
 })
 
 test('the empty-list line uses the home’s own units, and kilometer homes look 500 km out', () => {
-  expect(noneNear(stLouis)).toBe('No certified dark sky places within 300 miles yet.')
-  expect(noneNear({ ...stLouis, country: 'DE' })).toBe('No certified dark sky places within 500 kilometers yet.')
+  expect(noneNear(stLouis)).toBe('No stargazing places within 300 miles yet.')
+  expect(noneNear({ ...stLouis, country: 'DE' })).toBe('No stargazing places within 500 kilometers yet.')
   expect(nearPlaces({ ...stLouis, country: 'DE' }, [{ ...hawn, latitude: 34.3 }])).toHaveLength(1)
 })
 
-test('no home or no dark places means no answer', () => {
-  expect(answerLines({ home: null, homeStep: null, places: [hawn] })).toBeNull()
-  expect(answerLines({ home: stLouis, homeStep: 8, places: [stacy] })).toBeNull()
+
+
+// PARKS AND OBSERVATORIES
+
+test('park kinds read as plain words', () => {
+  expect(['national-park', 'state-park', 'provincial-park', 'local-park', 'reserve-area', 'forest', 'campground', 'viewpoint', 'observatory', 'planetarium'].map(kindWord)).toEqual(['National park', 'State park', 'Provincial park', 'Park', 'Nature reserve', 'Forest', 'Campground', 'Viewpoint', 'Observatory', 'Planetarium'])
+})
+
+test('markers name parks the way the spec shows', () => {
+  expect(markerName(hawnOsm, stLouis)).toBe('Hawn State Park, state park, dark, 55 mi south')
+})
+
+test('observatories get their own list and stay out of the stargazing list and the picks', () => {
+  expect(isObservatory(observatory)).toBe(true)
+  expect(isObservatory({ kind: 'planetarium' })).toBe(true)
+  expect(isObservatory(hawnOsm)).toBe(false)
+  expect(nearPlaces(stLouis, [hawnOsm, observatory]).map(place => place.id)).toEqual([hawnOsm.id])
+  expect(nearObservatories(stLouis, [hawnOsm, observatory, { ...observatory, id: 'far', latitude: 30 }]).map(place => place.id)).toEqual([observatory.id])
+  expect(skyPicks({ home: stLouis, homeStep: 8, places: [{ ...observatory, step: 1 }] })).toEqual([])
+})
+
+test('the nearest dark place can be a park, and certified places win ties', () => {
+  expect(picked(skyPicks({ home: stLouis, homeStep: 8, places: [hawnOsm] }))).toEqual([['Nearest dark sky', hawnOsm.id]])
+  expect(picked(skyPicks({ home: stLouis, homeStep: 8, places: [{ ...hawnOsm, name: 'Twin' }, hawn] }))).toEqual([['Nearest dark sky', 'hawn']])
+})
+
+test('parks and campgrounds say to check they’re open, observatories say to check hours, certified places say nothing', () => {
+  expect(checkLine(hawnOsm)).toBe('Check it’s open at night before you go.')
+  expect(checkLine(observatory)).toBe('Check visiting hours.')
+  expect(checkLine(hawn)).toBeNull()
+})
+
+
+
+// NEAR HOME
+
+test('a place is near home within 300 miles, or 500 kilometers where home uses kilometers', () => {
+  const stLouis = { country: 'US', latitude: 38.63, longitude: -90.2 }
+  const toronto = { country: 'CA', latitude: 43.65, longitude: -79.38 }
+
+  expect(isNearHome(stLouis, { latitude: 37.6, longitude: -89.2 })).toBe(true)
+  expect(isNearHome(stLouis, { latitude: 32.2, longitude: -110.9 })).toBe(false)
+  expect(isNearHome(toronto, { latitude: 45.84, longitude: -78.38 })).toBe(true)
+  expect(isNearHome(toronto, { latitude: 47.5, longitude: -84.6 })).toBe(false)
+  expect(isNearHome(null, { latitude: 38, longitude: -90 })).toBe(false)
+})
+
+test('the near rule says how far parks and observatories reach, or asks for a location', () => {
+  expect(nearRule({ country: 'US', latitude: 38.63, longitude: -90.2 })).toBe('Parks, campgrounds, viewpoints and observatories show within 300 miles of your location.')
+  expect(nearRule({ country: 'CA', latitude: 43.65, longitude: -79.38 })).toBe('Parks, campgrounds, viewpoints and observatories show within 500 kilometers of your location.')
+  expect(nearRule(null)).toBe('Set your location to see parks, campgrounds, viewpoints and observatories near you.')
 })

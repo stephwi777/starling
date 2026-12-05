@@ -1,4 +1,4 @@
-import { DARK, homeSkyLine, skyFacts } from './darkScale.js'
+import { DARK, skyFacts } from './darkScale.js'
 import { awayFrom } from './spotWords.js'
 
 
@@ -13,6 +13,16 @@ const KINDS = {
   sanctuary: 'Dark sky sanctuary',
   community: 'Dark sky community',
   urban: 'Urban night sky place',
+  'national-park': 'National park',
+  'state-park': 'State park',
+  'provincial-park': 'Provincial park',
+  'local-park': 'Park',
+  'reserve-area': 'Nature reserve',
+  forest: 'Forest',
+  campground: 'Campground',
+  viewpoint: 'Viewpoint',
+  observatory: 'Observatory',
+  planetarium: 'Planetarium',
 }
 
 const UNIT_WORDS = { mi: ['mile', 'miles'], km: ['kilometer', 'kilometers'] }
@@ -25,16 +35,8 @@ export function kindWord(kind) {
   return KINDS[kind] ?? 'Stargazing place'
 }
 
-function shortAway({ distance, unit, direction }) {
+export function shortAway({ distance, unit, direction }) {
   return distance < 1 ? `under 1 ${unit} away` : `${distance.toLocaleString('en-US')} ${unit} ${direction}`
-}
-
-function longAway({ distance, unit, direction }) {
-  const [one, many] = UNIT_WORDS[unit]
-
-  if (distance < 1) return `under 1 ${one} away`
-
-  return `${distance.toLocaleString('en-US')} ${distance === 1 ? one : many} ${direction}`
 }
 
 export function placeLine(place, home) {
@@ -57,39 +59,89 @@ export function markerName(place, home) {
 
 // NEAR YOU
 
+const OBSERVATORY_KINDS = new Set(['observatory', 'planetarium'])
+
+export function isObservatory(place) {
+  return OBSERVATORY_KINDS.has(place.kind)
+}
+
+export function markerRank(place) {
+  return (place.step ?? 9) * 2 + (isObservatory(place) ? 0 : 1)
+}
+
+function isOsm(place) {
+  return place.source === 'osm'
+}
+
 function byDistance(home, places) {
-  return places.map(place => ({ ...place, away: awayFrom(home, place) })).sort((a, b) => a.away.distance - b.away.distance)
+  return places.map(place => ({ ...place, away: awayFrom(home, place) })).sort((a, b) => a.away.distance - b.away.distance || isOsm(a) - isOsm(b))
+}
+
+function within(place) {
+  return place.away.distance <= NEAR[place.away.unit]
+}
+
+export function isNearHome(home, place) {
+  return Boolean(home) && within({ away: awayFrom(home, place) })
+}
+
+export function nearRule(home) {
+  if (!home) return 'Set your location to see parks, campgrounds, viewpoints and observatories near you.'
+
+  const unit = awayFrom(home, home).unit
+
+  return `Parks, campgrounds, viewpoints and observatories show within ${NEAR[unit]} ${UNIT_WORDS[unit][1]} of your location.`
 }
 
 export function noneNear(home) {
   const unit = awayFrom(home, home).unit
 
-  return `No certified dark sky places within ${NEAR[unit]} ${UNIT_WORDS[unit][1]} yet.`
+  return `No stargazing places within ${NEAR[unit]} ${UNIT_WORDS[unit][1]} yet.`
 }
 
 export function nearPlaces(home, places) {
-  return byDistance(home, places).filter(place => place.away.distance <= NEAR[place.away.unit])
+  return byDistance(home, places.filter(place => !isObservatory(place))).filter(within)
+}
+
+export function nearObservatories(home, places) {
+  return byDistance(home, places.filter(isObservatory)).filter(within)
+}
+
+export function checkLine(place) {
+  if (!isOsm(place)) return null
+
+  return isObservatory(place) ? 'Check visiting hours.' : 'Check it’s open at night before you go.'
 }
 
 
 
-// ANSWER
+// PICKS
 
-export function answerLines({ home, homeStep, places }) {
-  if (!home) return null
-  if (homeStep && homeStep <= DARK) return { first: homeSkyLine(home.name, homeStep), second: null }
+const DARKEST = 1
+const DESTINATIONS = new Set(['national-park', 'state-park', 'provincial-park', 'forest'])
 
-  const dark = byDistance(home, places.filter(place => place.step && place.step <= DARK))[0]
+function isDestination(place) {
+  return !isOsm(place) || DESTINATIONS.has(place.kind)
+}
 
-  if (!dark) return null
+function nearestAt(home, places, darkest) {
+  const dark = places.filter(place => !isObservatory(place) && place.step && place.step <= darkest)
 
-  const near = dark.away.distance <= NEAR[dark.away.unit]
-  const first = near ? `The nearest dark sky is ${dark.name}, ${longAway(dark.away)}.` : `The nearest dark sky is far away: ${dark.name}, ${longAway(dark.away)}.`
-  const homeLine = homeSkyLine(home.name, homeStep)
+  return byDistance(home, dark.filter(isDestination))[0] ?? byDistance(home, dark)[0] ?? null
+}
 
-  if (!homeLine) return { first, second: null }
+export function skyPicks({ home, homeStep, places }) {
+  if (!home) return []
 
-  return { first, second: near ? `${homeLine} At ${dark.name} you’d see it easily.` : homeLine }
+  const dark = homeStep && homeStep <= DARK ? null : nearestAt(home, places, DARK)
+  const darkest = homeStep === DARKEST ? null : nearestAt(home, places, DARKEST)
+
+  if (dark && darkest && dark.id === darkest.id) return [{ label: 'Nearest dark sky, and the darkest', place: dark }]
+
+  return [
+    ...(dark ? [{ label: 'Nearest dark sky', place: dark }] : []),
+    ...(darkest ? [{ label: 'Nearest darkest sky', place: darkest }] : []),
+  ]
 }
 
 
@@ -98,6 +150,21 @@ export function answerLines({ home, homeStep, places }) {
 
 export function findPlace(places, id) {
   return places.find(place => place.id === id) ?? null
+}
+
+const OSM_TYPES = { n: 'node', w: 'way', r: 'relation' }
+
+export function osmUrl(place) {
+  const [, type, number] = place.id.match(/-([nwr])(\d+)$/) ?? []
+
+  return type ? `https://www.openstreetmap.org/${OSM_TYPES[type]}/${number}` : null
+}
+
+export function websiteLink(place) {
+  if (place.website) return { href: place.website, text: 'Website' }
+  if (isOsm(place)) return osmUrl(place) && { href: osmUrl(place), text: 'On OpenStreetMap' }
+
+  return place.darkSky ? { href: place.darkSky, text: 'Website' } : null
 }
 
 export function directionsUrl(place) {

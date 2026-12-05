@@ -6,11 +6,13 @@ import source from '../map/openfreemap-dark.json'
 import { starlingStyle } from '../map/baseStyle.js'
 import { startLayers } from '../map/layers.js'
 import { readMapAddress, writeMapAddress } from '../map/mapAddress.js'
-import { TOWN_ZOOM, goesHome, mapPadding, motionOff, moveMap, startView } from '../map/view.js'
+import { TOWN_ZOOM, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from '../map/view.js'
 import { areaView } from '../map/areaView.js'
 import { holdStill } from '../map/stillMap.js'
 import { skyStepAt } from '../map/lightTiles.js'
-import { spotClouds } from '../map/spotClouds.js'
+import { placeWeather, spotClouds } from '../map/spotClouds.js'
+import { cellOfId, cellsNear, makeCellLoader } from '../map/osmCells.js'
+import { starNightsFor } from '../map/starNights.js'
 import { spotClicks } from '../map/spotClicks.js'
 import { CHECKING, HOLD, spotOnShow } from '../map/spotHold.js'
 import { findPlace, kindWord } from '../map/placeWords.js'
@@ -23,7 +25,7 @@ import MapPanel from '../components/map/MapPanel.jsx'
 import ListView from '../components/map/ListView.jsx'
 import SpotView from '../components/map/SpotView.jsx'
 import PlaceView from '../components/map/PlaceView.jsx'
-import { nearCenter, showPlaces } from '../components/map/placeMarkers.js'
+import { markerPlaces, nearCenter, showPlaces } from '../components/map/placeMarkers.js'
 import { addSpotMarker } from '../components/map/spotMarker.js'
 import LayersMenu from '../components/map/LayersMenu.jsx'
 import LightScale from '../components/map/LightScale.jsx'
@@ -36,6 +38,9 @@ import './SkyMap.css'
 
 const PHONE = '(width < 700px)'
 const PLACES = certified.map(place => ({ ...place, kindName: kindWord(place.kind) }))
+const OSM_BASE = `${import.meta.env.BASE_URL}places/osm/`
+const HOME_REACH_KM = 500
+const UNAVAILABLE = 'Unavailable right now.'
 
 
 
@@ -78,15 +83,31 @@ function SkyMap() {
   const spotBack = useRef(null)
   const clicks = useRef(null)
   const [chosen, setChosen] = useState(linked)
-  const [placeClouds, setPlaceClouds] = useState({ id: null, clouds: CHECKING })
-  const tonight = useMemo(() => (chosen ? placeTonight(chosen, new Date()) : null), [chosen])
+  const [placeSky, setPlaceSky] = useState({ id: null, clouds: CHECKING, timeZone: undefined })
+  const zone = chosen?.timeZone ?? (placeSky.id === chosen?.id ? placeSky.timeZone : undefined)
+  const tonight = useMemo(() => {
+    if (!chosen) return null
+    if (zone) return placeTonight({ ...chosen, timeZone: zone }, new Date())
+
+    return zone === null ? { moon: UNAVAILABLE, dark: UNAVAILABLE } : { moon: CHECKING, dark: CHECKING }
+  }, [chosen, zone])
+  const cells = useMemo(() => makeCellLoader({ base: OSM_BASE }), [])
+  const [osmPlaces, setOsmPlaces] = useState(() => new Map())
+  const [homeLoaded, setHomeLoaded] = useState(null)
+  const [parks, setParks] = useState([])
+  const parksAsked = useRef(false)
+  const places = useMemo(() => [...PLACES, ...osmPlaces.values()], [osmPlaces])
+  const searchPlaces = useMemo(() => [...places, ...parks.filter(park => !osmPlaces.has(park.id))], [places, parks, osmPlaces])
+  const home = isSample ? null : place
+  const markerList = useMemo(() => markerPlaces(places, layers, home), [places, layers.places, layers.observatories, home])
+  const placesNow = useRef(places)
+  const markersNow = useRef(markerList)
   const placeOpener = useRef(null)
   const placeBack = useRef(null)
   const placeFocus = useRef(false)
   const placeChooser = useRef(null)
   const placeMarks = useRef(null)
   const chosenNow = useRef(linked)
-  const home = isSample ? null : place
 
   useEffect(() => {
     navigate({ search: writeMapAddress({ layers, place: chosen?.id ?? null }) }, { replace: true })
@@ -134,9 +155,50 @@ function SkyMap() {
   }, [spot])
 
   useEffect(() => {
-    if (!map || !lib || !layers.places) return
+    placesNow.current = places
+  }, [places])
 
-    const marks = showPlaces(lib, map, PLACES, { home, chosen: chosenNow.current, onChoose: (picked, from) => placeChooser.current(picked, from) })
+  useEffect(() => {
+    markersNow.current = markerList
+    placeMarks.current?.setPlaces(markerList)
+  }, [markerList])
+
+  useEffect(() => {
+    if (!home) return
+
+    let current = true
+
+    cells.load(cellsNear(home, HOME_REACH_KM)).then(found => {
+      if (!current) return
+      addPlaces(found)
+      setHomeLoaded(placeKey)
+    })
+
+    return () => {
+      current = false
+    }
+  }, [placeKey])
+
+  useEffect(() => {
+    const cell = !linked && address.place ? cellOfId(address.place) : null
+
+    if (!cell) return
+
+    cells.load([cell]).then(found => {
+      const opened = findPlace(found, address.place)
+
+      if (!opened) return
+      addPlaces(found)
+      placeChooser.current(opened)
+    })
+  }, [])
+
+  const showMarkers = layers.places || layers.observatories
+
+  useEffect(() => {
+    if (!map || !lib || !showMarkers) return
+
+    const marks = showPlaces(lib, map, markersNow.current, { home, chosen: chosenNow.current, onChoose: (picked, from) => placeChooser.current(picked, from, { pan: true }) })
 
     placeMarks.current = marks
 
@@ -144,7 +206,7 @@ function SkyMap() {
       marks.remove()
       placeMarks.current = null
     }
-  }, [map, lib, layers.places, home])
+  }, [map, lib, showMarkers, home])
 
   useEffect(() => {
     chosenNow.current = chosen
@@ -156,7 +218,7 @@ function SkyMap() {
 
     const ask = new AbortController()
 
-    spotClouds(chosen, new Date(), { signal: ask.signal }).then(clouds => setPlaceClouds({ id: chosen.id, clouds }), () => {})
+    placeWeather(chosen, new Date(), { signal: ask.signal }).then(found => setPlaceSky({ id: chosen.id, ...found }), () => {})
 
     return () => ask.abort()
   }, [chosen])
@@ -238,8 +300,44 @@ function SkyMap() {
     map?.getCanvas().focus()
   }
 
-  function choosePlace(picked, element = null) {
-    const next = picked && findPlace(PLACES, picked.id)
+  function addPlaces(found) {
+    setOsmPlaces(known => {
+      if (found.every(place => known.has(place.id))) return known
+
+      const next = new Map(known)
+
+      for (const place of found) next.set(place.id, place)
+
+      return next
+    })
+  }
+
+  function startSearch() {
+    if (parksAsked.current) return
+
+    parksAsked.current = true
+    fetch(`${OSM_BASE}parks.json`)
+      .then(response => (response.ok ? response.json() : []))
+      .then(found => setParks(found.map(park => ({ ...park, kindName: kindWord(park.kind) }))))
+      .catch(() => {
+        parksAsked.current = false
+      })
+  }
+
+  function choosePlace(picked, element = null, { pan = false } = {}) {
+    const next = picked && (findPlace(placesNow.current, picked.id) ?? (picked.source === 'osm' ? picked : null))
+    const cell = !next && picked ? cellOfId(picked.id) : null
+
+    if (cell) {
+      cells.load([cell]).then(found => {
+        const loaded = findPlace(found, picked.id)
+
+        if (!loaded) return
+        addPlaces(found)
+        placeChooser.current(loaded, element, { pan })
+      })
+      return
+    }
 
     if (!next) return
 
@@ -261,7 +359,11 @@ function SkyMap() {
 
     const there = nearCenter(next, map.getCenter().lng)
 
-    moveMap(map, { center: [there.longitude, there.latitude], zoom: Math.max(map.getZoom(), TOWN_ZOOM) }, motionOff(), tallRoom(map))
+    const center = [there.longitude, there.latitude]
+    const canvas = map.getCanvas()
+    const seen = onScreen(map.project(center), { width: canvas.clientWidth, height: canvas.clientHeight }, room())
+
+    moveMap(map, pan ? { center } : placeTarget({ center, zoom: map.getZoom(), seen }), motionOff(), tallRoom(map))
   }
 
   placeChooser.current = choosePlace
@@ -280,7 +382,9 @@ function SkyMap() {
   }
 
   function ready(made, maplibregl) {
-    made.jumpTo({ ...view, padding: linked ? tallRoom(made) : room() })
+    const opened = chosenNow.current
+
+    made.jumpTo({ ...openingView({ view, opened, at: address.at }), padding: opened ? tallRoom(made) : room() })
     holdStill(made)
     clicks.current = spotClicks(where => spotOpener.current(where))
     made.on('click', event => {
@@ -325,9 +429,9 @@ function SkyMap() {
           {shown ? (
             <SpotView spot={shown.spot} step={shown.step} clouds={shown.clouds} home={home} advanced={mode === 'advanced'} onBack={closeSpot} backRef={spotBack} />
           ) : chosen ? (
-            <PlaceView place={chosen} home={home} clouds={placeClouds.id === chosen.id ? placeClouds.clouds : CHECKING} tonight={tonight} advanced={mode === 'advanced'} onBack={closePlace} backRef={placeBack} />
+            <PlaceView place={chosen} home={home} clouds={placeSky.id === chosen.id ? placeSky.clouds : CHECKING} tonight={tonight} nights={starNightsFor(chosen, new Date())} advanced={mode === 'advanced'} onBack={closePlace} backRef={placeBack} />
           ) : (
-            <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={PLACES} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} />
+            <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={places} searchPlaces={searchPlaces} answerReady={homeLoaded === placeKey} onSearchStart={startSearch} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} onHover={found => placeMarks.current?.hover(found)} />
           )}
         </MapPanel>
 
@@ -337,7 +441,18 @@ function SkyMap() {
 
         {/* LAYERS */}
 
-        <LayersMenu layers={layers} lightsView={lightsView} light={light} onChange={(id, on) => setLayers({ ...layers, [id]: on })} onLightsView={setLightsView} onDismiss={() => clicks.current?.skip()} />
+        <LayersMenu layers={layers} lightsView={lightsView} light={light} home={home} onChange={(id, on) => setLayers({ ...layers, [id]: on })} onLightsView={setLightsView} onDismiss={() => clicks.current?.skip()} />
+
+
+
+        {/* BUTTONS */}
+
+        <MapButtons
+          home={!isSample}
+          onZoomIn={() => map?.zoomIn({ animate: !motionOff() })}
+          onZoomOut={() => map?.zoomOut({ animate: !motionOff() })}
+          onHome={goHome}
+        />
 
 
 
@@ -350,15 +465,8 @@ function SkyMap() {
         {/* BOTTOM */}
 
         <div className="map-bottom-bar">
-          {layers.lights && <LightScale view={lightsView} light={light} />}
+          {layers.lights && lightsView === 'steps' && <LightScale view={lightsView} light={light} />}
         </div>
-
-        <MapButtons
-          home={!isSample}
-          onZoomIn={() => map?.zoomIn({ animate: !motionOff() })}
-          onZoomOut={() => map?.zoomOut({ animate: !motionOff() })}
-          onHome={goHome}
-        />
       </section>
     </main>
   )

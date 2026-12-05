@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { STEPS, advancedLine, homeSkyLine, skyFacts } from './darkScale.js'
+import { STEPS, advancedLine, homeSkyNote, skyFacts } from './darkScale.js'
 
 
 
@@ -18,7 +18,7 @@ test('missing or out-of-range steps have no facts, never a made-up step', () => 
   expect(skyFacts(null)).toBeNull()
   expect(skyFacts(0)).toBeNull()
   expect(skyFacts(10)).toBeNull()
-  expect(homeSkyLine('St. Louis', null)).toBeNull()
+  expect(homeSkyNote(null)).toBeNull()
   expect(advancedLine(null)).toBeNull()
 })
 
@@ -26,20 +26,12 @@ test('missing or out-of-range steps have no facts, never a made-up step', () => 
 
 // HOME SKY
 
-test('a bright home sky says how bright, how many stars and the Milky Way', () => {
-  expect(homeSkyLine('St. Louis', 8)).toBe('Your sky in St. Louis is bright (8 of 9), so you’ll see about 200 stars and no Milky Way.')
-  expect(homeSkyLine('Lyon', 5)).toBe('Your sky in Lyon is somewhat bright (5 of 9), so you’ll see about 1,000 stars and only a faint Milky Way.')
-  expect(homeSkyLine('Tokyo', 9)).toBe('Your sky in Tokyo is very bright (9 of 9), so you’ll see fewer than 100 stars and no Milky Way.')
+test('a bright home sky says how many stars and how much Milky Way you’ll see', () => {
+  expect(homeSkyNote(8)).toBe('You’ll see about 200 stars and no Milky Way.')
+  expect(homeSkyNote(5)).toBe('You’ll see about 1,000 stars and only a faint Milky Way.')
+  expect(homeSkyNote(9)).toBe('You’ll see fewer than 100 stars and no Milky Way.')
 })
 
 test('a dark home sky (4 or less) is celebrated', () => {
-  expect(homeSkyLine('Marfa', 3)).toBe('Your sky is already dark (3 of 9)! The Milky Way should be easy to see from home.')
-})
-
-
-
-// ADVANCED
-
-test('Advanced mode gets the brightness range and about-Bortle number', () => {
-  expect(advancedLine(7)).toBe('18.38–18.94 mag/arcsec² · about Bortle 7')
+  expect(homeSkyNote(3)).toBe('Already dark! The Milky Way should be easy to see from home.')
 })

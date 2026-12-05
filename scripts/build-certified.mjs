@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { KINDS, fromDarkSky, isVague, nameKey, placePosition } from './places/certified.mjs'
 import { nightStep } from './places/nightSteps.mjs'
+import { withoutDeadLinks } from './places/links.mjs'
 
 
 
@@ -14,6 +15,7 @@ const OPEN_METEO = 'https://api.open-meteo.com/v1/forecast'
 const FOUND = 'scripts/places/certified-found.json'
 const FIXES = 'scripts/places/certified-fixes.json'
 const OUT = 'src/map/places/certified.json'
+const DEAD_LINKS = 'scripts/places/dead-links.json'
 const PAUSE = 1100
 
 const QUERY = `SELECT ?label ?position ?code WHERE {
@@ -171,7 +173,7 @@ for (const place of places) {
 
 written.sort((a, b) => a.id.localeCompare(b.id))
 await mkdir('src/map/places', { recursive: true })
-await writeFile(OUT, `${JSON.stringify(written, null, 2)}\n`)
+await writeFile(OUT, `${JSON.stringify(withoutDeadLinks(written, new Set(await readJson(DEAD_LINKS, []))), null, 2)}\n`)
 
 const kinds = Object.groupBy(written, place => place.kind)
 

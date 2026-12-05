@@ -6,7 +6,7 @@ import { LAYERS, readyLayers, startLayers } from './layers.js'
 // LAYERS
 
 test('light pollution is ready and starts on', () => {
-  expect(readyLayers().map(layer => layer.id)).toEqual(['lights', 'roads', 'places'])
+  expect(readyLayers().map(layer => layer.id)).toEqual(['lights', 'roads', 'places', 'observatories'])
   expect(startLayers([]).lights).toBe(true)
 })
 

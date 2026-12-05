@@ -78,6 +78,14 @@ test('the sky map opens the Map page, and every other tool its own page', () => 
   expect(TOOLS.filter(tool => tool.id !== 'map').every(tool => tool.to === `/tools/${tool.id}`)).toBe(true)
 })
 
+test('the Sky map is ready, with its own scene', () => {
+  const map = TOOLS.find(tool => tool.id === 'map')
+
+  expect(map.ready).toBe(true)
+  expect(map.Scene).toBeTypeOf('function')
+  expect(map.to).toBe('/map')
+})
+
 test('Sky colors is ready, with its own scene', () => {
   const colors = TOOLS.find(tool => tool.id === 'sky-colors')
 

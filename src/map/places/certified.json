@@ -21,7 +21,6 @@
     "country": "GR",
     "timeZone": "Europe/Athens",
     "year": 2023,
-    "website": "https://aenosdarkskypark.gr/",
     "darkSky": "https://darksky.org/places/aenos-national-park-dark-sky-park/",
     "step": 1
   },
@@ -411,7 +410,6 @@
     "country": "GB",
     "timeZone": "Europe/London",
     "year": 2017,
-    "website": "http://www.cornwall-aonb.gov.uk/bodminmoor/",
     "darkSky": "https://darksky.org/places/bodmin-moor-dark-sky-park/",
     "step": 1
   },
@@ -528,7 +526,6 @@
     "country": "HU",
     "timeZone": "Europe/Budapest",
     "year": 2017,
-    "website": "http://en.bnpi.hu/",
     "darkSky": "https://darksky.org/places/bukk-national-park-dark-sky-park/",
     "step": 1
   },
@@ -1126,7 +1123,6 @@
     "country": "US",
     "timeZone": "America/Phoenix",
     "year": 2016,
-    "website": "http://www.nps.gov/wupa/learn/management/flag_parks.htm",
     "darkSky": "https://darksky.org/places/flagstaff-area-national-monuments-dark-sky-park/",
     "step": 1
   },
@@ -1256,7 +1252,6 @@
     "country": "CL",
     "timeZone": "America/Santiago",
     "year": 2015,
-    "website": "http://www.aura-o.aura-astronomy.org/aura/",
     "darkSky": "https://darksky.org/places/gabriela-mistral-dark-sky-sanctuary/",
     "step": 1
   },
@@ -1269,7 +1264,6 @@
     "country": "GB",
     "timeZone": "Europe/London",
     "year": 2009,
-    "website": "http://scotland.forestry.gov.uk/forest-parks/galloway-forest-park",
     "darkSky": "https://darksky.org/places/galloway-forest-park-dark-sky-park/",
     "step": 1
   },
@@ -1464,7 +1458,6 @@
     "country": "US",
     "timeZone": "America/Detroit",
     "year": 2011,
-    "website": "http://www.emmetcounty.org/new!-2015-dark-sky-park-programs-823/",
     "darkSky": "https://darksky.org/places/headlands-dark-sky-park/",
     "step": 1
   },
@@ -2283,7 +2276,6 @@
     "country": "NU",
     "timeZone": "Pacific/Niue",
     "year": 2020,
-    "website": "http://www.gov.nu/wb/",
     "darkSky": "https://darksky.org/places/niue-dark-sky-community/",
     "step": 3
   },
@@ -2296,7 +2288,6 @@
     "country": "NU",
     "timeZone": "Pacific/Niue",
     "year": 2020,
-    "website": "http://www.gov.nu/wb/",
     "darkSky": "https://darksky.org/places/niue-dark-sky-sanctuary/",
     "step": 3
   },
@@ -2621,7 +2612,6 @@
     "country": "FR",
     "timeZone": "Europe/Paris",
     "year": 2013,
-    "website": "https://picdumidi.com/fr/page/reserve-internationale-de-ciel-etoile",
     "darkSky": "https://darksky.org/places/pic-du-midi-dark-sky-reserve/",
     "step": 1
   },
@@ -2751,7 +2741,6 @@
     "country": "US",
     "timeZone": "America/New_York",
     "year": 2019,
-    "website": "https://rappahannockcountypark.weebly.com",
     "darkSky": "https://darksky.org/places/rappahannock-county-park-dark-sky-park/",
     "step": 4
   },
@@ -3206,7 +3195,6 @@
     "country": "AU",
     "timeZone": "Australia/Brisbane",
     "year": 2019,
-    "website": "http://www.australianageofdinosaurs.com/page/55/australian-age-of-dinosaurs-the-jump-up",
     "darkSky": "https://darksky.org/places/the-jump-up-dark-sky-sanctuary/",
     "step": 1
   },
@@ -3219,7 +3207,6 @@
     "country": "GB",
     "timeZone": "Europe/London",
     "year": 2026,
-    "website": "http://dedhamvaleastronomy.com",
     "darkSky": "https://darksky.org/places/thorington-street-suffolk/",
     "step": 4
   },
@@ -3388,7 +3375,6 @@
     "country": "HR",
     "timeZone": "Europe/Zagreb",
     "year": 2019,
-    "website": "http://www.visitdaruvar.hr/en/the-dark-sky-park-vrani-kamen.aspx",
     "darkSky": "https://darksky.org/places/vrani-kamen-dark-sky-park/",
     "step": 1
   },
@@ -3635,7 +3621,6 @@
     "country": "HU",
     "timeZone": "Europe/Budapest",
     "year": 2009,
-    "website": "http://www.darkskiesawareness.org/dspp-h.php",
     "darkSky": "https://darksky.org/places/zselic-national-landscape-protection-area-dark-sky-park/",
     "step": 1
   }

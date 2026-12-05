@@ -15,7 +15,9 @@
     "photo-samples": "node scripts/build-photo-samples.mjs",
     "dome-sky": "node scripts/build-dome-sky.mjs",
     "country-bounds": "node scripts/build-country-bounds.mjs",
-    "places-certified": "node scripts/build-certified.mjs"
+    "places-certified": "node scripts/build-certified.mjs",
+    "places-osm": "node scripts/build-osm-places.mjs",
+    "places-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19",

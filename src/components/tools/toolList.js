@@ -9,6 +9,7 @@ import SolarSystemScene from './SolarSystemScene.jsx'
 import PhoneScene from './PhoneScene.jsx'
 import PassesScene from './PassesScene.jsx'
 import PhotoScene from './PhotoScene.jsx'
+import MapScene from './MapScene.jsx'
 
 
 
@@ -46,7 +47,7 @@ export const TOOL_GROUPS = [
     id: 'plan',
     title: 'Plan your night out',
     tools: [
-      tool('map', 'Sky map', 'Dark places, light pollution, clouds and the aurora on one map.', '/map'),
+      { ...tool('map', 'Sky map', 'Dark places, light pollution, clouds and the aurora on one map.', '/map'), ready: true, Scene: MapScene },
       { ...tool('almanac', 'Almanac', 'Rise, set and twilight times for any date.'), ready: true, Scene: AlmanacScene },
       { ...tool('printables', 'Printable charts', 'Star wheels and finder charts to print and take outside.'), ready: true, Scene: PrintablesScene },
     ],

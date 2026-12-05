@@ -1,0 +1,56 @@
+{
+  "stacy-park-urban-night-sky-place": {
+    "line": "Public stargazing nights a few times a year with the St. Louis Astronomical Society, usually on a Thursday evening.",
+    "club": "St. Louis Astronomical Society",
+    "link": "https://nightsky.jpl.nasa.gov/events/slas718/",
+    "checked": "2026-12-05"
+  },
+  "broemmelsiek-park-astronomy-viewing-area-35n95w-w404755385": {
+    "line": "Public telescope nights every Friday, weather permitting, from 7pm in winter or sunset the rest of the year, with the Astronomical Society of Eastern Missouri.",
+    "club": "Astronomical Society of Eastern Missouri",
+    "link": "https://sites.google.com/asemonline.org/asem/home",
+    "checked": "2026-12-05"
+  },
+  "francis-park-35n95w-w551148855": {
+    "line": "Public telescope nights about once a month on a Wednesday near the first-quarter Moon, 7 to 9:30pm, with the St. Louis Astronomical Society. Called off for bad weather.",
+    "club": "St. Louis Astronomical Society",
+    "link": "https://nightsky.jpl.nasa.gov/events/slas718/",
+    "checked": "2026-12-05"
+  },
+  "tower-grove-park-35n95w-w439815368": {
+    "line": "Public telescope nights a few times a year on Saturday evenings at the Stone Shelter, with the St. Louis Astronomical Society.",
+    "club": "St. Louis Astronomical Society",
+    "link": "https://nightsky.jpl.nasa.gov/events/slas718/",
+    "checked": "2026-12-05"
+  },
+  "dr-edmund-a-babler-memorial-state-park-35n95w-r9917910": {
+    "line": "Occasional public stargazing nights, such as for meteor showers, with the St. Louis Astronomical Society.",
+    "club": "St. Louis Astronomical Society",
+    "link": "https://nightsky.jpl.nasa.gov/events/slas718/",
+    "checked": "2026-12-05"
+  },
+  "catalina-state-park-30n115w-r6619295": {
+    "line": "Public star parties a few times a year with the Tucson Amateur Astronomy Association. The park charges an entry fee.",
+    "club": "Tucson Amateur Astronomy Association",
+    "link": "https://nightsky.jpl.nasa.gov/events/taaa/",
+    "checked": "2026-12-05"
+  },
+  "roy-p-drachman-agua-caliente-regional-park-30n115w-w16896789": {
+    "line": "Public star parties a few times a year, early in the evening, with the Tucson Amateur Astronomy Association.",
+    "club": "Tucson Amateur Astronomy Association",
+    "link": "https://nightsky.jpl.nasa.gov/events/taaa/",
+    "checked": "2026-12-05"
+  },
+  "juan-santa-cruz-picnic-area-30n115w-hand": {
+    "line": "Public star parties a few times a year with the Tucson Amateur Astronomy Association.",
+    "club": "Tucson Amateur Astronomy Association",
+    "link": "https://nightsky.jpl.nasa.gov/events/taaa/",
+    "checked": "2026-12-05"
+  },
+  "warko-observatory-35n95w-hand": {
+    "line": "Open to the public on clear Friday nights, May through October, with the Astronomical Society of Kansas City.",
+    "club": "Astronomical Society of Kansas City",
+    "link": "https://www.askc.org/warko",
+    "checked": "2026-12-05"
+  }
+}

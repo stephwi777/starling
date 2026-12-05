@@ -39,7 +39,6 @@ function LightScale({ view, light = 'normal' }) {
         <span>Darkest</span>
         <span>Very bright</span>
       </p>
-      <p className="map-scale-note">Estimated from NASA’s night lights until our sky-brightness atlas is added.</p>
     </div>
   )
 }

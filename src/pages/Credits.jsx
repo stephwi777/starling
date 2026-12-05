@@ -131,7 +131,7 @@ const sources = [
     tone: 'light',
     size: '360px',
     name: 'MapLibre, OpenFreeMap and OpenStreetMap',
-    use: 'The Sky map, Earth’s city lights at night, certified dark sky places, and nearby observatories.',
+    use: 'The Sky map, Earth’s city lights at night, and stargazing places: certified dark sky places, parks, campgrounds, viewpoints and observatories.',
     credits: [
       { text: 'MapLibre GL JS, BSD 3-Clause License', href: 'https://maplibre.org' },
       { text: 'Map: OpenFreeMap © OpenMapTiles', href: 'https://openfreemap.org' },
