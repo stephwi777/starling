@@ -6,6 +6,7 @@ import { SKY_SHAPES } from '../../sky/catalog/sky.js'
 const ORION = SKY_SHAPES.find(shape => shape.name === 'Orion')
 const BIG_DIPPER = SKY_SHAPES.find(shape => shape.name === 'Big Dipper')
 const TAURUS = SKY_SHAPES.find(shape => shape.name === 'Taurus')
+const ANDROMEDA = SKY_SHAPES.find(shape => shape.name === 'Andromeda')
 
 test('shows the name, hint and brightest stars', () => {
   const html = renderToStaticMarkup(<ConstellationCard constellation={ORION} />)
@@ -23,7 +24,7 @@ test('an asterism still shows named stars, borrowed from its parent constellatio
 test('each star chip carries a tinted icon showing its star type', () => {
   const html = renderToStaticMarkup(<ConstellationCard constellation={ORION} />)
   const iconCount = html.split('class="sky-icon"').length - 1
-  expect(iconCount).toBe(4)
+  expect(iconCount).toBe(3)
 })
 
 test('a constellation with a sourced engraving shows that image instead of the icon', () => {
@@ -33,7 +34,7 @@ test('a constellation with a sourced engraving shows that image instead of the i
 })
 
 test('a constellation with no engraving yet falls back to the drawn icon', () => {
-  const html = renderToStaticMarkup(<ConstellationCard constellation={ORION} />)
+  const html = renderToStaticMarkup(<ConstellationCard constellation={ANDROMEDA} />)
   expect(html).not.toContain('<img')
 })
 
