@@ -11,8 +11,8 @@ const BOX = [[-105, 56], [35, -30]]
 const MIN_STEP = 1.4
 const MIN_AREA = 30
 
-const DARK = { 'Natural Bridges': [-110, 37.6], 'Big Bend': [-103.2, 29.3], Amazon: [-63, -6], Alqueva: [-7.5, 38.3], Sahara: [10, 24], Namib: [13, -15] }
-const CITIES = { 'New York': [-74, 40.7], Mexico: [-99.1, 19.4], Bogota: [-74.1, 4.7], Salvador: [-38.5, -13], Lagos: [3.4, 6.5], Cairo: [31.2, 30] }
+const DARK = { 'Natural Bridges': [-110, 37.6], Amazon: [-63, -6], Alqueva: [-7.5, 38.3], Sahara: [10, 24], Namib: [13, -15] }
+const CITIES = { 'New York': [-74, 40.7], Bogota: [-74.1, 4.7], Salvador: [-38.5, -13], Lagos: [3.4, 6.5], Cairo: [31.2, 30] }
 
 
 
