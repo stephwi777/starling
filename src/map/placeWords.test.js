@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { answerLines, kindWord, markerName, nearPlaces, placeLine } from './placeWords.js'
+import { answerLines, kindWord, markerName, nearPlaces, noneNear, placeLine } from './placeWords.js'
 
 
 
@@ -58,6 +58,19 @@ test('with nothing dark within 300 miles, the answer names the nearest one howev
 
 test('while home’s step is unknown, the answer still names the place, without the home line', () => {
   expect(answerLines({ home: stLouis, homeStep: null, places: [hawn] })).toEqual({ first: 'The nearest dark sky is Hawn State Park, 55 miles south.', second: null })
+})
+
+test('a dark place under a mile from a bright home reads as under a mile, never 0 miles', () => {
+  const next = { ...hawn, latitude: 38.632, longitude: -90.2 }
+
+  expect(answerLines({ home: stLouis, homeStep: 8, places: [next] }).first).toBe('The nearest dark sky is Hawn State Park, under 1 mile away.')
+  expect(answerLines({ home: { ...stLouis, country: 'DE' }, homeStep: 8, places: [next] }).first).toBe('The nearest dark sky is Hawn State Park, under 1 kilometer away.')
+})
+
+test('the empty-list line uses the home’s own units, and kilometer homes look 500 km out', () => {
+  expect(noneNear(stLouis)).toBe('No certified dark sky places within 300 miles yet.')
+  expect(noneNear({ ...stLouis, country: 'DE' })).toBe('No certified dark sky places within 500 kilometers yet.')
+  expect(nearPlaces({ ...stLouis, country: 'DE' }, [{ ...hawn, latitude: 34.3 }])).toHaveLength(1)
 })
 
 test('no home or no dark places means no answer', () => {

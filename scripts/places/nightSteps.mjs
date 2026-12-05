@@ -11,11 +11,25 @@ const ZOOM = 7
 const CACHE = '.cache/night-lights'
 const SIDE = TILE * 3
 
-const tiles = new Map()
+const TILES_KEPT = 64
 
 
 
 // TILES
+
+export function recent(limit, make) {
+  const kept = new Map()
+
+  return key => {
+    const value = kept.has(key) ? kept.get(key) : make(key)
+
+    kept.delete(key)
+    kept.set(key, value)
+    if (kept.size > limit) kept.delete(kept.keys().next().value)
+
+    return value
+  }
+}
 
 async function download(z, x, y) {
   const file = `${CACHE}/${z}/${y}/${x}.png`
@@ -36,17 +50,19 @@ async function download(z, x, y) {
   }
 }
 
+const tile = recent(TILES_KEPT, key => {
+  const [z, x, y] = key.split('/').map(Number)
+
+  return download(z, x, y).then(bytes => (bytes ? readPng(bytes).pixels : null))
+})
+
 function nightTile(z, x, y) {
   const n = 2 ** z
 
   if (y < 0 || y >= n) return Promise.resolve(null)
 
   const wrapped = ((x % n) + n) % n
-  const key = `${z}/${wrapped}/${y}`
-
-  if (!tiles.has(key)) tiles.set(key, download(z, wrapped, y).then(bytes => (bytes ? readPng(bytes).pixels : null)))
-
-  return tiles.get(key)
+  return tile(`${z}/${wrapped}/${y}`)
 }
 
 

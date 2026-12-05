@@ -12,7 +12,7 @@ const EDGE = 44
 
 // VIEW
 
-function nearCenter(place, center) {
+export function nearCenter(place, center) {
   return { ...place, longitude: place.longitude + 360 * Math.round((center - place.longitude) / 360) }
 }
 

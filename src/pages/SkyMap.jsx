@@ -23,7 +23,7 @@ import MapPanel from '../components/map/MapPanel.jsx'
 import ListView from '../components/map/ListView.jsx'
 import SpotView from '../components/map/SpotView.jsx'
 import PlaceView from '../components/map/PlaceView.jsx'
-import { showPlaces } from '../components/map/placeMarkers.js'
+import { nearCenter, showPlaces } from '../components/map/placeMarkers.js'
 import { addSpotMarker } from '../components/map/spotMarker.js'
 import LayersMenu from '../components/map/LayersMenu.jsx'
 import LightScale from '../components/map/LightScale.jsx'
@@ -61,7 +61,7 @@ function SkyMap() {
   const homeStep = homeSky.key === placeKey ? homeSky.step : null
   const sheet = useMedia(PHONE)
   const [open, setOpen] = useState(true)
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState(Boolean(linked))
   const closeButton = useRef(null)
   const opener = useRef(null)
   const toggled = useRef(false)
@@ -243,18 +243,25 @@ function SkyMap() {
 
     if (!next) return
 
+    const same = next.id === chosen?.id
+
     spotAsk.current?.abort()
     clearTimeout(holdTimer.current)
     setSpot(null)
     setHeld(null)
     placeOpener.current = { id: next.id, element }
-    placeFocus.current = true
+    placeFocus.current = !same
     moved.current = true
     setChosen(next)
     setOpen(true)
     setExpanded(true)
 
-    if (map) moveMap(map, { center: [next.longitude, next.latitude], zoom: Math.max(map.getZoom(), TOWN_ZOOM) }, motionOff(), mapPadding({ sheet, open: true }))
+    if (same) placeBack.current?.focus({ preventScroll: true })
+    if (!map) return
+
+    const there = nearCenter(next, map.getCenter().lng)
+
+    moveMap(map, { center: [there.longitude, there.latitude], zoom: Math.max(map.getZoom(), TOWN_ZOOM) }, motionOff(), tallRoom(map))
   }
 
   placeChooser.current = choosePlace
@@ -268,8 +275,12 @@ function SkyMap() {
     return mapPadding({ sheet, open })
   }
 
+  function tallRoom(target) {
+    return mapPadding({ sheet, open: true, tall: true, height: target.getContainer().clientHeight })
+  }
+
   function ready(made, maplibregl) {
-    made.jumpTo({ ...view, padding: room() })
+    made.jumpTo({ ...view, padding: linked ? tallRoom(made) : room() })
     holdStill(made)
     clicks.current = spotClicks(where => spotOpener.current(where))
     made.on('click', event => {

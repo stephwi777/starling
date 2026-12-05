@@ -66,6 +66,11 @@ test('the map centers places beside the open panel, or above the phone sheet', (
   expect(mapPadding({ sheet: true, open: true })).toEqual({ top: 0, right: 0, bottom: 150, left: 0 })
 })
 
+test('above a tall phone sheet, the map keeps the place in the strip that still shows', () => {
+  expect(mapPadding({ sheet: true, open: true, tall: true, height: 600 })).toEqual({ top: 0, right: 0, bottom: 428, left: 0 })
+  expect(mapPadding({ sheet: false, open: true, tall: true, height: 600 })).toEqual({ top: 0, right: 0, bottom: 0, left: 386 })
+})
+
 
 
 // GOING HOME

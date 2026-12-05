@@ -162,10 +162,6 @@
 }
 
 .map-place:hover,
-.map-place[aria-current="true"] {
-  background: var(--horizon);
-}
-
 .map-place:focus-visible {
   outline: 3px solid var(--beak);
   outline-offset: -3px;

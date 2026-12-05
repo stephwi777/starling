@@ -7,6 +7,8 @@ export const TOWN_ZOOM = 9
 const FLY = 1200
 const PANEL = 386
 const SHEET = 150
+const TALL_SHEET = 0.7
+const SHEET_GAP = 8
 const ROOM = 40
 const NO_PADDING = { top: 0, right: 0, bottom: 0, left: 0 }
 
@@ -57,6 +59,8 @@ export function goesHome({ isSample, linked, moved }) {
 
 // PADDING
 
-export function mapPadding({ sheet, open }) {
-  return { top: 0, right: 0, bottom: sheet ? SHEET : 0, left: !sheet && open ? PANEL : 0 }
+export function mapPadding({ sheet, open, tall = false, height = 0 }) {
+  const bottom = tall ? Math.round(height * TALL_SHEET) + SHEET_GAP : SHEET
+
+  return { top: 0, right: 0, bottom: sheet ? bottom : 0, left: !sheet && open ? PANEL : 0 }
 }

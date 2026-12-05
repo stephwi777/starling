@@ -5,7 +5,7 @@ import { awayFrom } from './spotWords.js'
 
 // SETTINGS
 
-export const NEAR = { mi: 300, km: 483 }
+export const NEAR = { mi: 300, km: 500 }
 
 const KINDS = {
   reserve: 'Dark sky reserve',
@@ -32,6 +32,8 @@ function shortAway({ distance, unit, direction }) {
 function longAway({ distance, unit, direction }) {
   const [one, many] = UNIT_WORDS[unit]
 
+  if (distance < 1) return `under 1 ${one} away`
+
   return `${distance.toLocaleString('en-US')} ${distance === 1 ? one : many} ${direction}`
 }
 
@@ -57,6 +59,12 @@ export function markerName(place, home) {
 
 function byDistance(home, places) {
   return places.map(place => ({ ...place, away: awayFrom(home, place) })).sort((a, b) => a.away.distance - b.away.distance)
+}
+
+export function noneNear(home) {
+  const unit = awayFrom(home, home).unit
+
+  return `No certified dark sky places within ${NEAR[unit]} ${UNIT_WORDS[unit][1]} yet.`
 }
 
 export function nearPlaces(home, places) {

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import * as markers from './placeMarkers.js'
 
-const { placesInView } = markers
+const { nearCenter, placesInView } = markers
 
 
 
@@ -31,6 +31,12 @@ test('a place across the 180° line shows on the world copy nearest the middle',
   const [star] = placesInView([at('niue', -169.9, -19)], { project: flat, width: 4000, height: 400, center: 175, chosenId: null })
 
   expect(star.longitude).toBeCloseTo(190.1)
+})
+
+test('a place is moved to the world copy nearest the map’s middle, so choosing it never flies the long way round', () => {
+  expect(nearCenter(at('niue', -169.9, -19), 175).longitude).toBeCloseTo(190.1)
+  expect(nearCenter(at('fiji', 179, -17), -170).longitude).toBeCloseTo(-181)
+  expect(nearCenter(at('home', -90, 38), -90).longitude).toBe(-90)
 })
 
 test('each marker is a teal dot with the shared dark edge and a dark picture inside', () => {

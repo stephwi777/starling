@@ -125,6 +125,28 @@ test('a link to a certified place opens its place view', () => {
   expect(page('?place=stacy-park-urban-night-sky-place', false)).toContain('<h2 id="place-title">Stacy Park</h2>')
 })
 
+test('on phones a link to a place opens the sheet tall, so the place is in view', () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+
+  try {
+    expect(page('?place=stacy-park-urban-night-sky-place', false)).toContain('data-state="open"')
+    expect(page('', false)).toContain('data-state="small"')
+  } finally {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+  }
+})
+
+test('a chosen place sits above the tall phone sheet, both from a link and when picked', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(code).toMatch(/jumpTo\(\{ \.\.\.view, padding: linked \? tallRoom\(made\) : room\(\) \}\)/)
+  expect(code).toMatch(/motionOff\(\), tallRoom\(map\)\)/)
+})
+
+test('choosing a place moves the map to its copy nearest the middle', () => {
+  expect(readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')).toMatch(/nearCenter\(next, map\.getCenter\(\)\.lng\)/)
+})
+
 test('a link to a place that doesn’t exist opens the map plainly', () => {
   const html = page('?place=nope', false)
 

@@ -7,7 +7,7 @@ import MapSearch from './MapSearch.jsx'
 import StepPill from './StepPill.jsx'
 import { placeIcon } from './placeIcons.js'
 import { homeSkyLine } from '../../map/darkScale.js'
-import { answerLines, nearPlaces, placeLine } from '../../map/placeWords.js'
+import { answerLines, nearPlaces, noneNear, placeLine } from '../../map/placeWords.js'
 
 
 
@@ -20,10 +20,10 @@ const FIRST = 12
 
 // PLACE ROW
 
-function PlaceRow({ place, home, light, chosen, onChoose }) {
+function PlaceRow({ place, home, light, onChoose }) {
   return (
     <li>
-      <button type="button" className="map-place" data-place={place.id} aria-current={chosen || undefined} onClick={event => onChoose(place, event.currentTarget)}>
+      <button type="button" className="map-place" data-place={place.id} onClick={event => onChoose(place, event.currentTarget)}>
         <IconWell>
           <span className="place-icon" dangerouslySetInnerHTML={{ __html: placeIcon(place.kind) }} />
         </IconWell>
@@ -41,7 +41,7 @@ function PlaceRow({ place, home, light, chosen, onChoose }) {
 
 // LIST VIEW
 
-function ListView({ isSample, placeName, home = null, homeStep = null, places = [], light, chosenId = null, onSetPlace, onTown, onPlace, onChoose }) {
+function ListView({ isSample, placeName, home = null, homeStep = null, places = [], light, onSetPlace, onTown, onPlace, onChoose }) {
   const [all, setAll] = useState(false)
   const answer = isSample ? null : answerLines({ home, homeStep, places })
   const homeLine = !isSample && homeStep ? homeSkyLine(placeName, homeStep) : null
@@ -75,11 +75,11 @@ function ListView({ isSample, placeName, home = null, homeStep = null, places = 
           {near.length ? (
             <ul>
               {shown.map(place => (
-                <PlaceRow key={place.id} place={place} home={home} light={light} chosen={place.id === chosenId} onChoose={onChoose} />
+                <PlaceRow key={place.id} place={place} home={home} light={light} onChoose={onChoose} />
               ))}
             </ul>
           ) : (
-            <p className="map-none">No certified dark sky places within 300 miles yet.</p>
+            <p className="map-none">{noneNear(home)}</p>
           )}
 
           {near.length > FIRST && (

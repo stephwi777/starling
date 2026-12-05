@@ -184,6 +184,14 @@ test('with nothing within 300 miles, the list says so', () => {
   expect(near({ places: [bigBend] })).toContain('No certified dark sky places within 300 miles yet.')
 })
 
+test('a kilometer home is told about its own distance in kilometers', () => {
+  expect(near({ places: [bigBend], home: { name: 'Berlin', country: 'DE', latitude: 52.52, longitude: 13.4 } })).toContain('No certified dark sky places within 500 kilometers yet.')
+})
+
+test('list rows never carry a chosen mark, since the list hides while a place is open', () => {
+  expect(readFileSync(new URL('./ListView.jsx', import.meta.url), 'utf8')).not.toContain('chosenId')
+})
+
 test('a small Suggest link sits at the end, opening Contact with the topic set', () => {
   expect(near({})).toContain('href="/contact?topic=suggestion"')
   expect(near({})).toContain('Suggest a place we missed')
