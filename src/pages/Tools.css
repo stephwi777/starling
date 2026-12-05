@@ -179,10 +179,20 @@
 
   /* SCENE HOVER */
 
-  /* Space station passes: PassesScene drives offset-distance and opacity
-     directly as inline styles (via a plain transition, timing swapped per
-     leg), so hovering off always continues from wherever it currently is
-     instead of jumping back to a fixed frame first. */
+  @keyframes passes-wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    70% { transform: rotate(2deg); }
+  }
+
+  :root:not(.still) .passes-wiggle {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  :root:not(.still) .tool:is(:hover, :focus-within) .passes-wiggle {
+    animation: passes-wiggle 0.7s ease-in-out;
+  }
 
   :root:not(.still) :is(.ss-sun-rays, .ss-earth, .ss-saturn, .ss-mars) {
     transition: transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
