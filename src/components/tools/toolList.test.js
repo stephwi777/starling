@@ -101,3 +101,11 @@ test('Space station passes is ready, with its own scene', () => {
   expect(passes.Scene).toBeTypeOf('function')
   expect(passes.to).toBe('/tools/passes')
 })
+
+test('the Photo star finder is ready, with its own scene', () => {
+  const photo = TOOLS.find(tool => tool.id === 'photo')
+
+  expect(photo.ready).toBe(true)
+  expect(photo.Scene).toBeTypeOf('function')
+  expect(photo.to).toBe('/tools/photo')
+})

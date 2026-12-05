@@ -143,6 +143,19 @@ const sources = [
       { text: 'Positions found with Nominatim, from OpenStreetMap data', href: 'https://nominatim.org' },
     ],
   },
+  {
+    planet: 'moon',
+    tone: 'dark',
+    size: '380px',
+    name: 'astrometry.net',
+    use: 'Finds the stars in your photos for the Photo star finder.',
+    credits: [
+      { text: 'Run by the Canadian Astronomy Data Centre, NRC Canada', href: 'https://nova.astrometry.net' },
+      { text: 'Orion over a dune: Great Sand Dunes National Park and Preserve, public domain', href: 'https://commons.wikimedia.org/wiki/File:The_Constellation_Orion_over_a_Dune_Ridge_(52547949146).jpg' },
+      { text: 'Jupiter and the Milky Way: Joshua Tree National Park, public domain', href: 'https://commons.wikimedia.org/wiki/File:Milky_Way,_Jupiter,_and_night_sky_over_Queen_Valley_(50836084491).jpg' },
+      { text: 'The Pleiades: Stephen Rahn, CC0', href: 'https://commons.wikimedia.org/wiki/File:The_Pleiades_Star_Cluster_(48824393137).jpg' },
+    ],
+  },
 ]
 
 
