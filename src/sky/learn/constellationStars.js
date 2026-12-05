@@ -17,5 +17,5 @@ export function brightestStars(name, count = 3) {
     .filter(star => cons.includes(star.con))
     .sort((a, b) => a.mag - b.mag)
     .slice(0, count)
-    .map(star => ({ id: star.id, tint: star.tint }))
+    .map(star => ({ id: star.id, tint: star.tint, mag: star.mag }))
 }

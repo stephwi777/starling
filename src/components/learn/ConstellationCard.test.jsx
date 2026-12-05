@@ -19,6 +19,12 @@ test('an asterism still shows named stars, borrowed from its parent constellatio
   expect(html).toContain('Alioth')
 })
 
+test('each star chip carries a tinted icon showing its star type', () => {
+  const html = renderToStaticMarkup(<ConstellationCard constellation={ORION} />)
+  const iconCount = html.split('class="sky-icon"').length - 1
+  expect(iconCount).toBe(4)
+})
+
 test('nothing renders before the month’s constellation has loaded', () => {
   expect(renderToStaticMarkup(<ConstellationCard constellation={null} />)).toBe('')
 })

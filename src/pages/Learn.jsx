@@ -20,8 +20,10 @@ export function LearnView({ apod, status, constellation }) {
         <h1>Learn</h1>
         <p className="learn-lede">A new picture every day, this month’s constellation, and friendly guides to the night sky.</p>
 
-        <ApodCard apod={apod} status={status} />
-        <ConstellationCard constellation={constellation} />
+        <div className="learn-top-row">
+          <ApodCard apod={apod} status={status} />
+          <ConstellationCard constellation={constellation} />
+        </div>
         <GuideGrid />
       </div>
     </main>

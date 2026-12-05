@@ -38,3 +38,9 @@ test('a failed request gets a friendly message, not an error', () => {
   const html = renderToStaticMarkup(<ApodCard apod={null} status="failed" />)
   expect(html).toContain('Couldn’t reach today’s picture right now.')
 })
+
+test('a failed request still shows a placeholder image, keeping the card the same size', () => {
+  const html = renderToStaticMarkup(<ApodCard apod={null} status="failed" />)
+  expect(html).toContain('learn-apod-media')
+  expect(html).toContain('learn-apod-placeholder')
+})

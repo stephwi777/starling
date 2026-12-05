@@ -1,7 +1,9 @@
 const DEMO_KEY = 'DEMO_KEY'
 
 export function apodUrl() {
-  return `https://api.nasa.gov/planetary/apod?api_key=${DEMO_KEY}`
+  const key = import.meta.env.VITE_NASA_API_KEY || DEMO_KEY
+
+  return `https://api.nasa.gov/planetary/apod?api_key=${key}`
 }
 
 export async function fetchApod(fetcher = fetch) {
