@@ -156,6 +156,13 @@
   height: 55%;
 }
 
+.learn-con-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .learn-con h3 {
   font-size: 1.4rem;
   margin-top: 12px;
@@ -165,6 +172,11 @@
   margin-top: 6px;
   color: var(--frost);
   line-height: 1.5;
+}
+
+.learn-con p.learn-con-credit {
+  color: var(--mist);
+  font-size: 0.85rem;
 }
 
 .learn-con-stars {

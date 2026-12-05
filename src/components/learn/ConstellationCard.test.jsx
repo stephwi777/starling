@@ -5,6 +5,7 @@ import { SKY_SHAPES } from '../../sky/catalog/sky.js'
 
 const ORION = SKY_SHAPES.find(shape => shape.name === 'Orion')
 const BIG_DIPPER = SKY_SHAPES.find(shape => shape.name === 'Big Dipper')
+const TAURUS = SKY_SHAPES.find(shape => shape.name === 'Taurus')
 
 test('shows the name, hint and brightest stars', () => {
   const html = renderToStaticMarkup(<ConstellationCard constellation={ORION} />)
@@ -23,6 +24,17 @@ test('each star chip carries a tinted icon showing its star type', () => {
   const html = renderToStaticMarkup(<ConstellationCard constellation={ORION} />)
   const iconCount = html.split('class="sky-icon"').length - 1
   expect(iconCount).toBe(4)
+})
+
+test('a constellation with a sourced engraving shows that image instead of the icon', () => {
+  const html = renderToStaticMarkup(<ConstellationCard constellation={TAURUS} />)
+  expect(html).toContain('src="/constellations/taurus.jpg"')
+  expect(html).toContain('Sidney Hall')
+})
+
+test('a constellation with no engraving yet falls back to the drawn icon', () => {
+  const html = renderToStaticMarkup(<ConstellationCard constellation={ORION} />)
+  expect(html).not.toContain('<img')
 })
 
 test('nothing renders before the month’s constellation has loaded', () => {

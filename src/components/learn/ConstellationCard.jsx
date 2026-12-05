@@ -1,5 +1,6 @@
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
 import { brightestStars } from '../../sky/learn/constellationStars.js'
+import { artFor } from '../../sky/learn/constellationArt.js'
 
 
 
@@ -8,18 +9,23 @@ import { brightestStars } from '../../sky/learn/constellationStars.js'
 function ConstellationCard({ constellation }) {
   if (!constellation) return null
 
+  const art = artFor(constellation.name)
+
   return (
     <section className="learn-con" aria-labelledby="con-h">
       <h2 id="con-h">This month’s constellation</h2>
 
       <div className="learn-con-media">
         <div className="learn-con-photo">
-          <SkyIcon object={constellation} />
+          {art
+            ? <img src={art.src} alt={`An antique engraving of ${constellation.name}`} />
+            : <SkyIcon object={constellation} />}
         </div>
       </div>
 
       <h3>{constellation.name}</h3>
       <p>{constellation.hint}</p>
+      {art && <p className="learn-con-credit">{art.credit}</p>}
 
       <ul className="learn-con-stars">
         {brightestStars(constellation.name).map(star => (
