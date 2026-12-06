@@ -1,3 +1,4 @@
+import { addClouds } from './cloudStyle.js'
 import { lightTileUrl } from './lightUrls.js'
 
 
@@ -118,7 +119,7 @@ function addLights(style, light, lights) {
   style.layers.splice(border, 0, ...layers)
 }
 
-export function starlingStyle(source, { roads, light, lights = 'off' }) {
+export function starlingStyle(source, { roads, light, lights = 'off', clouds = null }) {
   const style = structuredClone(source)
   const colors = paletteFor(light)
 
@@ -132,6 +133,8 @@ export function starlingStyle(source, { roads, light, lights = 'off' }) {
   }
 
   addLights(style, light, lights)
+
+  if (clouds) addClouds(style, clouds)
 
   return style
 }

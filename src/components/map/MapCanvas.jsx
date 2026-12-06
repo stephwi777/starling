@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { registerCloudTiles } from '../../map/cloudTiles.js'
 import { registerLightTiles } from '../../map/lightTiles.js'
 
 
@@ -39,6 +40,7 @@ function MapCanvas({ view, style, onMap }) {
 
       maplibregl.setWorkerUrl(worker.default)
       registerLightTiles(maplibregl)
+      registerCloudTiles(maplibregl)
 
       made = new maplibregl.Map({
         container: box.current,
