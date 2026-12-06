@@ -15,29 +15,35 @@ const PINES = {
   ],
 }
 
+export function SmallPine({ color = 'var(--ink)' }) {
+  return (
+    <>
+      <path d="M0 -11 L8 4 L-8 4 Z M0 -4 L9 10 L-9 10 Z" fill={color} stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+      <rect x="-1.5" y="10" width="3" height="3.5" fill={color} />
+    </>
+  )
+}
+
+export function TallPine({ color = 'var(--ink)' }) {
+  return (
+    <path
+      d="M30 0 L42 22 L36 22 L48 44 L40 44 L54 70 L34 70 L34 84 L26 84 L26 70 L6 70 L20 44 L12 44 L24 22 L18 22 Z"
+      fill={color}
+      stroke={color}
+      strokeWidth="3"
+      strokeLinejoin="round"
+    />
+  )
+}
+
 function Pine({ anchor, offset, bottom, height, shape }) {
   const style = { left: `calc(${anchor}% + ${offset} * var(--ground))`, bottom: `${bottom}%`, height: `${height}%` }
 
   if (shape === 'icon') {
-    return (
-      <svg className="pine" viewBox="-11 -12 22 26" style={style}>
-        <path d="M0 -11 L8 4 L-8 4 Z M0 -4 L9 10 L-9 10 Z" fill="var(--ink)" stroke="var(--ink)" strokeWidth="1.5" strokeLinejoin="round" />
-        <rect x="-1.5" y="10" width="3" height="3.5" fill="var(--ink)" />
-      </svg>
-    )
+    return <svg className="pine" viewBox="-11 -12 22 26" style={style}><SmallPine /></svg>
   }
 
-  return (
-    <svg className="pine" viewBox="0 -2 60 88" style={style}>
-      <path
-        d="M30 0 L42 22 L36 22 L48 44 L40 44 L54 70 L34 70 L34 84 L26 84 L26 70 L6 70 L20 44 L12 44 L24 22 L18 22 Z"
-        fill="var(--ink)"
-        stroke="var(--ink)"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
+  return <svg className="pine" viewBox="0 -2 60 88" style={style}><TallPine /></svg>
 }
 
 

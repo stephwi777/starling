@@ -402,17 +402,23 @@ const MILKY_STARS = [
   [3, 10.2, 1, 0.75],
 ]
 
+export function MilkyWay() {
+  return (
+    <g transform="rotate(-18)">
+      <ellipse rx="12.4" ry="5.2" fill="var(--neptune)" opacity="0.4" />
+      <ellipse rx="9.6" ry="3.9" fill="var(--meteor-lilac)" opacity="0.75" />
+      <path d="M-12 1.6 Q-5 5.4 5 3.4 M12 -1.6 Q5 -5.4 -5 -3.4" fill="none" stroke="var(--snow)" strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+      <ellipse rx="6" ry="2.5" fill="var(--meteor-rose)" />
+      <ellipse rx="2.8" ry="1.5" fill="var(--star-cream)" />
+    </g>
+  )
+}
+
 export function MilkyWayIcon() {
   return (
     <Icon>
       {MILKY_STARS.map(([x, y, r, opacity]) => <circle key={`${x}${y}`} cx={x} cy={y} r={r} fill="var(--frost)" opacity={opacity} />)}
-      <g transform="rotate(-18)">
-        <ellipse rx="12.4" ry="5.2" fill="var(--neptune)" opacity="0.4" />
-        <ellipse rx="9.6" ry="3.9" fill="var(--meteor-lilac)" opacity="0.75" />
-        <path d="M-12 1.6 Q-5 5.4 5 3.4 M12 -1.6 Q5 -5.4 -5 -3.4" fill="none" stroke="var(--snow)" strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
-        <ellipse rx="6" ry="2.5" fill="var(--meteor-rose)" />
-        <ellipse rx="2.8" ry="1.5" fill="var(--star-cream)" />
-      </g>
+      <MilkyWay />
     </Icon>
   )
 }
