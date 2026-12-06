@@ -59,7 +59,7 @@ export function ElevatorScene() {
   return (
     <Art fill="var(--moonlit-middle)">
       <Stars />
-      <circle cx="250" cy="48" r="46" fill="var(--moon)" opacity="0.08" />
+      <circle cx="250" cy="48" r="39" fill="var(--moon)" opacity="0.08" />
       <g transform="translate(250 48)">
         <MoonShape angle={150} r={32} />
         <g fill="var(--crater)">
