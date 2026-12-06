@@ -62,6 +62,41 @@ export function stepsFromPixels(local, wide, sharp) {
 
 
 
+// ATLAS STEPS
+
+export const NATURAL_SKY = 0.171
+export const MAG_LIMITS = [21.99, 21.89, 21.69, 20.49, 19.50, 18.94, 18.38, 17.80]
+export const STEP_GRAY = 25
+export const STEPS_MAX_ZOOM = 7
+
+export function skyMagnitude(artificial) {
+  const added = Number.isFinite(artificial) && artificial > 0 ? artificial : 0
+
+  return 12.58 - 2.5 * Math.log10((added + NATURAL_SKY) / 1000)
+}
+
+export function stepForMagnitude(mag) {
+  return 1 + MAG_LIMITS.filter(limit => mag < limit).length
+}
+
+export function skyStep(artificial) {
+  return stepForMagnitude(skyMagnitude(artificial))
+}
+
+export function grayForStep(step) {
+  return step * STEP_GRAY
+}
+
+export function stepsFromGray(rgba) {
+  const steps = new Uint8Array(rgba.length / 4)
+
+  for (let i = 0; i < steps.length; i++) steps[i] = clamp(Math.round(rgba[i * 4] / STEP_GRAY), 1, 9)
+
+  return steps
+}
+
+
+
 // BLUR
 
 function kernel(sigma) {
