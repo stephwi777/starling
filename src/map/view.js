@@ -10,6 +10,7 @@ const SHEET = 150
 const TALL_SHEET = 0.7
 const SHEET_GAP = 8
 const ROOM = 40
+const MIN_FIT = 120
 const NO_PADDING = { top: 0, right: 0, bottom: 0, left: 0 }
 
 
@@ -90,4 +91,22 @@ export function mapPadding({ sheet, open, tall = false, height = 0 }) {
   const bottom = tall ? Math.round(height * TALL_SHEET) + SHEET_GAP : SHEET
 
   return { top: 0, right: 0, bottom: sheet ? bottom : 0, left: !sheet && open ? PANEL : 0 }
+}
+
+
+
+// FITTING INSIDE
+
+function squeeze(a, b, size) {
+  const spare = Math.max(size - 2 * ROOM - MIN_FIT, 0)
+  const scale = a + b > spare ? spare / (a + b) : 1
+
+  return [Math.floor(a * scale), Math.floor(b * scale)]
+}
+
+export function fitInside(padding, { width, height }) {
+  const [top, bottom] = squeeze(padding.top, padding.bottom, height)
+  const [left, right] = squeeze(padding.left, padding.right, width)
+
+  return { top, right, bottom, left }
 }

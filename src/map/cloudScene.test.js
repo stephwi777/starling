@@ -115,6 +115,21 @@ test('on phones the bar above the sheet sets the ring’s room, never less than 
   expect(ringPadding({ ...sheet, bottom: 500 }, { offset: 140, height: 187, timeline: 187, loaded: true, sheet: true }).bottom).toBe(500)
 })
 
+test('on a 375 × 703 phone canvas the ring fits between the top buttons and the bar above the sheet', () => {
+  const sheet = { top: 0, right: 0, bottom: 150, left: 0 }
+  const canvasTop = 109
+  const barTop = 485 - canvasTop
+  const padding = ringPadding(sheet, { offset: canvasTop + 703 - 672, height: 187, timeline: 187, loaded: true, sheet: true, controls: 223 - canvasTop })
+
+  expect(padding).toEqual({ top: 114, right: 0, bottom: 703 - barTop, left: 0 })
+  expect(703 - padding.top - padding.bottom - 2 * 40).toBeGreaterThan(120)
+})
+
+test('top controls only lift the ring when they reach lower than the padding already does', () => {
+  expect(ringPadding({ top: 0, right: 0, bottom: 0, left: 386 }, { offset: 40, height: 112, timeline: 112, loaded: true, sheet: false, controls: 0 }).top).toBe(0)
+  expect(ringPadding({ top: 200, right: 0, bottom: 0, left: 0 }, { offset: 40, height: 112, timeline: 112, loaded: true, sheet: true, controls: 114 }).top).toBe(200)
+})
+
 test('ringInView finds the ring on a world copy of the view', () => {
   const [[w, s], [e, n]] = ringBounds(HOME)
 

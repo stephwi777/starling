@@ -6,7 +6,7 @@ import source from '../map/openfreemap-dark.json'
 import { starlingStyle } from '../map/baseStyle.js'
 import { startLayers } from '../map/layers.js'
 import { readMapAddress, writeMapAddress } from '../map/mapAddress.js'
-import { TOWN_ZOOM, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from '../map/view.js'
+import { TOWN_ZOOM, fitInside, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from '../map/view.js'
 import { areaView } from '../map/areaView.js'
 import { holdStill } from '../map/stillMap.js'
 import { skyStepAt } from '../map/lightTiles.js'
@@ -546,7 +546,7 @@ function SkyMap() {
   function fitRing(target) {
     if (!target || !home) return
 
-    const padding = ringRoom()
+    const padding = ringRoom(target)
 
     if (ringInView(seenBounds(target, padding), home)) return
 
@@ -557,12 +557,17 @@ function SkyMap() {
     return mapPadding({ sheet, open })
   }
 
-  function ringRoom() {
+  function ringRoom(target) {
     const bar = bottomBar.current
+    const canvas = target.getCanvas()
+    const size = { width: canvas.clientWidth, height: canvas.clientHeight }
 
-    if (!bar) return room()
+    if (!bar) return fitInside(room(), size)
 
-    return ringPadding(room(), { offset: parseFloat(getComputedStyle(bar).bottom) || 0, height: bar.offsetHeight, timeline: bar.querySelector('.cloud-timeline')?.offsetHeight ?? 0, loaded: frames.list.length > 0, sheet })
+    const box = canvas.getBoundingClientRect()
+    const controls = sheet ? Math.max(0, ...[...bar.parentElement.querySelectorAll('.map-buttons, .map-layers-button')].map(element => element.getBoundingClientRect().bottom - box.top)) : 0
+
+    return fitInside(ringPadding(room(), { offset: parseFloat(getComputedStyle(bar).bottom) || 0, height: bar.offsetHeight, timeline: bar.querySelector('.cloud-timeline')?.offsetHeight ?? 0, loaded: frames.list.length > 0, sheet, controls }), size)
   }
 
   function seenBounds(target, padding) {

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { HOME_ZOOM, TOWN_ZOOM, WORLD, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from './view.js'
+import { HOME_ZOOM, TOWN_ZOOM, WORLD, fitInside, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from './view.js'
 
 
 
@@ -130,4 +130,31 @@ test('a point counts as on screen only outside the panel and away from the edges
   expect(onScreen({ x: 300, y: 300 }, size, padding)).toBe(false)
   expect(onScreen({ x: 990, y: 300 }, size, padding)).toBe(false)
   expect(onScreen({ x: 700, y: 595 }, size, padding)).toBe(false)
+})
+
+
+
+// FITTING INSIDE
+
+test('padding that leaves room for the fit is kept as it is', () => {
+  expect(fitInside({ top: 114, right: 0, bottom: 327, left: 0 }, { width: 375, height: 703 })).toEqual({ top: 114, right: 0, bottom: 327, left: 0 })
+})
+
+test('padding too big for a short screen shrinks so the fit still has room, edge room included', () => {
+  const padding = fitInside({ top: 114, right: 0, bottom: 600, left: 0 }, { width: 375, height: 703 })
+
+  expect(padding.top + padding.bottom + 2 * 40).toBeLessThanOrEqual(703 - 120)
+  expect(padding.bottom).toBeGreaterThan(padding.top)
+  expect(padding.top).toBeGreaterThanOrEqual(0)
+})
+
+test('the panel never squeezes a narrow wide-layout window past its width', () => {
+  const padding = fitInside({ top: 0, right: 0, bottom: 152, left: 386 }, { width: 500, height: 375 })
+
+  expect(padding.left + padding.right + 2 * 40).toBeLessThanOrEqual(500 - 120)
+  expect(padding.bottom).toBe(152)
+})
+
+test('a canvas too small for any padding gets none', () => {
+  expect(fitInside({ top: 50, right: 0, bottom: 150, left: 0 }, { width: 150, height: 150 })).toEqual({ top: 0, right: 0, bottom: 0, left: 0 })
 })

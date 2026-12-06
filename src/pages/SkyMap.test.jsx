@@ -84,12 +84,13 @@ test('any linked view, including a park link that loads later, keeps its place i
   expect(readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')).toMatch(/Boolean\(address\.at \|\| address\.place\)/)
 })
 
-test('the ring fit and its in-view check keep clear of the bottom bar, measured when they run', () => {
+test('the ring fit and its in-view check keep clear of the bottom bar and the phone’s top buttons, measured when they run, and never ask for more padding than the canvas has', () => {
   const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
 
   expect(code).toMatch(/<div ref=\{bottomBar\} className="map-bottom-bar">/)
-  expect(code).toMatch(/ringPadding\(room\(\), \{ offset: parseFloat\(getComputedStyle\(bar\)\.bottom\) \|\| 0, height: bar\.offsetHeight, timeline: bar\.querySelector\('\.cloud-timeline'\)\?\.offsetHeight \?\? 0, loaded: frames\.list\.length > 0, sheet \}\)/)
-  expect(code).toMatch(/const padding = ringRoom\(\)\s+if \(ringInView\(seenBounds\(target, padding\), home\)\) return\s+moveMap\(target, \{ bounds: ringBounds\(home\) \}, motionOff\(\), padding\)/)
+  expect(code).toMatch(/const controls = sheet \? Math\.max\(0, \.\.\.\[\.\.\.bar\.parentElement\.querySelectorAll\('\.map-buttons, \.map-layers-button'\)\]\.map\(element => element\.getBoundingClientRect\(\)\.bottom - box\.top\)\) : 0/)
+  expect(code).toMatch(/fitInside\(ringPadding\(room\(\), \{ offset: parseFloat\(getComputedStyle\(bar\)\.bottom\) \|\| 0, height: bar\.offsetHeight, timeline: bar\.querySelector\('\.cloud-timeline'\)\?\.offsetHeight \?\? 0, loaded: frames\.list\.length > 0, sheet, controls \}\), size\)/)
+  expect(code).toMatch(/const padding = ringRoom\(target\)\s+if \(ringInView\(seenBounds\(target, padding\), home\)\) return\s+moveMap\(target, \{ bounds: ringBounds\(home\) \}, motionOff\(\), padding\)/)
 })
 
 test('a home set or changed later fits the clouds ring in Near you mode, except in a linked view', () => {

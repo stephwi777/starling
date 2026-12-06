@@ -74,9 +74,9 @@ export function ringInView([[west, south], [east, north]], home) {
   return west <= ringWest + shift && east >= ringEast + shift && south <= ringSouth && north >= ringNorth
 }
 
-export function ringPadding(padding, { offset, height, timeline, loaded, sheet }) {
+export function ringPadding(padding, { offset, height, timeline, loaded, sheet, controls = 0 }) {
   const reserve = sheet ? TIMELINE_ROOM.phone : TIMELINE_ROOM.wide
   const full = loaded && timeline > 0 ? timeline : Math.max(timeline, reserve)
 
-  return { ...padding, bottom: Math.max(padding.bottom, offset + height - timeline + full) }
+  return { ...padding, top: Math.max(padding.top, controls), bottom: Math.max(padding.bottom, offset + height - timeline + full) }
 }
