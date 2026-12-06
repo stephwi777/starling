@@ -98,6 +98,14 @@ export function tileTouchesRing(home, z, x, y) {
 
 
 
+export function tileInsideRing(home, z, x, y) {
+  const [west, south, east, north] = tileBox(z, x, y)
+
+  return [[west, south], [west, north], [east, south], [east, north]].every(([mx, my]) => milesBetween(home, { latitude: latOf(my), longitude: lonOf(mx) }) <= REACH_MILES - RING_FADE)
+}
+
+
+
 // WORLD BLOCKS
 
 export const blockLevel = z => (z <= 4 ? 2 : 4)
@@ -194,8 +202,11 @@ export function mixPixel({ close, now, later, blend, lat, lon, allSharp }) {
   return close * weight + wide * (1 - weight)
 }
 
+const sharpDecides = ({ close, allSharp, lat, lon }) => close !== null && (allSharp || sharpWeight(lat, lon) === 1)
+
 export function storedPixel(pixel) {
   if (pixel.close === null && pixel.now === null && pixel.later === null) return NO_DATA
+  if (pixel.lost && !sharpDecides(pixel)) return NO_DATA
 
   const now = pixel.now ?? 0
 

@@ -1,4 +1,4 @@
-import { BLOCK_MARGIN, BLOCK_PIXELS, NO_DATA, TILE, blockBox, blockKeys, cloudiness, drawnCloud, latOf, lonOf, lookupCloud, ringFade, sharpCover, storedPixel, tileBox, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
+import { BLOCK_MARGIN, BLOCK_PIXELS, NO_DATA, TILE, blockBox, blockKeys, cloudiness, drawnCloud, latOf, lonOf, lookupCloud, ringFade, sharpCover, storedPixel, tileBox, tileInsideRing, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
 import { PROTOCOL, SHARP_LAYER, WORLD_LAYER, mapUrl, readCloudUrl } from './cloudUrls.js'
 
 
@@ -56,8 +56,8 @@ function snowColor() {
   return [n >> 16, (n >> 8) & 255, n & 255]
 }
 
-async function photoPixels(url, width, height) {
-  const answer = await fetch(url)
+async function photoPixels(url, width, height, signal) {
+  const answer = await fetch(url, { signal })
 
   if (!answer.ok) return null
 
@@ -70,48 +70,89 @@ async function photoPixels(url, width, height) {
 
 
 
+// SHARED WORK
+
+function startJob(cache, key, limit, work, worth) {
+  const found = recall(cache, key)
+
+  if (found) return found
+
+  const stop = new AbortController()
+  const job = { stop, waiting: 0, done: false }
+
+  job.promise = work(stop.signal).then(value => {
+    job.done = true
+
+    if (!worth(value)) forget(cache, key, job)
+
+    return value
+  }, error => {
+    job.done = true
+    forget(cache, key, job)
+    throw error
+  })
+
+  keep(cache, key, job, limit)
+
+  return job
+}
+
+function waitFor(cache, key, job, signal) {
+  job.waiting += 1
+
+  return new Promise((resolve, reject) => {
+    const leave = () => {
+      job.waiting -= 1
+
+      if (job.waiting === 0 && !job.done) {
+        forget(cache, key, job)
+        job.stop.abort()
+      }
+
+      reject(signal.reason)
+    }
+
+    if (signal.aborted) return leave()
+
+    signal.addEventListener('abort', leave, { once: true })
+    job.promise.then(resolve, reject).finally(() => signal.removeEventListener('abort', leave))
+  })
+}
+
+function shared(cache, key, { limit, signal, worth }, work) {
+  return waitFor(cache, key, startJob(cache, key, limit, work, worth), signal)
+}
+
+
+
 // WORLD BLOCKS
 
-function worldBlock(time, bz, bx, by) {
-  const key = `${time}|${bz}|${bx}|${by}`
-
-  const cached = recall(blocks, key)
-
-  if (cached) return cached
-
+function worldBlock(time, bz, bx, by, signal) {
   const place = blockBox(bz, bx, by)
   const [west, south, east, north] = place.outer
   const width = Math.round(BLOCK_PIXELS * (1 + 2 * BLOCK_MARGIN))
   const height = Math.round((width * (north - south)) / (east - west))
 
-  const made = (async () => {
-    const pixels = await photoPixels(mapUrl(WORLD_LAYER, time, place.outer, width, height), width, height)
+  return shared(blocks, `${time}|${bz}|${bx}|${by}`, { limit: KEEP_BLOCKS, signal, worth: Boolean }, async stop => {
+    try {
+      const pixels = await photoPixels(mapUrl(WORLD_LAYER, time, place.outer, width, height), width, height, stop)
 
-    if (!pixels) return null
+      if (!pixels) return null
 
-    const clouds = new Uint8Array(width * height)
+      const clouds = new Uint8Array(width * height)
 
-    for (let i = 0; i < width * height; i++) clouds[i] = pixels[i * 4 + 3] > 0 ? Math.round(cloudiness(pixels[i * 4]) * 254) : NO_DATA
+      for (let i = 0; i < width * height; i++) clouds[i] = pixels[i * 4 + 3] > 0 ? Math.round(cloudiness(pixels[i * 4]) * 254) : NO_DATA
 
-    return { ...place, width, height, clouds }
-  })().then(found => {
-    if (!found) forget(blocks, key, made)
-
-    return found
-  }, () => {
-    forget(blocks, key, made)
-
-    return null
+      return { ...place, width, height, clouds }
+    } catch {
+      return null
+    }
   })
-
-  keep(blocks, key, made, KEEP_BLOCKS)
-
-  return made
 }
 
-async function blocksFor(time, z, box) {
+async function blocksFor(time, z, box, signal) {
   const wanted = blockKeys(z, box)
-  const found = (await Promise.all(wanted.map(({ bz, bx, by }) => worldBlock(time, bz, bx, by)))).filter(Boolean)
+  const found = (await Promise.all(wanted.map(({ bz, bx, by }) => worldBlock(time, bz, bx, by, signal)))).filter(Boolean)
 
   return { list: found, whole: found.length === wanted.length }
 }
@@ -120,12 +161,16 @@ async function blocksFor(time, z, box) {
 
 // CLOUDS
 
-async function readTile(z, x, y, frame) {
+async function readTile(z, x, y, frame, signal) {
   const box = tileBox(z, x, y)
   const cover = frame.sharp ? sharpCover(z, x, y) : 'none'
   const nothing = { list: [], whole: true }
-  const worlds = () => Promise.all([blocksFor(frame.world, z, box), frame.worldNext ? blocksFor(frame.worldNext, z, box) : nothing])
-  const lookup = cover === 'none' ? null : photoPixels(mapUrl(SHARP_LAYER, frame.time, box), TILE, TILE).catch(() => null)
+  const worlds = () => Promise.all([blocksFor(frame.world, z, box, signal), frame.worldNext ? blocksFor(frame.worldNext, z, box, signal) : nothing])
+  const lookup = cover === 'none' ? null : photoPixels(mapUrl(SHARP_LAYER, frame.time, box), TILE, TILE, signal).catch(error => {
+    if (signal.aborted) throw error
+
+    return null
+  })
   let sharp = null
   let world = nothing
   let worldNext = nothing
@@ -149,39 +194,30 @@ async function readTile(z, x, y, frame) {
       const i = py * TILE + px
       const mx = box[0] + ((px + 0.5) / TILE) * (box[2] - box[0])
       const now = world.list.length ? worldAt(world.list, mx, my) : null
-      const later = worldNext.list.length ? worldAt(worldNext.list, mx, my) ?? now : now
+      const next = worldNext.list.length ? worldAt(worldNext.list, mx, my) : null
       const close = sharp && sharp[i * 4 + 3] > 0 ? cloudiness(sharp[i * 4]) : null
+      const lost = (!world.whole && now === null) || (!worldNext.whole && next === null && frame.blend > 0)
 
-      clouds[i] = storedPixel({ close, now, later, blend: frame.blend, lat, lon: lonOf(mx), allSharp })
+      clouds[i] = storedPixel({ close, now, later: next ?? now, blend: frame.blend, lat, lon: lonOf(mx), allSharp, lost })
     }
   }
 
   return { clouds, whole: (cover === 'none' || sharp !== null) && world.whole && worldNext.whole }
 }
 
-function cloudTile(z, x, y, frame) {
+function cloudTile(z, x, y, frame, signal) {
   const key = tileKey(frame, z, x, y)
   const done = recall(ready, key)
 
   if (done) return Promise.resolve(done)
 
-  const pending = recall(tiles, key)
+  return shared(tiles, key, { limit: KEEP_TILES, signal, worth: () => false }, async stop => {
+    const { clouds, whole } = await readTile(z, x, y, frame, stop)
 
-  if (pending) return pending
-
-  const made = readTile(z, x, y, frame).then(({ clouds, whole }) => {
     if (whole) keep(ready, key, clouds, KEEP_TILES)
-    else forget(tiles, key, made)
 
     return clouds
-  }, error => {
-    forget(tiles, key, made)
-    throw error
   })
-
-  keep(tiles, key, made, KEEP_TILES)
-
-  return made
 }
 
 export function cloudinessAt(frame, lon, lat) {
@@ -202,12 +238,16 @@ export function cloudinessAt(frame, lon, lat) {
 
 // PAINT
 
-async function paintTile(z, x, y, frame, near) {
+async function paintTile(z, x, y, frame, near, signal) {
   const canvas = new OffscreenCanvas(TILE, TILE)
   const context = canvas.getContext('2d')
 
   if (!near || tileTouchesRing(near, z, x, y)) {
-    const clouds = await cloudTile(z, x, y, frame)
+    const clouds = await cloudTile(z, x, y, frame, signal)
+
+    signal.throwIfAborted()
+
+    const fade = near && !tileInsideRing(near, z, x, y)
     const box = tileBox(z, x, y)
     const [red, green, blue] = snowColor()
     const image = new ImageData(TILE, TILE)
@@ -217,7 +257,7 @@ async function paintTile(z, x, y, frame, near) {
 
       for (let px = 0; px < TILE; px++) {
         const i = py * TILE + px
-        const edge = near ? ringFade(near, { latitude, longitude: lonOf(box[0] + ((px + 0.5) / TILE) * (box[2] - box[0])) }) : 1
+        const edge = fade ? ringFade(near, { latitude, longitude: lonOf(box[0] + ((px + 0.5) / TILE) * (box[2] - box[0])) }) : 1
 
         image.data[i * 4] = red
         image.data[i * 4 + 1] = green
@@ -240,9 +280,9 @@ export function registerCloudTiles(maplibregl) {
   if (registered) return
 
   registered = true
-  maplibregl.addProtocol(PROTOCOL, async ({ url }) => {
+  maplibregl.addProtocol(PROTOCOL, async ({ url }, abortController) => {
     const { z, x, y, frame, near } = readCloudUrl(url)
 
-    return { data: await paintTile(z, x, y, frame, near) }
+    return { data: await paintTile(z, x, y, frame, near, abortController.signal) }
   })
 }

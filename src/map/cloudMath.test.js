@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { blockBox, blockKeys, cloudiness, drawnCloud, lookupCloud, milesBetween, mixPixel, NO_DATA, poleFade, ringFade, ringLine, sampleBlock, sharpWeight, storedPixel, tileBox, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
+import { blockBox, blockKeys, cloudiness, drawnCloud, lookupCloud, milesBetween, mixPixel, NO_DATA, poleFade, ringFade, ringLine, sampleBlock, sharpWeight, storedPixel, tileBox, tileInsideRing, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
 
 
 
@@ -36,6 +36,20 @@ test('tileTouchesRing skips tiles wholly outside the ring', () => {
   const home = { latitude: 38.63, longitude: -90.2 }
   expect(tileTouchesRing(home, 6, 15, 24)).toBe(true)
   expect(tileTouchesRing(home, 6, 40, 24)).toBe(false)
+})
+
+test('tileInsideRing is true only for tiles that sit wholly inside the unfaded part of the ring', () => {
+  const home = { latitude: 38.63, longitude: -90.2 }
+  const { x, y } = tileSpot(10, home.longitude, home.latitude)
+  expect(tileInsideRing(home, 10, x, y)).toBe(true)
+  expect(tileInsideRing(home, 6, 15, 24)).toBe(false)
+  expect(tileInsideRing(home, 6, 40, 24)).toBe(false)
+})
+
+test('tileInsideRing works across the date line', () => {
+  const fiji = { latitude: -17.8, longitude: 179.99 }
+  const { y } = tileSpot(10, 179.99, -17.8)
+  expect(tileInsideRing(fiji, 10, 0, y)).toBe(true)
 })
 
 test('tileTouchesRing works across the date line', () => {
@@ -84,6 +98,20 @@ test('mixPixel fades the world picture out near its polar edge', () => {
 test('a pixel with no photo data at all is stored as unknown and drawn as clear', () => {
   expect(storedPixel({ close: null, now: null, later: null, blend: 0, lat: 78, lon: 15, allSharp: false })).toBe(NO_DATA)
   expect(drawnCloud(NO_DATA)).toBe(0)
+})
+
+test('a pixel whose world photo failed to load is stored as unknown, never as clear', () => {
+  const failedNow = { close: null, now: null, later: 0.6, blend: 0.5, lat: 55, lon: 10, allSharp: false, lost: true }
+  const handover = { close: 0.8, now: null, later: null, blend: 0, lat: 49.4, lon: -100, allSharp: false, lost: true }
+  expect(storedPixel(failedNow)).toBe(NO_DATA)
+  expect(storedPixel(handover)).toBe(NO_DATA)
+})
+
+test('a lost world photo does not matter where the sharp photo alone decides the pixel', () => {
+  const deep = { close: 0.8, now: null, later: null, blend: 0, lat: 38, lon: -90, allSharp: false, lost: true }
+  const all = { close: 0.8, now: null, later: null, blend: 0, lat: 49.4, lon: -100, allSharp: true, lost: true }
+  expect(drawnCloud(storedPixel(deep))).toBeCloseTo(0.8, 2)
+  expect(drawnCloud(storedPixel(all))).toBeCloseTo(0.8, 2)
 })
 
 test('a stored pixel draws exactly as mixPixel, pole fade included', () => {
