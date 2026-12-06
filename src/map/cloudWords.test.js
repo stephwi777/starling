@@ -26,6 +26,11 @@ test('clear all night', () => {
   expect(homeAnswer({ night: fakeNight(), clouds: cover(10), timeZone: TZ })).toEqual({ kind: 'all-night', text: 'Clear skies here all night!' })
 })
 
+test('a clear spell that runs to dawn and is already under way is clear for the rest of the night', () => {
+  expect(homeAnswer({ night: fakeNight(), clouds: cover(10), timeZone: TZ, now: at('04:00') })).toEqual({ kind: 'all-night', text: 'Clear skies here for the rest of the night!' })
+  expect(homeAnswer({ night: fakeNight(), clouds: cover(10), timeZone: TZ, now: at('00:30') }).text).toBe('Clear skies here all night!')
+})
+
 test('cloudy at dusk, clear later', () => {
   expect(homeAnswer({ night: fakeNight(), clouds: [90, 90, 90, 90, 90, 90, 90, 10, 10, 10, 10, 10], timeZone: TZ }).text).toBe('Clouds should clear here around 1am.')
 })
@@ -123,6 +128,11 @@ test('placeAnswer names the place, its distance and direction, and the start tim
 
 test('a place whose clear spell is under way is clear and dark now', () => {
   expect(placeAnswer({ place: HAWN, home: ST_LOUIS, from: at('05:00'), started: true, timeZone: TZ }).text).toBe('Cloudy here all night. Clear and dark now at Hawn State Park, 55 mi south.')
+})
+
+test('once the night has begun, a cloudy home says for the rest of the night', () => {
+  expect(placeAnswer({ place: HAWN, home: ST_LOUIS, from: at('05:00'), started: true, begun: true, timeZone: TZ }).text).toBe('Cloudy here for the rest of the night. Clear and dark now at Hawn State Park, 55 mi south.')
+  expect(noPlaceAnswer(ST_LOUIS, true).text).toBe('Cloudy here and within 150 miles for the rest of the night.')
 })
 
 test('a certified place gets no note', () => {

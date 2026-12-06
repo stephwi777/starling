@@ -69,6 +69,12 @@ test('a cloudy night has no clear hours', () => {
   expect(row(hours(() => 50))).toMatchObject({ label: 'Patchy all night', words: 'Patchy all night' })
 })
 
+test('tonight after full dark, a cloudy row says rest of night', () => {
+  expect(nightRow(night(), hours(() => 90), ZONE, null, at(200))).toMatchObject({ label: 'Cloudy rest of night', words: 'Cloudy rest of night' })
+  expect(nightRow(night(), hours(() => 50), ZONE, null, at(200))).toMatchObject({ label: 'Patchy rest of night', words: 'Patchy rest of night' })
+  expect(nightRow(night(), hours(() => 90), ZONE, null, at(30))).toMatchObject({ label: 'Cloudy all night' })
+})
+
 test('a cloudy wet night says rain or snow is likely', () => {
   expect(nightRow(night(), hours(() => 90), ZONE, 'rain')).toMatchObject({ label: 'Rain likely', words: 'Cloudy all night', fall: 'rain' })
   expect(nightRow(night(), hours(() => 90), ZONE, 'snow')).toMatchObject({ label: 'Snow likely' })

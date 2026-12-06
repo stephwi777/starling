@@ -1,4 +1,4 @@
-import { bestWindow, clearWindows, windowEdges } from '../sky/best.js'
+import { allNight, bestWindow, clearWindows, nightSpan, windowEdges } from '../sky/best.js'
 import { clock, hourLabel } from '../sky/words.js'
 import { milesBetween, REACH_MILES } from './cloudMath.js'
 import { shortAway } from './placeWords.js'
@@ -56,7 +56,7 @@ export function homeAnswer({ night, clouds, timeZone, now }) {
 
   const { from, to, atDusk, atDawn } = windowEdges(night, best)
 
-  if (atDusk && atDawn) return { kind: 'all-night', text: 'Clear skies here all night!' }
+  if (atDusk && atDawn) return { kind: 'all-night', text: `Clear skies here ${allNight(night, now)}!` }
   if (atDawn) return { kind: 'clears', text: `Clouds should clear here around ${clock(from, timeZone)}.` }
   if (atDusk) return { kind: 'until', text: `Clear here until about ${clock(to, timeZone)}, then clouds move in.` }
 
@@ -98,18 +98,19 @@ export function candidatePlaces(places, home) {
     .map(({ place }) => place)
 }
 
-export function placeAnswer({ place, home, from, started = false, timeZone }) {
+export function placeAnswer({ place, home, from, started = false, begun = false, timeZone }) {
   const away = shortAway(awayFrom(home, place))
+  const here = `Cloudy here ${nightSpan(begun)}.`
 
   return {
-    text: started ? `Cloudy here all night. Clear and dark now at ${place.name}, ${away}.` : `Cloudy here all night. Clear and dark at ${place.name}, ${away}, from ${clock(from, timeZone)}.`,
+    text: started ? `${here} Clear and dark now at ${place.name}, ${away}.` : `${here} Clear and dark at ${place.name}, ${away}, from ${clock(from, timeZone)}.`,
     note: CERTIFIED.includes(place.kind) ? '' : 'Check it’s open at night before you go.',
     place,
   }
 }
 
-export function noPlaceAnswer(home) {
-  return { text: `Cloudy here and within ${reachWords(home)} all night.`, link: { to: '/tonight', text: 'Maybe tomorrow?' } }
+export function noPlaceAnswer(home, begun = false) {
+  return { text: `Cloudy here and within ${reachWords(home)} ${nightSpan(begun)}.`, link: { to: '/tonight', text: 'Maybe tomorrow?' } }
 }
 
 

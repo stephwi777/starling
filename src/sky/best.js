@@ -52,6 +52,18 @@ export function bestWindow(night, clouds, now) {
 
 // VERDICT
 
+export function nightBegun(night, now) {
+  return Boolean(now && night.astroDusk && now > night.astroDusk)
+}
+
+export function nightSpan(begun) {
+  return begun ? 'for the rest of the night' : 'all night'
+}
+
+export function allNight(night, now) {
+  return nightSpan(nightBegun(night, now))
+}
+
 export function windowEdges(night, best) {
   const last = night.times.length - 1
   const started = Boolean(best.started)
@@ -93,9 +105,9 @@ export function verdict({ night, clouds, best, planets, timeZone, now }) {
   if (!best) {
     const average = cloudAverage(night, clouds, now)
 
-    if (average > 70) return 'Cloudy all night. A good night to plan instead.'
+    if (average > 70) return `Cloudy ${allNight(night, now)}. A good night to plan instead.`
 
-    return 'Clouds come and go all night. Watch for clear breaks.'
+    return `Clouds come and go ${allNight(night, now)}. Watch for clear breaks.`
   }
 
   const { from, to, started } = windowTimes(night, best, timeZone)
@@ -119,7 +131,7 @@ export function shortVerdict({ night, clouds, best, timeZone, now }) {
   if (!best) {
     if (!clouds) return 'Not dark for long tonight.'
 
-    return cloudAverage(night, clouds, now) > 70 ? 'Cloudy all night.' : 'Patchy clouds all night.'
+    return `${cloudAverage(night, clouds, now) > 70 ? 'Cloudy' : 'Patchy clouds'} ${allNight(night, now)}.`
   }
 
   const { from, to, atDusk, atDawn, started } = windowTimes(night, best, timeZone)

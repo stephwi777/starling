@@ -108,7 +108,7 @@ test('no more than 3 candidates are double-checked', async () => {
 test('a place that is clear right now says so instead of naming a past start time', async () => {
   const { fetcher } = fakeOpenMeteo({ home: cover(95), grid: clearEverywhere, places: { 'certified-far': cover(10) } })
 
-  expect((await ask(fetcher, LATE)).text).toBe('Cloudy here all night. Clear and dark now at certified-far, 120 mi north.')
+  expect((await ask(fetcher, LATE)).text).toBe('Cloudy here for the rest of the night. Clear and dark now at certified-far, 120 mi north.')
 })
 
 test('places whose clear spell has passed are neither named nor double-checked', async () => {
@@ -116,7 +116,7 @@ test('places whose clear spell has passed are neither named nor double-checked',
   const answer = await ask(fetcher, LATE)
 
   expect(answer.place.id).toBe('viewpoint-near')
-  expect(answer.text).toMatch(/^Cloudy here all night\. Clear and dark at viewpoint-near, 20 mi east, from /)
+  expect(answer.text).toMatch(/^Cloudy here for the rest of the night\. Clear and dark at viewpoint-near, 20 mi east, from /)
   expect(asked.places).toBe(2)
 })
 
@@ -132,6 +132,18 @@ test('a failed grid says it is cloudy here and keeps the rows', async () => {
 
   expect(answer.text).toBe('Cloudy here all night.')
   expect(answer.rows.length).toBeGreaterThan(0)
+})
+
+test('a failed grid late in the night says cloudy here for the rest of the night', async () => {
+  const fetcher = async url => (new URL(url).searchParams.get('hourly') === 'cloud_cover' ? { ok: false, status: 429 } : { ok: true, json: async () => singlePoint(cover(95)) })
+
+  expect((await ask(fetcher, LATE)).text).toBe('Cloudy here for the rest of the night.')
+})
+
+test('no clear place late in the night says for the rest of the night', async () => {
+  const { fetcher } = fakeOpenMeteo({ home: cover(95), grid: clearEverywhere, places: {} })
+
+  expect((await ask(fetcher, LATE)).text).toBe('Cloudy here and within 150 miles for the rest of the night.')
 })
 
 

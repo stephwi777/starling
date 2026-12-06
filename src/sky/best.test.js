@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { bestWindow, shortVerdict, verdict } from './best.js'
+import { bestWindow, nightBegun, shortVerdict, verdict } from './best.js'
 
 
 
@@ -145,7 +145,19 @@ test('with nothing left, only the hours ahead are averaged', () => {
   const night = makeNight(SPELL)
   const clouds = [0, 0, 90, 90, 90, 90]
   const now = at(130)
-  expect(verdict({ night, clouds, best: bestWindow(night, clouds, now), planets: [], timeZone: ZONE, now })).toBe('Cloudy all night. A good night to plan instead.')
-  expect(shortVerdict({ night, clouds, best: null, timeZone: ZONE, now })).toBe('Cloudy all night.')
+  expect(verdict({ night, clouds, best: bestWindow(night, clouds, now), planets: [], timeZone: ZONE, now })).toBe('Cloudy for the rest of the night. A good night to plan instead.')
+  expect(shortVerdict({ night, clouds, best: null, timeZone: ZONE, now })).toBe('Cloudy for the rest of the night.')
   expect(shortVerdict({ night, clouds, best: null, timeZone: ZONE, now: at(-60) })).toBe('Patchy clouds all night.')
+})
+
+test('once full dark has begun, a night with no clear spell left says for the rest of the night', () => {
+  const night = makeNight(SPELL)
+  const patchy = [0, 0, 50, 45, 50, 45]
+  const now = at(130)
+  expect(verdict({ night, clouds: patchy, best: null, planets: [], timeZone: ZONE, now })).toBe('Clouds come and go for the rest of the night. Watch for clear breaks.')
+  expect(shortVerdict({ night, clouds: patchy, best: null, timeZone: ZONE, now })).toBe('Patchy clouds for the rest of the night.')
+  expect(shortVerdict({ night, clouds: patchy, best: null, timeZone: ZONE, now: at(-60) })).toBe('Patchy clouds all night.')
+  expect(nightBegun(night, at(-60))).toBe(false)
+  expect(nightBegun(night, null)).toBe(false)
+  expect(nightBegun(night, at(30))).toBe(true)
 })

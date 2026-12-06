@@ -1,5 +1,5 @@
 import { STEP, buildNight } from './night.js'
-import { clearWindows, cloudAverage, windowEdges } from './best.js'
+import { clearWindows, cloudAverage, nightBegun, windowEdges } from './best.js'
 import { moonlessWindows } from './darkPanel.js'
 import { wholeHours } from './hours.js'
 import { nightWeather } from './weather.js'
@@ -41,7 +41,7 @@ export function nightRow(night, clouds, timeZone, fall = null, now = null) {
   if (!windows.length && !clouds) return none('Barely dark', 'Under an hour')
 
   if (!windows.length) {
-    const sky = cloudAverage(night, clouds, now) > 70 ? 'Cloudy all night' : 'Patchy all night'
+    const sky = `${cloudAverage(night, clouds, now) > 70 ? 'Cloudy' : 'Patchy'} ${nightBegun(night, now) ? 'rest of night' : 'all night'}`
 
     return { ...none(WET[fall] ?? sky, sky), fall }
   }
