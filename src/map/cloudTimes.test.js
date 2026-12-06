@@ -56,12 +56,38 @@ test('photoFrames uses the hourly world pictures of the last 3 hours for a home 
   expect(frames.every(frame => !frame.sharp && frame.blend === 0)).toBe(true)
 })
 
+test('photoFrames blends 21:30 halfway between the 21:00 and 22:00 world pictures', () => {
+  const at = text => Date.parse(`2026-12-05T${text}:00Z`)
+  const frames = photoFrames({ sharp: [at('21:30')], world: [at('21:00'), at('22:00')], home: ST_LOUIS })
+
+  expect(frames.at(-1)).toEqual({ time: at('21:30'), world: at('21:00'), worldNext: at('22:00'), blend: 0.5, sharp: true })
+})
+
+test('photoFrames keeps blend finite when every world picture is later than the frame', () => {
+  const at = text => Date.parse(`2026-12-05T${text}:00Z`)
+  const frames = photoFrames({ sharp: [at('21:30')], world: [at('22:00'), at('23:00')], home: ST_LOUIS })
+
+  expect(frames.at(-1)).toEqual({ time: at('21:30'), world: at('22:00'), worldNext: null, blend: 0, sharp: true })
+})
+
+test('photoFrames snaps each frame to the nearest sharp time', () => {
+  const at = text => Date.parse(`2026-12-05T${text}:00Z`)
+  const frames = photoFrames({ sharp: [at('21:00'), at('21:40'), at('22:00')], world: hourly(5), home: ST_LOUIS })
+
+  expect(frames.at(-1).time).toBe(at('22:00'))
+  expect(frames.at(-3).time).toBe(at('21:40'))
+  expect(frames.at(-4).time).toBe(at('21:00'))
+})
+
 test('photoFrames with no home uses the sharp frames', () => {
   expect(photoFrames({ sharp: fiveMinutes(4), world: hourly(5), home: null })).toHaveLength(13)
 })
 
 test('photoFrames falls back to the world pictures when the sharp list is empty', () => {
-  expect(photoFrames({ sharp: [], world: hourly(5), home: ST_LOUIS }).every(frame => !frame.sharp)).toBe(true)
+  const frames = photoFrames({ sharp: [], world: hourly(6), home: ST_LOUIS })
+
+  expect(frames.every(frame => !frame.sharp)).toBe(true)
+  expect(frames.map(frame => frame.time)).toEqual(hourly(6).slice(-4))
 })
 
 test('photoFrames is empty when both lists are empty', () => {

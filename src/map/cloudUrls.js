@@ -34,10 +34,10 @@ export function readCloudUrl(url) {
   const [path, query] = url.replace(`${PROTOCOL}://`, '').split('?')
   const [z, x, y] = path.split('/').map(Number)
   const params = new URLSearchParams(query)
-  const [latitude, longitude] = params.get('near').split(',').map(Number)
-  const next = params.get('next')
+  const [latitude, longitude] = (params.get('near') ?? '').split(',').map(Number)
+  const next = params.get('next') ?? ''
 
   const frame = { time: Number(params.get('time')), world: Number(params.get('world')), worldNext: next === '' ? null : Number(next), blend: Number(params.get('blend')), sharp: params.get('sharp') === '1' }
 
-  return { z, x, y, frame, near: params.get('near') === '' ? null : { latitude, longitude }, light: params.get('light') }
+  return { z, x, y, frame, near: !params.get('near') ? null : { latitude, longitude }, light: params.get('light') }
 }

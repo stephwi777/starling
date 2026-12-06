@@ -30,6 +30,15 @@ test('readCloudUrl reads an empty next and an empty near as null', () => {
 
 
 
+test('readCloudUrl copes with a missing near and next', () => {
+  const read = readCloudUrl('starling-clouds://2/1/1?time=1&world=1&blend=0&sharp=0&light=red')
+
+  expect(read.near).toBe(null)
+  expect(read.frame.worldNext).toBe(null)
+})
+
+
+
 // PHOTO ADDRESSES
 
 test('capabilitiesUrl and mapUrl ask nowCOAST in the right shape', () => {

@@ -55,9 +55,11 @@ export function photoFrames({ sharp, world, home }) {
     if (world.length === 0) return { time, world: time, worldNext: null, blend: 0, sharp: true }
 
     const before = world.findLast(t => t <= time) ?? world[0]
-    const after = world.find(t => t > time) ?? null
+    const found = world.find(t => t > time)
+    const after = found !== undefined && found > before ? found : null
+    const blend = after ? Math.min(Math.max((time - before) / (after - before), 0), 1) : 0
 
-    return { time, world: before, worldNext: after, blend: after ? (time - before) / (after - before) : 0, sharp: true }
+    return { time, world: before, worldNext: after, blend, sharp: true }
   })
 }
 
