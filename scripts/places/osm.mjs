@@ -39,7 +39,10 @@ const PLACEHOLDERS = [
   /^[a-z]{0,2}-?\d+[a-z]?$/i,
   /^(camp ?site|site|loop|pad|spot|pitch|lot)\s*#?\s*[\w-]{1,4}$/i,
   /^(blm|usfs|wma|state trust( land)?)$/i,
+  /^(unnamed|unknown)\b|\(unnamed\)/i,
 ]
+
+const PRIVATE_NAMES = /easement|open space con?venant|heritage agreement|private nature reserve/i
 
 
 
@@ -63,10 +66,10 @@ export function osmKind(tags) {
 
     return ownName ? ownName[1] : 'national-park'
   }
-  if (tags.leisure === 'park') return 'local-park'
-  if (tags.boundary === 'protected_area' || tags.leisure === 'nature_reserve') return 'reserve-area'
 
-  return null
+  const plain = tags.leisure === 'park' ? 'local-park' : tags.boundary === 'protected_area' || tags.leisure === 'nature_reserve' ? 'reserve-area' : null
+
+  return plain && /\bstate forest\b/i.test(tags.name ?? '') ? 'forest' : plain
 }
 
 function kindGroup(kind) {
@@ -186,7 +189,7 @@ function counts(tags, kind, area) {
 
   if (!name || PLACEHOLDERS.some(pattern => pattern.test(name))) return false
   if (tags.access === 'private' || tags.access === 'no' || tags.ownership === 'private') return false
-  if (/easement/i.test(`${name} ${title(tags)}`)) return false
+  if (PRIVATE_NAMES.test(`${name} ${title(tags)}`)) return false
   if (/\bmarine\b/.test(title(tags)) && !/\bpark\b/.test(title(tags))) return false
   if (kind === 'observatory' && tags['observatory:type'] && tags['observatory:type'] !== 'astronomical') return false
   if (kind === 'observatory' && tags['telescope:type'] === 'radio') return false

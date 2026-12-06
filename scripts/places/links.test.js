@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { linkVerdict, needsGet, withoutDeadLinks } from './links.mjs'
+import { knownLinks, linkVerdict, needsGet, withoutDeadLinks } from './links.mjs'
 
 
 
@@ -31,6 +31,10 @@ test('anything but a clear yes from a quick check is asked again in full, since 
 
 
 // DROPPING
+
+test('a link found dead before is checked again from the cache, even once the built places no longer carry it', () => {
+  expect(knownLinks(['https://fine.org', 'https://new.org'], ['https://gone.org', 'https://fine.org'])).toEqual(['https://fine.org', 'https://new.org', 'https://gone.org'])
+})
 
 test('a place with a dead website loses only its website, so it links to OpenStreetMap or DarkSky instead', () => {
   const places = [{ id: 'a', name: 'A', website: 'https://gone.org' }, { id: 'b', name: 'B', website: 'https://fine.org' }, { id: 'c', name: 'C' }]

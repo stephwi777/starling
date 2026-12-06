@@ -20,6 +20,14 @@ export function needsGet(answer) {
 
 
 
+// LISTS
+
+export function knownLinks(found, dead) {
+  return [...new Set([...found, ...dead])]
+}
+
+
+
 // DROPPING
 
 export function withoutDeadLinks(places, dead) {

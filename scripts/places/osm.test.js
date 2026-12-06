@@ -81,6 +81,13 @@ test('a park’s own name never decides its kind', () => {
   expect(osmKind({ leisure: 'park', name: 'Forest Park' })).toBe('local-park')
 })
 
+test('an area named as a state forest is a forest even with no title, like Victoria’s', () => {
+  expect(osmKind({ leisure: 'nature_reserve', name: 'Richardsons State Forest' })).toBe('forest')
+  expect(osmKind({ leisure: 'park', name: 'Pureora State Forest Park' })).toBe('forest')
+  expect(osmKind({ tourism: 'camp_site', name: 'Guttram State Forest' })).toBe('campground')
+  expect(osmKind({ leisure: 'slipway', name: 'Worthington State Forest Boat Launch' })).toBeNull()
+})
+
 test('a national park known only by its title, like the UK and Australian ones, is a national park', () => {
   expect(osmKind({ boundary: 'protected_area', protection_title: 'national_park', designation: 'national_park' })).toBe('national-park')
   expect(osmKind({ boundary: 'protected_area', protection_title: 'National Park', leisure: 'nature_reserve' })).toBe('national-park')
@@ -125,6 +132,13 @@ test('names that are only a number, a site code or an agency are left out', () =
   expect(osmPlace(feature({ tourism: 'viewpoint', name: 'Route 66 Overlook' }))).not.toBeNull()
 })
 
+test('names that only say a place has no name are left out', () => {
+  for (const name of ['Unnamed WA12952 5(1)(h) Reserve', 'Unnamed (No.HA1342) Heritage Agreement', 'unnamed reserve', 'State Forest (Unnamed)', 'Unknown', 'Unknown Campsite']) {
+    expect(osmPlace(feature({ leisure: 'nature_reserve', name }))).toBeNull()
+  }
+  expect(osmPlace(feature({ leisure: 'nature_reserve', name: 'Knowsley State Forest' }))).not.toBeNull()
+})
+
 test('private land and conservation easements are left out', () => {
   const big = square(1000)
 
@@ -132,6 +146,15 @@ test('private land and conservation easements are left out', () => {
   expect(osmPlace(feature({ boundary: 'protected_area', protection_title: 'Conservation Easement', name: 'Circle Pine Farm' }, big, 'way'))).toBeNull()
   expect(osmPlace(feature({ boundary: 'protected_area', ownership: 'private', name: 'Miller Woods' }, big, 'way'))).toBeNull()
   expect(osmPlace(feature({ boundary: 'protected_area', name: 'Miller Woods' }, big, 'way'))).not.toBeNull()
+})
+
+test('covenants, heritage agreements and private nature reserves on private land are left out', () => {
+  const big = square(1000)
+
+  expect(osmPlace(feature({ leisure: 'nature_reserve', name: 'Open Space Convenant' }, big, 'way'))).toBeNull()
+  expect(osmPlace(feature({ leisure: 'nature_reserve', name: 'Smith Open Space Covenant' }, big, 'way'))).toBeNull()
+  expect(osmPlace(feature({ leisure: 'nature_reserve', name: 'Scrub Hill Heritage Agreement' }, big, 'way'))).toBeNull()
+  expect(osmPlace(feature({ leisure: 'nature_reserve', name: 'Bushy Private Nature Reserve' }, big, 'way'))).toBeNull()
 })
 
 test('protected areas out at sea are left out, but a park named for the sea stays', () => {

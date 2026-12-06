@@ -1,5 +1,5 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
-import { linkVerdict, needsGet, withoutDeadLinks } from './places/links.mjs'
+import { knownLinks, linkVerdict, needsGet, withoutDeadLinks } from './places/links.mjs'
 
 
 
@@ -82,7 +82,7 @@ async function allLinks() {
 // CHECKING
 
 const cache = await readJson(CACHE, {})
-const links = await allLinks()
+const links = knownLinks(await allLinks(), await readJson(DEAD, []))
 const todo = links.filter(url => !cache[url])
 const byHost = new Map()
 let done = 0
