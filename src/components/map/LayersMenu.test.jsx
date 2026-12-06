@@ -22,7 +22,8 @@ test('only layers that exist get a switch', () => {
   expect(html).toContain('Roads')
   expect(html).toContain('Highways and main roads')
   expect(html).toContain('Observatories and planetariums')
-  for (const later of ['Aurora', 'Clouds']) expect(html).not.toContain(later)
+  expect(html).toContain('Clouds')
+  expect(html).not.toContain('Aurora')
 })
 
 test('switches say whether they’re on', () => {
@@ -125,4 +126,28 @@ test('key rows are evenly spaced with every picture in the same 24px column, and
 
 test('the “within 300 miles” note is its own quiet line, not a key row', () => {
   expect(draw(startLayers([]))).toMatch(/<p class="map-key-note">Parks, campgrounds/)
+})
+
+
+
+// CLOUD CHOICE
+
+test('turning clouds on shows Near you and Worldwide under a hidden legend', () => {
+  const html = draw({ ...startLayers([]), clouds: true })
+
+  expect(html).toContain('<legend class="visually-hidden">Show clouds near you (150 miles) or worldwide</legend>')
+  expect(html).toMatch(/Near you[\s\S]*Worldwide/)
+})
+
+test('Near you is chosen by default', () => {
+  expect(draw({ ...startLayers([]), clouds: true })).toMatch(/<input type="radio"[^>]*checked=""[^>]*value="near"/)
+})
+
+test('the choice is hidden when clouds are off or there is no home', () => {
+  expect(draw({ ...startLayers([]), clouds: false })).not.toContain('Worldwide')
+  expect(draw({ ...startLayers([]), clouds: true }, 'night', null)).not.toContain('Worldwide')
+})
+
+test('a kilometer home reads 240 km in the legend', () => {
+  expect(draw({ ...startLayers([]), clouds: true }, 'night', { ...ST_LOUIS, country: 'DE' })).toContain('near you (240 km)')
 })

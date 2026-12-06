@@ -4,12 +4,14 @@ import useExit from '../ui/useExit.js'
 import LightScale from './LightScale.jsx'
 import { ICON_KEY } from './placeIcons.js'
 import { nearRule } from '../../map/placeWords.js'
+import { reachWords } from '../../map/cloudWords.js'
 
 
 
 // SETTINGS
 
 const VIEWS = [['night', 'Night lights'], ['steps', 'Darkness steps']]
+const REACHES = [['near', 'Near you'], ['world', 'Worldwide']]
 
 
 
@@ -31,7 +33,23 @@ function ViewChoice({ lightsView, onLightsView }) {
   )
 }
 
-export function LayerSwitches({ layers, lightsView, light = 'normal', home = null, onChange, onLightsView }) {
+function CloudChoice({ home, cloudReach, onCloudReach }) {
+  return (
+    <fieldset className="map-view-choice">
+      <legend className="visually-hidden">Show clouds near you ({reachWords(home)}) or worldwide</legend>
+      <div className="map-choice-track">
+        {REACHES.map(([value, name]) => (
+          <label key={value}>
+            <input type="radio" name="cloud-reach" value={value} checked={cloudReach === value} onChange={() => onCloudReach(value)} />
+            {name}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+export function LayerSwitches({ layers, lightsView, light = 'normal', home = null, cloudReach = 'near', onChange, onLightsView, onCloudReach = () => {} }) {
   return (
     <>
       <ul>
@@ -46,6 +64,8 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', home = nul
             </button>
 
             {layer.id === 'lights' && layers.lights && <ViewChoice lightsView={lightsView} onLightsView={onLightsView} />}
+
+            {layer.id === 'clouds' && layers.clouds && home && <CloudChoice home={home} cloudReach={cloudReach} onCloudReach={onCloudReach} />}
           </li>
         ))}
       </ul>
@@ -83,7 +103,7 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', home = nul
 
 // LAYERS MENU
 
-function LayersMenu({ layers, lightsView, light, home, onChange, onLightsView, onDismiss }) {
+function LayersMenu({ layers, lightsView, light, home, cloudReach, onChange, onLightsView, onCloudReach, onDismiss }) {
   const [open, setOpen] = useState(false)
   const { shown, leaving } = useExit(open)
   const box = useRef(null)
@@ -124,7 +144,7 @@ function LayersMenu({ layers, lightsView, light, home, onChange, onLightsView, o
       {shown && (
         <div id="map-layers" className={leaving ? 'map-layers-card leaving' : 'map-layers-card'}>
           <h2>Show on the map</h2>
-          <LayerSwitches layers={layers} lightsView={lightsView} light={light} home={home} onChange={onChange} onLightsView={onLightsView} />
+          <LayerSwitches layers={layers} lightsView={lightsView} light={light} home={home} cloudReach={cloudReach} onChange={onChange} onLightsView={onLightsView} onCloudReach={onCloudReach} />
         </div>
       )}
     </div>
