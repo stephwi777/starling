@@ -110,8 +110,8 @@ test('before the timeline has its full height, the ring fit reserves it', () => 
 test('on phones the bar above the sheet sets the ring’s room, never less than the sheet’s', () => {
   const sheet = { top: 0, right: 0, bottom: 150, left: 0 }
 
-  expect(ringPadding(sheet, { offset: 140, height: 187, timeline: 187, loaded: true, sheet: true }).bottom).toBe(327)
-  expect(ringPadding(sheet, { offset: 140, height: 0, timeline: 0, loaded: false, sheet: true }).bottom).toBe(330)
+  expect(ringPadding(sheet, { offset: 140, height: 64, timeline: 64, loaded: true, sheet: true }).bottom).toBe(204)
+  expect(ringPadding(sheet, { offset: 140, height: 0, timeline: 0, loaded: false, sheet: true }).bottom).toBe(210)
   expect(ringPadding({ ...sheet, bottom: 500 }, { offset: 140, height: 187, timeline: 187, loaded: true, sheet: true }).bottom).toBe(500)
 })
 

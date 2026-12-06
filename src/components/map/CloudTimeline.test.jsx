@@ -25,6 +25,11 @@ test('the newest photo reads Latest with its time on the same line', () => {
   expect(html).toContain('Taken at 4:58pm · 8 minutes ago')
 })
 
+test('a short time sits beside the slider for the slim phone bar, hidden from screen readers who hear the full words', () => {
+  expect(draw({ index: 12 })).toContain('<p class="cloud-short" aria-hidden="true"><b>4:58pm</b>8 minutes ago</p>')
+  expect(draw({ index: 3, shown: 12 })).toContain('<b>4:58pm</b>')
+})
+
 test('older photos drop Latest', () => {
   expect(draw({ index: 3 })).toContain('<strong>Satellite photo of clouds</strong>')
 })

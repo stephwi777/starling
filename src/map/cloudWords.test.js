@@ -142,7 +142,7 @@ test('kilometer countries read 240 km', () => {
 test('photoWords for the newest and an older photo', () => {
   const now = Date.parse('2026-12-05T23:06:00Z')
 
-  expect(photoWords({ time: Date.parse('2026-12-05T22:58:00Z'), latest: true, now, timeZone: TZ })).toEqual({ title: 'Latest satellite photo of clouds', taken: 'Taken at 4:58pm · 8 minutes ago', spoken: '4:58pm, 8 minutes ago' })
+  expect(photoWords({ time: Date.parse('2026-12-05T22:58:00Z'), latest: true, now, timeZone: TZ })).toEqual({ title: 'Latest satellite photo of clouds', taken: 'Taken at 4:58pm · 8 minutes ago', spoken: '4:58pm, 8 minutes ago', when: '4:58pm', age: '8 minutes ago' })
   expect(photoWords({ time: now - 2.9 * 3600000, latest: false, now, timeZone: TZ }).taken).toMatch(/· 2.9 hours ago$/)
   expect(photoWords({ time: now - 3600000, latest: false, now, timeZone: TZ }).taken).toMatch(/· 1 hour ago$/)
 })

@@ -111,8 +111,15 @@ test('the small phone sheet still asks for a location when none is set', () => {
   expect(css).toMatch(/\[data-state="small"\] \.map-panel-body > :not\(\.map-search, \.map-no-place\)/)
 })
 
-test('the small phone sheet never grows past the map, so long results scroll', () => {
-  expect(css).toMatch(/\.map-panel\[data-state="small"\]\s*{[^}]*max-height/)
+test('the small phone sheet slides down to show just its heading and search, keeping one height so it can glide', () => {
+  expect(css).toMatch(/\.map-panel\[data-state="small"\]\s*{\s*transform: translateY\(calc\(100% - var\(--peek, 124px\)\)\);\s*}/)
+  expect(css).toMatch(/\[data-state="small"\] \.map-panel-body > :not\(\.map-search, \.map-no-place\)\s*{\s*visibility: hidden;/)
+  expect(css).not.toMatch(/\.map-panel\[data-state="small"\]\s*{[^}]*height: auto/)
+})
+
+test('the phone sheet’s heading can be dragged up and down without scrolling the page', () => {
+  expect(css).toMatch(/\.map-panel-head\s*{[^}]*touch-action: none;/)
+  expect(css).toMatch(/\.map-panel\[data-dragging\]\s*{\s*transition: none;/)
 })
 
 

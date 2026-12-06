@@ -109,14 +109,14 @@ function restyle(layer, colors, roads) {
 
 function addLights(style, light, lights) {
   const views = { 'night-lights': 'night', 'darkness-steps': 'steps' }
-  const border = style.layers.findIndex(layer => layer.id.startsWith('boundary'))
+  const firstRoad = style.layers.findIndex(layer => /^(road_|highway)/.test(layer.id))
   const layers = Object.entries(views).map(([id, view]) => {
     style.sources[id] = { type: 'raster', tiles: [lightTileUrl(view, light)], tileSize: 256, maxzoom: LIGHTS_MAX_ZOOM, attribution: 'NASA Black Marble' }
 
     return { id, type: 'raster', source: id, layout: { visibility: lights === view ? 'visible' : 'none' }, paint: { 'raster-fade-duration': 0 } }
   })
 
-  style.layers.splice(border, 0, ...layers)
+  style.layers.splice(firstRoad, 0, ...layers)
 }
 
 export function starlingStyle(source, { roads, light, lights = 'off', clouds = null }) {

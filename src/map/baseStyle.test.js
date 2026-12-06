@@ -98,13 +98,13 @@ test('the Roads switch brings back highway lines in three quiet shades, never th
 
 // LIGHT POLLUTION
 
-test('light pollution sits under the borders and labels, in two views', () => {
+test('light pollution sits under the roads, borders and labels, in two views', () => {
   const style = starlingStyle(source, { roads: false, light: 'normal', lights: 'night' })
   const ids = style.layers.map(layer => layer.id)
-  const firstBorder = ids.findIndex(id => id.startsWith('boundary'))
+  const firstRoad = ids.findIndex(id => /^(road_|highway)/.test(id))
 
-  expect(ids.indexOf('night-lights')).toBe(firstBorder - 2)
-  expect(ids.indexOf('darkness-steps')).toBe(firstBorder - 1)
+  expect(ids.indexOf('night-lights')).toBe(firstRoad - 2)
+  expect(ids.indexOf('darkness-steps')).toBe(firstRoad - 1)
   expect(style.sources['night-lights']).toMatchObject({ type: 'raster', tileSize: 256, maxzoom: 8, tiles: [lightTileUrl('night', 'normal')] })
   expect(style.sources['darkness-steps'].tiles).toEqual([lightTileUrl('steps', 'normal')])
   for (const id of ['night-lights', 'darkness-steps']) expect(find(style, id).paint['raster-fade-duration']).toBe(0)

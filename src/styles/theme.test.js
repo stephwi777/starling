@@ -57,6 +57,10 @@ function paint(value, theme) {
 
 // TESTS
 
+test('a tap on a phone never flashes a blue box', () => {
+  expect(css).toMatch(/html \{[^}]*-webkit-tap-highlight-color: transparent;/)
+})
+
 test('sky looks use theme colors so red light can recolor them', () => {
   for (const preset of Object.values(PRESETS)) {
     const look = skyLook(preset)

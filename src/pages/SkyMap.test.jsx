@@ -149,7 +149,7 @@ test('on phones the cloud timeline sits just above the small sheet, at its measu
 
   expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-bottom-bar\s*{\s*bottom: calc\(var\(--sheet-top, 132px\) \+ 8px\);\s*left: 12px;\s*right: 12px;\s*}/)
   expect(code).toMatch(/<MapPanel panelRef=\{panel\} /)
-  expect(code).toMatch(/new ResizeObserver\(\(\) => \{\s*if \(element\.dataset\.state === 'small'\) setSheetTop\(element\.parentElement\.clientHeight - element\.offsetTop\)/)
+  expect(code).toMatch(/onPeek=\{peek => setSheetTop\(peek \+ SHEET_GAP\)\}/)
   expect(code).toMatch(/style=\{sheet && sheetTop \? \{ '--sheet-top': `\$\{sheetTop\}px` \} : undefined\}/)
 })
 
@@ -253,3 +253,19 @@ test('the zoom and home buttons come before the map, so Tab reaches them without
   expect(html.indexOf('class="map-buttons"')).toBeGreaterThan(-1)
   expect(html.indexOf('class="map-buttons"')).toBeLessThan(html.indexOf('class="map-canvas"'))
 })
+
+
+
+// SLIM PHONE TIMELINE
+
+test('on phones the cloud bar is one slim row: Play, the slider and the short time', () => {
+  const phone = css.slice(css.indexOf('/* SLIM PHONE TIMELINE */'))
+
+  expect(phone).toMatch(/@media \(width < 700px\)/)
+  expect(phone).toMatch(/\.cloud-timeline\s*{[^}]*grid-template-columns: auto 1fr auto;/)
+  expect(phone).toMatch(/\.cloud-readout,\s*\.cloud-timeline > \.cloud-parts\s*{[^}]*clip-path: inset\(50%\);/)
+  expect(phone).toMatch(/\.cloud-controls button:is\(:first-child, :last-child\):not\(:only-child\),\s*\.cloud-ruler \.cloud-parts\s*{\s*display: none;/)
+  expect(phone).toMatch(/\.cloud-timeline > \.cloud-short\s*{\s*grid-column: auto;\s*display: block;/)
+  expect(css.slice(0, css.indexOf('/* SLIM PHONE TIMELINE */'))).toMatch(/\.cloud-short\s*{\s*display: none;/)
+})
+

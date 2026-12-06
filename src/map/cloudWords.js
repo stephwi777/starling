@@ -130,10 +130,13 @@ function ago(time, now) {
 
 export function photoWords({ time, latest, now, timeZone }) {
   const when = clock(new Date(time), timeZone)
+  const age = ago(time, now)
 
   return {
     title: latest ? 'Latest satellite photo of clouds' : 'Satellite photo of clouds',
-    taken: `Taken at ${when} · ${ago(time, now)}`,
-    spoken: `${when}, ${ago(time, now)}`,
+    taken: `Taken at ${when} · ${age}`,
+    spoken: `${when}, ${age}`,
+    when,
+    age,
   }
 }

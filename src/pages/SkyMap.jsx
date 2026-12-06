@@ -6,7 +6,7 @@ import source from '../map/openfreemap-dark.json'
 import { starlingStyle } from '../map/baseStyle.js'
 import { startLayers } from '../map/layers.js'
 import { readMapAddress, writeMapAddress } from '../map/mapAddress.js'
-import { TOWN_ZOOM, fitInside, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from '../map/view.js'
+import { SHEET_GAP, TOWN_ZOOM, fitInside, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from '../map/view.js'
 import { areaView } from '../map/areaView.js'
 import { holdStill } from '../map/stillMap.js'
 import { skyStepAt } from '../map/lightTiles.js'
@@ -211,20 +211,6 @@ function SkyMap() {
 
     return () => ask.abort()
   }, [placeKey])
-
-  useEffect(() => {
-    const element = panel.current
-
-    if (!sheet || !element || typeof ResizeObserver === 'undefined') return
-
-    const watch = new ResizeObserver(() => {
-      if (element.dataset.state === 'small') setSheetTop(element.parentElement.clientHeight - element.offsetTop)
-    })
-
-    watch.observe(element)
-
-    return () => watch.disconnect()
-  }, [sheet])
 
   useEffect(() => {
     if (!map || placeKey === shownKey.current) return
@@ -654,7 +640,7 @@ function SkyMap() {
           </button>
         )}
 
-        <MapPanel panelRef={panel} sheet={sheet} open={open} expanded={expanded} onClose={() => toggle(false)} onExpand={() => setExpanded(!expanded)} closeRef={closeButton}>
+        <MapPanel panelRef={panel} sheet={sheet} open={open} expanded={expanded} onClose={() => toggle(false)} onExpand={() => setExpanded(!expanded)} onSettle={setExpanded} onPeek={peek => setSheetTop(peek + SHEET_GAP)} closeRef={closeButton}>
           {shown ? (
             <SpotView spot={shown.spot} step={shown.step} clouds={shown.clouds} home={home} advanced={mode === 'advanced'} onBack={closeSpot} backRef={spotBack} />
           ) : chosen ? (

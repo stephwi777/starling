@@ -220,6 +220,14 @@
   opacity: 0;
 }
 
+[data-far] .place-icon:not([data-leaving]):has(.shape-outdoors, .shape-camp, .shape-view)::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :root:not(.still) .place-icon {
     animation: place-in 0.2s ease-out;
@@ -430,9 +438,51 @@
   font-weight: 800;
 }
 
-@media (width < 480px) {
-  .cloud-ruler {
-    grid-column: 1 / -1;
+.cloud-short {
+  display: none;
+}
+
+
+
+/* SLIM PHONE TIMELINE */
+
+@media (width < 700px) {
+  .cloud-timeline {
+    grid-template-columns: auto 1fr auto;
+    gap: 0 12px;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .cloud-readout,
+  .cloud-timeline > .cloud-parts {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cloud-controls button:is(:first-child, :last-child):not(:only-child),
+  .cloud-ruler .cloud-parts {
+    display: none;
+  }
+
+  .cloud-timeline > .cloud-short {
+    grid-column: auto;
+    display: block;
+    color: var(--mist);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: right;
+  }
+
+  .cloud-short b {
+    display: block;
+    color: var(--frost);
+    font-size: 0.95rem;
+    font-weight: 900;
   }
 }
 

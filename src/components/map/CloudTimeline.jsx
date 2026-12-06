@@ -76,7 +76,7 @@ export default function CloudTimeline({ frames, index, shown = index, playing, s
   const at = Math.min(index, count - 1)
   const seen = Math.min(shown, count - 1)
   const newest = at === count - 1
-  const { title, taken, spoken } = photoWords({ time: frames[seen].time, latest: seen === count - 1, now, timeZone })
+  const { title, taken, spoken, when, age } = photoWords({ time: frames[seen].time, latest: seen === count - 1, now, timeZone })
 
   function seek(next) {
     onPause()
@@ -110,6 +110,7 @@ export default function CloudTimeline({ frames, index, shown = index, playing, s
           <span>Now</span>
         </div>
       </div>
+      <p className="cloud-short" aria-hidden="true"><b>{when}</b>{age}</p>
       {worldwide && <p className="cloud-parts">Outside the US and Mexico, photos update hourly.</p>}
     </section>
   )

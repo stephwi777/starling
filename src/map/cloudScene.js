@@ -7,7 +7,7 @@ import { nextFrame } from './cloudTimes.js'
 // SETTINGS
 
 export const FRESH_MS = 10 * 60 * 1000
-export const TIMELINE_ROOM = { phone: 190, wide: 120 }
+export const TIMELINE_ROOM = { phone: 70, wide: 120 }
 
 
 

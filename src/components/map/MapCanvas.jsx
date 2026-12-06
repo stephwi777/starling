@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { registerCloudTiles } from '../../map/cloudTiles.js'
 import { registerLightTiles } from '../../map/lightTiles.js'
+import { keepCreditsClosed } from '../../map/mapCredits.js'
 
 
 
@@ -53,6 +54,7 @@ function MapCanvas({ view, style, onMap }) {
         locale: { 'Map.Title': TITLE },
       })
 
+      keepCreditsClosed(made)
       shown.current = latest.current
       map.current = made
       onMap(made, maplibregl)
