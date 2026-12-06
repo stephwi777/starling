@@ -193,9 +193,7 @@ export function GalaxyScene() {
 
 export function BookScene() {
   return (
-    <Art fill="var(--raised)">
-      <rect y="146" width="320" height="34" fill="var(--horizon)" />
-
+    <Art fill="var(--horizon)">
       <rect x="38" y="122" width="108" height="24" rx="5" fill="var(--teal)" />
       <rect x="134" y="126" width="8" height="16" rx="2" fill="var(--star-cream)" />
       <path d="M62 134 H96" stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" opacity="0.35" />
