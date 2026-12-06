@@ -17,7 +17,8 @@
     "country-bounds": "node scripts/build-country-bounds.mjs",
     "places-certified": "node scripts/build-certified.mjs",
     "places-osm": "node scripts/build-osm-places.mjs",
-    "places-links": "node scripts/check-links.mjs"
+    "places-links": "node scripts/check-links.mjs",
+    "light-tiles": "node scripts/build-light-tiles.mjs"
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19",
