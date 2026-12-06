@@ -1,0 +1,1 @@
+import{n as e}from"./lib-C9jOlVuK.js";/* empty css           */import{t}from"./jsx-runtime-DyZJNswf.js";var n=t();function r({to:t,onClick:r,children:i}){return t?(0,n.jsx)(e,{className:`press`,to:t,children:i}):(0,n.jsx)(`button`,{type:`button`,className:`press`,onClick:r,children:i})}export{r as t};

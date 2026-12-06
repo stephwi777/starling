@@ -1,1 +1,0 @@
-/* empty css           */import{t as e}from"./jsx-runtime-rBjj74oe.js";var t=e();function n({as:e=`section`,labelledBy:n,className:r=``,children:i}){return(0,t.jsx)(e,{className:`card ${r}`.trim(),"aria-labelledby":n,children:i})}export{n as t};
