@@ -16,7 +16,7 @@ const CERTIFIED_KM = 50
 const EARTH_KM = 6371
 const METRES_PER_DEGREE = 111320
 
-const AREA_KINDS = new Set(['national-park', 'state-park', 'provincial-park', 'local-park', 'reserve-area', 'forest'])
+const AREA_KINDS = new Set(['national-park', 'state-park', 'provincial-park', 'local-park', 'reserve-area', 'forest', 'landscape'])
 
 const GROUPS = {
   campground: 'camp',
@@ -29,6 +29,8 @@ const TITLES = [
   [/state park/, 'state-park'],
   [/provincial park/, 'provincial-park'],
   [/forest/, 'forest'],
+  [/national park\b/, 'national-park'],
+  [/area of outstanding natural beauty|national landscape|national scenic area/, 'landscape'],
 ]
 
 const OSM_TYPES = { node: 'n', way: 'w', relation: 'r' }
@@ -185,6 +187,7 @@ function counts(tags, kind, area) {
   if (!name || PLACEHOLDERS.some(pattern => pattern.test(name))) return false
   if (tags.access === 'private' || tags.access === 'no' || tags.ownership === 'private') return false
   if (/easement/i.test(`${name} ${title(tags)}`)) return false
+  if (/\bmarine\b/.test(title(tags)) && !/\bpark\b/.test(title(tags))) return false
   if (kind === 'observatory' && tags['observatory:type'] && tags['observatory:type'] !== 'astronomical') return false
   if (kind === 'observatory' && tags['telescope:type'] === 'radio') return false
 

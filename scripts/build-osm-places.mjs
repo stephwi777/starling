@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createInterface } from 'node:readline'
 import { applyFixes, keepPlace, osmPlace, withoutDoubles } from './places/osm.mjs'
 import { withoutDeadLinks } from './places/links.mjs'
-import { cutDown, download, exportPlaces, files } from './places/osmium.mjs'
+import { CACHE, REGION_NAMES, cutDown, download, exportPlaces, fetchList, files, missingPlaces } from './places/osmium.mjs'
 import { atlasPath, openAtlas } from './light/atlas.mjs'
 import { atlasStepAt } from './light/atlasSteps.mjs'
 import { round4, roundedPlace } from './light/placeStep.mjs'
@@ -13,7 +13,6 @@ import { cellId } from '../src/map/osmCells.js'
 
 // SETTINGS
 
-const REGIONS = ['us', 'canada']
 const FIXES = 'scripts/places/osm-fixes.json'
 const CERTIFIED = 'src/map/places/certified.json'
 const STAR_NIGHTS = 'src/map/places/starNights.json'
@@ -21,7 +20,7 @@ const DEAD_LINKS = 'scripts/places/dead-links.json'
 const OUT = 'public/places/osm'
 const MAX_SQUARE = 2 * 1024 * 1024
 const MAX_TOTAL = 25 * 1024 * 1024
-const SEARCHED = new Set(['national-park', 'state-park', 'provincial-park'])
+const SEARCHED = new Set(['national-park', 'state-park', 'provincial-park', 'landscape'])
 
 
 
@@ -37,10 +36,11 @@ function option(name) {
   return at < 0 ? null : process.argv[at + 1]
 }
 
-const regions = option('region') ? [option('region')] : REGIONS
+const regions = option('region') ? [option('region')] : REGION_NAMES
 const out = option('out') ?? OUT
 const keep = flag('keep')
 const fixesOnly = flag('fixes-only')
+const fetched = fixesOnly ? [] : fetchList(regions, option('fetch'))
 
 
 
@@ -57,8 +57,6 @@ const round = round4
 // READ
 
 async function prepare(region) {
-  if (fixesOnly) return
-
   const { full, cut } = files(region)
 
   await download(region)
@@ -164,7 +162,11 @@ function report(places, sizes) {
 
 // RUN
 
-for (const region of regions) await prepare(region)
+const missing = await missingPlaces(regions.filter(region => !fetched.includes(region)))
+
+if (missing.length) throw new Error(`No saved places for ${missing.join(', ')} in ${CACHE}. Run again with --fetch ${missing.join(',')}`)
+
+for (const region of fetched) await prepare(region)
 
 const byId = new Map()
 

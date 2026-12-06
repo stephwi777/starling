@@ -14,6 +14,7 @@ const GROUPS = {
   'local-park': 'outdoors',
   'reserve-area': 'outdoors',
   forest: 'outdoors',
+  landscape: 'outdoors',
   campground: 'camp',
   viewpoint: 'view',
   observatory: 'dome',

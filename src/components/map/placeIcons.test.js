@@ -68,6 +68,10 @@ test('each new icon names its group on the svg, hidden from screen readers', () 
   expect(placeIcon('planetarium')).toContain('class="shape-dome"')
 })
 
+test('a protected landscape wears the outdoors shape like other parks', () => {
+  expect(placeIcon('landscape')).toBe(placeIcon('forest'))
+})
+
 test('campgrounds, viewpoints and parks each get a different picture', () => {
   const icons = ['local-park', 'campground', 'viewpoint'].map(placeIcon)
 

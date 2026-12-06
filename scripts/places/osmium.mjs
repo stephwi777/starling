@@ -12,7 +12,15 @@ import { pipeline } from 'node:stream/promises'
 export const CACHE = '.cache/osm'
 
 const GEOFABRIK = 'https://download.geofabrik.de'
-const REGIONS = { us: 'north-america/us', canada: 'north-america/canada' }
+const REGIONS = {
+  us: 'north-america/us',
+  canada: 'north-america/canada',
+  'great-britain': 'europe/great-britain/great-britain',
+  ireland: 'europe/ireland-and-northern-ireland/ireland-and-northern-ireland',
+  australia: 'australia-oceania/australia/australia',
+  'new-zealand': 'australia-oceania/new-zealand/new-zealand',
+}
+export const REGION_NAMES = Object.keys(REGIONS)
 const MB = 1024 * 1024
 const REPORT_EVERY = 100 * MB
 
@@ -44,6 +52,14 @@ async function size(file) {
   }
 }
 
+export async function missingPlaces(regions) {
+  const missing = []
+
+  for (const region of regions) if ((await size(files(region).places)) === null) missing.push(region)
+
+  return missing
+}
+
 async function md5Of(file) {
   const hash = createHash('md5')
 
@@ -54,10 +70,29 @@ async function md5Of(file) {
 
 
 
+// FETCH
+
+export function fetchList(regions, asked) {
+  if (asked === null) return regions
+
+  const names = (asked ?? '').split(',').map(name => name.trim()).filter(Boolean)
+  const unknown = names.filter(name => !regions.includes(name))
+
+  if (!names.length || unknown.length) throw new Error(`--fetch needs a comma list from ${regions.join(', ')}${unknown.length ? `, not ${unknown.join(', ')}` : ''}`)
+
+  return names
+}
+
+
+
 // DOWNLOAD
 
+export function geofabrikUrl(region) {
+  return `${GEOFABRIK}/${REGIONS[region]}-latest.osm.pbf`
+}
+
 async function expectedMd5(region) {
-  const response = await fetch(`${GEOFABRIK}/${REGIONS[region]}-latest.osm.pbf.md5`)
+  const response = await fetch(`${geofabrikUrl(region)}.md5`)
 
   if (!response.ok) throw new Error(`md5 for ${region}: HTTP ${response.status}`)
 
@@ -65,7 +100,7 @@ async function expectedMd5(region) {
 }
 
 async function fetchFrom(region, file, start) {
-  const response = await fetch(`${GEOFABRIK}/${REGIONS[region]}-latest.osm.pbf`, { headers: start ? { Range: `bytes=${start}-` } : {} })
+  const response = await fetch(geofabrikUrl(region), { headers: start ? { Range: `bytes=${start}-` } : {} })
 
   if (!response.ok) throw new Error(`${region}: HTTP ${response.status}`)
 

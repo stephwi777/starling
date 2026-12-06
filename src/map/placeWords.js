@@ -19,6 +19,7 @@ const KINDS = {
   'local-park': 'Park',
   'reserve-area': 'Nature reserve',
   forest: 'Forest',
+  landscape: 'Protected landscape',
   campground: 'Campground',
   viewpoint: 'Viewpoint',
   observatory: 'Observatory',

@@ -93,6 +93,20 @@ test('park kinds read as plain words', () => {
   expect(['national-park', 'state-park', 'provincial-park', 'local-park', 'reserve-area', 'forest', 'campground', 'viewpoint', 'observatory', 'planetarium'].map(kindWord)).toEqual(['National park', 'State park', 'Provincial park', 'Park', 'Nature reserve', 'Forest', 'Campground', 'Viewpoint', 'Observatory', 'Planetarium'])
 })
 
+test('protected landscapes like areas of outstanding natural beauty read as plain words', () => {
+  expect(kindWord('landscape')).toBe('Protected landscape')
+})
+
+test('a UK home sees parks in miles and an Australian home in kilometers', () => {
+  const keswick = { name: 'Keswick', country: 'GB', latitude: 54.6, longitude: -3.13 }
+  const sydney = { name: 'Sydney', country: 'AU', latitude: -33.87, longitude: 151.21 }
+  const kielder = { id: 'kielder', name: 'Kielder Forest Park', kind: 'forest', source: 'osm', latitude: 55.2, longitude: -2.5, step: 1 }
+  const warrumbungle = { id: 'warrumbungle', name: 'Warrumbungle National Park', kind: 'national-park', source: 'osm', latitude: -31.27, longitude: 149, step: 1 }
+
+  expect(placeLine(kielder, keswick)).toMatch(/^Forest · \d+ mi northeast$/)
+  expect(placeLine(warrumbungle, sydney)).toMatch(/^National park · \d+ km northwest$/)
+})
+
 test('markers name parks the way the spec shows', () => {
   expect(markerName(hawnOsm, stLouis)).toBe('Hawn State Park, state park, dark, 55 mi south')
 })

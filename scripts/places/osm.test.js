@@ -81,6 +81,28 @@ test('a park’s own name never decides its kind', () => {
   expect(osmKind({ leisure: 'park', name: 'Forest Park' })).toBe('local-park')
 })
 
+test('a national park known only by its title, like the UK and Australian ones, is a national park', () => {
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'national_park', designation: 'national_park' })).toBe('national-park')
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'National Park', leisure: 'nature_reserve' })).toBe('national-park')
+  expect(osmKind({ boundary: 'protected_area', designation: 'national_parkway' })).toBe('reserve-area')
+})
+
+test('areas of outstanding natural beauty, national landscapes and national scenic areas are protected landscapes', () => {
+  expect(osmKind({ boundary: 'protected_area', designation: 'area_of_outstanding_natural_beauty' })).toBe('landscape')
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'National Landscape' })).toBe('landscape')
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'national_scenic_area', designation: 'national_scenic_area' })).toBe('landscape')
+})
+
+test('parks outside North America never read as state or provincial parks unless titled so', () => {
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'State Forest' })).toBe('forest')
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'Forest Park' })).toBe('forest')
+  expect(osmKind({ boundary: 'protected_area', designation: 'national_forest_for_wales' })).toBe('forest')
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'Conservation Park' })).toBe('reserve-area')
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'State Conservation Area' })).toBe('reserve-area')
+  expect(osmKind({ leisure: 'park', designation: 'country_park' })).toBe('local-park')
+  expect(osmKind({ boundary: 'protected_area', protection_title: 'State Park' })).toBe('state-park')
+})
+
 
 
 // WHICH COUNT
@@ -110,6 +132,14 @@ test('private land and conservation easements are left out', () => {
   expect(osmPlace(feature({ boundary: 'protected_area', protection_title: 'Conservation Easement', name: 'Circle Pine Farm' }, big, 'way'))).toBeNull()
   expect(osmPlace(feature({ boundary: 'protected_area', ownership: 'private', name: 'Miller Woods' }, big, 'way'))).toBeNull()
   expect(osmPlace(feature({ boundary: 'protected_area', name: 'Miller Woods' }, big, 'way'))).not.toBeNull()
+})
+
+test('protected areas out at sea are left out, but a park named for the sea stays', () => {
+  expect(osmPlace(feature({ name: 'Loch Sween Marine Protected Area', boundary: 'protected_area', protection_title: 'Marine Protected Area', leisure: 'nature_reserve' }, square(5000)))).toBeNull()
+  expect(osmPlace(feature({ name: 'Poole Rocks Marine Conservation Zone', boundary: 'protected_area', designation: 'Marine Conservation Zone' }, square(5000)))).toBeNull()
+  expect(osmPlace(feature({ name: 'Point Lobos State Marine Reserve', boundary: 'protected_area', protection_title: 'State Marine Reserve' }, square(5000)))).toBeNull()
+  expect(osmPlace(feature({ name: 'Smuggler Cove Marine Provincial Park', boundary: 'protected_area', protection_title: 'Provincial Park' }, square(5000)))?.kind).toBe('provincial-park')
+  expect(osmPlace(feature({ name: 'Sucia Island Marine State Park', boundary: 'protected_area', protection_title: 'Marine State Park' }, square(5000)))?.kind).toBe('state-park')
 })
 
 test('campgrounds, viewpoints and astronomical observatories count at any size', () => {
