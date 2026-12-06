@@ -6,7 +6,7 @@ import { PROTOCOL, SHARP_LAYER, WORLD_LAYER, mapUrl, readCloudUrl } from './clou
 // SETTINGS
 
 const KEEP_TILES = 600
-const KEEP_BLOCKS = 40
+const KEEP_BLOCKS = 80
 const SPOT_ZOOM = 8
 const OPACITY = 0.9
 const SNOW = '#b9ade4'
@@ -25,6 +25,23 @@ function keep(cache, key, value, limit) {
 
   if (cache.size > limit) cache.delete(cache.keys().next().value)
 }
+
+function recall(cache, key) {
+  if (!cache.has(key)) return undefined
+
+  const value = cache.get(key)
+
+  cache.delete(key)
+  cache.set(key, value)
+
+  return value
+}
+
+function forget(cache, key, made) {
+  if (cache.get(key) === made) cache.delete(key)
+}
+
+const tileKey = (frame, z, x, y) => `${frame.time}|${frame.world}|${frame.worldNext}|${frame.sharp ? 1 : 0}|${z}|${x}|${y}`
 
 async function encode(canvas) {
   const blob = await canvas.convertToBlob({ type: 'image/png' })
@@ -58,7 +75,9 @@ async function photoPixels(url, width, height) {
 function worldBlock(time, bz, bx, by) {
   const key = `${time}|${bz}|${bx}|${by}`
 
-  if (blocks.has(key)) return blocks.get(key)
+  const cached = recall(blocks, key)
+
+  if (cached) return cached
 
   const place = blockBox(bz, bx, by)
   const [west, south, east, north] = place.outer
@@ -76,11 +95,11 @@ function worldBlock(time, bz, bx, by) {
 
     return { ...place, width, height, clouds }
   })().then(found => {
-    if (!found) blocks.delete(key)
+    if (!found) forget(blocks, key, made)
 
     return found
   }, () => {
-    blocks.delete(key)
+    forget(blocks, key, made)
 
     return null
   })
@@ -104,14 +123,23 @@ async function blocksFor(time, z, box) {
 async function readTile(z, x, y, frame) {
   const box = tileBox(z, x, y)
   const cover = frame.sharp ? sharpCover(z, x, y) : 'none'
-  const allSharp = cover === 'all'
   const nothing = { list: [], whole: true }
-  const [sharp, world, worldNext] = await Promise.all([
-    cover === 'none' ? null : photoPixels(mapUrl(SHARP_LAYER, frame.time, box), TILE, TILE).catch(() => null),
-    allSharp ? nothing : blocksFor(frame.world, z, box),
-    allSharp || !frame.worldNext ? nothing : blocksFor(frame.worldNext, z, box),
-  ])
-  const clouds = new Float32Array(TILE * TILE)
+  const worlds = () => Promise.all([blocksFor(frame.world, z, box), frame.worldNext ? blocksFor(frame.worldNext, z, box) : nothing])
+  const lookup = cover === 'none' ? null : photoPixels(mapUrl(SHARP_LAYER, frame.time, box), TILE, TILE).catch(() => null)
+  let sharp = null
+  let world = nothing
+  let worldNext = nothing
+
+  if (cover === 'none') [world, worldNext] = await worlds()
+  else if (cover === 'edge') [sharp, [world, worldNext]] = await Promise.all([lookup, worlds()])
+  else {
+    sharp = await lookup
+
+    if (!sharp) [world, worldNext] = await worlds()
+  }
+
+  const allSharp = cover === 'all' && sharp !== null
+  const clouds = new Uint8Array(TILE * TILE)
 
   for (let py = 0; py < TILE; py++) {
     const my = box[3] - ((py + 0.5) / TILE) * (box[3] - box[1])
@@ -124,7 +152,7 @@ async function readTile(z, x, y, frame) {
       const later = worldNext.list.length ? worldAt(worldNext.list, mx, my) ?? now : now
       const close = sharp && sharp[i * 4 + 3] > 0 ? cloudiness(sharp[i * 4]) : null
 
-      clouds[i] = mixPixel({ close, now, later, blend: frame.blend, lat, lon: lonOf(mx), allSharp })
+      clouds[i] = Math.round(mixPixel({ close, now, later, blend: frame.blend, lat, lon: lonOf(mx), allSharp }) * 254)
     }
   }
 
@@ -132,17 +160,22 @@ async function readTile(z, x, y, frame) {
 }
 
 function cloudTile(z, x, y, frame) {
-  const key = `${frame.time}|${z}|${x}|${y}`
+  const key = tileKey(frame, z, x, y)
+  const done = recall(ready, key)
 
-  if (tiles.has(key)) return tiles.get(key)
+  if (done) return Promise.resolve(done)
+
+  const pending = recall(tiles, key)
+
+  if (pending) return pending
 
   const made = readTile(z, x, y, frame).then(({ clouds, whole }) => {
     if (whole) keep(ready, key, clouds, KEEP_TILES)
-    else tiles.delete(key)
+    else forget(tiles, key, made)
 
     return clouds
   }, error => {
-    tiles.delete(key)
+    forget(tiles, key, made)
     throw error
   })
 
@@ -157,9 +190,9 @@ export function cloudinessAt(frame, lon, lat) {
 
   for (let z = SPOT_ZOOM; z >= 0; z--) {
     const { x, y, index } = tileSpot(z, wrapped, clamped)
-    const clouds = ready.get(`${frame.time}|${z}|${x}|${y}`)
+    const clouds = ready.get(tileKey(frame, z, x, y))
 
-    if (clouds) return clouds[index]
+    if (clouds) return clouds[index] / 254
   }
 
   return null
@@ -186,7 +219,10 @@ async function paintTile(z, x, y, frame, near) {
         const i = py * TILE + px
         const edge = near ? ringFade(near, { latitude, longitude: lonOf(box[0] + ((px + 0.5) / TILE) * (box[2] - box[0])) }) : 1
 
-        image.data.set([red, green, blue, Math.round(clouds[i] * OPACITY * edge * 255)], i * 4)
+        image.data[i * 4] = red
+        image.data[i * 4 + 1] = green
+        image.data[i * 4 + 2] = blue
+        image.data[i * 4 + 3] = Math.round((clouds[i] / 254) * OPACITY * edge * 255)
       }
     }
 

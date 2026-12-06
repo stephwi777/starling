@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import source from './openfreemap-dark.json'
 import { starlingStyle, toRed } from './baseStyle.js'
 import { ringLine } from './cloudMath.js'
+import { cloudTileUrl } from './cloudUrls.js'
 import { ringBounds } from './cloudStyle.js'
 
 
@@ -51,6 +52,15 @@ test('Worldwide has no ring', () => {
 test('the ring is dashed, and goes red in red light', () => {
   expect(layer(starlingStyle(source, { roads: false, light: 'normal', clouds: scene() }), 'clouds-ring').paint['line-color']).toBe('#b4b6dc')
   expect(layer(starlingStyle(source, { roads: false, light: 'red', clouds: scene({ light: 'red' }) }), 'clouds-ring').paint['line-color']).toBe(toRed('#b4b6dc'))
+})
+
+test('cloud sources use the frame address, near or worldwide, and change instantly', () => {
+  for (const near of [ST_LOUIS, null]) {
+    const style = starlingStyle(source, { roads: false, light: 'normal', clouds: scene({ near }) })
+
+    expect(style.sources['clouds-12'].tiles).toEqual([cloudTileUrl(frames[12], { near, light: 'normal' })])
+    expect(layer(style, 'clouds-12').paint).toMatchObject({ 'raster-opacity-transition': { duration: 0 }, 'raster-fade-duration': 0 })
+  }
 })
 
 test('cloud sources credit NOAA and stop at zoom 8', () => {
