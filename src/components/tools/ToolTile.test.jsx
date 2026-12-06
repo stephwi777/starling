@@ -42,6 +42,13 @@ test('the tool name is a heading under its group, and a ready tile’s link sits
   expect(draw(ready)).toContain('<h3><a href="/tools/chart"')
 })
 
+test('a ready tile’s link tells the next page it came from the Tools page', () => {
+  const tile = ToolTile({ tool: ready })
+  const link = tile.props.children[0].props.children[0].props.children
+
+  expect(link.props.state).toEqual({ from: 'tools' })
+})
+
 test('a ready tool without a scene keeps a plain picture block', () => {
   expect(draw(ready)).toContain('<div class="tool-art"></div>')
 })

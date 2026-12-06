@@ -151,7 +151,7 @@ function SkyMap() {
   if (sheet && expanded && playing) setPlaying(false)
 
   useEffect(() => {
-    navigate({ search: writeMapAddress({ layers, place: chosen?.id ?? null }) }, { replace: true })
+    navigate({ search: writeMapAddress({ layers, place: chosen?.id ?? null }) }, { replace: true, state: location.state })
   }, [layers, chosen, location.search])
 
   useEffect(() => {
@@ -537,7 +537,7 @@ function SkyMap() {
           </button>
         )}
 
-        <MapPanel panelRef={panel} sheet={sheet} open={open} expanded={expanded} onClose={() => toggle(false)} onExpand={() => setExpanded(!expanded)} onSettle={setExpanded} onPeek={peek => setSheetTop(peek + SHEET_GAP)} closeRef={closeButton}>
+        <MapPanel panelRef={panel} sheet={sheet} open={open} expanded={expanded} onClose={() => toggle(false)} onExpand={() => setExpanded(!expanded)} onSettle={setExpanded} onPeek={peek => setSheetTop(peek + SHEET_GAP)} closeRef={closeButton} fromTools={location.state?.from === 'tools'}>
           {shown ? (
             <SpotView spot={shown.spot} step={shown.step} clouds={shown.clouds} home={home} advanced={mode === 'advanced'} onBack={closeSpot} backRef={spotBack} />
           ) : chosen ? (

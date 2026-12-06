@@ -10,7 +10,7 @@ function ToolTile({ tool }) {
   return (
     <li className="tool">
       <div className="tool-text">
-        <h3>{ready ? <Link to={to}>{title}</Link> : title}</h3>
+        <h3>{ready ? <Link to={to} state={{ from: 'tools' }}>{title}</Link> : title}</h3>
         <p>{line}</p>
       </div>
 

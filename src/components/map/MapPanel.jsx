@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import BackArrow from '../tools/BackArrow.jsx'
 import Chevron from '../ui/Chevron.jsx'
 import { dragOffset, settleSheet } from '../../map/sheetDrag.js'
 import './MapPanel.css'
@@ -28,7 +29,7 @@ function peekOf(element) {
 
 // MAP PANEL
 
-function MapPanel({ panelRef, sheet, open, expanded, onClose, onExpand, onSettle, onPeek, closeRef, children }) {
+function MapPanel({ panelRef, sheet, open, expanded, onClose, onExpand, onSettle, onPeek, closeRef, fromTools, children }) {
   const state = sheet ? (expanded ? 'open' : 'small') : (open ? 'open' : 'closed')
   const hidden = !sheet && !open
   const drag = useRef(null)
@@ -123,6 +124,7 @@ function MapPanel({ panelRef, sheet, open, expanded, onClose, onExpand, onSettle
 
       <aside ref={panelRef} id="map-panel" className="map-panel" data-state={state} aria-labelledby="map-title" inert={hidden || undefined}>
         <div className="map-panel-head" onPointerDown={grab} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} onClickCapture={skipClick}>
+          {fromTools && <BackArrow />}
           <h1 id="map-title">Sky map</h1>
 
           {sheet ? (

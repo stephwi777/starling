@@ -45,6 +45,23 @@ test('a closed side panel still leaves the page its Sky map heading for screen r
   expect(panel({ sheet: false })).not.toContain('visually-hidden')
 })
 
+test('the panel shows a named arrow back to Sky tools, before the title, only when opened from the Tools page', () => {
+  const html = renderToStaticMarkup(<MemoryRouter><MapPanel open expanded={false} onClose={none} onExpand={none} fromTools>x</MapPanel></MemoryRouter>)
+  const link = html.match(/<a [^>]*>/)[0]
+
+  expect(link).toContain('href="/tools"')
+  expect(link).toContain('aria-label="Back to Sky tools"')
+  expect(html.indexOf('Back to Sky tools')).toBeLessThan(html.indexOf('<h1 id="map-title">'))
+  expect(panel({ sheet: false })).not.toContain('Back to Sky tools')
+})
+
+test('the phone sheet keeps its handle beside the back arrow', () => {
+  const html = renderToStaticMarkup(<MemoryRouter><MapPanel sheet open expanded={false} onClose={none} onExpand={none} fromTools>x</MapPanel></MemoryRouter>)
+
+  expect(html).toContain('Back to Sky tools')
+  expect(html).toContain('Show more')
+})
+
 test('the phone sheet handle has the site’s chevron', () => {
   expect(panel({ sheet: true })).toContain('class="chevron map-handle-chevron"')
 })
