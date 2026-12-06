@@ -143,6 +143,13 @@ test('Near you is chosen by default', () => {
   expect(draw({ ...startLayers([]), clouds: true })).toMatch(/<input type="radio"[^>]*checked=""[^>]*value="near"/)
 })
 
+test('Worldwide is checked when it is the chosen reach', () => {
+  const html = renderToStaticMarkup(<LayerSwitches layers={{ ...startLayers([]), clouds: true }} lightsView="night" home={ST_LOUIS} cloudReach="world" onChange={() => {}} onLightsView={() => {}} />)
+
+  expect(html).toMatch(/<input type="radio"[^>]*checked=""[^>]*value="world"/)
+  expect(html).not.toMatch(/<input type="radio"[^>]*checked=""[^>]*value="near"/)
+})
+
 test('the choice is hidden when clouds are off or there is no home', () => {
   expect(draw({ ...startLayers([]), clouds: false })).not.toContain('Worldwide')
   expect(draw({ ...startLayers([]), clouds: true }, 'night', null)).not.toContain('Worldwide')

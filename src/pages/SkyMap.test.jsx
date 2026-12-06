@@ -70,6 +70,33 @@ test('without a place, the panel asks for one', () => {
 
 
 
+// CLOUDS
+
+test('a clouds link with a saved home starts checking the clouds and loading the photos', () => {
+  const html = page('?layers=clouds', false)
+
+  expect(html).toContain('Clouds tonight')
+  expect(html).toContain('Checking the clouds…')
+  expect(html).toContain('Loading the satellite photos…')
+})
+
+test('without the clouds layer there is no clouds answer or timeline', () => {
+  const html = page('', false)
+
+  expect(html).not.toContain('Clouds tonight')
+  expect(html).not.toContain('Checking the clouds…')
+  expect(html).not.toContain('Loading the satellite photos…')
+})
+
+test('a clouds link with no home shows the photos but no answer', () => {
+  const html = page('?layers=clouds', true)
+
+  expect(html).not.toContain('Clouds tonight')
+  expect(html).toContain('Loading the satellite photos…')
+})
+
+
+
 // MAP CREDITS
 
 const css = readFileSync(new URL('./SkyMap.css', import.meta.url), 'utf8')

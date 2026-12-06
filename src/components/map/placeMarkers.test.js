@@ -375,8 +375,8 @@ test('markers drawn after setClouds, and hover markers, get the lookup too', () 
   vi.unstubAllGlobals()
 })
 
-test('cloudy markers fade to 35%, except the chosen one', () => {
+test('cloudy markers fade to 35%, except the chosen one and the one hovered in the list', () => {
   const css = readFileSync('src/pages/SkyMap.css', 'utf8')
 
-  expect(css).toMatch(/\.place-icon\[data-clear="no"\]:not\(\[aria-current\]\) svg \{[^}]*opacity: 0\.35/)
+  expect(css).toMatch(/\.place-icon\[data-clear="no"\]:not\(\[aria-current\], \[data-hover\]\) svg \{[^}]*opacity: 0\.35/)
 })
