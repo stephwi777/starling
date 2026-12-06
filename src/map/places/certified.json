@@ -22,7 +22,7 @@
     "timeZone": "Europe/Athens",
     "year": 2023,
     "darkSky": "https://darksky.org/places/aenos-national-park-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "albanya-dark-sky-park",
@@ -35,7 +35,7 @@
     "year": 2017,
     "website": "http://www.bassegodapark.com/",
     "darkSky": "https://darksky.org/places/albanya-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "alnufud-itba",
@@ -74,7 +74,7 @@
     "year": 2024,
     "website": "https://www.rcu.gov.sa/en/",
     "darkSky": "https://darksky.org/places/alula-manara-and-algharameel-nature-reserves/",
-    "step": 4
+    "step": 5
   },
   {
     "id": "amc-maine-woods-dark-sky-park",
@@ -87,7 +87,7 @@
     "year": 2021,
     "website": "https://www.outdoors.org/",
     "darkSky": "https://darksky.org/places/amc-maine-woods-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "antelope-island-dark-sky-park",
@@ -100,7 +100,7 @@
     "year": null,
     "website": "https://stateparks.utah.gov/parks/antelope-island/",
     "darkSky": "https://darksky.org/places/antelope-island-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "antelope-oregon",
@@ -113,7 +113,7 @@
     "year": 2024,
     "website": "https://www.cityofantelope.us/",
     "darkSky": "https://darksky.org/places/antelope-oregon/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "anza-borrego-dark-sky-park",
@@ -139,7 +139,7 @@
     "year": 2012,
     "website": "http://www.darkskyreserve.org.nz/",
     "darkSky": "https://darksky.org/places/aoraki-mackenzie-dark-sky-reserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "aotea-great-barrier-island-dark-sky-sanctuary",
@@ -152,7 +152,7 @@
     "year": null,
     "website": "http://greatbarrier.co.nz/",
     "darkSky": "https://darksky.org/places/aotea-great-barrier-island-dark-sky-sanctuary/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "apache-junction-municipal-complex",
@@ -165,7 +165,7 @@
     "year": 2026,
     "website": "https://www.apachejunctionaz.gov/",
     "darkSky": "https://darksky.org/places/apache-junction-municipal-complex/",
-    "step": 7
+    "step": 5
   },
   {
     "id": "arches-national-park-dark-sky-park",
@@ -178,7 +178,7 @@
     "year": 2019,
     "website": "https://www.nps.gov/arch/index.htm",
     "darkSky": "https://darksky.org/places/arches-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "arkaroola-wilderness-sanctuary-dark-sky-sanctuary",
@@ -204,7 +204,7 @@
     "year": 2025,
     "website": "http://www.artis.nl/",
     "darkSky": "https://darksky.org/places/artis-park/",
-    "step": 8
+    "step": 7
   },
   {
     "id": "badlands-national-park",
@@ -217,7 +217,7 @@
     "year": 2025,
     "website": "https://badlandsconservancy.org/",
     "darkSky": "https://darksky.org/places/badlands-national-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "bavarian-forest-national-park",
@@ -230,7 +230,7 @@
     "year": 2025,
     "website": "https://clearoutside.com/forecast/48.99/13.38",
     "darkSky": "https://darksky.org/places/bavarian-forest-national-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "beaver-island-state-wildlife-research-area",
@@ -243,7 +243,7 @@
     "year": 2024,
     "website": "https://www2.dnr.state.mi.us/publications/pdfs/huntingwildlifehabitat/sga/Beaver_Islands_SWRA_map.pdf",
     "darkSky": "https://darksky.org/places/beaver-island-state-wildlife-research-area/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "bee-cave-dark-sky-community",
@@ -256,7 +256,7 @@
     "year": 2023,
     "website": "https://www.beecavetexas.gov/",
     "darkSky": "https://darksky.org/places/bee-cave-dark-sky-community/",
-    "step": 7
+    "step": 5
   },
   {
     "id": "beverly-shores-indiana-dark-sky-community",
@@ -269,7 +269,7 @@
     "year": 2014,
     "website": "http://www.beverlyshoresindiana.org/",
     "darkSky": "https://darksky.org/places/beverly-shores-indiana-dark-sky-community/",
-    "step": 6
+    "step": 5
   },
   {
     "id": "big-bend-national-park-dark-sky-park",
@@ -295,7 +295,7 @@
     "year": 2017,
     "website": "https://tpwd.texas.gov/state-parks/big-bend-ranch",
     "darkSky": "https://darksky.org/places/big-bend-ranch-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "big-cypress-dark-sky-park",
@@ -321,7 +321,7 @@
     "year": 2016,
     "website": "http://www.vocaonline.com/",
     "darkSky": "https://darksky.org/places/big-park-village-of-oak-creek-dark-sky-community/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "bisbee-arizona",
@@ -334,7 +334,7 @@
     "year": 2024,
     "website": "https://www.bisbeedarkskies.com/",
     "darkSky": "https://darksky.org/places/bisbee-arizona/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "bisei-town-ibara-city-dark-sky-community",
@@ -347,7 +347,7 @@
     "year": 2021,
     "website": "http://www.biseikankou.jp/",
     "darkSky": "https://darksky.org/places/bisei-town-ibara-city-dark-sky-community/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "black-canyon-of-the-gunnison-national-park-dark-sky-park",
@@ -360,7 +360,7 @@
     "year": 2015,
     "website": "http://www.nps.gov/blca/index.htm",
     "darkSky": "https://darksky.org/places/black-canyon-of-the-gunnison-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "black-gap-dark-sky-sanctuary",
@@ -399,7 +399,7 @@
     "year": 2025,
     "website": "http://www.townofbluffutah.gov/",
     "darkSky": "https://darksky.org/places/bluff-utah/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "bodmin-moor-dark-sky-park",
@@ -411,7 +411,7 @@
     "timeZone": "Europe/London",
     "year": 2017,
     "darkSky": "https://darksky.org/places/bodmin-moor-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "bon-accord-dark-sky-community",
@@ -437,7 +437,7 @@
     "year": 2009,
     "website": "http://www.borregodarkskies.org",
     "darkSky": "https://darksky.org/places/borrego-springs-dark-sky-community/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "boundary-waters-canoe-area-dark-sky-sanctuary",
@@ -450,7 +450,7 @@
     "year": 2020,
     "website": "https://www.fs.usda.gov/detail/superior/recreation/?cid=fseprd834393",
     "darkSky": "https://darksky.org/places/boundary-waters-canoe-area-dark-sky-sanctuary/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "brecon-beacons-national-park-dark-sky-reserve",
@@ -463,7 +463,7 @@
     "year": 2013,
     "website": "https://bannaubrycheiniog.org/",
     "darkSky": "https://darksky.org/places/brecon-beacons-national-park-dark-sky-reserve/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "browns-canyon-national-monument",
@@ -476,7 +476,7 @@
     "year": 2024,
     "website": "https://brownscanyon.org/about-friends-of-browns-canyon/",
     "darkSky": "https://darksky.org/places/browns-canyon-national-monument/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "bruneau-dunes-state-park",
@@ -489,7 +489,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/43.13/-115.69",
     "darkSky": "https://darksky.org/places/bruneau-dunes-state-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "bryce-canyon-national-park-dark-sky-park",
@@ -502,7 +502,7 @@
     "year": 2019,
     "website": "https://www.nps.gov/brca/index.htm",
     "darkSky": "https://darksky.org/places/bryce-canyon-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "buffalo-national-river-dark-sky-park",
@@ -515,7 +515,7 @@
     "year": 2019,
     "website": "https://www.nps.gov/buff/index.htm",
     "darkSky": "https://darksky.org/places/buffalo-national-river-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "bukk-national-park-dark-sky-park",
@@ -527,7 +527,7 @@
     "timeZone": "Europe/Budapest",
     "year": 2017,
     "darkSky": "https://darksky.org/places/bukk-national-park-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "camp-verde-dark-sky-park",
@@ -566,7 +566,7 @@
     "year": 2021,
     "website": "https://www.coresound.com/",
     "darkSky": "https://darksky.org/places/cape-lookout-national-seashore-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "capitol-reef-national-park-dark-sky-park",
@@ -592,7 +592,7 @@
     "year": 2025,
     "website": "https://tpwd.texas.gov/state-parks/caprock-canyons",
     "darkSky": "https://darksky.org/places/caprock-canyons-state-park-texas/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "capulin-volcano-national-monument-dark-sky-park",
@@ -605,7 +605,7 @@
     "year": 2016,
     "website": "http://www.nps.gov/cavo/",
     "darkSky": "https://darksky.org/places/capulin-volcano-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "carrickalinga",
@@ -618,7 +618,7 @@
     "year": 2024,
     "website": "https://fleurieustars.au/fs.htm",
     "darkSky": "https://darksky.org/places/carrickalinga/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "castle-valley",
@@ -631,7 +631,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/38.64/-109.41",
     "darkSky": "https://darksky.org/places/castle_valley/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "cedar-breaks-national-monument-dark-sky-park",
@@ -644,7 +644,7 @@
     "year": 2017,
     "website": "https://www.nps.gov/cebr/index.htm",
     "darkSky": "https://darksky.org/places/cedar-breaks-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "central-idaho-dark-sky-reserve",
@@ -670,7 +670,7 @@
     "year": 2018,
     "website": "https://www.patrinat.fr/fr/agenda/congres-mondial-de-la-nature-cycle-de-conferences-pollution-lumineuse-6898",
     "darkSky": "https://darksky.org/places/cevennes-dark-sky-reserve/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "chaco-culture-national-historic-park-dark-sky-park",
@@ -683,7 +683,7 @@
     "year": 2013,
     "website": "http://www.nps.gov/chcu/planyourvisit/nightsky.htm",
     "darkSky": "https://darksky.org/places/chaco-culture-national-historic-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "cherry-springs-state-park-dark-sky-park",
@@ -696,7 +696,7 @@
     "year": 2008,
     "website": "http://www.dcnr.state.pa.us/stateparks/findapark/cherrysprings/",
     "darkSky": "https://darksky.org/places/cherry-springs-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "chimney-rock-national-monument",
@@ -709,7 +709,7 @@
     "year": 2025,
     "website": "https://www.fs.usda.gov/r02/sanjuan/recreation/chimney-rock-national-monument",
     "darkSky": "https://darksky.org/places/chimney-rock-national-monument/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "chiricahua-national-monument-dark-sky-park",
@@ -722,7 +722,7 @@
     "year": 2021,
     "website": "https://www.nps.gov/chir/index.htm",
     "darkSky": "https://darksky.org/places/chiricahua-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "city-of-blanco-texas-dark-sky-community",
@@ -735,7 +735,7 @@
     "year": 2022,
     "website": "http://www.cityofblancotx.gov",
     "darkSky": "https://darksky.org/places/city-of-blanco-texas-dark-sky-community/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "city-of-rocks-dark-sky-park",
@@ -748,7 +748,7 @@
     "year": 2023,
     "website": "https://www.nps.gov/CIRO",
     "darkSky": "https://darksky.org/places/city-of-rocks-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "clayton-lake-state-park-dark-sky-park",
@@ -761,7 +761,7 @@
     "year": 2010,
     "website": "https://www.emnrd.nm.gov/spd/find-a-park/clayton-lake-state-park-and-dinosaur-trackways/",
     "darkSky": "https://darksky.org/places/clayton-lake-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "coll-dark-sky-community",
@@ -787,7 +787,7 @@
     "year": 2014,
     "website": "http://www.tpwd.state.tx.us/state-parks/copper-breaks",
     "darkSky": "https://darksky.org/places/copper-breaks-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "cosmic-campground-dark-sky-place",
@@ -826,7 +826,7 @@
     "year": 2024,
     "website": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=195",
     "darkSky": "https://darksky.org/places/cottonwood-canyon-state-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "cranborne-chase-dark-sky-reserve",
@@ -839,7 +839,7 @@
     "year": 2019,
     "website": "http://www.ccwwdaonb.org.uk",
     "darkSky": "https://darksky.org/places/cranborne-chase-dark-sky-reserve/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "craters-of-the-moon-national-monument-dark-sky-park",
@@ -852,7 +852,7 @@
     "year": 2017,
     "website": "https://www.nps.gov/crmo/index.htm",
     "darkSky": "https://darksky.org/places/craters-of-the-moon-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "crestone-colorado-dark-sky-community",
@@ -865,7 +865,7 @@
     "year": 2021,
     "website": "https://www.darkskycrestone.com/",
     "darkSky": "https://darksky.org/places/crestone-colorado-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "curecanti-national-recreation-area-dark-sky-park",
@@ -878,7 +878,7 @@
     "year": 2021,
     "website": "https://www.gunnisonvalleyobservatory.org/",
     "darkSky": "https://darksky.org/places/curecanti-national-recreation-area-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "dark-sky-park-bulbjerg",
@@ -891,7 +891,7 @@
     "year": 2023,
     "website": "https://clearoutside.com/forecast/57.09/9.00",
     "darkSky": "https://darksky.org/places/dark-sky-park-bulbjerg/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "de-boschplaat-dark-sky-park",
@@ -904,7 +904,7 @@
     "year": 2015,
     "website": "https://en.wikipedia.org/wiki/Natura_2000",
     "darkSky": "https://darksky.org/places/de-boschplaat-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "dead-horse-point-state-park-dark-sky-park",
@@ -917,7 +917,7 @@
     "year": 2016,
     "website": "https://stateparks.utah.gov/parks/dead-horse/",
     "darkSky": "https://darksky.org/places/dead-horse-point-state-park-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "death-valley-national-park-dark-sky-park",
@@ -930,7 +930,7 @@
     "year": 2013,
     "website": "http://www.nps.gov/deva/naturescience/lightscape.htm",
     "darkSky": "https://darksky.org/places/death-valley-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "desengano-dark-sky-park",
@@ -943,7 +943,7 @@
     "year": 2021,
     "website": "http://www.inea.rj.gov.br/",
     "darkSky": "https://darksky.org/places/desengano-dark-sky-park/",
-    "step": 2
+    "step": 3
   },
   {
     "id": "devils-river-state-natural-area-dark-sky-sanctuary",
@@ -956,7 +956,7 @@
     "year": 2019,
     "website": "https://tpwd.texas.gov",
     "darkSky": "https://darksky.org/places/devils-river-state-natural-area-dark-sky-sanctuary/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "dinosaur-national-monument-dark-sky-park",
@@ -969,7 +969,7 @@
     "year": 2019,
     "website": "https://www.nps.gov/dino/index.htm",
     "darkSky": "https://darksky.org/places/dinosaur-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "dr-lawless-dark-sky-park",
@@ -995,7 +995,7 @@
     "year": 2014,
     "website": "http://www.cityofdrippingsprings.com/",
     "darkSky": "https://darksky.org/places/dripping-springs-dark-sky-community/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "east-canyon-state-park-dark-sky-park",
@@ -1008,7 +1008,7 @@
     "year": 2020,
     "website": "https://stateparks.utah.gov/parks/east-canyon/",
     "darkSky": "https://darksky.org/places/east-canyon-state-park-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "eifel-national-park-dark-sky-park",
@@ -1021,7 +1021,7 @@
     "year": 2014,
     "website": "http://nationalpark-eifel.de",
     "darkSky": "https://darksky.org/places/eifel-national-park-dark-sky-park/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "eisenwurzen",
@@ -1034,7 +1034,7 @@
     "year": 2026,
     "website": "https://naturnacht.eisenwurzen.com",
     "darkSky": "https://darksky.org/places/eisenwurzen/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "eiweiler-star-village",
@@ -1060,7 +1060,7 @@
     "year": 2019,
     "website": "https://www.nps.gov/elmo/index.htm",
     "darkSky": "https://darksky.org/places/el-morro-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "elan-valley-dark-sky-park",
@@ -1073,7 +1073,7 @@
     "year": 2015,
     "website": "http://www.elanvalley.org.uk/",
     "darkSky": "https://darksky.org/places/elan-valley-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "enchanted-rock-state-natural-area-dark-sky-park",
@@ -1099,7 +1099,7 @@
     "year": 2011,
     "website": "http://www.astronomy2009.org/",
     "darkSky": "https://darksky.org/places/exmoor-national-park-dark-sky-place/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "fiordland-national-park",
@@ -1124,7 +1124,7 @@
     "timeZone": "America/Phoenix",
     "year": 2016,
     "darkSky": "https://darksky.org/places/flagstaff-area-national-monuments-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "flagstaff-arizona-dark-sky-community",
@@ -1137,7 +1137,7 @@
     "year": 2001,
     "website": "http://lowell.edu/",
     "darkSky": "https://darksky.org/places/flagstaff-arizona-dark-sky-community/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "florissant-fossil-beds-national-monument-dark-sky-park",
@@ -1150,7 +1150,7 @@
     "year": 2021,
     "website": "https://www.nps.gov/flfo/index.htm",
     "darkSky": "https://darksky.org/places/florissant-fossil-beds-national-monument-dark-sky-park/",
-    "step": 2
+    "step": 3
   },
   {
     "id": "fort-union-national-monument-dark-sky-park",
@@ -1163,7 +1163,7 @@
     "year": 2019,
     "website": "https://www.nps.gov/foun/index.htm",
     "darkSky": "https://darksky.org/places/fort-union-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "fountain-hills-arizona-dark-sky-community",
@@ -1176,7 +1176,7 @@
     "year": 2018,
     "website": "http://fhdarksky.com/",
     "darkSky": "https://darksky.org/places/fountain-hills-arizona-dark-sky-community/",
-    "step": 7
+    "step": 5
   },
   {
     "id": "fredericksburg-texas-dark-sky-community",
@@ -1202,7 +1202,7 @@
     "year": 2021,
     "website": "https://stateparks.utah.gov/parks/fremont-indian/",
     "darkSky": "https://darksky.org/places/fremont-indian-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "frisco-colorado",
@@ -1228,7 +1228,7 @@
     "year": 2021,
     "website": "https://starkparks.com/parks/fry-family-park/",
     "darkSky": "https://darksky.org/places/fry-family-park-urban-night-sky-place/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "fulda-dark-sky-community",
@@ -1241,7 +1241,7 @@
     "year": 2019,
     "website": "https://www.fulda.de",
     "darkSky": "https://darksky.org/places/fulda-dark-sky-community/",
-    "step": 4
+    "step": 5
   },
   {
     "id": "gabriela-mistral-dark-sky-sanctuary",
@@ -1253,7 +1253,7 @@
     "timeZone": "America/Santiago",
     "year": 2015,
     "darkSky": "https://darksky.org/places/gabriela-mistral-dark-sky-sanctuary/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "galloway-forest-park-dark-sky-park",
@@ -1265,7 +1265,7 @@
     "timeZone": "Europe/London",
     "year": 2009,
     "darkSky": "https://darksky.org/places/galloway-forest-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "gantrisch-dark-sky-zone-switzerland",
@@ -1291,7 +1291,7 @@
     "year": 2011,
     "website": "http://www.geaugaparkdistrict.org/parks/observatorypark.shtml",
     "darkSky": "https://darksky.org/places/geauga-observatory-park-dark-sky-park/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "goblin-valley-state-park-dark-sky-park",
@@ -1317,7 +1317,7 @@
     "year": 2026,
     "website": "https://cpw.state.co.us/state-parks/golden-gate-canyon-state-park",
     "darkSky": "https://darksky.org/places/golden-gate-canyon-state-park/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "goosenecks-state-park-dark-sky-park",
@@ -1330,7 +1330,7 @@
     "year": 2021,
     "website": "https://stateparks.utah.gov/parks/goosenecks/",
     "darkSky": "https://darksky.org/places/goosenecks-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "gower-national-landscape-wales",
@@ -1343,7 +1343,7 @@
     "year": 2024,
     "website": "https://www.visitswanseabay.com/things-to-do/beaches/",
     "darkSky": "https://darksky.org/places/gower-national-landscape-wales/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "grand-canyon-national-park-dark-sky-park",
@@ -1356,7 +1356,7 @@
     "year": 2016,
     "website": "https://www.nps.gov/grca/learn/nature/night-skies.htm",
     "darkSky": "https://darksky.org/places/grand-canyon-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "grand-canyon-parashant-national-monument-dark-sky-park",
@@ -1369,7 +1369,7 @@
     "year": 2014,
     "website": "http://www.nps.gov/para/index.htm",
     "darkSky": "https://darksky.org/places/grand-canyon-parashant-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "great-basin-national-park-dark-sky-park",
@@ -1395,7 +1395,7 @@
     "year": 2019,
     "website": "https://www.nps.gov/grsa/index.htm",
     "darkSky": "https://darksky.org/places/great-sand-dunes-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "greater-big-bend-international-dark-sky-reserve",
@@ -1408,7 +1408,7 @@
     "year": 2022,
     "website": "https://www.bigbenddarkskyreserve.org/",
     "darkSky": "https://darksky.org/places/greater-big-bend-international-dark-sky-reserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "groveland-florida-dark-sky-community",
@@ -1421,7 +1421,7 @@
     "year": 2023,
     "website": "https://www.groveland-fl.gov/",
     "darkSky": "https://darksky.org/places/groveland-florida-dark-sky-community/",
-    "step": 8
+    "step": 5
   },
   {
     "id": "gunnison-gorge-national-conservation-area",
@@ -1434,7 +1434,7 @@
     "year": 2024,
     "website": "https://www.blm.gov/programs/national-conservation-lands/colorado/gunnison-gorge-nca",
     "darkSky": "https://darksky.org/places/gunnison-gorge-national-conservation-area/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "hawthorn-woods-illinois-dark-sky-community",
@@ -1447,7 +1447,7 @@
     "year": 2020,
     "website": "https://www.vhw.org",
     "darkSky": "https://darksky.org/places/hawthorn-woods-illinois-dark-sky-community/",
-    "step": 9
+    "step": 6
   },
   {
     "id": "headlands-dark-sky-park",
@@ -1459,7 +1459,7 @@
     "timeZone": "America/Detroit",
     "year": 2011,
     "darkSky": "https://darksky.org/places/headlands-dark-sky-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "hehuan-mountain-dark-sky-park",
@@ -1472,7 +1472,7 @@
     "year": 2019,
     "website": "https://en.wikipedia.org/wiki/Taroko_National_Park",
     "darkSky": "https://darksky.org/places/hehuan-mountain-dark-sky-park/",
-    "step": 5
+    "step": 3
   },
   {
     "id": "helper-utah-dark-sky-community",
@@ -1485,7 +1485,7 @@
     "year": 2020,
     "website": "https://www.helpercity.net",
     "darkSky": "https://darksky.org/places/helper-utah-dark-sky-community/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "homer-glen-illinois-dark-sky-community",
@@ -1498,7 +1498,7 @@
     "year": 2011,
     "website": "http://www.homerglenil.org/index.aspx",
     "darkSky": "https://darksky.org/places/homer-glen-illinois-dark-sky-community/",
-    "step": 9
+    "step": 6
   },
   {
     "id": "horseshoe-bay-texas-dark-sky-community",
@@ -1511,7 +1511,7 @@
     "year": 2015,
     "website": "http://www.horseshoe-bay-tx.gov",
     "darkSky": "https://darksky.org/places/horseshoe-bay-texas-dark-sky-community/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "hortobagy-national-park-dark-sky-park",
@@ -1524,7 +1524,7 @@
     "year": 2011,
     "website": "http://www.hnp.hu/en",
     "darkSky": "https://darksky.org/places/hortobagy-national-park-dark-sky-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "hovenweep-national-monument-dark-sky-park",
@@ -1537,7 +1537,7 @@
     "year": 2014,
     "website": "http://www.nps.gov/hove/index.htm",
     "darkSky": "https://darksky.org/places/hovenweep-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "huanglong-international-dark-sky-park",
@@ -1576,7 +1576,7 @@
     "year": 2025,
     "website": "https://clearoutside.com/forecast/56.71/11.57",
     "darkSky": "https://darksky.org/places/island-of-anholt/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "isle-of-rum",
@@ -1602,7 +1602,7 @@
     "year": 2025,
     "website": "https://clearoutside.com/forecast/43.68/-110.44",
     "darkSky": "https://darksky.org/places/jackson-hole-airport/",
-    "step": 2
+    "step": 3
   },
   {
     "id": "jackson-lake-state-park-dark-sky-park",
@@ -1615,7 +1615,7 @@
     "year": 2020,
     "website": "https://cpw.state.co.us/placestogo/parks/JacksonLake",
     "darkSky": "https://darksky.org/places/jackson-lake-state-park-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "james-river-state-park-dark-sky-park",
@@ -1628,7 +1628,7 @@
     "year": 2019,
     "website": "http://www.dcr.virginia.gov/state-parks/james-river#general_information",
     "darkSky": "https://darksky.org/places/james-river-state-park-dark-sky-park/",
-    "step": 2
+    "step": 3
   },
   {
     "id": "jonestown-texas",
@@ -1641,7 +1641,7 @@
     "year": 2023,
     "website": "https://clearoutside.com/forecast/30.50/-97.92",
     "darkSky": "https://darksky.org/places/jonestown-texas/",
-    "step": 6
+    "step": 5
   },
   {
     "id": "jordanelle-state-park-dark-sky-park",
@@ -1654,7 +1654,7 @@
     "year": 2021,
     "website": "https://stateparks.utah.gov/parks/jordanelle/",
     "darkSky": "https://darksky.org/places/jordanelle-state-park-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "joshua-tree-national-park-dark-sky-park",
@@ -1667,7 +1667,7 @@
     "year": 2017,
     "website": "http://www.nps.gov/jotr/index.htm",
     "darkSky": "https://darksky.org/places/joshua-tree-national-park-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "joya-la-barreta-ecological-park",
@@ -1680,7 +1680,7 @@
     "year": 2023,
     "website": "https://clearoutside.com/forecast/20.74/-100.45",
     "darkSky": "https://darksky.org/places/joya-la-barreta-ecological-park/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "julian-dark-sky-community",
@@ -1693,7 +1693,7 @@
     "year": 2021,
     "website": "http://juliandarkskynetwork.com/index.html",
     "darkSky": "https://darksky.org/places/julian-dark-sky-community/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "kaibab-paiute-indian-reservation-dark-sky-community",
@@ -1706,7 +1706,7 @@
     "year": 2015,
     "website": "http://www.nps.gov/pisp/index.htm",
     "darkSky": "https://darksky.org/places/kaibab-paiute-indian-reservation-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "kaikoura-international-dark-sky-sanctuary",
@@ -1745,7 +1745,7 @@
     "year": 2017,
     "website": "http://www.hacastronomy.org/",
     "darkSky": "https://darksky.org/places/kartchner-caverns-state-park-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "katahdin-woods-and-waters-dark-sky-sanctuary",
@@ -1758,7 +1758,7 @@
     "year": 2020,
     "website": "https://www.nps.gov/kaww/index.htm",
     "darkSky": "https://darksky.org/places/katahdin-woods-and-waters-dark-sky-sanctuary/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "kawarau-gibbston-dark-sky-park",
@@ -1771,7 +1771,7 @@
     "year": 2024,
     "website": "http://winterstellar.com",
     "darkSky": "https://darksky.org/places/kawarau-gibbston-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "kerry-dark-sky-reserve",
@@ -1784,7 +1784,7 @@
     "year": 2014,
     "website": "http://www.wildatlanticway.com/home/",
     "darkSky": "https://darksky.org/places/kerry-dark-sky-reserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "ketchum-dark-sky-community",
@@ -1797,7 +1797,7 @@
     "year": 2017,
     "website": "http://ketchumidaho.org/",
     "darkSky": "https://darksky.org/places/ketchum-dark-sky-community/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "keweenaw-michigan-dark-sky-park",
@@ -1810,7 +1810,7 @@
     "year": 2022,
     "website": "https://www.michigan.gov/egle/regulatory-assistance/grants-and-financing",
     "darkSky": "https://darksky.org/places/keweenaw-michigan-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "kissimmee-prairie-preserve-dark-sky-park",
@@ -1823,7 +1823,7 @@
     "year": 2016,
     "website": "https://www.floridastateparks.org/park/Kissimmee-Prairie",
     "darkSky": "https://darksky.org/places/kissimmee-prairie-preserve-dark-sky-park/",
-    "step": 5
+    "step": 3
   },
   {
     "id": "kozushima-island-dark-sky-park",
@@ -1836,7 +1836,7 @@
     "year": 2020,
     "website": "https://clearoutside.com/forecast",
     "darkSky": "https://darksky.org/places/kozushima-island-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "kyrtiz-ruppiner-heath",
@@ -1849,7 +1849,7 @@
     "year": 2025,
     "website": "https://www.kyritz-ruppiner-heide.de/astrotourismus.html",
     "darkSky": "https://darksky.org/places/kyrtiz-ruppiner-heath/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "lake-fork-earth-and-sky-center-dark-sky-park",
@@ -1862,7 +1862,7 @@
     "year": 2020,
     "website": "https://lakecity.com/night-skies/",
     "darkSky": "https://darksky.org/places/lake-fork-earth-and-sky-center-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "lakewood-village-texas-dark-sky-community",
@@ -1875,7 +1875,7 @@
     "year": 2019,
     "website": "http://www.lakewoodvillagetx.us",
     "darkSky": "https://darksky.org/places/lakewood-village-texas-dark-sky-community/",
-    "step": 9
+    "step": 6
   },
   {
     "id": "lalashan-rra",
@@ -1888,7 +1888,7 @@
     "year": 2026,
     "website": null,
     "darkSky": "https://darksky.org/places/lalashan-rra/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "landes-de-gascogne-regional-natural-park",
@@ -1901,7 +1901,7 @@
     "year": 2025,
     "website": "https://www.parc-landes-de-gascogne.fr/",
     "darkSky": "https://darksky.org/places/landes-de-gascogne-regional-natural-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "lapalala-wilderness-nature-reserve",
@@ -1914,7 +1914,7 @@
     "year": 2025,
     "website": "https://www.lapalala.com",
     "darkSky": "https://darksky.org/places/lapalala-wilderness-nature-reserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "lauwersmeer-national-park-dark-sky-park",
@@ -1927,7 +1927,7 @@
     "year": 2016,
     "website": "http://www.np-lauwersmeer.nl/documents/home.xml?lang=en",
     "darkSky": "https://darksky.org/places/lauwersmeer-national-park-dark-sky-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "liberty-hill-texas",
@@ -1940,7 +1940,7 @@
     "year": 2025,
     "website": "https://experiencelhtx.com/save-our-stars/",
     "darkSky": "https://darksky.org/places/liberty-hill-texas/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "lost-trail-national-wildlife-refuge-dark-sky-sanctuary",
@@ -1953,7 +1953,7 @@
     "year": 2022,
     "website": "http://www.bigskyastroclub.org/",
     "darkSky": "https://darksky.org/places/lost-trail-national-wildlife-refuge-dark-sky-sanctuary/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "lyndon-b-johnson-national-historical-park-dark-sky-park",
@@ -1979,7 +1979,7 @@
     "year": 2021,
     "website": "https://www.nps.gov/maca/index.htm",
     "darkSky": "https://darksky.org/places/mammoth-cave-national-park-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "mando",
@@ -1992,7 +1992,7 @@
     "year": 2024,
     "website": "http://www.darkskyparkmandoe.dk/",
     "darkSky": "https://darksky.org/places/mando/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "massacre-rim-wilderness-study-area-dark-sky-sanctuary",
@@ -2018,7 +2018,7 @@
     "year": 2014,
     "website": "http://www.energyxchange.org/",
     "darkSky": "https://darksky.org/places/mayland-earth-to-sky-park-dark-sky-park/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "mayo-dark-sky-park",
@@ -2031,7 +2031,7 @@
     "year": 2016,
     "website": "http://www.mayodarkskypark.ie/",
     "darkSky": "https://darksky.org/places/mayo-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "medicine-rocks-state-park-dark-sky-sanctuary",
@@ -2044,7 +2044,7 @@
     "year": 2020,
     "website": "http://stateparks.mt.gov/medicine-rocks/",
     "darkSky": "https://darksky.org/places/medicine-rocks-state-park-dark-sky-sanctuary/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "merritt-reservoir-dark-sky-park",
@@ -2070,7 +2070,7 @@
     "year": 2021,
     "website": "https://www.nps.gov/meve/index.htm",
     "darkSky": "https://darksky.org/places/mesa-verde-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "middle-fork-river-forest-preserve-dark-sky-park",
@@ -2083,7 +2083,7 @@
     "year": 2018,
     "website": "http://cuas.org/",
     "darkSky": "https://darksky.org/places/middle-fork-river-forest-preserve-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "milton-reimers-ranch-park-dark-sky-park",
@@ -2096,7 +2096,7 @@
     "year": 2021,
     "website": "https://parks.traviscountytx.gov/reimers-observatory",
     "darkSky": "https://darksky.org/places/milton-reimers-ranch-park-dark-sky-park/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "minami-rokuroshi",
@@ -2122,7 +2122,7 @@
     "year": 2016,
     "website": "http://www.mco.scot",
     "darkSky": "https://darksky.org/places/moffat-dark-sky-community/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "mon-and-nyord-dark-sky-community",
@@ -2135,7 +2135,7 @@
     "year": 2017,
     "website": "http://darksky-moen.dk/da/",
     "darkSky": "https://darksky.org/places/mon-and-nyord-dark-sky-community/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "mon-and-nyord-dark-sky-park",
@@ -2148,7 +2148,7 @@
     "year": 2017,
     "website": "http://darksky-moen.dk/da/",
     "darkSky": "https://darksky.org/places/mon-and-nyord-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "mont-megantic-dark-sky-reserve",
@@ -2161,7 +2161,7 @@
     "year": 2007,
     "website": "http://www.sepaq.com/pq/mme/index.dot?language_id=1",
     "darkSky": "https://darksky.org/places/mont-megantic-dark-sky-reserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "moores-reserve-south-downs-dark-sky-reserve",
@@ -2174,7 +2174,7 @@
     "year": 2016,
     "website": "https://en.wikipedia.org/wiki/Patrick_Moore",
     "darkSky": "https://darksky.org/places/moores-reserve-south-downs-dark-sky-reserve/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "namibrand-dark-sky-reserve",
@@ -2200,7 +2200,7 @@
     "year": 2025,
     "website": "https://www.centralotagonz.com/nasebydarksky/",
     "darkSky": "https://darksky.org/places/naseby-new-zealand/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "natur-und-sternenpark-nossentiner-schwinzer-heide",
@@ -2213,7 +2213,7 @@
     "year": 2025,
     "website": "http://www.naturpark-nossentiner-schwinzer-heide.de/",
     "darkSky": "https://darksky.org/places/natur-und-sternenpark-nossentiner-schwinzer-heide/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "natural-bridge-state-park-dark-sky-park",
@@ -2226,7 +2226,7 @@
     "year": 2021,
     "website": "https://www.dcr.virginia.gov/state-parks/natural-bridge",
     "darkSky": "https://darksky.org/places/natural-bridge-state-park-dark-sky-park/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "natural-bridges-national-monument-dark-sky-park",
@@ -2252,7 +2252,7 @@
     "year": 2021,
     "website": "https://www.naturpark-attersee-traunsee.at/",
     "darkSky": "https://darksky.org/places/naturpark-attersee-traunsee-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "newport-state-park-dark-sky-park",
@@ -2265,7 +2265,7 @@
     "year": 2017,
     "website": "http://dnr.wi.gov/topic/parks/name/newport/",
     "darkSky": "https://darksky.org/places/newport-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "niue-dark-sky-community",
@@ -2277,7 +2277,7 @@
     "timeZone": "Pacific/Niue",
     "year": 2020,
     "darkSky": "https://darksky.org/places/niue-dark-sky-community/",
-    "step": 3
+    "step": 2
   },
   {
     "id": "niue-dark-sky-sanctuary",
@@ -2289,7 +2289,7 @@
     "timeZone": "Pacific/Niue",
     "year": 2020,
     "darkSky": "https://darksky.org/places/niue-dark-sky-sanctuary/",
-    "step": 3
+    "step": 2
   },
   {
     "id": "north-fork-park-dark-sky-park",
@@ -2302,7 +2302,7 @@
     "year": 2015,
     "website": "https://www.visitogden.com/directory/north-fork-park/",
     "darkSky": "https://darksky.org/places/north-fork-park-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "north-ronaldsay-island-dark-sky-community",
@@ -2328,7 +2328,7 @@
     "year": 2020,
     "website": "https://www.northyorkmoors.org.uk/",
     "darkSky": "https://darksky.org/places/north-york-moors-national-park-dark-sky-reserve/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "northumberland-national-park-and-kielder-water-forest-dark-sky-park",
@@ -2341,7 +2341,7 @@
     "year": 2013,
     "website": "http://www.northumberlandnationalpark.org.uk/",
     "darkSky": "https://darksky.org/places/northumberland-national-park-and-kielder-water-forest-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "norwood-colorado-dark-sky-community",
@@ -2354,7 +2354,7 @@
     "year": 2019,
     "website": "https://tools.wmflabs.org/geohack/geohack.php?pagename=Norwood,_Colorado&params=38_7_52_N_108_17_29_W_region:US_type:city",
     "darkSky": "https://darksky.org/places/norwood-colorado-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "nucla-and-naturita-colorado-dark-sky-community",
@@ -2367,7 +2367,7 @@
     "year": 2021,
     "website": "https://www.colorado.gov/nucla",
     "darkSky": "https://darksky.org/places/nucla-and-naturita-colorado-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "obed-wild-and-scenic-river-dark-sky-park",
@@ -2393,7 +2393,7 @@
     "year": 2024,
     "website": null,
     "darkSky": "https://darksky.org/places/observatory-park-at-turner-farm/",
-    "step": 9
+    "step": 6
   },
   {
     "id": "old-snowmass-colorado",
@@ -2406,7 +2406,7 @@
     "year": 2026,
     "website": "http://www.snowcapcaucus.org/",
     "darkSky": "https://darksky.org/places/old-snowmass-colorado/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "om-dark-sky-park-and-observatory-dark-sky-park",
@@ -2419,7 +2419,7 @@
     "year": 2020,
     "website": "https://www.midulstercouncil.org/davaghforest",
     "darkSky": "https://darksky.org/places/om-dark-sky-park-and-observatory-dark-sky-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "oracle-state-park-dark-sky-park",
@@ -2432,7 +2432,7 @@
     "year": 2014,
     "website": "https://azstateparks.com/oracle/",
     "darkSky": "https://darksky.org/places/oracle-state-park-dark-sky-park/",
-    "step": 2
+    "step": 3
   },
   {
     "id": "oregon-caves-national-monument-and-preserve",
@@ -2445,7 +2445,7 @@
     "year": 2024,
     "website": "https://www.nps.gov/orca/index.htm",
     "darkSky": "https://darksky.org/places/oregon-caves-national-monument-and-preserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "oregon-outback-international-dark-sky-sanctuary-oregon",
@@ -2458,7 +2458,7 @@
     "year": 2024,
     "website": "https://oregonoutbackdarkskysanctuary.com/",
     "darkSky": "https://darksky.org/places/oregon-outback-international-dark-sky-sanctuary-oregon/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "organ-pipe-cactus-national-monument",
@@ -2471,7 +2471,7 @@
     "year": 2026,
     "website": "http://recreation.gov/",
     "darkSky": "https://darksky.org/places/organ-pipe-cactus-national-monument/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "ovre-pasvik-national-park",
@@ -2484,7 +2484,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/69.45/30.05",
     "darkSky": "https://darksky.org/places/ovre-pasvik-national-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "oxford-forest-conservation-area-new-zealand",
@@ -2497,7 +2497,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/-43.29/172.20",
     "darkSky": "https://darksky.org/places/oxford-forest-conservation-area-new-zealand/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "palm-beach-headland",
@@ -2510,7 +2510,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/-33.59/151.32",
     "darkSky": "https://darksky.org/places/palm-beach-headland/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "palos-preserves-urban-night-sky-place",
@@ -2523,7 +2523,7 @@
     "year": 2021,
     "website": "https://fpdcc.com/nature/dark-skies-reducing-light-pollution/",
     "darkSky": "https://darksky.org/places/palos-preserves-urban-night-sky-place/",
-    "step": 9
+    "step": 7
   },
   {
     "id": "paonia-colorado",
@@ -2536,7 +2536,7 @@
     "year": 2024,
     "website": "https://www.darkskiespaonia.com/",
     "darkSky": "https://darksky.org/places/paonia-colorado/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "parc-du-mont-bellevue-urban-night-sky-place",
@@ -2549,7 +2549,7 @@
     "year": 2022,
     "website": "https://www.sherbrooke.ca/fr",
     "darkSky": "https://darksky.org/places/parc-du-mont-bellevue-urban-night-sky-place/",
-    "step": 5
+    "step": 6
   },
   {
     "id": "parc-national-du-mont-tremblant",
@@ -2562,7 +2562,7 @@
     "year": 2023,
     "website": "https://www.sepaq.com/pq/mot/index.dot?language_id=1",
     "darkSky": "https://darksky.org/places/parc-national-du-mont-tremblant/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "pellworm-star-island-dark-sky-community",
@@ -2575,7 +2575,7 @@
     "year": 2021,
     "website": "https://www.nationalpark-wattenmeer.de/sh/",
     "darkSky": "https://darksky.org/places/pellworm-star-island-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "petrified-forest-national-park-dark-sky-park",
@@ -2588,7 +2588,7 @@
     "year": 2018,
     "website": "https://www.iucn.org/theme/protected-areas/about/protected-area-categories",
     "darkSky": "https://darksky.org/places/petrified-forest-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "petrova-gora-biljeg-dark-sky-park",
@@ -2601,7 +2601,7 @@
     "year": 2019,
     "website": "http://www.naturaviva.hr/Karlovac_media/Brosura_Petrova_gora.pdf",
     "darkSky": "https://darksky.org/places/petrova-gora-biljeg-dark-sky-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "pic-du-midi-dark-sky-reserve",
@@ -2613,7 +2613,7 @@
     "timeZone": "Europe/Paris",
     "year": 2013,
     "darkSky": "https://darksky.org/places/pic-du-midi-dark-sky-reserve/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "pickett-memorial-and-pogue-creek-canyon-dark-sky-park",
@@ -2639,7 +2639,7 @@
     "year": 2021,
     "website": "https://www.nps.gov/pisp/index.htm",
     "darkSky": "https://darksky.org/places/pipe-spring-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "pisgah-astronomical-research-institute-dark-sky-park",
@@ -2652,7 +2652,7 @@
     "year": 2020,
     "website": "https://www.pari.edu/",
     "darkSky": "https://darksky.org/places/pisgah-astronomical-research-institute-dark-sky-park/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "pitcairn-islands-dark-sky-sanctuary",
@@ -2678,7 +2678,7 @@
     "year": 2023,
     "website": "https://clearoutside.com/forecast/52.29/-3.03",
     "darkSky": "https://darksky.org/places/presteigne-norton-dark-sky-community-wales/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "prineville-reservoir-state-park-dark-sky-park",
@@ -2691,7 +2691,7 @@
     "year": 2021,
     "website": "https://stateparks.oregon.gov/index.cfm?do=park.profile&parkId=26",
     "darkSky": "https://darksky.org/places/prineville-reservoir-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "quetico-provincial-park-dark-sky-park",
@@ -2755,7 +2755,7 @@
     "year": 2021,
     "website": "https://www.pnr-millevaches.fr/",
     "darkSky": "https://darksky.org/places/regional-natural-park-of-millevaches-dark-sky-reserve/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "regional-natural-park-of-morvan",
@@ -2768,7 +2768,7 @@
     "year": 2025,
     "website": "https://clearoutside.com/forecast/47.27/4.09",
     "darkSky": "https://darksky.org/places/regional-natural-park-of-morvan/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "regional-natural-park-of-vercors",
@@ -2794,7 +2794,7 @@
     "year": 2014,
     "website": "http://www.hohe-geba.de/",
     "darkSky": "https://darksky.org/places/rhon-dark-sky-reserve/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "ridgway-colorado-dark-sky-community",
@@ -2807,7 +2807,7 @@
     "year": 2020,
     "website": "https://townofridgway.colorado.gov/",
     "darkSky": "https://darksky.org/places/ridgway-colorado-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "rio-hurtado-chile",
@@ -2820,7 +2820,7 @@
     "year": 2025,
     "website": "http://www.turismoriohurtado.cl/",
     "darkSky": "https://darksky.org/places/rio-hurtado-chile/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "river-murray-dark-sky-reserve",
@@ -2833,7 +2833,7 @@
     "year": 2019,
     "website": "https://www.rivermurraydarkskyreserve.org",
     "darkSky": "https://darksky.org/places/river-murray-dark-sky-reserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "rockport-state-park-dark-sky-park",
@@ -2846,7 +2846,7 @@
     "year": 2021,
     "website": "https://stateparks.utah.gov/parks/rockport/",
     "darkSky": "https://darksky.org/places/rockport-state-park-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "saguaro-national-park",
@@ -2859,7 +2859,7 @@
     "year": 2023,
     "website": "https://www.nps.gov/sagu/index.htm",
     "darkSky": "https://darksky.org/places/saguaro-national-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "salinas-pueblo-missions-national-monument-dark-sky-park",
@@ -2872,7 +2872,7 @@
     "year": 2016,
     "website": "https://www.nps.gov/sapu/index.htm",
     "darkSky": "https://darksky.org/places/salinas-pueblo-missions-national-monument-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "sark-dark-sky-community",
@@ -2885,7 +2885,7 @@
     "year": 2011,
     "website": "http://www.sark.co.uk/",
     "darkSky": "https://darksky.org/places/sark-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "sedona-arizona-dark-sky-community",
@@ -2898,7 +2898,7 @@
     "year": 2014,
     "website": "https://www.sedonaaz.gov/",
     "darkSky": "https://darksky.org/places/sedona-arizona-dark-sky-community/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "shenzhen-fairy-lake-botanical-garden",
@@ -2911,7 +2911,7 @@
     "year": 2026,
     "website": "https://www.szbg.ac.cn",
     "darkSky": "https://darksky.org/places/shenzhen-fairy-lake-botanical-garden/",
-    "step": 9
+    "step": 6
   },
   {
     "id": "shield-ranch-barton-creek",
@@ -2924,7 +2924,7 @@
     "year": 2024,
     "website": "https://www.shieldranch.com/el-ranchito/",
     "darkSky": "https://darksky.org/places/shield-ranch-barton-creek/",
-    "step": 6
+    "step": 5
   },
   {
     "id": "sinks-canyon-state-park",
@@ -2937,7 +2937,7 @@
     "year": 2023,
     "website": "https://wyoparks.wyo.gov/index.php/places-to-go/sinks-canyon",
     "darkSky": "https://darksky.org/places/sinks-canyon-state-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "sisters-oregon",
@@ -2950,7 +2950,7 @@
     "year": 2025,
     "website": "https://clearoutside.com/forecast/44.29/-121.54",
     "darkSky": "https://darksky.org/places/sisters-oregon/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "sky-meadows-state-park-dark-sky-park",
@@ -2963,7 +2963,7 @@
     "year": 2021,
     "website": "https://www.cleardarksky.com/c/SkyMeadVAkey.html",
     "darkSky": "https://darksky.org/places/sky-meadows-state-park-dark-sky-park/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "snow-canyon-state-park",
@@ -2976,7 +2976,7 @@
     "year": 2025,
     "website": "https://stateparks.utah.gov/parks/snow-canyon/",
     "darkSky": "https://darksky.org/places/snow-canyon-state-park/",
-    "step": 2
+    "step": 4
   },
   {
     "id": "snowdonia-national-park-dark-sky-reserve",
@@ -2989,7 +2989,7 @@
     "year": 2015,
     "website": "http://www.eryri-npa.gov.uk",
     "darkSky": "https://darksky.org/places/snowdonia-national-park-dark-sky-reserve/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "sopotnia-wielka",
@@ -3002,7 +3002,7 @@
     "year": 2023,
     "website": "https://www.polaris.org.pl/",
     "darkSky": "https://darksky.org/places/sopotnia-wielka/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "south-llano-river-state-park-dark-sky-park",
@@ -3015,7 +3015,7 @@
     "year": 2017,
     "website": "http://tpwd.texas.gov/state-parks/south-llano-river",
     "darkSky": "https://darksky.org/places/south-llano-river-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "spiekeroog-star-island-dark-sky-community",
@@ -3028,7 +3028,7 @@
     "year": 2021,
     "website": "https://www.nationalpark-wattenmeer.de/nds/",
     "darkSky": "https://darksky.org/places/spiekeroog-star-island-dark-sky-community/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "springdale-utah-dark-sky-community",
@@ -3054,7 +3054,7 @@
     "year": 2021,
     "website": "https://www.olivetteparksandrec.com/stacy-park.html",
     "darkSky": "https://darksky.org/places/stacy-park-urban-night-sky-place/",
-    "step": 8
+    "step": 7
   },
   {
     "id": "starepark-petschent-putscheid-luxembourg",
@@ -3067,7 +3067,7 @@
     "year": 2026,
     "website": null,
     "darkSky": "https://darksky.org/places/starepark-petschent-putscheid-luxembourg/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "staunton-river-state-park-dark-sky-park",
@@ -3080,7 +3080,7 @@
     "year": 2015,
     "website": "http://www.dcr.virginia.gov/state-parks/staunton-river.shtml",
     "darkSky": "https://darksky.org/places/staunton-river-state-park-dark-sky-park/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "steinaker-state-park-dark-sky-park",
@@ -3093,7 +3093,7 @@
     "year": 2018,
     "website": "https://stateparks.utah.gov/parks/steinaker/",
     "darkSky": "https://darksky.org/places/steinaker-state-park-dark-sky-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "stephen-c-foster-state-park-dark-sky-park",
@@ -3132,7 +3132,7 @@
     "year": 2026,
     "website": "https://www.sunshinecoast.qld.gov.au/",
     "darkSky": "https://darksky.org/places/sunshine-coast/",
-    "step": 4
+    "step": 5
   },
   {
     "id": "syrjavaara-finland",
@@ -3145,7 +3145,7 @@
     "year": 2026,
     "website": "https://syrjavaara.fi/",
     "darkSky": "https://darksky.org/places/syrjavaara-finland/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "tahuna-glenorchy",
@@ -3171,7 +3171,7 @@
     "year": 2025,
     "website": "https://www.wyomingstargazing.org/",
     "darkSky": "https://darksky.org/places/teton-county/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "the-city-of-moab",
@@ -3184,7 +3184,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/38.57/-109.55",
     "darkSky": "https://darksky.org/places/the-city-of-moab/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "the-jump-up-dark-sky-sanctuary",
@@ -3221,7 +3221,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/40.36/-92.65",
     "darkSky": "https://darksky.org/places/thousand-hills-state-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "timpanogos-cave-national-monument-urban-night-sky-place",
@@ -3234,7 +3234,7 @@
     "year": 2020,
     "website": "https://www.nps.gov/tica/index.htm",
     "darkSky": "https://darksky.org/places/timpanogos-cave-national-monument-urban-night-sky-place/",
-    "step": 5
+    "step": 4
   },
   {
     "id": "tomintoul-glenlivet-cairngorms-dark-sky-park",
@@ -3247,7 +3247,7 @@
     "year": 2018,
     "website": "https://www.cairngormsdarkskypark.org/",
     "darkSky": "https://darksky.org/places/tomintoul-glenlivet-cairngorms-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "top-of-the-pines-dark-sky-park",
@@ -3260,7 +3260,7 @@
     "year": 2021,
     "website": "https://www.topofthepines.org/",
     "darkSky": "https://darksky.org/places/top-of-the-pines-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "torrey-utah-dark-sky-community",
@@ -3273,7 +3273,7 @@
     "year": 2018,
     "website": "http://www.torreyutah.gov/",
     "darkSky": "https://darksky.org/places/torrey-utah-dark-sky-community/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "town-of-breckenridge-colorado",
@@ -3299,7 +3299,7 @@
     "year": 2024,
     "website": "https://clearoutside.com/forecast/31.61/-111.05",
     "darkSky": "https://darksky.org/places/tubac/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "tumacacori-national-historical-park-dark-sky-park",
@@ -3312,7 +3312,7 @@
     "year": 2018,
     "website": "https://www.nps.gov/tuma/index.htm",
     "darkSky": "https://darksky.org/places/tumacacori-national-historical-park-dark-sky-park/",
-    "step": 2
+    "step": 3
   },
   {
     "id": "ubaru-camp-and-retreat-center-dark-sky-park",
@@ -3325,7 +3325,7 @@
     "year": 2015,
     "website": "http://www.ubaru.org",
     "darkSky": "https://darksky.org/places/ubaru-camp-and-retreat-center-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "valle-de-oro-national-wildlife-refuge-urban-night-sky-place",
@@ -3338,7 +3338,7 @@
     "year": 2019,
     "website": "https://www.fws.gov/refuge/valle_de_oro/",
     "darkSky": "https://darksky.org/places/valle-de-oro-national-wildlife-refuge-urban-night-sky-place/",
-    "step": 6
+    "step": 7
   },
   {
     "id": "valles-caldera-national-preserve-dark-sky-park",
@@ -3351,7 +3351,7 @@
     "year": 2021,
     "website": "https://www.nps.gov/vall/index.htm",
     "darkSky": "https://darksky.org/places/valles-caldera-national-preserve-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "voyageurs-national-park-dark-sky-park",
@@ -3364,7 +3364,7 @@
     "year": 2020,
     "website": "https://www.nps.gov/voya/index.htm",
     "darkSky": "https://darksky.org/places/voyageurs-national-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "vrani-kamen-dark-sky-park",
@@ -3376,7 +3376,7 @@
     "timeZone": "Europe/Zagreb",
     "year": 2019,
     "darkSky": "https://darksky.org/places/vrani-kamen-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "wai-iti-dark-sky-park",
@@ -3389,7 +3389,7 @@
     "year": 2020,
     "website": "https://www.darkskies.nz/",
     "darkSky": "https://darksky.org/places/wai-iti-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "wairarapa-dark-sky-reserve",
@@ -3402,7 +3402,7 @@
     "year": 2023,
     "website": "https://wairarapadarksky.nz/",
     "darkSky": "https://darksky.org/places/wairarapa-dark-sky-reserve/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "warrumbungle-dark-sky-park",
@@ -3428,7 +3428,7 @@
     "year": 2017,
     "website": "https://www.pc.gc.ca/en/pn-np/ab/waterton",
     "darkSky": "https://darksky.org/places/waterton-glacier-international-peace-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "watoga-state-park-dark-sky-park",
@@ -3441,7 +3441,7 @@
     "year": 2021,
     "website": "https://wvstateparks.com/park/watoga-state-park/",
     "darkSky": "https://darksky.org/places/watoga-state-park-dark-sky-park/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "weisbach-nature-park-and-municipality",
@@ -3454,7 +3454,7 @@
     "year": 2026,
     "website": "https://www.naturpark-weissbach.at/",
     "darkSky": "https://darksky.org/places/weisbach-nature-park-and-municipality/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "west-penwith-dark-sky-park",
@@ -3467,7 +3467,7 @@
     "year": 2021,
     "website": "https://landscapesforlife.org.uk/about-aonbs/aonbs/overview",
     "darkSky": "https://darksky.org/places/west-penwith-dark-sky-park/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "westcliffe-and-silver-cliff-dark-sky-community",
@@ -3493,7 +3493,7 @@
     "year": 2014,
     "website": "http://sternenpark-westhavelland.eu",
     "darkSky": "https://darksky.org/places/westhavelland-dark-sky-reserve/",
-    "step": 1
+    "step": 4
   },
   {
     "id": "wimberley-valley-texas-dark-sky-community",
@@ -3506,7 +3506,7 @@
     "year": 2018,
     "website": "https://clearoutside.com/forecast",
     "darkSky": "https://darksky.org/places/wimberley-valley-texas-dark-sky-community/",
-    "step": 6
+    "step": 4
   },
   {
     "id": "winklmoosalm-dark-sky-park",
@@ -3519,7 +3519,7 @@
     "year": 2018,
     "website": "http://abenteuer-sterne.de/",
     "darkSky": "https://darksky.org/places/winklmoosalm-dark-sky-park/",
-    "step": 1
+    "step": 3
   },
   {
     "id": "winton-dark-sky-community",
@@ -3532,7 +3532,7 @@
     "year": 2026,
     "website": "https://www.experiencewinton.com.au/",
     "darkSky": "https://darksky.org/places/winton-dark-sky-community/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "xichong-shenzhen-dark-sky-community",
@@ -3545,7 +3545,7 @@
     "year": 2023,
     "website": "http://www.1000100.link/xichong/index.html",
     "darkSky": "https://darksky.org/places/xichong-shenzhen-dark-sky-community/",
-    "step": 7
+    "step": 4
   },
   {
     "id": "yeongyang-firefly-eco-park-dark-sky-park",
@@ -3571,7 +3571,7 @@
     "year": null,
     "website": "https://www.bbfo.org.uk/",
     "darkSky": "https://darksky.org/places/ynys-enlli-bardsey-island-dark-sky-sanctuary/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "yorkshire-dales-national-park-dark-sky-reserve",
@@ -3584,7 +3584,7 @@
     "year": 2020,
     "website": "https://www.yorkshiredales.org.uk/",
     "darkSky": "https://darksky.org/places/yorkshire-dales-national-park-dark-sky-reserve/",
-    "step": 3
+    "step": 4
   },
   {
     "id": "zhangwu",
@@ -3597,7 +3597,7 @@
     "year": 2026,
     "website": null,
     "darkSky": "https://darksky.org/places/zhangwu/",
-    "step": 1
+    "step": 2
   },
   {
     "id": "zion-national-park-dark-sky-park",
@@ -3610,7 +3610,7 @@
     "year": 2021,
     "website": "https://www.nps.gov/zion/index.htm",
     "darkSky": "https://darksky.org/places/zion-national-park-dark-sky-park/",
-    "step": 2
+    "step": 3
   },
   {
     "id": "zselic-national-landscape-protection-area-dark-sky-park",
@@ -3622,6 +3622,6 @@
     "timeZone": "Europe/Budapest",
     "year": 2009,
     "darkSky": "https://darksky.org/places/zselic-national-landscape-protection-area-dark-sky-park/",
-    "step": 1
+    "step": 3
   }
 ]

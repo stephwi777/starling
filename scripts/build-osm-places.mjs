@@ -4,7 +4,8 @@ import { createInterface } from 'node:readline'
 import { applyFixes, keepPlace, osmPlace, withoutDoubles } from './places/osm.mjs'
 import { withoutDeadLinks } from './places/links.mjs'
 import { cutDown, download, exportPlaces, files } from './places/osmium.mjs'
-import { nightStep } from './places/nightSteps.mjs'
+import { atlasPath, openAtlas } from './light/atlas.mjs'
+import { atlasStepAt } from './light/atlasSteps.mjs'
 import { cellId } from '../src/map/osmCells.js'
 
 
@@ -92,11 +93,12 @@ async function readPlaces(region) {
 
 // STEPS
 
-async function addSteps(places) {
+function addSteps(places) {
+  const atlas = openAtlas(atlasPath(process.argv))
   const ordered = [...places].sort((a, b) => cellId(a.latitude, a.longitude).localeCompare(cellId(b.latitude, b.longitude)) || a.latitude - b.latitude)
 
   for (const [i, place] of ordered.entries()) {
-    place.step = await nightStep(place.longitude, place.latitude)
+    place.step = atlasStepAt(atlas, place.longitude, place.latitude)
     if (i && i % 10000 === 0) console.log(`steps: ${i.toLocaleString('en-US')} of ${ordered.length.toLocaleString('en-US')}`)
   }
 
@@ -167,7 +169,7 @@ for (const region of regions) for (const place of await readPlaces(region)) byId
 
 const fixes = await readJson(FIXES)
 const starNightIds = new Set(Object.keys(await readJson(STAR_NIGHTS)))
-const stepped = await addSteps(applyFixes([...byId.values()], fixes))
+const stepped = addSteps(applyFixes([...byId.values()], fixes))
 const dark = stepped.filter(place => place.added || keepPlace(place, starNightIds))
 const places = withoutDeadLinks(withoutDoubles(dark, await readJson(CERTIFIED)), new Set(await readJson(DEAD_LINKS)))
 

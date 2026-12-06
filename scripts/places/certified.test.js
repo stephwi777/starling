@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { KINDS, fromDarkSky, isVague, nameKey, placeId, placePosition } from './certified.mjs'
+import { KINDS, fromDarkSky, isVague, nameKey, placeId, placePosition, restep } from './certified.mjs'
 
 
 
@@ -80,4 +80,23 @@ test('broken links on DarkSky’s pages never become a place’s website', () =>
 test('a geocoder answer that is only a region’s middle is flagged for a person to check', () => {
   expect(['state', 'region', 'county', 'country', 'province', 'state_district'].every(isVague)).toBe(true)
   expect(['park', 'village', 'town', 'island', 'nature_reserve', undefined].some(isVague)).toBe(false)
+})
+
+
+
+// RESTEP
+
+test('restep gives every place a new step, keeping every other field and the order', () => {
+  const places = [
+    { id: 'b', name: 'B', latitude: 10, longitude: 20, step: 3 },
+    { id: 'a', name: 'A', latitude: -5, longitude: 7, step: 2 },
+    { id: 'c', name: 'C', latitude: 1, longitude: 2, step: 4 },
+  ]
+  const { places: next, changed } = restep(places, (lon, lat) => (lat === 1 ? 4 : lat + 1))
+
+  expect(next.map(place => place.id)).toEqual(['b', 'a', 'c'])
+  expect(next.map(place => place.step)).toEqual([11, -4, 4])
+  expect(next[0]).toEqual({ id: 'b', name: 'B', latitude: 10, longitude: 20, step: 11 })
+  expect(changed).toBe(2)
+  expect(places[0].step).toBe(3)
 })

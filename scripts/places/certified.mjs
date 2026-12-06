@@ -120,3 +120,21 @@ export function placePosition(place, { fixes, wikidata, found }) {
 export function isVague(level) {
   return VAGUE.includes(level)
 }
+
+
+
+// STEPS
+
+export function restep(places, stepAt) {
+  let changed = 0
+
+  const next = places.map(place => {
+    const step = stepAt(place.longitude, place.latitude)
+
+    if (step !== place.step) changed++
+
+    return { ...place, step }
+  })
+
+  return { places: next, changed }
+}

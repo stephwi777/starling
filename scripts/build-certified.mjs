@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { KINDS, fromDarkSky, isVague, nameKey, placePosition } from './places/certified.mjs'
-import { nightStep } from './places/nightSteps.mjs'
+import { KINDS, fromDarkSky, isVague, nameKey, placePosition, restep } from './places/certified.mjs'
+import { atlasPath, openAtlas } from './light/atlas.mjs'
+import { atlasStepAt } from './light/atlasSteps.mjs'
 import { withoutDeadLinks } from './places/links.mjs'
 
 
@@ -112,6 +113,21 @@ async function timeZoneAt({ latitude, longitude }) {
 
 
 
+// STEPS ONLY
+
+const atlas = openAtlas(atlasPath(process.argv))
+
+if (process.argv.includes('--steps-only')) {
+  const before = JSON.parse(await readFile(OUT, 'utf8'))
+  const { places: after, changed } = restep(before, (lon, lat) => atlasStepAt(atlas, lon, lat))
+
+  await writeFile(OUT, `${JSON.stringify(after, null, 2)}\n`)
+  console.log(`${after.length} certified places: ${changed} steps changed`)
+  process.exit(0)
+}
+
+
+
 // BUILD
 
 const fixes = await readJson(FIXES, {})
@@ -167,7 +183,7 @@ for (const place of places) {
     year: place.year,
     website: place.website,
     darkSky: place.darkSky,
-    step: await nightStep(position.longitude, position.latitude),
+    step: atlasStepAt(atlas, position.longitude, position.latitude),
   })
 }
 
