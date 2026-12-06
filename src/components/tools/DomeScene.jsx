@@ -32,7 +32,7 @@ function DomeScene() {
         <path d={SHAPE_LINE} fill="none" stroke="var(--teal)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
         {SHAPE.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="var(--frost)" />)}
         <g transform="translate(204 82) scale(0.96)"><PlanetIcon name="Jupiter" /></g>
-        <path d={CORNERS} fill="none" stroke="var(--teal)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <path className="finder-corners" d={CORNERS} fill="none" stroke="var(--teal)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M60 140 Q160 104 260 140" fill="none" stroke="var(--lilac)" strokeWidth="2.4" opacity="0.8" />
       </g>
     </svg>

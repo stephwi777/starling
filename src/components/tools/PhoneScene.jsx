@@ -26,7 +26,7 @@ function PhoneScene() {
         <rect x="151" y="40" width="18" height="5" rx="2.5" fill="var(--high)" />
         {SCREEN.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="var(--frost)" opacity="0.35" />)}
         <g transform="translate(160 84) scale(1.17)"><PlanetIcon name="Jupiter" /></g>
-        <path d={CORNERS} fill="none" stroke="var(--teal)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path className="finder-corners" d={CORNERS} fill="none" stroke="var(--teal)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M144 136H176" stroke="var(--mist)" strokeWidth="2.4" strokeLinecap="round" opacity="0.55" />
         <path d="M152 143H168" stroke="var(--mist)" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
       </g>
