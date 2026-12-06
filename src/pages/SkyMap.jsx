@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { usePlace } from '../place/usePlace.js'
 import { useSettings } from '../settings/useSettings.js'
@@ -18,13 +18,11 @@ import { CHECKING, HOLD, spotOnShow } from '../map/spotHold.js'
 import { findPlace, kindWord } from '../map/placeWords.js'
 import { placeTonight } from '../map/placeSky.js'
 import certified from '../map/places/certified.json'
-import { loadFrames } from '../map/cloudTimes.js'
-import { CLOUD_PREFIX, ringBounds } from '../map/cloudStyle.js'
+import { ringBounds } from '../map/cloudStyle.js'
 import { cloudinessAt } from '../map/cloudTiles.js'
-import { cloudAnswer } from '../map/cloudAnswer.js'
-import { FAILED } from '../map/cloudWords.js'
 import { loadAuroraLine } from '../map/auroraLine.js'
-import { cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, ringInView, ringPadding } from '../map/cloudScene.js'
+import { cloudLookup, ringInView, ringPadding } from '../map/cloudScene.js'
+import { useClouds } from '../map/useClouds.js'
 import useMedia from '../hooks/useMedia.js'
 import MapCanvas from '../components/map/MapCanvas.jsx'
 import MapButtons from '../components/map/MapButtons.jsx'
@@ -49,7 +47,6 @@ const PLACES = certified.map(place => ({ ...place, kindName: kindWord(place.kind
 const OSM_BASE = `${import.meta.env.BASE_URL}places/osm/`
 const HOME_REACH_KM = 500
 const UNAVAILABLE = 'Unavailable right now.'
-const MINUTE = 60 * 1000
 
 
 
@@ -95,31 +92,8 @@ function SkyMap() {
   const lights = layers.lights ? lightsView : 'off'
   const home = isSample ? null : place
   const placeKey = `${place.latitude},${place.longitude},${isSample}`
-  const [cloudReach, setCloudReach] = useState('near')
-  const reach = home ? cloudReach : 'world'
-  const [loaded, setLoaded] = useState({ list: [], loadedAt: null, key: null, failed: false })
-  const frames = photosFor(loaded, placeKey)
-  const framesNow = useRef(loaded)
-  const [wanted, setWanted] = useState(0)
-  const [cloudShown, setCloudShown] = useState(null)
-  const [preload, setPreload] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const [answer, setAnswer] = useState({ key: null, found: null })
-  const [cloudNow, setCloudNow] = useState(() => Date.now())
   const [aurora, setAurora] = useState({ key: null, line: null })
   const still = useStill()
-  const cloudKey = `${reach} ${light}`
-  const [playedFor, setPlayedFor] = useState(cloudKey)
-
-  if (playedFor !== cloudKey) {
-    setPlayedFor(cloudKey)
-    setPreload(false)
-    setPlaying(false)
-  }
-
-  const scene = useMemo(() => cloudScene({ on: layers.clouds, frames: frames.list, wanted, shown: cloudShown, preload, home, reach, light }), [layers.clouds, frames.list, wanted, cloudShown, preload, home, reach, light])
-  const cloudFrame = scene ? scene.frames[scene.shown] : null
-  const style = useMemo(() => starlingStyle(source, { roads: layers.roads, light, lights, clouds: scene }), [layers.roads, light, lights, scene])
   const shownKey = useRef(placeKey)
   const [homeSky, setHomeSky] = useState({ key: null, step: null })
   const homeStep = homeSky.key === placeKey ? homeSky.step : null
@@ -128,9 +102,6 @@ function SkyMap() {
   const [expanded, setExpanded] = useState(Boolean(linked))
   const panel = useRef(null)
   const [sheetTop, setSheetTop] = useState(null)
-
-  if (sheet && expanded && playing) setPlaying(false)
-
   const closeButton = useRef(null)
   const bottomBar = useRef(null)
   const opener = useRef(null)
@@ -173,6 +144,11 @@ function SkyMap() {
   const placeChooser = useRef(null)
   const placeMarks = useRef(null)
   const chosenNow = useRef(linked)
+  const { reach, cloudReach, setCloudReach, frames, wanted, scene, playing, setPlaying, answer, now: cloudNow, restart: restartClouds, pickPhoto, playPhotos, pausePhotos } = useClouds({ on: layers.clouds, home, placeKey, light, map, places, answerReady })
+  const cloudFrame = scene ? scene.frames[scene.shown] : null
+  const style = useMemo(() => starlingStyle(source, { roads: layers.roads, light, lights, clouds: scene }), [layers.roads, light, lights, scene])
+
+  if (sheet && expanded && playing) setPlaying(false)
 
   useEffect(() => {
     navigate({ search: writeMapAddress({ layers, place: chosen?.id ?? null }) }, { replace: true })
@@ -235,65 +211,6 @@ function SkyMap() {
   useEffect(() => {
     placesNow.current = places
   }, [places])
-
-  useEffect(() => {
-    framesNow.current = loaded
-  }, [loaded])
-
-  useEffect(() => {
-    if (!layers.clouds || photosFresh(framesNow.current, placeKey, Date.now())) return
-
-    const ask = new AbortController()
-
-    loadFrames(home, { signal: ask.signal }).then(list => {
-      if (ask.signal.aborted) return
-      setLoaded({ list, loadedAt: list.length ? Date.now() : null, key: placeKey, failed: list.length === 0 })
-      setWanted(Math.max(list.length - 1, 0))
-      setCloudShown(list.length ? list.length - 1 : null)
-      setCloudNow(Date.now())
-    }, error => {
-      if (ask.signal.aborted || error.name === 'AbortError') return
-      setLoaded(known => photosFailed(known, placeKey))
-    })
-
-    return () => ask.abort()
-  }, [layers.clouds, placeKey, home])
-
-  useEffect(() => {
-    if (!layers.clouds) return
-
-    const timer = setInterval(() => setCloudNow(Date.now()), MINUTE)
-
-    return () => clearInterval(timer)
-  }, [layers.clouds])
-
-  useEffect(() => {
-    if (!layers.clouds || !home || !answerReady) return
-
-    const ask = new AbortController()
-
-    cloudAnswer({ home, places: placesNow.current, now: new Date(), signal: ask.signal }).then(found => {
-      if (!ask.signal.aborted) setAnswer({ key: placeKey, found })
-    }, error => {
-      if (!ask.signal.aborted && error.name !== 'AbortError') setAnswer({ key: placeKey, found: { text: FAILED, rows: [] } })
-    })
-
-    return () => ask.abort()
-  }, [layers.clouds, placeKey, answerReady, home])
-
-  useEffect(() => {
-    if (!map || !scene || wanted === scene.shown) return
-
-    const id = `${CLOUD_PREFIX}${wanted}`
-    const check = () => {
-      if (map.getSource(id) && map.isSourceLoaded(id)) setCloudShown(wanted)
-    }
-
-    check()
-    map.on('sourcedata', check)
-
-    return () => map.off('sourcedata', check)
-  }, [map, scene, wanted])
 
   useEffect(() => {
     markersNow.current = markerList
@@ -526,15 +443,7 @@ function SkyMap() {
 
     if (id !== 'clouds') return
 
-    const last = frames.list.length - 1
-
-    setPlaying(false)
-    setPreload(false)
-    setCloudNow(Date.now())
-    setAnswer({ key: null, found: null })
-    setLoaded(known => ({ ...known, failed: false }))
-    setWanted(Math.max(last, 0))
-    setCloudShown(last >= 0 ? last : null)
+    restartClouds()
     if (on && reach === 'near') fitRing(map)
   }
 
@@ -577,18 +486,6 @@ function SkyMap() {
 
     return [[corner.lng, corner.lat], [across.lng, across.lat]]
   }
-
-  const pickPhoto = useCallback(index => {
-    setWanted(index)
-    setPreload(true)
-  }, [])
-
-  const playPhotos = useCallback(() => {
-    setPreload(true)
-    setPlaying(true)
-  }, [])
-
-  const pausePhotos = useCallback(() => setPlaying(false), [])
 
   function tallRoom(target) {
     return mapPadding({ sheet, open: true, tall: true, height: target.getContainer().clientHeight })
@@ -646,7 +543,7 @@ function SkyMap() {
           ) : chosen ? (
             <PlaceView place={chosen} home={home} clouds={placeSky.id === chosen.id ? placeSky.clouds : CHECKING} tonight={tonight} nights={starNightsFor(chosen, new Date())} advanced={mode === 'advanced'} onBack={closePlace} backRef={placeBack} />
           ) : (
-            <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={places} searchPlaces={searchPlaces} answerReady={answerReady} aurora={aurora.key === placeKey ? aurora.line : null} clouds={layers.clouds && home ? (answer.key === placeKey ? answer.found : null) : undefined} onSearchStart={startSearch} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} onHover={found => placeMarks.current?.hover(found)} />
+            <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={places} searchPlaces={searchPlaces} answerReady={answerReady} aurora={aurora.key === placeKey ? aurora.line : null} clouds={layers.clouds && home ? answer : undefined} onSearchStart={startSearch} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} onHover={found => placeMarks.current?.hover(found)} />
           )}
         </MapPanel>
 
