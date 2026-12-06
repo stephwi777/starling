@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { lookupCloud } from './cloudMath.js'
 import { ringBounds } from './cloudStyle.js'
-import { FRESH_MS, cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, playStep, ringInView, ringPadding } from './cloudScene.js'
+import { FRAME_WAIT_MS, FRESH_MS, cloudLookup, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, playStep, ringInView, ringPadding, shouldRefresh } from './cloudScene.js'
 
 
 
@@ -170,4 +170,49 @@ test('Play waits on a photo until it is on screen', () => {
 test('Play moves on once the wanted photo is shown, and stops after the newest', () => {
   expect(playStep({ index: 4, shown: 4, count: 13 })).toBe(5)
   expect(playStep({ index: 12, shown: 12, count: 13 })).toBe(null)
+})
+
+test('Play moves on from a photo that never finishes loading after 4 seconds', () => {
+  expect(FRAME_WAIT_MS).toBe(4000)
+  expect(playStep({ index: 4, shown: 3, count: 13, waited: FRAME_WAIT_MS - 1 })).toBe(4)
+  expect(playStep({ index: 4, shown: 3, count: 13, waited: FRAME_WAIT_MS })).toBe(5)
+  expect(playStep({ index: 12, shown: 11, count: 13, waited: FRAME_WAIT_MS })).toBe(null)
+})
+
+
+
+// REFRESH
+
+test('photos refresh once the newest is older than the freshness limit', () => {
+  expect(shouldRefresh({ newest: 1_000_000, now: 1_000_000 + FRESH_MS, hiddenFor: 0 })).toBe(false)
+  expect(shouldRefresh({ newest: 1_000_000, now: 1_000_000 + FRESH_MS + 1, hiddenFor: 0 })).toBe(true)
+})
+
+test('photos refresh when the page wakes after being hidden longer than the freshness limit', () => {
+  expect(shouldRefresh({ newest: 1_000_000, now: 1_000_000, hiddenFor: FRESH_MS + 1 })).toBe(true)
+  expect(shouldRefresh({ newest: 1_000_000, now: 1_000_000, hiddenFor: FRESH_MS })).toBe(false)
+  expect(shouldRefresh({ newest: null, now: 1_000_000, hiddenFor: FRESH_MS + 1 })).toBe(true)
+})
+
+test('with no photos yet only a long sleep asks again', () => {
+  expect(shouldRefresh({ newest: null, now: 1_000_000_000, hiddenFor: 0 })).toBe(false)
+})
+
+test('after a refresh a slider on the newest photo moves to the new newest', () => {
+  const list = [...FRAMES.slice(1), { ...FRAMES[12], time: FRAMES[12].time + 900_000 }]
+
+  expect(keptPhoto({ before: FRAMES, index: 12, list })).toBe(12)
+  expect(keptPhoto({ before: FRAMES, index: 12, list: [...list, { ...FRAMES[12], time: FRAMES[12].time + 1_800_000 }] })).toBe(13)
+})
+
+test('after a refresh an older photo stays put by its time, or falls back to the newest once gone', () => {
+  const list = [...FRAMES.slice(1), { ...FRAMES[12], time: FRAMES[12].time + 900_000 }]
+
+  expect(keptPhoto({ before: FRAMES, index: 5, list })).toBe(4)
+  expect(keptPhoto({ before: FRAMES, index: 0, list })).toBe(12)
+})
+
+test('a first load, or a refresh that found nothing, starts on the newest', () => {
+  expect(keptPhoto({ before: [], index: 0, list: FRAMES })).toBe(12)
+  expect(keptPhoto({ before: FRAMES, index: 3, list: [] })).toBe(0)
 })

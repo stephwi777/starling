@@ -35,11 +35,16 @@ export default function CloudTimeline({ frames, index, shown = index, playing, s
 
   const indexRef = useRef(index)
   const shownRef = useRef(shown)
+  const askedAt = useRef(0)
 
   useEffect(() => {
     indexRef.current = index
     shownRef.current = shown
   }, [index, shown])
+
+  useEffect(() => {
+    askedAt.current = Date.now()
+  }, [index])
 
   useEffect(() => {
     if (!playing) return undefined
@@ -51,7 +56,7 @@ export default function CloudTimeline({ frames, index, shown = index, playing, s
     }
 
     const timer = setInterval(() => {
-      const next = playStep({ index: indexRef.current, shown: shownRef.current, count })
+      const next = playStep({ index: indexRef.current, shown: shownRef.current, count, waited: Date.now() - askedAt.current })
 
       if (next === null) {
         onPause()
@@ -76,7 +81,8 @@ export default function CloudTimeline({ frames, index, shown = index, playing, s
   const at = Math.min(index, count - 1)
   const seen = Math.min(shown, count - 1)
   const newest = at === count - 1
-  const { title, taken, spoken, when, age } = photoWords({ time: frames[seen].time, latest: seen === count - 1, now, timeZone })
+  const { title, taken, when, age } = photoWords({ time: frames[seen].time, latest: seen === count - 1, now, timeZone })
+  const { spoken } = photoWords({ time: frames[at].time, latest: newest, now, timeZone })
 
   function seek(next) {
     onPause()

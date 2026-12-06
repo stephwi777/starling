@@ -7,6 +7,7 @@ import { nextFrame } from './cloudTimes.js'
 // SETTINGS
 
 export const FRESH_MS = 10 * 60 * 1000
+export const FRAME_WAIT_MS = 4000
 export const TIMELINE_ROOM = { phone: 70, wide: 120 }
 
 
@@ -43,10 +44,28 @@ export function photosFresh(photos, key, now) {
 
 
 
+// REFRESH
+
+export function shouldRefresh({ newest, now, hiddenFor }) {
+  return hiddenFor > FRESH_MS || (newest !== null && now - newest > FRESH_MS)
+}
+
+export function keptPhoto({ before, index, list }) {
+  const newest = Math.max(list.length - 1, 0)
+
+  if (index >= before.length - 1) return newest
+
+  const same = list.findIndex(frame => frame.time === before[index].time)
+
+  return same === -1 ? newest : same
+}
+
+
+
 // PLAY
 
-export function playStep({ index, shown, count }) {
-  return index === shown ? nextFrame(index, count) : index
+export function playStep({ index, shown, count, waited = 0 }) {
+  return index === shown || waited >= FRAME_WAIT_MS ? nextFrame(index, count) : index
 }
 
 

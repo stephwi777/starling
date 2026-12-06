@@ -3,7 +3,7 @@ import { loadFrames } from './cloudTimes.js'
 import { CLOUD_PREFIX } from './cloudStyle.js'
 import { cloudAnswer } from './cloudAnswer.js'
 import { FAILED } from './cloudWords.js'
-import { cloudScene, photosFailed, photosFor, photosFresh } from './cloudScene.js'
+import { FRESH_MS, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, shouldRefresh } from './cloudScene.js'
 
 
 
@@ -30,6 +30,10 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   const [cloudNow, setCloudNow] = useState(() => Date.now())
   const cloudKey = `${reach} ${light}`
   const [playedFor, setPlayedFor] = useState(cloudKey)
+  const [round, setRound] = useState(0)
+  const roundSeen = useRef(0)
+  const askedAt = useRef(0)
+  const wantedNow = useRef(wanted)
 
   if (playedFor !== cloudKey) {
     setPlayedFor(cloudKey)
@@ -48,15 +52,31 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   }, [loaded])
 
   useEffect(() => {
-    if (!on || photosFresh(framesNow.current, placeKey, Date.now())) return
+    wantedNow.current = wanted
+  }, [wanted])
+
+  useEffect(() => {
+    const forced = round !== roundSeen.current
+
+    if (!on || (!forced && photosFresh(framesNow.current, placeKey, Date.now()))) return
 
     const ask = new AbortController()
 
+    roundSeen.current = round
+    askedAt.current = Date.now()
+
     loadFrames(home, { signal: ask.signal }).then(list => {
       if (ask.signal.aborted) return
-      setLoaded({ list, loadedAt: list.length ? Date.now() : null, key: placeKey, failed: list.length === 0 })
-      setWanted(Math.max(list.length - 1, 0))
-      setCloudShown(list.length ? list.length - 1 : null)
+      if (!list.length) {
+        setLoaded(known => photosFailed(known, placeKey))
+        return
+      }
+
+      const index = keptPhoto({ before: photosFor(framesNow.current, placeKey).list, index: wantedNow.current, list })
+
+      setLoaded({ list, loadedAt: Date.now(), key: placeKey, failed: false })
+      setWanted(index)
+      setCloudShown(index)
       setCloudNow(Date.now())
     }, error => {
       if (ask.signal.aborted || error.name === 'AbortError') return
@@ -64,15 +84,48 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
     })
 
     return () => ask.abort()
-  }, [on, placeKey, home])
+  }, [on, placeKey, home, round])
 
   useEffect(() => {
     if (!on) return
 
-    const timer = setInterval(() => setCloudNow(Date.now()), MINUTE)
+    let hiddenAt = document.hidden ? Date.now() : null
 
-    return () => clearInterval(timer)
-  }, [on])
+    const check = hiddenFor => {
+      const now = Date.now()
+      const newest = photosFor(framesNow.current, placeKey).list.at(-1)?.time ?? null
+      const waited = now - askedAt.current >= FRESH_MS
+
+      setCloudNow(now)
+      if (shouldRefresh({ newest: waited ? newest : null, now, hiddenFor })) setRound(count => count + 1)
+    }
+
+    const tick = () => {
+      if (document.hidden) setCloudNow(Date.now())
+      else check(0)
+    }
+
+    const wake = () => {
+      if (document.hidden) {
+        hiddenAt = Date.now()
+        return
+      }
+
+      const hiddenFor = hiddenAt === null ? 0 : Date.now() - hiddenAt
+
+      hiddenAt = null
+      check(hiddenFor)
+    }
+
+    const timer = setInterval(tick, MINUTE)
+
+    document.addEventListener('visibilitychange', wake)
+
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', wake)
+    }
+  }, [on, placeKey])
 
   useEffect(() => {
     if (!on || !home || !answerReady) return
@@ -86,7 +139,7 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
     })
 
     return () => ask.abort()
-  }, [on, placeKey, answerReady, home])
+  }, [on, placeKey, answerReady, home, round])
 
   useEffect(() => {
     if (!map || !scene || wanted === scene.shown) return

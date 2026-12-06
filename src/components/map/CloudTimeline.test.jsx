@@ -38,14 +38,19 @@ test('the slider speaks the time and age', () => {
   expect(draw({ index: 12 })).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="4:58pm, 8 minutes ago"/)
 })
 
-test('the words describe the photo on screen while the slider sits on the wanted one', () => {
+test('the words describe the photo on screen while the slider sits on the wanted one, and the slider speaks its own photo', () => {
   const html = draw({ index: 3, shown: 12 })
 
   expect(html).toContain('<strong>Latest satellite photo of clouds</strong>')
   expect(html).toContain('Taken at 4:58pm · 8 minutes ago')
-  expect(html).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="4:58pm, 8 minutes ago"/)
+  expect(html).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="2:43pm, 2.4 hours ago"/)
   expect(html).toMatch(/value="3"[^>]*aria-label="Photo time"|aria-label="Photo time"[^>]*value="3"/)
   expect(html).not.toMatch(/aria-label="Earlier photo"[^>]*disabled/)
+})
+
+test('while dragging ahead of the loaded photo, the slider speaks the photo it is on', () => {
+  expect(draw({ index: 11, shown: 3 })).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="4:43pm, 23 minutes ago"/)
+  expect(draw({ index: 12, shown: 3 })).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="4:58pm, 8 minutes ago"/)
 })
 
 test('without a shown photo the words follow the slider', () => {
