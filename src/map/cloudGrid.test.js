@@ -15,13 +15,13 @@ const firstHour = Math.floor(NOW / HOUR) * HOUR
 const times = Array.from({ length: 48 }, (_, i) => firstHour / 1000 + i * 3600)
 const raw64 = Array.from({ length: 64 }, () => ({ hourly: { time: times, cloud_cover: times.map(() => 30) } }))
 
-function flatGrid(home, { west = 0, east = 0 } = {}) {
+function flatGrid(home, { west = 0, east = 0, south, north, shift = 0 } = {}) {
   const points = gridPoints(home).map((point, i) => ({
     ...point,
-    clouds: Array.from({ length: 48 }, () => (i % 8 < 4 ? west : east)),
+    clouds: Array.from({ length: 48 }, () => (south === undefined ? (i % 8 < 4 ? west : east) : i < 32 ? south : north)),
   }))
 
-  return { times: Array.from({ length: 48 }, (_, i) => night.start.getTime() + (i - 2) * HOUR), points }
+  return { times: Array.from({ length: 48 }, (_, i) => night.start.getTime() + (i - 2) * HOUR + shift), points }
 }
 
 
@@ -142,7 +142,22 @@ test('placeClouds is null for an hour when a corner is missing', () => {
 
 test('placeClouds works for a home beside the date line', () => {
   const home = { latitude: -17.8, longitude: 179.9 }
-  const values = placeClouds(flatGrid(home, { west: 10, east: 10 }), home, night)
+  const grid = flatGrid(home, { west: 0, east: 100 })
+  const step = (grid.points[7].longitude - grid.points[0].longitude + 360) % 360 / 7
+  const centre = { latitude: home.latitude, longitude: ((grid.points[0].longitude + 3.5 * step + 540) % 360) - 180 }
 
-  expect(values[0]).toBe(10)
+  expect(placeClouds(grid, centre, night)[0]).toBeCloseTo(50, 0)
+})
+
+test('placeClouds blends south to north and is null just south of the grid', () => {
+  const grid = flatGrid(ST_LOUIS, { south: 0, north: 100 })
+
+  expect(placeClouds(grid, ST_LOUIS, night)[0]).toBeCloseTo(50, 0)
+  expect(placeClouds(grid, { ...ST_LOUIS, latitude: ST_LOUIS.latitude - 3 }, night)[0]).toBe(null)
+})
+
+test('placeClouds still reads grid hours when the night starts at :30 or :45 local time', () => {
+  for (const shift of [30 * 60000, -30 * 60000, 45 * 60000, -45 * 60000]) {
+    expect(placeClouds(flatGrid(ST_LOUIS, { west: 20, east: 20, shift }), ST_LOUIS, night)[0]).toBe(20)
+  }
 })

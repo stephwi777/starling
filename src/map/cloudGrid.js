@@ -110,6 +110,16 @@ function blend(grid, hour, row, column, across, up) {
   return between(between(corners[0], corners[1], across), between(corners[2], corners[3], across), up)
 }
 
+function nearestHour(times, target) {
+  let best = -1
+
+  times.forEach((time, i) => {
+    if (Math.abs(time - target) <= HOUR / 2 && (best < 0 || Math.abs(time - target) < Math.abs(times[best] - target))) best = i
+  })
+
+  return best
+}
+
 export function placeClouds(grid, place, night) {
   const rows = Array.from({ length: SIDE }, (_, row) => grid.points[row * SIDE].latitude)
   const west = grid.points[0].longitude
@@ -121,7 +131,7 @@ export function placeClouds(grid, place, night) {
   const up = outside ? 0 : (place.latitude - rows[row]) / (rows[row + 1] - rows[row] || 1)
 
   return Array.from({ length: night.hours }, (_, h) => {
-    const hour = grid.times.indexOf(night.start.getTime() + h * HOUR)
+    const hour = nearestHour(grid.times, night.start.getTime() + h * HOUR)
 
     if (outside || hour < 0) return null
 
