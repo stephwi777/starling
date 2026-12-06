@@ -60,7 +60,7 @@ export function useNight(place, index, forecast, now) {
   return useMemo(() => {
     const weather = forecast ? nightWeather(forecast, sky.night) : null
     const clouds = weather?.clouds ?? null
-    const best = bestWindow(sky.night, clouds)
+    const best = bestWindow(sky.night, clouds, now)
 
     return {
       ...sky,
@@ -69,9 +69,9 @@ export function useNight(place, index, forecast, now) {
       temps: weather?.temps ?? null,
       falls: weather?.falls ?? null,
       best,
-      verdict: verdict({ night: sky.night, clouds, best, planets: sky.planets, timeZone: place.timeZone }),
-      summary: shortVerdict({ night: sky.night, clouds, best, timeZone: place.timeZone }),
-      band: bandLine({ night: sky.night, clouds, falls: weather?.falls ?? null, best, timeZone: place.timeZone }),
+      verdict: verdict({ night: sky.night, clouds, best, planets: sky.planets, timeZone: place.timeZone, now }),
+      summary: shortVerdict({ night: sky.night, clouds, best, timeZone: place.timeZone, now }),
+      band: bandLine({ night: sky.night, clouds, falls: weather?.falls ?? null, best, timeZone: place.timeZone, now }),
     }
-  }, [sky, forecast, place.timeZone])
+  }, [sky, forecast, place.timeZone, now])
 }

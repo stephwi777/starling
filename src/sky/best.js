@@ -13,7 +13,16 @@ function isGood(night, clouds, i) {
   return clouds[hour] !== null && clouds[hour] < 40
 }
 
-export function clearWindows(night, clouds) {
+function firstAhead(night, now) {
+  const last = night.times.length - 1
+
+  if (!now || now < night.times[0] || now > night.times[last]) return 0
+
+  return night.times.findIndex(time => time >= now)
+}
+
+export function clearWindows(night, clouds, now) {
+  const ahead = firstAhead(night, now)
   const runs = []
   let run = null
 
@@ -29,11 +38,14 @@ export function clearWindows(night, clouds) {
     }
   })
 
-  return runs.filter(({ from, to }) => to - from >= 3)
+  return runs
+    .filter(({ to }) => to >= ahead)
+    .map(run => (run.from < ahead ? { from: ahead, to: run.to, started: true } : run))
+    .filter(({ from, to }) => to - from >= 3)
 }
 
-export function bestWindow(night, clouds) {
-  return clearWindows(night, clouds).reduce((best, run) => (!best || run.to - run.from > best.to - best.from ? run : best), null)
+export function bestWindow(night, clouds, now) {
+  return clearWindows(night, clouds, now).reduce((best, run) => (!best || run.to - run.from > best.to - best.from ? run : best), null)
 }
 
 
@@ -42,18 +54,19 @@ export function bestWindow(night, clouds) {
 
 export function windowEdges(night, best) {
   const last = night.times.length - 1
-  const atDusk = best.from === 0 || night.sun[best.from - 1] >= -18
+  const started = Boolean(best.started)
+  const atDusk = started || best.from === 0 || night.sun[best.from - 1] >= -18
   const atDawn = best.to === last || night.sun[best.to + 1] >= -18
-  const from = atDusk ? night.astroDusk ?? night.times[best.from] : night.times[best.from]
+  const from = atDusk && !started ? night.astroDusk ?? night.times[best.from] : night.times[best.from]
   const to = atDawn ? night.astroDawn ?? night.times[best.to] : night.times[best.to + 1]
 
-  return { from, to, atDusk, atDawn }
+  return { from, to, atDusk, atDawn, started }
 }
 
 function windowTimes(night, best, timeZone) {
-  const { from, to, atDusk, atDawn } = windowEdges(night, best)
+  const { from, to, atDusk, atDawn, started } = windowEdges(night, best)
 
-  return { from: clock(from, timeZone), to: clock(to, timeZone), atDusk, atDawn }
+  return { from: clock(from, timeZone), to: clock(to, timeZone), atDusk, atDawn, started }
 }
 
 function brightestPlanet(planets, best) {
@@ -64,50 +77,55 @@ function brightestPlanet(planets, best) {
     .sort((a, b) => a.mag - b.mag)[0]
 }
 
-export function verdict({ night, clouds, best, planets, timeZone }) {
+export function cloudAverage(night, clouds, now) {
+  const ahead = Math.floor(firstAhead(night, now) / 6)
+  const left = clouds.slice(ahead).filter(value => value !== null)
+  const known = left.length ? left : clouds.filter(value => value !== null)
+
+  return known.reduce((sum, value) => sum + value, 0) / (known.length || 1)
+}
+
+export function verdict({ night, clouds, best, planets, timeZone, now }) {
   if (!night.astroDusk) return 'It doesn’t get fully dark tonight.'
 
   if (!best && !clouds) return 'Not dark for long tonight. Check the sky for clouds.'
 
   if (!best) {
-    const known = (clouds ?? []).filter(value => value !== null)
-    const average = known.reduce((sum, value) => sum + value, 0) / (known.length || 1)
+    const average = cloudAverage(night, clouds, now)
 
     if (average > 70) return 'Cloudy all night. A good night to plan instead.'
 
     return 'Clouds come and go all night. Watch for clear breaks.'
   }
 
-  const { from, to } = windowTimes(night, best, timeZone)
+  const { from, to, started } = windowTimes(night, best, timeZone)
 
-  if (!clouds) return `Dark from ${from} to ${to}. Check the sky for clouds.`
+  if (!clouds) return started ? `Dark now until ${to}. Check the sky for clouds.` : `Dark from ${from} to ${to}. Check the sky for clouds.`
 
   const moon = night.moonLit > 0.6 ? ', but the Moon is bright' : ''
   const planet = brightestPlanet(planets, best)
   const extra = planet ? ` ${planet.name} is the brightest planet up.` : ''
 
-  return `Clear and dark from ${from} to ${to}${moon}.${extra}`
+  return `Clear and dark ${started ? 'now until' : `from ${from} to`} ${to}${moon}.${extra}`
 }
 
 
 
 // SHORT VERDICT
 
-export function shortVerdict({ night, clouds, best, timeZone }) {
+export function shortVerdict({ night, clouds, best, timeZone, now }) {
   if (!night.astroDusk) return 'No full darkness tonight.'
 
   if (!best) {
     if (!clouds) return 'Not dark for long tonight.'
 
-    const known = clouds.filter(value => value !== null)
-    const average = known.reduce((sum, value) => sum + value, 0) / (known.length || 1)
-
-    return average > 70 ? 'Cloudy all night.' : 'Patchy clouds all night.'
+    return cloudAverage(night, clouds, now) > 70 ? 'Cloudy all night.' : 'Patchy clouds all night.'
   }
 
-  const { from, to, atDusk, atDawn } = windowTimes(night, best, timeZone)
+  const { from, to, atDusk, atDawn, started } = windowTimes(night, best, timeZone)
 
-  if (!clouds) return `Dark from ${from} to ${to}.`
+  if (!clouds) return started ? `Dark now until ${to}.` : `Dark from ${from} to ${to}.`
+  if (started) return atDawn ? `Clear and dark now until ${to}.` : `Clear and dark now until clouds return at ${to}.`
   if (!atDusk && !atDawn) return `Clear and dark between clouds, ${from} to ${to}.`
   if (!atDusk) return `Clouds clear by ${from}, then dark until ${to}.`
   if (!atDawn) return `Clear and dark from ${from} until clouds return at ${to}.`

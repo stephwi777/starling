@@ -97,3 +97,55 @@ test('the short verdict says when clouds shape the clear window', () => {
   expect(short([0, 0, 0, 80])).toBe('Clear and dark from 6pm until clouds return at 9pm.')
   expect(short([80, 0, 0, 80])).toBe('Clear and dark between clouds, 7pm to 9pm.')
 })
+
+
+
+// PAST CLEAR SPELLS
+
+const SPELL = Array(36).fill(-30)
+const EVENING = [0, 0, 80, 80, 80, 80]
+
+function at(minutes) {
+  return new Date(START + minutes * 60 * 1000)
+}
+
+test('a spell that is already over is not chosen', () => {
+  const night = makeNight(SPELL)
+  expect(bestWindow(night, EVENING, at(240))).toBeNull()
+  expect(bestWindow(night, EVENING, at(125))).toBeNull()
+})
+
+test('a spell in progress counts from now', () => {
+  const night = makeNight(SPELL)
+  expect(bestWindow(night, EVENING, at(0))).toEqual({ from: 0, to: 11 })
+  expect(bestWindow(night, EVENING, at(5))).toEqual({ from: 1, to: 11, started: true })
+  expect(bestWindow(night, EVENING, at(30))).toEqual({ from: 3, to: 11, started: true })
+})
+
+test('a spell not yet started or a night not yet begun is as before', () => {
+  const night = makeNight(SPELL)
+  expect(bestWindow(night, EVENING, at(-60))).toEqual({ from: 0, to: 11 })
+  expect(bestWindow(night, EVENING, undefined)).toEqual({ from: 0, to: 11 })
+})
+
+test('what is left of a spell must still be long enough', () => {
+  const night = makeNight(SPELL)
+  expect(bestWindow(night, EVENING, at(80))).toEqual({ from: 8, to: 11, started: true })
+  expect(bestWindow(night, EVENING, at(100))).toBeNull()
+})
+
+test('a spell in progress reads as clear now', () => {
+  const night = makeNight(SPELL)
+  const best = bestWindow(night, EVENING, at(5))
+  expect(verdict({ night, clouds: EVENING, best, planets: [], timeZone: ZONE, now: at(5) })).toBe('Clear and dark now until 8pm.')
+  expect(shortVerdict({ night, clouds: EVENING, best, timeZone: ZONE, now: at(5) })).toBe('Clear and dark now until clouds return at 8pm.')
+})
+
+test('with nothing left, only the hours ahead are averaged', () => {
+  const night = makeNight(SPELL)
+  const clouds = [0, 0, 90, 90, 90, 90]
+  const now = at(130)
+  expect(verdict({ night, clouds, best: bestWindow(night, clouds, now), planets: [], timeZone: ZONE, now })).toBe('Cloudy all night. A good night to plan instead.')
+  expect(shortVerdict({ night, clouds, best: null, timeZone: ZONE, now })).toBe('Cloudy all night.')
+  expect(shortVerdict({ night, clouds, best: null, timeZone: ZONE, now: at(-60) })).toBe('Patchy clouds all night.')
+})

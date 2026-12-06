@@ -36,7 +36,7 @@ export async function placeWeather(place, now, options) {
 
   const { night, clouds, timeZone } = found
 
-  return { clouds: shortVerdict({ night, clouds, best: bestWindow(night, clouds), timeZone }), timeZone: timeZone ?? null }
+  return { clouds: shortVerdict({ night, clouds, best: bestWindow(night, clouds, now), timeZone, now }), timeZone: timeZone ?? null }
 }
 
 export async function spotClouds(spot, now, options) {

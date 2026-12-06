@@ -13,8 +13,8 @@ export function useSummary(place, forecast, now) {
   return useMemo(() => {
     const weather = forecast ? nightWeather(forecast, night) : null
     const clouds = weather?.clouds ?? null
-    const best = bestWindow(night, clouds)
+    const best = bestWindow(night, clouds, now)
 
-    return { night, weather, summary: shortVerdict({ night, clouds, best, timeZone: place.timeZone }) }
-  }, [night, forecast, place.timeZone])
+    return { night, weather, summary: shortVerdict({ night, clouds, best, timeZone: place.timeZone, now }) }
+  }, [night, forecast, place.timeZone, now])
 }

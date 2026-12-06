@@ -14,17 +14,17 @@ const PER_HOUR = HOUR / STEP
 
 // BAND LINE
 
-export function bandLine({ night, clouds, falls, best, timeZone }) {
+export function bandLine({ night, clouds, falls, best, timeZone, now }) {
   const { hours, wet, word } = wetHours(night, falls)
 
-  if (!wet.length) return shortVerdict({ night, clouds, best, timeZone })
+  if (!wet.length) return shortVerdict({ night, clouds, best, timeZone, now })
   if (wet.length === hours.length) return fallSentence(night, falls, timeZone)
 
   const first = wet[0]
   const last = wet.at(-1)
   const together = last.hour - first.hour + 1 === wet.length
   const dry = clouds ? clouds.map((cover, h) => (falls[h] ? 100 : cover)) : null
-  const clear = together ? bestWindow(night, dry) : null
+  const clear = together ? bestWindow(night, dry, now) : null
   const end = new Date(last.time.getTime() + HOUR)
 
   if (clear && first === hours[0] && clear.from <= (last.hour + 1) * PER_HOUR) {

@@ -1,5 +1,5 @@
 import { STEP, buildNight } from './night.js'
-import { clearWindows, windowEdges } from './best.js'
+import { clearWindows, cloudAverage, windowEdges } from './best.js'
 import { moonlessWindows } from './darkPanel.js'
 import { wholeHours } from './hours.js'
 import { nightWeather } from './weather.js'
@@ -28,11 +28,11 @@ function none(label, words) {
   return { kind: 'none', from: null, to: null, label, words }
 }
 
-export function nightRow(night, clouds, timeZone, fall = null) {
+export function nightRow(night, clouds, timeZone, fall = null, now = null) {
   if (night.sun.every(alt => alt > 0)) return none('No night', 'Sun up all night')
   if (!night.sun.some(alt => alt < -18)) return none('No full dark', 'Twilight all night')
 
-  const windows = clearWindows(night, clouds).map(run => {
+  const windows = clearWindows(night, clouds, now).map(run => {
     const { from, to } = windowEdges(night, run)
 
     return { from, to }
@@ -41,10 +41,7 @@ export function nightRow(night, clouds, timeZone, fall = null) {
   if (!windows.length && !clouds) return none('Barely dark', 'Under an hour')
 
   if (!windows.length) {
-    const known = clouds.filter(value => value !== null)
-    const average = known.reduce((sum, value) => sum + value, 0) / (known.length || 1)
-
-    const sky = average > 70 ? 'Cloudy all night' : 'Patchy all night'
+    const sky = cloudAverage(night, clouds, now) > 70 ? 'Cloudy all night' : 'Patchy all night'
 
     return { ...none(WET[fall] ?? sky, sky), fall }
   }
@@ -127,7 +124,7 @@ export function sevenNights(place, raw, now) {
   const rows = nights.map((night, index) => {
     const weather = raw ? nightWeather(raw, night) : null
     const clouds = weather?.clouds ?? null
-    const row = nightRow(night, clouds, place.timeZone, nightFall(night, weather?.falls))
+    const row = nightRow(night, clouds, place.timeZone, nightFall(night, weather?.falls), index === 0 ? now : null)
     const blocks = row.label ? [] : nightBlocks(night, clouds, clouds ? moonlessWindows(night) : [], range)
 
     return {

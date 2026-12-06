@@ -19,7 +19,7 @@ export async function cloudAnswer({ home, places, now, signal, fetcher = fetch, 
 
   const { night, clouds, timeZone } = found
   const rows = hourRows(night, clouds, timeZone)
-  const here = homeAnswer({ night, clouds, timeZone })
+  const here = homeAnswer({ night, clouds, timeZone, now })
 
   if (here.kind !== 'cloudy') return { text: here.text, rows }
 

@@ -46,11 +46,11 @@ export function hourRows(night, clouds, timeZone) {
 
 // HOME ANSWER
 
-export function homeAnswer({ night, clouds, timeZone }) {
+export function homeAnswer({ night, clouds, timeZone, now }) {
   if (!night.astroDusk) return { kind: 'never-dark', text: 'It doesn’t get fully dark tonight.' }
   if (!clouds) return { kind: 'failed', text: FAILED }
 
-  const best = bestWindow(night, clouds)
+  const best = bestWindow(night, clouds, now)
 
   if (!best) return { kind: 'cloudy', text: null }
 
