@@ -91,7 +91,7 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', home = nul
 
           <details className="map-how">
             <summary>How the scale works</summary>
-            <p>Higher means more light. 1 is the darkest sky on Earth, 9 a city center. For now the steps are estimated from NASA’s pictures of night lights seen from space, so treat them as a guide.</p>
+            <p>Higher means more light. 1 is the darkest sky on Earth, 9 a city center. The steps come from the World Atlas of Artificial Night Sky Brightness (Falchi and others, 2016), built from satellite measurements made in 2014, so treat them as a guide.</p>
           </details>
         </>
       )}

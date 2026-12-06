@@ -18,7 +18,17 @@ test('the map credits name where the places come from', () => {
 test('the map credits say OpenStreetMap gives the parks, campgrounds, viewpoints and observatories', () => {
   const html = renderToStaticMarkup(<MemoryRouter><Credits /></MemoryRouter>)
 
-  expect(html).toContain('The Sky map, Earth’s city lights at night, and stargazing places: certified dark sky places, parks, campgrounds, viewpoints and observatories.')
+  expect(html).toContain('The Sky map: how bright the night sky is, Earth’s city lights at night, and stargazing places: certified dark sky places, parks, campgrounds, viewpoints and observatories.')
+})
+
+
+test('the map credits cite the light pollution atlas, its data and its license', () => {
+  const html = renderToStaticMarkup(<MemoryRouter><Credits /></MemoryRouter>)
+
+  expect(html).toContain('href="https://doi.org/10.1126/sciadv.1600377"')
+  expect(html).toContain('href="https://doi.org/10.5880/GFZ.1.4.2016.001"')
+  expect(html).toContain('Light pollution: Falchi et al. 2016, The new world atlas of artificial night sky brightness, Science Advances, CC BY-NC 4.0')
+  expect(html).toContain('Atlas data: Falchi et al. 2016, GFZ Data Services')
 })
 
 

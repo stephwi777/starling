@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { toRed } from './baseStyle.js'
-import { TILE, allAround, blurLight, blurPlane, grayForStep, lightNear, paintSteps, skyLight, skyMagnitude, skyStep, stepAt, stepFor, stepForMagnitude, stepsFromGray, stepsFromPixels, tilePoint } from './lightSteps.js'
+import { TILE, allAround, blurLight, blurPlane, grayForStep, lightNear, paintSteps, skyLight, skyMagnitude, skyStep, stepAt, stepFor, stepForMagnitude, stepTileUrl, stepsFromGray, stepsFromPixels, tilePoint } from './lightSteps.js'
 
 
 
@@ -120,6 +120,13 @@ test('a point finds its tile and pixel, wrapping at 180° and stopping short of 
   expect(tilePoint(190, 0, 1)).toEqual(tilePoint(-170, 0, 1))
   expect(tilePoint(0, 89, 3)).toMatchObject({ y: 0, py: 0 })
   expect(tilePoint(0, -89, 3)).toMatchObject({ y: 7, py: 255 })
+})
+
+test('step tiles are fetched from the site, wrapping at 180° and stopping past the poles', () => {
+  expect(stepTileUrl('/starling/', 3, 2, 3)).toBe('/starling/light/3/2/3.png')
+  expect(stepTileUrl('/starling/', 3, -1, 3)).toBe('/starling/light/3/7/3.png')
+  expect(stepTileUrl('/starling/', 3, 8, 3)).toBe('/starling/light/3/0/3.png')
+  expect(stepTileUrl('/starling/', 3, 2, 8)).toBeNull()
 })
 
 test('a step needs all nine tiles around it, except rows past the poles', () => {

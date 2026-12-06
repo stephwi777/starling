@@ -95,6 +95,14 @@ export function stepsFromGray(rgba) {
   return steps
 }
 
+export function stepTileUrl(base, z, x, y) {
+  const n = 2 ** z
+
+  if (y < 0 || y >= n) return null
+
+  return `${base}light/${z}/${((x % n) + n) % n}/${y}.png`
+}
+
 
 
 // BLUR

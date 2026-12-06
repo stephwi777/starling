@@ -96,7 +96,7 @@ test('the Layers card explains how the scale works', () => {
   const html = draw(startLayers([]), 'steps')
 
   expect(html).toContain('<summary>How the scale works</summary>')
-  expect(html).toContain('Higher means more light.')
+  expect(html).toContain('Higher means more light. 1 is the darkest sky on Earth, 9 a city center. The steps come from the World Atlas of Artificial Night Sky Brightness (Falchi and others, 2016), built from satellite measurements made in 2014, so treat them as a guide.')
 })
 
 

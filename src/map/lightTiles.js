@@ -1,11 +1,11 @@
-import { BLUR, NIGHT_LIGHTS, TILE, allAround, blurLight, blurSize, paintSteps, stepAt, stepsFromPixels, tilePoint } from './lightSteps.js'
+import { NIGHT_LIGHTS, STEPS_MAX_ZOOM, TILE, paintSteps, stepAt, stepTileUrl, stepsFromGray, tilePoint } from './lightSteps.js'
 import { PROTOCOL, readTileUrl } from './lightUrls.js'
 
 
 
 // SETTINGS
 
-const SPOT_ZOOM = 7
+const SPOT_ZOOM = STEPS_MAX_ZOOM
 const KEEP = 256
 const TINT = { normal: 'rgb(36 31 94 / 0.55)', red: 'rgb(70 12 10 / 0.55)' }
 
@@ -16,10 +16,6 @@ let registered = false
 
 
 // HELPERS
-
-function clamp(value, low, high) {
-  return Math.min(high, Math.max(low, value))
-}
 
 function remember(cache, key, made) {
   cache.set(key, made.then(found => {
@@ -64,42 +60,33 @@ function nightLights(z, x, y) {
 
 // STEPS
 
-function softened(sharp, blur) {
-  const shrink = 2 ** clamp(Math.floor(Math.log2(blur / 3)), 0, 3)
-  const side = (TILE * 3) / shrink
-  const small = new OffscreenCanvas(side, side)
-  const smallPen = small.getContext('2d', { willReadFrequently: true })
-  const soft = new OffscreenCanvas(TILE * 3, TILE * 3)
-  const softPen = soft.getContext('2d', { willReadFrequently: true })
+async function readSteps(z, x, y) {
+  const url = stepTileUrl(import.meta.env.BASE_URL, z, x, y)
 
-  smallPen.imageSmoothingQuality = 'high'
-  smallPen.drawImage(sharp, 0, 0, side, side)
-  smallPen.putImageData(new ImageData(blurLight(smallPen.getImageData(0, 0, side, side).data, side, blur / shrink), side, side), 0, 0)
-  softPen.imageSmoothingQuality = 'high'
-  softPen.drawImage(small, 0, 0, TILE * 3, TILE * 3)
+  if (!url) return null
 
-  return softPen.getImageData(TILE, TILE, TILE, TILE).data
-}
+  try {
+    const response = await fetch(url)
 
-async function makeSteps(z, x, y) {
-  const around = await Promise.all([-1, 0, 1].flatMap(dy => [-1, 0, 1].map(dx => nightLights(z, x + dx, y + dy))))
+    if (!response.ok) return null
 
-  if (!allAround(around, z, y)) return null
+    const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+    const canvas = new OffscreenCanvas(TILE, TILE)
+    const pen = canvas.getContext('2d', { willReadFrequently: true })
 
-  const sharp = new OffscreenCanvas(TILE * 3, TILE * 3)
-  const sharpPen = sharp.getContext('2d', { willReadFrequently: true })
+    pen.drawImage(image, 0, 0, TILE, TILE)
+    image.close()
 
-  around.forEach((image, i) => image && sharpPen.drawImage(image, (i % 3) * TILE, Math.floor(i / 3) * TILE))
-
-  const [local, wide] = [BLUR.local, BLUR.wide].map(blur => softened(sharp, blurSize(blur, z)))
-
-  return stepsFromPixels(local, wide, sharpPen.getImageData(TILE, TILE, TILE, TILE).data)
+    return stepsFromGray(pen.getImageData(0, 0, TILE, TILE).data)
+  } catch {
+    return null
+  }
 }
 
 function buildSteps(z, x, y) {
   const key = `${z}/${x}/${y}`
 
-  return steps.get(key) ?? remember(steps, key, makeSteps(z, x, y))
+  return steps.get(key) ?? remember(steps, key, readSteps(z, x, y))
 }
 
 export async function skyStepAt(lon, lat) {

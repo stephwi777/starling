@@ -1,4 +1,5 @@
 import { addClouds } from './cloudStyle.js'
+import { STEPS_MAX_ZOOM } from './lightSteps.js'
 import { lightTileUrl } from './lightUrls.js'
 
 
@@ -108,10 +109,13 @@ function restyle(layer, colors, roads) {
 }
 
 function addLights(style, light, lights) {
-  const views = { 'night-lights': 'night', 'darkness-steps': 'steps' }
+  const views = {
+    'night-lights': { view: 'night', maxzoom: LIGHTS_MAX_ZOOM, attribution: 'NASA Black Marble' },
+    'darkness-steps': { view: 'steps', maxzoom: STEPS_MAX_ZOOM, attribution: 'Light pollution: Falchi et al. 2016, CC BY-NC 4.0' },
+  }
   const firstRoad = style.layers.findIndex(layer => /^(road_|highway)/.test(layer.id))
-  const layers = Object.entries(views).map(([id, view]) => {
-    style.sources[id] = { type: 'raster', tiles: [lightTileUrl(view, light)], tileSize: 256, maxzoom: LIGHTS_MAX_ZOOM, attribution: 'NASA Black Marble' }
+  const layers = Object.entries(views).map(([id, { view, maxzoom, attribution }]) => {
+    style.sources[id] = { type: 'raster', tiles: [lightTileUrl(view, light)], tileSize: 256, maxzoom, attribution }
 
     return { id, type: 'raster', source: id, layout: { visibility: lights === view ? 'visible' : 'none' }, paint: { 'raster-fade-duration': 0 } }
   })
