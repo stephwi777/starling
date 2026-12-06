@@ -4,7 +4,7 @@ import { useConstellation } from '../sky/useConstellation.js'
 import { useApod } from '../sky/learn/useApod.js'
 import ApodCard from '../components/learn/ApodCard.jsx'
 import ConstellationCard from '../components/learn/ConstellationCard.jsx'
-import GuideGrid from '../components/learn/GuideGrid.jsx'
+import Shelf from '../components/learn/Shelf.jsx'
 import './Learn.css'
 
 
@@ -17,14 +17,17 @@ export function LearnView({ apod, status, constellation }) {
       <title>Learn | Starling</title>
 
       <div className="inner">
-        <h1>Learn</h1>
-        <p className="learn-lede">A new picture every day, this month’s constellation, and friendly guides to the night sky.</p>
+        <div className="learn-head">
+          <h1>Learn</h1>
+          <p className="learn-lede">A new picture every day, this month’s constellation, and the best space stuff on the web.</p>
+        </div>
 
         <div className="learn-top-row">
           <ApodCard apod={apod} status={status} />
           <ConstellationCard constellation={constellation} />
         </div>
-        <GuideGrid />
+
+        <Shelf />
       </div>
     </main>
   )

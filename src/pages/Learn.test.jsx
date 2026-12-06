@@ -16,8 +16,13 @@ test('the page has its title and every section', () => {
   expect(html).toContain('<h1>Learn</h1>')
   expect(html).toContain('Today’s picture')
   expect(html).toContain('This month’s constellation')
-  expect(html).toContain('Guides')
-  expect(html).toContain('More to explore')
+  expect(html).toContain('Play with space')
+  expect(html).toContain('Read and watch')
+  expect(html).not.toContain('More to explore')
+})
+
+test('the title and lede sit in the same column as the cards', () => {
+  expect(page()).toContain('<div class="learn-head"><h1>Learn</h1>')
 })
 
 test('it still renders before the constellation has loaded', () => {
