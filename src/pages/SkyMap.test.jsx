@@ -147,7 +147,7 @@ test('on wide screens the credits button sits centered under the zoom buttons, o
 test('on phones the cloud timeline sits just above the small sheet, at its measured top', () => {
   const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
 
-  expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-bottom-bar\s*{\s*bottom: calc\(var\(--sheet-drag, var\(--sheet-top, 132px\)\) \+ 8px\);\s*left: 12px;\s*right: 12px;\s*}/)
+  expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-bottom-bar\s*{\s*bottom: calc\(var\(--sheet-top, 132px\) \+ 8px\);\s*left: 12px;\s*right: 12px;/)
   expect(code).toMatch(/<MapPanel panelRef=\{panel\} /)
   expect(code).toMatch(/onPeek=\{peek => setSheetTop\(peek \+ SHEET_GAP\)\}/)
   expect(code).toMatch(/style=\{sheet && sheetTop \? \{ '--sheet-top': `\$\{sheetTop\}px` \} : undefined\}/)
@@ -156,7 +156,7 @@ test('on phones the cloud timeline sits just above the small sheet, at its measu
 test('on phones the cloud timeline hides while the sheet is open, and Play stops with it', () => {
   const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
 
-  expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-stage:has\(\.map-panel\[data-state="open"\]:not\(\[data-dragging\]\)\) \.map-bottom-bar\s*{\s*display: none;\s*}/)
+  expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-stage:has\(\.map-panel\[data-state="open"\]:not\(\[data-dragging\]\)\) \.map-bottom-bar\s*{\s*visibility: hidden;\s*}/)
   expect(code).toMatch(/if \(sheet && expanded && playing\) setPlaying\(false\)/)
 })
 
@@ -269,12 +269,14 @@ test('on phones the cloud bar is one slim row: Play, the slider and the short ti
   expect(css.slice(0, css.indexOf('/* SLIM PHONE TIMELINE */'))).toMatch(/\.cloud-short\s*{\s*display: none;/)
 })
 
-test('while the phone sheet is dragged, the cloud bar rides on top of it, then glides with it as it settles', () => {
+test('on phones the cloud bar stays put and the sheet slides over it, hiding it from keyboards only once it is covered', () => {
   const panel = readFileSync(new URL('../components/map/MapPanel.jsx', import.meta.url), 'utf8')
+  const phone = css.slice(css.indexOf('/* PHONES */'))
 
-  expect(panel).toMatch(/stage\.style\.setProperty\('--sheet-drag', `\$\{stage\.clientHeight - element\.offsetTop - now\.offset\}px`\)/)
-  expect(panel).toMatch(/stage\.style\.removeProperty\('--sheet-drag'\)/)
-  expect(css).toMatch(/:root:not\(\.still\) \.map-bottom-bar\s*{\s*transition: bottom 0\.32s cubic-bezier\(0\.2, 0\.8, 0\.3, 1\);/)
-  expect(css).toMatch(/:root:not\(\.still\) \.map-stage:has\(\.map-panel\[data-dragging\]\) \.map-bottom-bar\s*{\s*transition: none;/)
+  expect(phone).toMatch(/\.map-bottom-bar\s*{\s*bottom: calc\(var\(--sheet-top, 132px\) \+ 8px\);\s*left: 12px;\s*right: 12px;\s*z-index: 4;\s*}/)
+  expect(phone).toMatch(/\.map-stage:has\(\.map-panel\[data-state="open"\]:not\(\[data-dragging\]\)\) \.map-bottom-bar\s*{\s*visibility: hidden;\s*}/)
+  expect(phone).toMatch(/:root:not\(\.still\) \.map-stage:has\(\.map-panel\[data-state="open"\]:not\(\[data-dragging\]\)\) \.map-bottom-bar\s*{\s*transition: visibility 0s 0\.32s;/)
+  expect(panel).not.toContain('--sheet-drag')
+  expect(css).not.toContain('--sheet-drag')
 })
 
