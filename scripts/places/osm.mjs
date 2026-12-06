@@ -40,9 +40,12 @@ const PLACEHOLDERS = [
   /^(camp ?site|site|loop|pad|spot|pitch|lot)\s*#?\s*[\w-]{1,4}$/i,
   /^(blm|usfs|wma|state trust( land)?)$/i,
   /^(unnamed|unknown)\b|\(unnamed\)/i,
+  /^[^\p{L}]*$/u,
 ]
 
 const PRIVATE_NAMES = /easement|open space con?venant|heritage agreement|private nature reserve/i
+const AT_SEA = /\bmarine\b|\bpark zone\b/
+const SHORE_PARKS = /\b(state|provincial)\b.*\bpark\b/
 
 
 
@@ -190,7 +193,7 @@ function counts(tags, kind, area) {
   if (!name || PLACEHOLDERS.some(pattern => pattern.test(name))) return false
   if (tags.access === 'private' || tags.access === 'no' || tags.ownership === 'private') return false
   if (PRIVATE_NAMES.test(`${name} ${title(tags)}`)) return false
-  if (/\bmarine\b/.test(title(tags)) && !/\bpark\b/.test(title(tags))) return false
+  if (AT_SEA.test(title(tags)) && !SHORE_PARKS.test(title(tags))) return false
   if (kind === 'observatory' && tags['observatory:type'] && tags['observatory:type'] !== 'astronomical') return false
   if (kind === 'observatory' && tags['telescope:type'] === 'radio') return false
 

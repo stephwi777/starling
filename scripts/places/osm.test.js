@@ -139,6 +139,13 @@ test('names that only say a place has no name are left out', () => {
   expect(osmPlace(feature({ leisure: 'nature_reserve', name: 'Knowsley State Forest' }))).not.toBeNull()
 })
 
+test('names with no letters at all, like a dot, a number sign or a position, are left out', () => {
+  for (const name of ['.', '#30', '(#12)', '10-09', '-23.823511,146.548059']) {
+    expect(osmPlace(feature({ tourism: 'camp_site', name }))).toBeNull()
+  }
+  expect(osmPlace(feature({ tourism: 'viewpoint', name: 'Ōtepoti Lookout' }))).not.toBeNull()
+})
+
 test('private land and conservation easements are left out', () => {
   const big = square(1000)
 
@@ -163,6 +170,10 @@ test('protected areas out at sea are left out, but a park named for the sea stay
   expect(osmPlace(feature({ name: 'Point Lobos State Marine Reserve', boundary: 'protected_area', protection_title: 'State Marine Reserve' }, square(5000)))).toBeNull()
   expect(osmPlace(feature({ name: 'Smuggler Cove Marine Provincial Park', boundary: 'protected_area', protection_title: 'Provincial Park' }, square(5000)))?.kind).toBe('provincial-park')
   expect(osmPlace(feature({ name: 'Sucia Island Marine State Park', boundary: 'protected_area', protection_title: 'Marine State Park' }, square(5000)))?.kind).toBe('state-park')
+  expect(osmPlace(feature({ name: 'Sawmill Bay State Marine Park', boundary: 'protected_area', protection_title: 'State Marine Park' }, square(5000)))?.kind).toBe('reserve-area')
+  expect(osmPlace(feature({ name: 'Wilsons Promontory Marine National Park', boundary: 'protected_area', designation: 'Marine National Park' }, square(5000)))).toBeNull()
+  expect(osmPlace(feature({ name: 'Ningaloo National Park Zone', boundary: 'protected_area', protection_title: 'National Park Zone' }, square(5000)))).toBeNull()
+  expect(osmPlace(feature({ name: 'Horton Falls National Park', boundary: 'protected_area', protection_title: 'CCA Zone 1 National Park' }, square(5000)))?.kind).toBe('national-park')
 })
 
 test('campgrounds, viewpoints and astronomical observatories count at any size', () => {
