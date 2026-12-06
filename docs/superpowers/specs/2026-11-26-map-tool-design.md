@@ -14,7 +14,7 @@ To answer that, the map shows three things together:
 
 1. **Light pollution:** how bright the sky is anywhere in the world.
 2. **Places to go:** every stargazing place around the globe, with the ones near you first when your location is on.
-3. **The aurora:** where it is right now.
+3. **The aurora:** a line on nights it could reach you (see "Aurora").
 
 Clouds join later as a fourth layer (the Live cloud satellite tool was merged in; see its own design).
 
@@ -182,10 +182,9 @@ Markers are real buttons named "Hawn State Park, state park, dark, 55 miles sout
 | Roads | off | highways and main roads | the calm map has no road lines by default (user, 2026-12-03) |
 | Stargazing places | on | A and B markers | |
 | Observatories | on | observatory and planetarium markers | |
-| Aurora | off | NOAA's aurora ring right now, plus Starling's "eyes" and "phone camera" lines | reuses the Aurora tool's code and look F colors; a line in the panel links to `/tools/aurora` |
 | Clouds | off | satellite, then forecast clouds | designed in `2026-11-26-satellite-tool-design.md`; see "Clouds" below |
 
-Each switch is a real switch with its name and a short note ("How bright the sky is"). Layer order on the map: base map, light pollution, clouds, aurora, markers, labels.
+Each switch is a real switch with its name and a short note ("How bright the sky is"). Layer order on the map: base map, light pollution, clouds, markers, labels.
 
 ### Light pollution scale
 
@@ -209,7 +208,7 @@ Colors (picked 2026-12-03, "1b clearer dark steps" in `mockups/tool-map.html`): 
 
 ### Aurora
 
-When on, the map shows NOAA's ring (look F's five green-teal steps) and the eyes/camera lines from `src/sky/auroraGrid.js` and `src/sky/auroraLines.js`, labeled "Starling's estimate" and NOAA's forecast time. The panel gains a line such as "The aurora is far north tonight. You'd need to be near Thunder Bay to see it." with "Open the Aurora tool". Aurora always shows "now"; the clouds timeline never moves it.
+Replaced on 2026-12-05 by an aurora line in the "Your sky in …" box, shown only on nights the aurora could reach home. See `2026-12-05-sky-map-aurora-line-design.md`.
 
 ### Clouds
 
@@ -229,7 +228,7 @@ One box for both towns (Open-Meteo geocoding, already used by the location windo
 Addresses the builder supports (Claude's call):
 
 - `/map` (default)
-- `/map?layers=clouds` or `?layers=aurora,clouds` (turns layers on; used by Tonight and the Aurora tool)
+- `/map?layers=clouds` (turns layers on; used by Tonight)
 - `/map?place=<id>` (opens a place)
 - `/map?at=<lat>,<lon>,<zoom>` (opens a view)
 
@@ -304,7 +303,7 @@ One layer at a time, as the user asked; each step is usable on its own:
 1. **Base map and page:** MapLibre with the restyled OpenFreeMap style, the side panel and bottom sheet, Layers menu (with switches for layers that don't exist yet hidden), search, home marker, no-location state, links into the map, footer below.
 2. **Light pollution:** the 9-color pictures (on NASA's night lights until the atlas file arrives), the scale, "This spot", and "Your sky at home" in the answer.
 3. **Places:** certified places first (worldwide; the DarkSky email is sent but not waited on), then parks/campgrounds/viewpoints for the US and Canada, then observatories and planetariums, star nights lines, the completeness check and "Suggest a place".
-4. **Aurora layer**, reusing the Aurora tool's code.
+4. **Aurora line** (replaces the Aurora layer), per `2026-12-05-sky-map-aurora-line-design.md`.
 5. **Clouds layer**, per the clouds spec.
 6. **Later:** live star party dates (b), stargazer-recommended spots (C).
 

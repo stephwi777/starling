@@ -23,6 +23,7 @@ import { CLOUD_PREFIX, ringBounds } from '../map/cloudStyle.js'
 import { cloudinessAt } from '../map/cloudTiles.js'
 import { cloudAnswer } from '../map/cloudAnswer.js'
 import { FAILED } from '../map/cloudWords.js'
+import { loadAuroraLine } from '../map/auroraLine.js'
 import { cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, ringInView, ringPadding } from '../map/cloudScene.js'
 import useMedia from '../hooks/useMedia.js'
 import MapCanvas from '../components/map/MapCanvas.jsx'
@@ -105,6 +106,7 @@ function SkyMap() {
   const [playing, setPlaying] = useState(false)
   const [answer, setAnswer] = useState({ key: null, found: null })
   const [cloudNow, setCloudNow] = useState(() => Date.now())
+  const [aurora, setAurora] = useState({ key: null, line: null })
   const still = useStill()
   const cloudKey = `${reach} ${light}`
   const [playedFor, setPlayedFor] = useState(cloudKey)
@@ -196,6 +198,18 @@ function SkyMap() {
     return () => {
       current = false
     }
+  }, [placeKey])
+
+  useEffect(() => {
+    if (isSample) return
+
+    const ask = new AbortController()
+
+    loadAuroraLine(place, new Date(), { signal: ask.signal }).then(line => {
+      if (!ask.signal.aborted) setAurora({ key: placeKey, line })
+    }, () => {})
+
+    return () => ask.abort()
   }, [placeKey])
 
   useEffect(() => {
@@ -646,7 +660,7 @@ function SkyMap() {
           ) : chosen ? (
             <PlaceView place={chosen} home={home} clouds={placeSky.id === chosen.id ? placeSky.clouds : CHECKING} tonight={tonight} nights={starNightsFor(chosen, new Date())} advanced={mode === 'advanced'} onBack={closePlace} backRef={placeBack} />
           ) : (
-            <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={places} searchPlaces={searchPlaces} answerReady={answerReady} clouds={layers.clouds && home ? (answer.key === placeKey ? answer.found : null) : undefined} onSearchStart={startSearch} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} onHover={found => placeMarks.current?.hover(found)} />
+            <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={places} searchPlaces={searchPlaces} answerReady={answerReady} aurora={aurora.key === placeKey ? aurora.line : null} clouds={layers.clouds && home ? (answer.key === placeKey ? answer.found : null) : undefined} onSearchStart={startSearch} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} onHover={found => placeMarks.current?.hover(found)} />
           )}
         </MapPanel>
 

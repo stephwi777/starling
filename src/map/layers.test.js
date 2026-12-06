@@ -11,7 +11,11 @@ test('light pollution is ready and starts on', () => {
 })
 
 test('a link turns layers on over the defaults', () => {
-  expect(startLayers(['roads'])).toEqual({ lights: true, roads: true, places: true, observatories: true, aurora: false, clouds: false })
+  expect(startLayers(['roads'])).toEqual({ lights: true, roads: true, places: true, observatories: true, clouds: false })
+})
+
+test('there is no Aurora layer; the aurora is a line in the Your sky box', () => {
+  expect(LAYERS.some(layer => layer.id === 'aurora')).toBe(false)
 })
 
 test('Stargazing places is a ready layer, on at the start', () => {

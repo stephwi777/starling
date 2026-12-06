@@ -10,7 +10,7 @@ import { kpNow, parseKp } from './auroraTimes.js'
 const NOAA = 'https://services.swpc.noaa.gov'
 const MINUTE = 60 * 1000
 
-const SOURCES = {
+export const SOURCES = {
   ovation: `${NOAA}/json/ovation_aurora_latest.json`,
   minutes: `${NOAA}/json/planetary_k_index_1m.json`,
   speed: `${NOAA}/products/summary/solar-wind-speed.json`,

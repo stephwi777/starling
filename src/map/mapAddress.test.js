@@ -18,7 +18,7 @@ test('broken view links are ignored', () => {
 })
 
 test('layer links keep known layers that start off, once each, in menu order', () => {
-  expect(readMapAddress('?layers=clouds,aurora,clouds,lasers,lights').layers).toEqual(['aurora', 'clouds'])
+  expect(readMapAddress('?layers=clouds,aurora,clouds,lasers,lights').layers).toEqual(['clouds'])
   expect(readMapAddress('').layers).toEqual([])
 })
 
