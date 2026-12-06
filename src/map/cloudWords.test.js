@@ -16,6 +16,7 @@ function fakeNight({ darkFrom = 1, darkTo = 11, hours = 12, dark = true } = {}) 
 }
 
 const cover = (...values) => Array.from({ length: 12 }, (_, i) => values[i % values.length])
+const at = time => new Date(`2026-12-06T${time}Z`)
 
 
 
@@ -66,8 +67,34 @@ test('hourRows is empty when it never gets dark', () => {
 })
 
 test('clearRun needs 2 clear hours', () => {
-  expect(clearRun(fakeNight(), [90, 90, 90, 90, 10, 90, 90, 90, 90, 90, 90, 90])).toBe(null)
-  expect(clock(clearRun(fakeNight(), [90, 90, 90, 90, 90, 10, 10, 10, 90, 90, 90, 90]).from, TZ)).toBe('11pm')
+  expect(clearRun(fakeNight(), [90, 90, 90, 90, 10, 90, 90, 90, 90, 90, 90, 90], at('00:00'))).toBe(null)
+  expect(clock(clearRun(fakeNight(), [90, 90, 90, 90, 90, 10, 10, 10, 90, 90, 90, 90], at('00:00')).from, TZ)).toBe('11pm')
+})
+
+test('a clear spell that starts later keeps its start time', () => {
+  const run = clearRun(fakeNight(), [90, 90, 90, 90, 90, 10, 10, 10, 90, 90, 90, 90], at('02:30'))
+
+  expect(clock(run.from, TZ)).toBe('11pm')
+  expect(run.started).toBe(false)
+})
+
+test('a clear spell already under way is clear from now', () => {
+  expect(clearRun(fakeNight(), [90, 10, 10, 10, 10, 10, 90, 90, 90, 90, 90, 90], at('02:00'))).toEqual({ from: at('02:00'), to: at('06:00'), started: true })
+})
+
+test('a clear spell that ended before now does not count', () => {
+  expect(clearRun(fakeNight(), [90, 10, 10, 10, 90, 90, 90, 90, 90, 90, 90, 90], at('05:00'))).toBe(null)
+})
+
+test('a clear spell under way needs 2 clear hours left after now', () => {
+  expect(clearRun(fakeNight(), [90, 10, 10, 10, 10, 10, 90, 90, 90, 90, 90, 90], at('04:30'))).toBe(null)
+})
+
+test('a later clear spell still counts after an earlier one has passed', () => {
+  const run = clearRun(fakeNight(), [90, 10, 10, 10, 90, 90, 90, 10, 10, 10, 90, 90], at('05:00'))
+
+  expect(clock(run.from, TZ)).toBe('1am')
+  expect(run.started).toBe(false)
 })
 
 
@@ -92,6 +119,10 @@ test('placeAnswer names the place, its distance and direction, and the start tim
     note: 'Check it’s open at night before you go.',
     place: HAWN,
   })
+})
+
+test('a place whose clear spell is under way is clear and dark now', () => {
+  expect(placeAnswer({ place: HAWN, home: ST_LOUIS, from: at('05:00'), started: true, timeZone: TZ }).text).toBe('Cloudy here all night. Clear and dark now at Hawn State Park, 55 mi south.')
 })
 
 test('a certified place gets no note', () => {

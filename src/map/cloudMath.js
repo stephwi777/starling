@@ -194,6 +194,22 @@ export function mixPixel({ close, now, later, blend, lat, lon, allSharp }) {
   return close * weight + wide * (1 - weight)
 }
 
+export function storedPixel(pixel) {
+  if (pixel.close === null && pixel.now === null && pixel.later === null) return NO_DATA
+
+  const now = pixel.now ?? 0
+
+  return Math.round(mixPixel({ ...pixel, now, later: pixel.later ?? now }) * 254)
+}
+
+export const drawnCloud = stored => (stored === NO_DATA ? 0 : stored / 254)
+
+export function lookupCloud(stored, lat, lon) {
+  if (stored === NO_DATA || (poleFade(lat) < 1 && sharpWeight(lat, lon) < 1)) return null
+
+  return stored / 254
+}
+
 
 
 // RING

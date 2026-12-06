@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
+import { lookupCloud } from './cloudMath.js'
 import { ringBounds } from './cloudStyle.js'
-import { FRESH_MS, cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, playStep, ringInView } from './cloudScene.js'
+import { FRESH_MS, cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, playStep, ringInView, ringPadding } from './cloudScene.js'
 
 
 
@@ -67,6 +68,13 @@ test('cloudLookup asks about the marker’s own spot in the shown frame', () => 
   expect(asked).toEqual([[FRAMES[3], NEAR_PLACE.longitude, NEAR_PLACE.latitude]])
 })
 
+test('a far-north marker under the faded world picture is neither cloudy nor clear', () => {
+  const tromso = { latitude: 69.65, longitude: 18.96 }
+  const lookup = cloudLookup({ frame: 'f', home: null, reach: 'world', at: (frame, lon, lat) => lookupCloud(25, lat, lon) })
+
+  expect(lookup(tromso)).toBe(null)
+})
+
 test('without a home every marker is judged, as Worldwide', () => {
   expect(cloudLookup({ frame: FRAMES[12], home: null, reach: 'near', at: () => 0.9 })(FAR_PLACE)).toBe(true)
 })
@@ -84,6 +92,27 @@ test('a marker on the next world copy inside the ring still counts as near', () 
 test('ringInView is false when the ring spills past the bounds', () => {
   expect(ringInView(ringBounds(HOME), HOME)).toBe(true)
   expect(ringInView([[HOME.longitude - 1, HOME.latitude - 1], [HOME.longitude + 1, HOME.latitude + 1]], HOME)).toBe(false)
+})
+
+test('the ring fit keeps clear of the bottom bar and its offset from the map’s edge', () => {
+  expect(ringPadding({ top: 0, right: 0, bottom: 0, left: 386 }, { offset: 40, height: 180, timeline: 112, loaded: true, sheet: false })).toEqual({ top: 0, right: 0, bottom: 220, left: 386 })
+})
+
+test('before the timeline has its full height, the ring fit reserves it', () => {
+  const none = { top: 0, right: 0, bottom: 0, left: 0 }
+
+  expect(ringPadding(none, { offset: 16, height: 0, timeline: 0, loaded: false, sheet: false }).bottom).toBe(136)
+  expect(ringPadding(none, { offset: 16, height: 30, timeline: 30, loaded: false, sheet: false }).bottom).toBe(136)
+  expect(ringPadding(none, { offset: 16, height: 60, timeline: 0, loaded: false, sheet: false }).bottom).toBe(196)
+  expect(ringPadding(none, { offset: 16, height: 60, timeline: 0, loaded: true, sheet: false }).bottom).toBe(196)
+})
+
+test('on phones the bar above the sheet sets the ring’s room, never less than the sheet’s', () => {
+  const sheet = { top: 0, right: 0, bottom: 150, left: 0 }
+
+  expect(ringPadding(sheet, { offset: 140, height: 187, timeline: 187, loaded: true, sheet: true }).bottom).toBe(327)
+  expect(ringPadding(sheet, { offset: 140, height: 0, timeline: 0, loaded: false, sheet: true }).bottom).toBe(330)
+  expect(ringPadding({ ...sheet, bottom: 500 }, { offset: 140, height: 187, timeline: 187, loaded: true, sheet: true }).bottom).toBe(500)
 })
 
 test('ringInView finds the ring on a world copy of the view', () => {

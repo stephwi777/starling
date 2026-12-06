@@ -7,6 +7,7 @@ import { nextFrame } from './cloudTimes.js'
 // SETTINGS
 
 export const FRESH_MS = 10 * 60 * 1000
+export const TIMELINE_ROOM = { phone: 190, wide: 120 }
 
 
 
@@ -71,4 +72,11 @@ export function ringInView([[west, south], [east, north]], home) {
   const [[ringWest, ringSouth], [ringEast, ringNorth]] = ringBounds(home)
 
   return west <= ringWest + shift && east >= ringEast + shift && south <= ringSouth && north >= ringNorth
+}
+
+export function ringPadding(padding, { offset, height, timeline, loaded, sheet }) {
+  const reserve = sheet ? TIMELINE_ROOM.phone : TIMELINE_ROOM.wide
+  const full = loaded && timeline > 0 ? timeline : Math.max(timeline, reserve)
+
+  return { ...padding, bottom: Math.max(padding.bottom, offset + height - timeline + full) }
 }

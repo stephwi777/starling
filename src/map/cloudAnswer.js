@@ -28,14 +28,14 @@ export async function cloudAnswer({ home, places, now, signal, fetcher = fetch, 
   if (!grid) return { text: 'Cloudy here all night.', rows }
 
   const likely = candidatePlaces(places, home)
-    .filter(place => clearRun(night, placeClouds(grid, place, night)))
+    .filter(place => clearRun(night, placeClouds(grid, place, night), now))
     .slice(0, DOUBLE_CHECKED)
 
   for (const place of likely) {
     const own = await placeNight(place, now, { signal, fetcher })
-    const run = own?.clouds ? clearRun(own.night, own.clouds) : null
+    const run = own?.clouds ? clearRun(own.night, own.clouds, now) : null
 
-    if (run) return { ...placeAnswer({ place, home, from: run.from, timeZone }), rows }
+    if (run) return { ...placeAnswer({ place, home, from: run.from, started: run.started, timeZone }), rows }
   }
 
   return { ...noPlaceAnswer(home), rows }

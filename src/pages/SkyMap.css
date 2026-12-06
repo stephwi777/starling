@@ -488,8 +488,13 @@
   }
 
   .map-bottom-bar {
+    bottom: calc(var(--sheet-top, 132px) + 8px);
     left: 12px;
     right: 12px;
+  }
+
+  .map-stage:has(.map-panel[data-state="open"]) .map-bottom-bar {
+    display: none;
   }
 
   .map-failed {

@@ -362,6 +362,7 @@ test('markers outside the lookup’s reach are left alone', () => {
 
   handle.setClouds(() => null)
   expect(element.hasAttribute('data-clear')).toBe(false)
+  expect(element.getAttribute('aria-label')).not.toMatch(/this photo/)
   vi.unstubAllGlobals()
 })
 

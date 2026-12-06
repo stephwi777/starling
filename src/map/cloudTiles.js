@@ -1,4 +1,4 @@
-import { BLOCK_MARGIN, BLOCK_PIXELS, NO_DATA, TILE, blockBox, blockKeys, cloudiness, latOf, lonOf, mixPixel, ringFade, sharpCover, tileBox, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
+import { BLOCK_MARGIN, BLOCK_PIXELS, NO_DATA, TILE, blockBox, blockKeys, cloudiness, drawnCloud, latOf, lonOf, lookupCloud, ringFade, sharpCover, storedPixel, tileBox, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
 import { PROTOCOL, SHARP_LAYER, WORLD_LAYER, mapUrl, readCloudUrl } from './cloudUrls.js'
 
 
@@ -148,11 +148,11 @@ async function readTile(z, x, y, frame) {
     for (let px = 0; px < TILE; px++) {
       const i = py * TILE + px
       const mx = box[0] + ((px + 0.5) / TILE) * (box[2] - box[0])
-      const now = world.list.length ? worldAt(world.list, mx, my) ?? 0 : 0
+      const now = world.list.length ? worldAt(world.list, mx, my) : null
       const later = worldNext.list.length ? worldAt(worldNext.list, mx, my) ?? now : now
       const close = sharp && sharp[i * 4 + 3] > 0 ? cloudiness(sharp[i * 4]) : null
 
-      clouds[i] = Math.round(mixPixel({ close, now, later, blend: frame.blend, lat, lon: lonOf(mx), allSharp }) * 254)
+      clouds[i] = storedPixel({ close, now, later, blend: frame.blend, lat, lon: lonOf(mx), allSharp })
     }
   }
 
@@ -192,7 +192,7 @@ export function cloudinessAt(frame, lon, lat) {
     const { x, y, index } = tileSpot(z, wrapped, clamped)
     const clouds = ready.get(tileKey(frame, z, x, y))
 
-    if (clouds) return clouds[index] / 254
+    if (clouds) return lookupCloud(clouds[index], lat, wrapped)
   }
 
   return null
@@ -222,7 +222,7 @@ async function paintTile(z, x, y, frame, near) {
         image.data[i * 4] = red
         image.data[i * 4 + 1] = green
         image.data[i * 4 + 2] = blue
-        image.data[i * 4 + 3] = Math.round((clouds[i] / 254) * OPACITY * edge * 255)
+        image.data[i * 4 + 3] = Math.round(drawnCloud(clouds[i]) * OPACITY * edge * 255)
       }
     }
 

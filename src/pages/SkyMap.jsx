@@ -23,7 +23,7 @@ import { CLOUD_PREFIX, ringBounds } from '../map/cloudStyle.js'
 import { cloudinessAt } from '../map/cloudTiles.js'
 import { cloudAnswer } from '../map/cloudAnswer.js'
 import { FAILED } from '../map/cloudWords.js'
-import { cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, ringInView } from '../map/cloudScene.js'
+import { cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, ringInView, ringPadding } from '../map/cloudScene.js'
 import useMedia from '../hooks/useMedia.js'
 import MapCanvas from '../components/map/MapCanvas.jsx'
 import MapButtons from '../components/map/MapButtons.jsx'
@@ -124,7 +124,13 @@ function SkyMap() {
   const sheet = useMedia(PHONE)
   const [open, setOpen] = useState(true)
   const [expanded, setExpanded] = useState(Boolean(linked))
+  const panel = useRef(null)
+  const [sheetTop, setSheetTop] = useState(null)
+
+  if (sheet && expanded && playing) setPlaying(false)
+
   const closeButton = useRef(null)
+  const bottomBar = useRef(null)
   const opener = useRef(null)
   const toggled = useRef(false)
   const moved = useRef(false)
@@ -193,10 +199,25 @@ function SkyMap() {
   }, [placeKey])
 
   useEffect(() => {
+    const element = panel.current
+
+    if (!sheet || !element || typeof ResizeObserver === 'undefined') return
+
+    const watch = new ResizeObserver(() => {
+      if (element.dataset.state === 'small') setSheetTop(element.parentElement.clientHeight - element.offsetTop)
+    })
+
+    watch.observe(element)
+
+    return () => watch.disconnect()
+  }, [sheet])
+
+  useEffect(() => {
     if (!map || placeKey === shownKey.current) return
 
     shownKey.current = placeKey
-    if (goesHome({ isSample, linked: Boolean(address.at || linked), moved: moved.current })) moveMap(map, startView({ place, isSample, at: null }), motionOff(), room())
+    if (layers.clouds && reach === 'near' && !address.at && !address.place) fitRing(map)
+    else if (goesHome({ isSample, linked: Boolean(address.at || linked), moved: moved.current })) moveMap(map, startView({ place, isSample, at: null }), motionOff(), room())
   }, [map, placeKey])
 
   useEffect(() => {
@@ -523,17 +544,28 @@ function SkyMap() {
   }
 
   function fitRing(target) {
-    if (!target || !home || ringInView(seenBounds(target), home)) return
+    if (!target || !home) return
 
-    moveMap(target, { bounds: ringBounds(home) }, motionOff(), room())
+    const padding = ringRoom()
+
+    if (ringInView(seenBounds(target, padding), home)) return
+
+    moveMap(target, { bounds: ringBounds(home) }, motionOff(), padding)
   }
 
   function room() {
     return mapPadding({ sheet, open })
   }
 
-  function seenBounds(target) {
-    const padding = room()
+  function ringRoom() {
+    const bar = bottomBar.current
+
+    if (!bar) return room()
+
+    return ringPadding(room(), { offset: parseFloat(getComputedStyle(bar).bottom) || 0, height: bar.offsetHeight, timeline: bar.querySelector('.cloud-timeline')?.offsetHeight ?? 0, loaded: frames.list.length > 0, sheet })
+  }
+
+  function seenBounds(target, padding) {
     const canvas = target.getCanvas()
     const corner = target.unproject([padding.left, canvas.clientHeight - padding.bottom])
     const across = target.unproject([canvas.clientWidth - padding.right, padding.top])
@@ -588,7 +620,7 @@ function SkyMap() {
     <main className="map-page">
       <title>Sky map | Starling</title>
 
-      <section className="map-stage" aria-label="Map of stargazing places and light pollution">
+      <section className="map-stage" aria-label="Map of stargazing places and light pollution" style={sheet && sheetTop ? { '--sheet-top': `${sheetTop}px` } : undefined}>
         {/* PANEL */}
 
         {!sheet && !open && (
@@ -603,7 +635,7 @@ function SkyMap() {
           </button>
         )}
 
-        <MapPanel sheet={sheet} open={open} expanded={expanded} onClose={() => toggle(false)} onExpand={() => setExpanded(!expanded)} closeRef={closeButton}>
+        <MapPanel panelRef={panel} sheet={sheet} open={open} expanded={expanded} onClose={() => toggle(false)} onExpand={() => setExpanded(!expanded)} closeRef={closeButton}>
           {shown ? (
             <SpotView spot={shown.spot} step={shown.step} clouds={shown.clouds} home={home} advanced={mode === 'advanced'} onBack={closeSpot} backRef={spotBack} />
           ) : chosen ? (
@@ -642,7 +674,7 @@ function SkyMap() {
 
         {/* BOTTOM */}
 
-        <div className="map-bottom-bar">
+        <div ref={bottomBar} className="map-bottom-bar">
           {layers.lights && lightsView === 'steps' && <LightScale view={lightsView} light={light} />}
           {layers.clouds && (
             <CloudTimeline

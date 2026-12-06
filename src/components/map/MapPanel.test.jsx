@@ -58,6 +58,10 @@ test('on phones the panel is a sheet that grows with its handle, never closed', 
   expect(panel({ sheet: true, expanded: true })).toContain('Show less')
 })
 
+test('the panel hands its element to the page, so the page can measure the sheet', () => {
+  expect(readFileSync(new URL('./MapPanel.jsx', import.meta.url), 'utf8')).toMatch(/function MapPanel\(\{ panelRef, [^}]*\}\)[\s\S]*<aside ref=\{panelRef\} id="map-panel"/)
+})
+
 
 
 // LIST VIEW

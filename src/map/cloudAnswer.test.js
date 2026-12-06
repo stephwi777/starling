@@ -9,6 +9,7 @@ import { memoryStorage, PLACES, ST_LOUIS } from './cloudFixtures.js'
 
 const HOME = ST_LOUIS
 const NOW = new Date('2026-12-05T21:10:00Z')
+const LATE = new Date('2026-12-06T03:30:00Z')
 const HOUR = 3600000
 const OFFSET = -21600
 const first = Math.floor(+NOW / HOUR) * HOUR - 48 * HOUR
@@ -17,21 +18,24 @@ const hours = Array.from({ length: 10 * 24 }, (_, i) => first + i * HOUR)
 const cover = percent => () => percent
 const clearSouth = point => (point.latitude < HOME.latitude ? 10 : 95)
 const clearEverywhere = cover(10)
+const clearEarly = hour => (hour < Date.parse('2026-12-06T03:00:00Z') ? 10 : 95)
+const clearLate = hour => (hour >= Date.parse('2026-12-06T06:00:00Z') ? 10 : 95)
+const lateNearHome = (point, hour) => (Math.abs(point.latitude - HOME.latitude) < 0.5 ? clearLate(hour) : clearEarly(hour))
 
-function singlePoint(percent) {
+function singlePoint(rule) {
   return {
     timezone: 'America/Chicago',
     utc_offset_seconds: OFFSET,
     hourly_units: {},
     hourly: {
       time: hours.map(hour => new Date(hour + OFFSET * 1000).toISOString().slice(0, 16)),
-      cloud_cover: hours.map(() => percent),
+      cloud_cover: hours.map(hour => rule(hour)),
     },
   }
 }
 
 function gridJson(rule) {
-  return gridPoints(HOME).map(point => ({ hourly: { time: hours.map(hour => hour / 1000), cloud_cover: hours.map(() => rule(point)) } }))
+  return gridPoints(HOME).map(point => ({ hourly: { time: hours.map(hour => hour / 1000), cloud_cover: hours.map(hour => rule(point, hour)) } }))
 }
 
 function fakeOpenMeteo({ home, grid, places = {} }) {
@@ -51,20 +55,20 @@ function fakeOpenMeteo({ home, grid, places = {} }) {
 
     const latitude = Number(params.get('latitude'))
 
-    if (Math.abs(latitude - HOME.latitude) < 1e-6) return reply(home === 'fail' ? 'fail' : singlePoint(home()))
+    if (Math.abs(latitude - HOME.latitude) < 1e-6) return reply(home === 'fail' ? 'fail' : singlePoint(home))
 
     asked.places += 1
 
     const place = PLACES.find(candidate => Math.abs(candidate.latitude - latitude) < 1e-6)
     const own = places[place.id]
 
-    return reply(own === 'fail' ? 'fail' : singlePoint(own ? own() : 95))
+    return reply(own === 'fail' ? 'fail' : singlePoint(own ?? cover(95)))
   }
 
   return { fetcher, asked }
 }
 
-const ask = fetcher => cloudAnswer({ home: HOME, places: PLACES, now: NOW, fetcher, storage: memoryStorage() })
+const ask = (fetcher, now = NOW) => cloudAnswer({ home: HOME, places: PLACES, now, fetcher, storage: memoryStorage() })
 
 
 
@@ -101,6 +105,21 @@ test('no more than 3 candidates are double-checked', async () => {
   expect(answer.link).toEqual({ to: '/tonight', text: 'Maybe tomorrow?' })
 })
 
+test('a place that is clear right now says so instead of naming a past start time', async () => {
+  const { fetcher } = fakeOpenMeteo({ home: cover(95), grid: clearEverywhere, places: { 'certified-far': cover(10) } })
+
+  expect((await ask(fetcher, LATE)).text).toBe('Cloudy here all night. Clear and dark now at certified-far, 120 mi north.')
+})
+
+test('places whose clear spell has passed are neither named nor double-checked', async () => {
+  const { fetcher, asked } = fakeOpenMeteo({ home: cover(95), grid: lateNearHome, places: { 'certified-far': clearEarly, 'forest-far': clearEarly, 'viewpoint-near': clearLate } })
+  const answer = await ask(fetcher, LATE)
+
+  expect(answer.place.id).toBe('viewpoint-near')
+  expect(answer.text).toMatch(/^Cloudy here all night\. Clear and dark at viewpoint-near, 20 mi east, from /)
+  expect(asked.places).toBe(2)
+})
+
 test('a failed home forecast says so and keeps no rows', async () => {
   const { fetcher } = fakeOpenMeteo({ home: 'fail' })
 
@@ -108,7 +127,7 @@ test('a failed home forecast says so and keeps no rows', async () => {
 })
 
 test('a failed grid says it is cloudy here and keeps the rows', async () => {
-  const fetcher = async url => (new URL(url).searchParams.get('hourly') === 'cloud_cover' ? { ok: false, status: 429 } : { ok: true, json: async () => singlePoint(95) })
+  const fetcher = async url => (new URL(url).searchParams.get('hourly') === 'cloud_cover' ? { ok: false, status: 429 } : { ok: true, json: async () => singlePoint(cover(95)) })
   const answer = await ask(fetcher)
 
   expect(answer.text).toBe('Cloudy here all night.')

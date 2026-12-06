@@ -63,14 +63,16 @@ export function homeAnswer({ night, clouds, timeZone }) {
   return { kind: 'between', text: `Clear here from about ${clock(from, timeZone)} to ${clock(to, timeZone)}.` }
 }
 
-export function clearRun(night, clouds) {
-  const run = clearWindows(night, clouds).find(({ from, to }) => to - from >= 12)
+export function clearRun(night, clouds, now) {
+  const past = night.times.findLastIndex(time => time <= now)
+  const run = clearWindows(night, clouds).find(({ from, to }) => to - Math.max(from, past) >= 12)
 
   if (!run) return null
 
   const { from, to } = windowEdges(night, run)
+  const started = from <= now
 
-  return { from, to }
+  return { from: started ? now : from, to, started }
 }
 
 
@@ -96,9 +98,11 @@ export function candidatePlaces(places, home) {
     .map(({ place }) => place)
 }
 
-export function placeAnswer({ place, home, from, timeZone }) {
+export function placeAnswer({ place, home, from, started = false, timeZone }) {
+  const away = shortAway(awayFrom(home, place))
+
   return {
-    text: `Cloudy here all night. Clear and dark at ${place.name}, ${shortAway(awayFrom(home, place))}, from ${clock(from, timeZone)}.`,
+    text: started ? `Cloudy here all night. Clear and dark now at ${place.name}, ${away}.` : `Cloudy here all night. Clear and dark at ${place.name}, ${away}, from ${clock(from, timeZone)}.`,
     note: CERTIFIED.includes(place.kind) ? '' : 'Check it’s open at night before you go.',
     place,
   }

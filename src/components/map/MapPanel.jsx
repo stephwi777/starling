@@ -5,7 +5,7 @@ import './MapPanel.css'
 
 // MAP PANEL
 
-function MapPanel({ sheet, open, expanded, onClose, onExpand, closeRef, children }) {
+function MapPanel({ panelRef, sheet, open, expanded, onClose, onExpand, closeRef, children }) {
   const state = sheet ? (expanded ? 'open' : 'small') : (open ? 'open' : 'closed')
   const hidden = !sheet && !open
 
@@ -13,7 +13,7 @@ function MapPanel({ sheet, open, expanded, onClose, onExpand, closeRef, children
     <>
       {hidden && <h1 className="visually-hidden">Sky map</h1>}
 
-      <aside id="map-panel" className="map-panel" data-state={state} aria-labelledby="map-title" inert={hidden || undefined}>
+      <aside ref={panelRef} id="map-panel" className="map-panel" data-state={state} aria-labelledby="map-title" inert={hidden || undefined}>
         <div className="map-panel-head">
           <h1 id="map-title">Sky map</h1>
 

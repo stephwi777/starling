@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { blockBox, blockKeys, cloudiness, milesBetween, mixPixel, NO_DATA, poleFade, ringFade, ringLine, sampleBlock, sharpWeight, tileBox, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
+import { blockBox, blockKeys, cloudiness, drawnCloud, lookupCloud, milesBetween, mixPixel, NO_DATA, poleFade, ringFade, ringLine, sampleBlock, sharpWeight, storedPixel, tileBox, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
 
 
 
@@ -79,6 +79,33 @@ test('mixPixel uses the sharp photo inside, the world picture outside, and blend
 
 test('mixPixel fades the world picture out near its polar edge', () => {
   expect(mixPixel({ close: null, now: 1, later: 1, blend: 0, lat: 72, lon: 10, allSharp: false })).toBeLessThan(0.2)
+})
+
+test('a pixel with no photo data at all is stored as unknown and drawn as clear', () => {
+  expect(storedPixel({ close: null, now: null, later: null, blend: 0, lat: 78, lon: 15, allSharp: false })).toBe(NO_DATA)
+  expect(drawnCloud(NO_DATA)).toBe(0)
+})
+
+test('a stored pixel draws exactly as mixPixel, pole fade included', () => {
+  const north = { close: null, now: 1, later: 1, blend: 0, lat: 71, lon: 25, allSharp: false }
+  const sharp = { close: 0.8, now: null, later: null, blend: 0, lat: 38, lon: -90, allSharp: true }
+  const later = { close: null, now: null, later: 0.6, blend: 0.5, lat: 55, lon: 10, allSharp: false }
+
+  expect(drawnCloud(storedPixel(north))).toBeCloseTo(mixPixel(north), 2)
+  expect(drawnCloud(storedPixel(sharp))).toBeCloseTo(0.8, 2)
+  expect(drawnCloud(storedPixel(later))).toBeCloseTo(0.3, 2)
+})
+
+test('the lookup is unknown where the world picture fades toward the pole or has no data', () => {
+  expect(lookupCloud(25, 69.65, 18.96)).toBe(null)
+  expect(lookupCloud(0, 78.22, 15.65)).toBe(null)
+  expect(lookupCloud(NO_DATA, 40, 10)).toBe(null)
+})
+
+test('the lookup reads the stored cloudiness everywhere else', () => {
+  expect(lookupCloud(127, 60, 10)).toBeCloseTo(0.5)
+  expect(lookupCloud(254, 38, -90)).toBe(1)
+  expect(lookupCloud(0, -60, -70)).toBe(0)
 })
 
 test('tileSpot finds the tile and pixel under a point', () => {

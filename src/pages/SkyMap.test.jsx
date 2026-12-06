@@ -84,6 +84,20 @@ test('any linked view, including a park link that loads later, keeps its place i
   expect(readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')).toMatch(/Boolean\(address\.at \|\| address\.place\)/)
 })
 
+test('the ring fit and its in-view check keep clear of the bottom bar, measured when they run', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(code).toMatch(/<div ref=\{bottomBar\} className="map-bottom-bar">/)
+  expect(code).toMatch(/ringPadding\(room\(\), \{ offset: parseFloat\(getComputedStyle\(bar\)\.bottom\) \|\| 0, height: bar\.offsetHeight, timeline: bar\.querySelector\('\.cloud-timeline'\)\?\.offsetHeight \?\? 0, loaded: frames\.list\.length > 0, sheet \}\)/)
+  expect(code).toMatch(/const padding = ringRoom\(\)\s+if \(ringInView\(seenBounds\(target, padding\), home\)\) return\s+moveMap\(target, \{ bounds: ringBounds\(home\) \}, motionOff\(\), padding\)/)
+})
+
+test('a home set or changed later fits the clouds ring in Near you mode, except in a linked view', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(code).toMatch(/shownKey\.current = placeKey\s+if \(layers\.clouds && reach === 'near' && !address\.at && !address\.place\) fitRing\(map\)\s+else if \(goesHome/)
+})
+
 test('without the clouds layer there is no clouds answer or timeline', () => {
   const html = page('', false)
 
@@ -127,6 +141,22 @@ test('the home dot and the spot pin wear the same thick dark edge', () => {
 test('on wide screens the credits button sits centered under the zoom buttons, one gap below them', () => {
   expect(css).toMatch(/\.map-buttons\s*{[^}]*right: 16px;[^}]*bottom: 48px;/)
   expect(css).toMatch(/@media \(width >= 700px\)\s*{[^@]*\.map-stage \.maplibregl-ctrl-bottom-right \.maplibregl-ctrl-attrib\s*{[^}]*margin: 0 26px 16px 0/)
+})
+
+test('on phones the cloud timeline sits just above the small sheet, at its measured top', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-bottom-bar\s*{\s*bottom: calc\(var\(--sheet-top, 132px\) \+ 8px\);\s*left: 12px;\s*right: 12px;\s*}/)
+  expect(code).toMatch(/<MapPanel panelRef=\{panel\} /)
+  expect(code).toMatch(/new ResizeObserver\(\(\) => \{\s*if \(element\.dataset\.state === 'small'\) setSheetTop\(element\.parentElement\.clientHeight - element\.offsetTop\)/)
+  expect(code).toMatch(/style=\{sheet && sheetTop \? \{ '--sheet-top': `\$\{sheetTop\}px` \} : undefined\}/)
+})
+
+test('on phones the cloud timeline hides while the sheet is open, and Play stops with it', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(css).toMatch(/@media \(width < 700px\)[\s\S]*\.map-stage:has\(\.map-panel\[data-state="open"\]\) \.map-bottom-bar\s*{\s*display: none;\s*}/)
+  expect(code).toMatch(/if \(sheet && expanded && playing\) setPlaying\(false\)/)
 })
 
 test('on phones the open credits wrap before the Layers button instead of running under it', () => {
