@@ -18,13 +18,15 @@ const VIEWS = [['night', 'Night lights'], ['steps', 'Darkness steps']]
 function ViewChoice({ lightsView, onLightsView }) {
   return (
     <fieldset className="map-view-choice">
-      <legend>Show light pollution as</legend>
-      {VIEWS.map(([value, name]) => (
-        <label key={value}>
-          <input type="radio" name="lights-view" value={value} checked={lightsView === value} onChange={() => onLightsView(value)} />
-          {name}
-        </label>
-      ))}
+      <legend className="visually-hidden">Show light pollution as</legend>
+      <div className="map-choice-track">
+        {VIEWS.map(([value, name]) => (
+          <label key={value}>
+            <input type="radio" name="lights-view" value={value} checked={lightsView === value} onChange={() => onLightsView(value)} />
+            {name}
+          </label>
+        ))}
+      </div>
     </fieldset>
   )
 }

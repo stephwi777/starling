@@ -355,3 +355,19 @@ test('with no place set there is no darkness key', () => {
 test('in the key the colors are round dots, like the dots beside each place', () => {
   expect(css).toMatch(/\.map-answer-box \.map-steps i\s*{[^}]*width: 14px;[^}]*height: 14px;[^}]*border-radius: 50%/)
 })
+
+test('the closing links sit together in one footer: star parties, then the credit and Suggest as small print', () => {
+  const html = near({ places: [{ ...hawn, source: 'osm' }] })
+  const foot = html.slice(html.indexOf('<footer class="map-foot">'), html.indexOf('</footer>'))
+
+  expect(foot).toContain('Find star parties near you')
+  expect(foot).toContain('Parks and observatories © <a class="map-suggest" href="https://www.openstreetmap.org/copyright"')
+  expect(foot).toContain('Suggest a place we missed')
+  expect(css).toMatch(/\.map-foot\s*{[^}]*gap: 4px;[^}]*border-top: 1px solid/)
+})
+
+test('a layer’s view choice is one rounded track split into two equal halves', () => {
+  expect(css).toMatch(/\.map-choice-track\s*{[^}]*grid-template-columns: 1fr 1fr;[^}]*border-radius: 999px;[^}]*background: var\(--zenith\)/)
+  expect(css).toMatch(/\.map-view-choice\s*{[^}]*margin: 0 12px 10px 8px;/)
+  expect(css).toMatch(/\.map-view-choice label\s*{[^}]*min-height: 36px;/)
+})

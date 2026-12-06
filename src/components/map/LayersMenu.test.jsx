@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import { startLayers } from '../../map/layers.js'
+import { LAYERS, startLayers } from '../../map/layers.js'
 import LayersMenu, { LayerSwitches } from './LayersMenu.jsx'
 
 
@@ -28,6 +28,16 @@ test('only layers that exist get a switch', () => {
 test('switches say whether they’re on', () => {
   expect(draw(startLayers([]))).toContain('role="switch" aria-checked="false"')
   expect(draw(startLayers(['roads']))).toContain('role="switch" aria-checked="true"')
+})
+
+test('the light pollution choices sit inside one track under their legend', () => {
+  const html = draw(startLayers([]))
+
+  expect(html).toMatch(/<legend class="visually-hidden">Show light pollution as<\/legend><div class="map-choice-track"><label><input type="radio"[^>]*value="night"/)
+})
+
+test('every switch’s note is short enough to stay on one line', () => {
+  for (const layer of LAYERS) expect(layer.note.length, layer.note).toBeLessThanOrEqual(30)
 })
 
 test('the key names the new place markers and says when they show', () => {
@@ -71,7 +81,7 @@ test('the key shows the home dot in words', () => {
 test('with light pollution on, a choice of two views sits under its switch', () => {
   const html = draw(startLayers([]))
 
-  expect(html).toContain('<legend>Show light pollution as</legend>')
+  expect(html).toContain('<legend class="visually-hidden">Show light pollution as</legend>')
   expect(html).toMatch(/<input type="radio"[^>]*checked=""[^>]*value="night"/)
   expect(html).not.toMatch(/<input type="radio"[^>]*checked=""[^>]*value="steps"/)
   expect(html).toContain('Darkness steps')

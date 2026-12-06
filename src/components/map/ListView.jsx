@@ -184,16 +184,18 @@ function ListView({ isSample, placeName, home = null, homeStep = null, places = 
         <PlaceList title="Observatories and planetariums" places={domes} home={home} light={light} pill={false} first={FIRST_OBSERVATORIES} shown={shownDomes} onShown={setShownDomes} onChoose={onChoose} onHover={onHover} />
       )}
 
-      <a className="map-link" href={STAR_PARTIES} target="_blank" rel="noreferrer">
-        Find star parties near you
-        <Chevron />
-      </a>
+      <footer className="map-foot">
+        <a className="map-link" href={STAR_PARTIES} target="_blank" rel="noreferrer">
+          Find star parties near you
+          <Chevron />
+        </a>
 
-      {fromOsm && (
-        <a className="map-suggest" href={OSM_COPYRIGHT} target="_blank" rel="noreferrer">Parks and observatories © OpenStreetMap contributors</a>
-      )}
+        {fromOsm && (
+          <p className="map-credit">Parks and observatories © <a className="map-suggest" href={OSM_COPYRIGHT} target="_blank" rel="noreferrer">OpenStreetMap contributors</a></p>
+        )}
 
-      <Link className="map-suggest" to="/contact?topic=suggestion">Suggest a place we missed</Link>
+        <Link className="map-suggest" to="/contact?topic=suggestion">Suggest a place we missed</Link>
+      </footer>
     </>
   )
 }
