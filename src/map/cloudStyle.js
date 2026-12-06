@@ -28,15 +28,18 @@ export function ringBounds(home) {
 
 // STYLE
 
-export function addClouds(style, { frames, loading, shown, near, light }) {
+export function cloudId(frame) {
+  return `${CLOUD_PREFIX}${frame.time}-${frame.sharp ? 'sharp' : 'world'}-${frame.world}-${frame.worldNext ?? 'none'}`
+}
+
+export function addClouds(style, { frames, loading, shownFrame, near, light }) {
   const border = style.layers.findIndex(layer => layer.id.startsWith('boundary'))
-  const wanted = [...new Set([...loading, shown])].filter(i => frames[i])
-  const layers = wanted.map(i => {
-    const id = `${CLOUD_PREFIX}${i}`
+  const shownId = cloudId(shownFrame)
+  const drawn = new Map([...loading.map(i => frames[i]).filter(Boolean), shownFrame].map(frame => [cloudId(frame), frame]))
+  const layers = [...drawn].map(([id, frame]) => {
+    style.sources[id] = { type: 'raster', tiles: [cloudTileUrl(frame, { near, light })], tileSize: 256, maxzoom: CLOUDS_MAX_ZOOM, attribution: 'Clouds: NOAA nowCOAST' }
 
-    style.sources[id] = { type: 'raster', tiles: [cloudTileUrl(frames[i], { near, light })], tileSize: 256, maxzoom: CLOUDS_MAX_ZOOM, attribution: 'Clouds: NOAA nowCOAST' }
-
-    return { id, type: 'raster', source: id, paint: { 'raster-opacity': i === shown ? 1 : 0, 'raster-opacity-transition': { duration: 0 }, 'raster-fade-duration': 0 } }
+    return { id, type: 'raster', source: id, paint: { 'raster-opacity': id === shownId ? 1 : 0, 'raster-opacity-transition': { duration: 0 }, 'raster-fade-duration': 0 } }
   })
 
   if (near) {

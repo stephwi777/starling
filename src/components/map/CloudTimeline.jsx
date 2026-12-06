@@ -30,7 +30,7 @@ function Icon({ d, filled }) {
 
 // CLOUD TIMELINE
 
-export default function CloudTimeline({ frames, index, shown = index, playing, still, now, timeZone, worldwide, failed, onIndex, onPlay, onPause }) {
+export default function CloudTimeline({ frames, index, shown = index, shownTime, playing, still, now, timeZone, worldwide, failed, onIndex, onPlay, onPause }) {
   const count = frames.length
 
   const indexRef = useRef(index)
@@ -79,9 +79,9 @@ export default function CloudTimeline({ frames, index, shown = index, playing, s
   }
 
   const at = Math.min(index, count - 1)
-  const seen = Math.min(shown, count - 1)
+  const seenTime = shownTime ?? frames[Math.min(shown, count - 1)].time
   const newest = at === count - 1
-  const { title, taken, when, age } = photoWords({ time: frames[seen].time, latest: seen === count - 1, now, timeZone })
+  const { title, taken, when, age } = photoWords({ time: seenTime, latest: seenTime === frames[count - 1].time, now, timeZone })
   const { spoken } = photoWords({ time: frames[at].time, latest: newest, now, timeZone })
 
   function seek(next) {

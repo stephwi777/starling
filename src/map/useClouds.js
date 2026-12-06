@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { loadFrames } from './cloudTimes.js'
-import { CLOUD_PREFIX } from './cloudStyle.js'
+import { cloudId } from './cloudStyle.js'
 import { cloudAnswer } from './cloudAnswer.js'
 import { FAILED } from './cloudWords.js'
-import { FRESH_MS, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, shouldRefresh } from './cloudScene.js'
+import { FRESH_MS, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, shouldRefresh, shownAfterLoad } from './cloudScene.js'
 
 
 
@@ -34,6 +34,7 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   const roundSeen = useRef(0)
   const askedAt = useRef(0)
   const wantedNow = useRef(wanted)
+  const shownNow = useRef(null)
 
   if (playedFor !== cloudKey) {
     setPlayedFor(cloudKey)
@@ -56,6 +57,10 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   }, [wanted])
 
   useEffect(() => {
+    shownNow.current = scene?.shownFrame ?? null
+  }, [scene])
+
+  useEffect(() => {
     const forced = round !== roundSeen.current
 
     if (!on || (!forced && photosFresh(framesNow.current, placeKey, Date.now()))) return
@@ -72,11 +77,12 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
         return
       }
 
-      const index = keptPhoto({ before: photosFor(framesNow.current, placeKey).list, index: wantedNow.current, list })
+      const before = photosFor(framesNow.current, placeKey).list
+      const index = keptPhoto({ before, index: wantedNow.current, list })
 
       setLoaded({ list, loadedAt: Date.now(), key: placeKey, failed: false })
       setWanted(index)
-      setCloudShown(index)
+      setCloudShown(shownAfterLoad({ before, shown: shownNow.current, wanted: list[index] }))
       setCloudNow(Date.now())
     }, error => {
       if (ask.signal.aborted || error.name === 'AbortError') return
@@ -142,11 +148,13 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   }, [on, placeKey, answerReady, home, round])
 
   useEffect(() => {
-    if (!map || !scene || wanted === scene.shown) return
+    const frame = scene?.frames[wanted]
 
-    const id = `${CLOUD_PREFIX}${wanted}`
+    if (!map || !frame || cloudId(frame) === cloudId(scene.shownFrame)) return
+
+    const id = cloudId(frame)
     const check = () => {
-      if (map.getSource(id) && map.isSourceLoaded(id)) setCloudShown(wanted)
+      if (map.getSource(id) && map.isSourceLoaded(id)) setCloudShown(frame)
     }
 
     check()
@@ -164,7 +172,7 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
     setAnswer({ key: null, found: null })
     setLoaded(known => ({ ...known, failed: false }))
     setWanted(Math.max(last, 0))
-    setCloudShown(last >= 0 ? last : null)
+    setCloudShown(frames.list[last] ?? null)
   }
 
   const pickPhoto = useCallback(index => {

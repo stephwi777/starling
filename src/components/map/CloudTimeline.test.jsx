@@ -53,6 +53,14 @@ test('while dragging ahead of the loaded photo, the slider speaks the photo it i
   expect(draw({ index: 12, shown: 3 })).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="4:58pm, 8 minutes ago"/)
 })
 
+test('a photo still on screen after it left the list is described by its own time, never as Latest', () => {
+  const html = draw({ index: 12, shown: -1, shownTime: FRAMES[0].time - 15 * 60 * 1000 })
+
+  expect(html).toContain('<strong>Satellite photo of clouds</strong>')
+  expect(html).toContain('Taken at 1:43pm · 3.4 hours ago')
+  expect(html).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="4:58pm, 8 minutes ago"/)
+})
+
 test('without a shown photo the words follow the slider', () => {
   expect(draw({ index: 3 })).toContain('<strong>Satellite photo of clouds</strong>')
 })

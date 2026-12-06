@@ -145,7 +145,7 @@ function SkyMap() {
   const placeMarks = useRef(null)
   const chosenNow = useRef(linked)
   const { reach, cloudReach, setCloudReach, frames, wanted, scene, playing, setPlaying, answer, now: cloudNow, restart: restartClouds, pickPhoto, playPhotos, pausePhotos } = useClouds({ on: layers.clouds, home, placeKey, light, map, places, answerReady })
-  const cloudFrame = scene ? scene.frames[scene.shown] : null
+  const cloudFrame = scene ? scene.shownFrame : null
   const style = useMemo(() => starlingStyle(source, { roads: layers.roads, light, lights, clouds: scene }), [layers.roads, light, lights, scene])
 
   if (sheet && expanded && playing) setPlaying(false)
@@ -583,6 +583,7 @@ function SkyMap() {
               frames={frames.list}
               index={wanted}
               shown={scene?.shown ?? wanted}
+              shownTime={scene?.shownFrame.time}
               playing={playing}
               still={still}
               now={cloudNow}

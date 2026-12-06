@@ -17,10 +17,13 @@ export const TIMELINE_ROOM = { phone: 70, wide: 120 }
 export function cloudScene({ on, frames, wanted, shown, preload, home, reach, light }) {
   if (!on || frames.length === 0) return null
 
+  const shownFrame = shown ?? frames[Math.min(wanted, frames.length - 1)]
+
   return {
     frames,
     loading: preload ? frames.map((_, i) => i) : [wanted],
-    shown: shown ?? wanted,
+    shown: frames.findIndex(frame => frame.time === shownFrame.time),
+    shownFrame,
     near: reach === 'near' && home ? home : null,
     light,
   }
@@ -48,6 +51,10 @@ export function photosFresh(photos, key, now) {
 
 export function shouldRefresh({ newest, now, hiddenFor }) {
   return hiddenFor > FRESH_MS || (newest !== null && now - newest > FRESH_MS)
+}
+
+export function shownAfterLoad({ before, shown, wanted }) {
+  return before.length && shown ? shown : wanted
 }
 
 export function keptPhoto({ before, index, list }) {

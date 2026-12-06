@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { lookupCloud } from './cloudMath.js'
 import { ringBounds } from './cloudStyle.js'
-import { FRAME_WAIT_MS, FRESH_MS, cloudLookup, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, playStep, ringInView, ringPadding, shouldRefresh } from './cloudScene.js'
+import { FRAME_WAIT_MS, FRESH_MS, cloudLookup, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, playStep, ringInView, ringPadding, shouldRefresh, shownAfterLoad } from './cloudScene.js'
 
 
 
@@ -9,7 +9,7 @@ import { FRAME_WAIT_MS, FRESH_MS, cloudLookup, cloudScene, keptPhoto, photosFail
 
 const HOME = { latitude: 38.63, longitude: -90.2 }
 const FRAMES = Array.from({ length: 13 }, (_, i) => ({ time: 1_000_000 + i * 900_000, world: 1_000_000, worldNext: null, blend: 0, sharp: true }))
-const BASE = { on: true, frames: FRAMES, wanted: 12, shown: 12, preload: false, home: HOME, reach: 'near', light: 'normal' }
+const BASE = { on: true, frames: FRAMES, wanted: 12, shown: FRAMES[12], preload: false, home: HOME, reach: 'near', light: 'normal' }
 const NEAR_PLACE = { id: 'near', latitude: 38.2, longitude: -90.6 }
 const FAR_PLACE = { id: 'far', latitude: 44.6, longitude: -110.5 }
 
@@ -18,21 +18,28 @@ const FAR_PLACE = { id: 'far', latitude: 44.6, longitude: -110.5 }
 // SCENE
 
 test('cloudScene is null while clouds are off or before photos load', () => {
-  expect(cloudScene({ on: false, frames: FRAMES, wanted: 12, shown: 12, preload: false, home: HOME, reach: 'near', light: 'normal' })).toBe(null)
+  expect(cloudScene({ on: false, frames: FRAMES, wanted: 12, shown: FRAMES[12], preload: false, home: HOME, reach: 'near', light: 'normal' })).toBe(null)
   expect(cloudScene({ on: true, frames: [], wanted: 0, shown: null, preload: false, home: HOME, reach: 'near', light: 'normal' })).toBe(null)
 })
 
 test('cloudScene loads only the wanted frame until Play, then all', () => {
-  expect(cloudScene({ ...BASE, wanted: 12, shown: 12, preload: false }).loading).toEqual([12])
+  expect(cloudScene({ ...BASE, wanted: 12, shown: FRAMES[12], preload: false }).loading).toEqual([12])
   expect(cloudScene({ ...BASE, preload: true }).loading).toHaveLength(13)
 })
 
 test('cloudScene keeps showing the old frame until the wanted one loads', () => {
-  expect(cloudScene({ ...BASE, wanted: 4, shown: 12 })).toMatchObject({ shown: 12, loading: [4] })
+  expect(cloudScene({ ...BASE, wanted: 4, shown: FRAMES[12] })).toMatchObject({ shown: 12, shownFrame: FRAMES[12], loading: [4] })
 })
 
 test('cloudScene shows the wanted frame when nothing has been shown yet', () => {
-  expect(cloudScene({ ...BASE, wanted: 12, shown: null }).shown).toBe(12)
+  expect(cloudScene({ ...BASE, wanted: 12, shown: null })).toMatchObject({ shown: 12, shownFrame: FRAMES[12] })
+})
+
+test('after a refresh the photo on screen is found by its time, or is -1 once it has left the list', () => {
+  const list = [...FRAMES.slice(1), { ...FRAMES[12], time: FRAMES[12].time + 900_000 }]
+
+  expect(cloudScene({ ...BASE, frames: list, wanted: 12, shown: FRAMES[12] })).toMatchObject({ shown: 11, shownFrame: FRAMES[12], loading: [12] })
+  expect(cloudScene({ ...BASE, frames: list, wanted: 12, shown: FRAMES[0] })).toMatchObject({ shown: -1, shownFrame: FRAMES[0] })
 })
 
 test('a Near you scene with a home carries the home for the ring, and the light mode', () => {
@@ -215,4 +222,12 @@ test('after a refresh an older photo stays put by its time, or falls back to the
 test('a first load, or a refresh that found nothing, starts on the newest', () => {
   expect(keptPhoto({ before: [], index: 0, list: FRAMES })).toBe(12)
   expect(keptPhoto({ before: FRAMES, index: 3, list: [] })).toBe(0)
+})
+
+test('a refresh keeps the photo on screen until the new one loads; a first load shows the wanted photo as it arrives', () => {
+  const list = [...FRAMES.slice(1), { ...FRAMES[12], time: FRAMES[12].time + 900_000 }]
+
+  expect(shownAfterLoad({ before: FRAMES, shown: FRAMES[12], wanted: list[12] })).toBe(FRAMES[12])
+  expect(shownAfterLoad({ before: [], shown: FRAMES[12], wanted: list[12] })).toBe(list[12])
+  expect(shownAfterLoad({ before: FRAMES, shown: null, wanted: list[12] })).toBe(list[12])
 })

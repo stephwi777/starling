@@ -161,8 +161,8 @@ test('town labels ask for no dot picture, since OpenFreeMap’s sprite has none'
 
 test('starlingStyle adds the cloud layers only when given a cloud scene', () => {
   const frames = [{ time: 1, world: 1, worldNext: null, blend: 0, sharp: true }]
-  const style = starlingStyle(source, { roads: false, light: 'normal', clouds: { frames, loading: [0], shown: 0, near: null, light: 'normal' } })
+  const style = starlingStyle(source, { roads: false, light: 'normal', clouds: { frames, loading: [0], shownFrame: frames[0], near: null, light: 'normal' } })
 
-  expect(find(style, 'clouds-0')).toBeTruthy()
+  expect(starting(style, 'clouds-')).toHaveLength(1)
   expect(starting(starlingStyle(source, { roads: false, light: 'normal' }), 'clouds-')).toHaveLength(0)
 })
