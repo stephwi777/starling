@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { loadFrames, photoFrames, readTimes } from './cloudTimes.js'
+import { loadFrames, nextFrame, photoFrames, readTimes } from './cloudTimes.js'
 
 
 
@@ -108,4 +108,9 @@ test('loadFrames rethrows an abort', async () => {
   const fetcher = async () => { throw new DOMException('stop', 'AbortError') }
 
   await expect(loadFrames(ST_LOUIS, { fetcher })).rejects.toThrow('stop')
+})
+
+test('nextFrame steps forward and stops at the newest', () => {
+  expect(nextFrame(3, 13)).toBe(4)
+  expect(nextFrame(12, 13)).toBe(null)
 })

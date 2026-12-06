@@ -68,3 +68,7 @@ export async function loadFrames(home, { signal, fetcher = fetch } = {}) {
 
   return photoFrames({ sharp, world, home })
 }
+
+export function nextFrame(index, count) {
+  return index + 1 < count ? index + 1 : null
+}

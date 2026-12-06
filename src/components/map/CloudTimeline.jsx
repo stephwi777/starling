@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { nextFrame } from '../../map/cloudTimes.js'
 import { photoWords } from '../../map/cloudWords.js'
 
 
@@ -11,14 +12,6 @@ const ARROWS = {
   later: 'M9 6l6 6-6 6',
   pause: 'M9 6.5v11M15 6.5v11',
   play: 'M9 6.8v10.4l8.2-5.2z',
-}
-
-
-
-// HELPERS
-
-export function nextFrame(index, count) {
-  return index + 1 < count ? index + 1 : null
 }
 
 
@@ -40,13 +33,23 @@ function Icon({ d, filled }) {
 export default function CloudTimeline({ frames, index, playing, still, now, timeZone, worldwide, failed, onIndex, onPlay, onPause }) {
   const count = frames.length
 
+  const indexRef = useRef(index)
+
+  useEffect(() => {
+    indexRef.current = index
+  }, [index])
+
   useEffect(() => {
     if (!playing) return undefined
 
-    let at = index
+    if (still) {
+      onPause()
+
+      return undefined
+    }
 
     const timer = setInterval(() => {
-      const next = nextFrame(at, count)
+      const next = nextFrame(indexRef.current, count)
 
       if (next === null) {
         onPause()
@@ -54,12 +57,11 @@ export default function CloudTimeline({ frames, index, playing, still, now, time
         return
       }
 
-      at = next
       onIndex(next)
     }, STEP_MS)
 
     return () => clearInterval(timer)
-  }, [playing, count, onIndex, onPause])
+  }, [playing, still, count, onIndex, onPause])
 
   if (!count) {
     return (
@@ -69,8 +71,14 @@ export default function CloudTimeline({ frames, index, playing, still, now, time
     )
   }
 
-  const newest = index === count - 1
-  const { title, taken, spoken } = photoWords({ time: frames[index].time, latest: newest, now, timeZone })
+  const at = Math.min(index, count - 1)
+  const newest = at === count - 1
+  const { title, taken, spoken } = photoWords({ time: frames[at].time, latest: newest, now, timeZone })
+
+  function seek(next) {
+    onPause()
+    onIndex(next)
+  }
 
   function play() {
     if (newest) onIndex(0)
@@ -79,21 +87,21 @@ export default function CloudTimeline({ frames, index, playing, still, now, time
 
   return (
     <section className="cloud-timeline" aria-label="Satellite photos of clouds">
-      <p className="cloud-readout" aria-live="polite">
+      <p className="cloud-readout" aria-live={playing ? 'off' : 'polite'}>
         <strong>{title}</strong>
         <span>{taken}</span>
       </p>
       <div className="cloud-controls">
-        <button type="button" aria-label="Earlier photo" title="Earlier photo" disabled={index === 0} onClick={() => onIndex(index - 1)}><Icon d={ARROWS.earlier} /></button>
+        <button type="button" aria-label="Earlier photo" title="Earlier photo" disabled={at === 0} onClick={() => seek(at - 1)}><Icon d={ARROWS.earlier} /></button>
         {!still && (
           playing
             ? <button type="button" aria-label="Pause" title="Pause" onClick={onPause}><Icon d={ARROWS.pause} /></button>
             : <button type="button" aria-label="Play the last 3 hours" title="Play the last 3 hours" onClick={play}><Icon d={ARROWS.play} filled /></button>
         )}
-        <button type="button" aria-label="Later photo" title="Later photo" disabled={newest} onClick={() => onIndex(index + 1)}><Icon d={ARROWS.later} /></button>
+        <button type="button" aria-label="Later photo" title="Later photo" disabled={newest} onClick={() => seek(at + 1)}><Icon d={ARROWS.later} /></button>
       </div>
       <div className="cloud-ruler">
-        <input type="range" min="0" max={count - 1} step="1" value={index} aria-label="Photo time" aria-valuetext={spoken} onChange={event => onIndex(Number(event.target.value))} />
+        <input type="range" min="0" max={count - 1} step="1" value={at} aria-label="Photo time" aria-valuetext={spoken} onChange={event => seek(Number(event.target.value))} />
         <div className="cloud-parts" aria-hidden="true">
           <span>3 hours ago</span>
           <span>Now</span>

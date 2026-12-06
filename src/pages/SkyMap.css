@@ -426,6 +426,12 @@
   font-weight: 800;
 }
 
+@media (width < 480px) {
+  .cloud-ruler {
+    grid-column: 1 / -1;
+  }
+}
+
 
 
 /* CREDITS */

@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import CloudTimeline, { nextFrame } from './CloudTimeline.jsx'
+import CloudTimeline from './CloudTimeline.jsx'
 
 
 
@@ -56,7 +56,17 @@ test('no frames says the photos didn’t load', () => {
   expect(draw({ frames: [], failed: true })).toContain('The satellite photos didn’t load. Try again later.')
 })
 
-test('nextFrame steps forward and stops at the newest', () => {
-  expect(nextFrame(3, 13)).toBe(4)
-  expect(nextFrame(12, 13)).toBe(null)
+test('while playing the readout stays quiet and the button says Pause', () => {
+  const html = draw({ playing: true })
+
+  expect(html).toContain('aria-live="off"')
+  expect(html).toContain('aria-label="Pause"')
+})
+
+test('while stopped the readout is polite', () => {
+  expect(draw({ playing: false })).toContain('aria-live="polite"')
+})
+
+test('an index past the end shows the newest photo', () => {
+  expect(draw({ index: 40 })).toContain('<strong>Latest satellite photo of clouds</strong>')
 })
