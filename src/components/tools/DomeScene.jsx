@@ -29,8 +29,10 @@ function DomeScene() {
       <defs><clipPath id={screen}><rect x="70" y="34" width="180" height="104" rx="6" /></clipPath></defs>
       <g clipPath={`url(#${screen})`}>
         {STARS.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="var(--frost)" opacity="0.5" />)}
-        <path d={SHAPE_LINE} fill="none" stroke="var(--teal)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-        {SHAPE.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="var(--frost)" />)}
+        <g className="dome-shape">
+          <path d={SHAPE_LINE} fill="none" stroke="var(--teal)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          {SHAPE.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="var(--frost)" />)}
+        </g>
         <g transform="translate(204 82) scale(0.96)"><PlanetIcon name="Jupiter" /></g>
         <path className="finder-corners" d={CORNERS} fill="none" stroke="var(--teal)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M60 140 Q160 104 260 140" fill="none" stroke="var(--lilac)" strokeWidth="2.4" opacity="0.8" />
