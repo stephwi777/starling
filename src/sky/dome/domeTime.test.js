@@ -2,7 +2,7 @@ import * as Astronomy from 'astronomy-engine'
 import { expect, test } from 'vitest'
 import { SAMPLE_PLACE } from '../../place/placeStorage.js'
 import { buildNight } from '../night.js'
-import { openingTime, rulerMarks, rulerRange, sunNeverSets, timeLine } from './domeTime.js'
+import { daytimeWords, openingTime, rulerMarks, rulerRange, sunNeverSets, timeLine } from './domeTime.js'
 
 const TROMSO = { name: 'Tromsø', latitude: 69.65, longitude: 18.96, timeZone: 'Europe/Oslo' }
 
@@ -136,4 +136,11 @@ test('only tonight reads Tonight, later nights read their day', () => {
 test('midsummer in Tromsø is a night when the Sun never sets, and Kansas City is not', () => {
   expect(sunNeverSets(buildNight(TROMSO, 0, new Date('2026-06-21T10:00Z')))).toBe(true)
   expect(sunNeverSets(buildNight(SAMPLE_PLACE, 0, new Date('2026-06-21T18:00Z')))).toBe(false)
+})
+
+
+
+test('a daytime opening is explained in words for screen readers', () => {
+  expect(daytimeWords(false, '6:31pm')).toBe('It’s daytime, so the dome shows tonight at 6:31pm.')
+  expect(daytimeWords(true, '12:40am')).toBe('The Sun doesn’t set here tonight, so the dome shows the darkest part of the night.')
 })

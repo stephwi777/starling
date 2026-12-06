@@ -49,7 +49,7 @@ function CompassDial({ az }) {
 
 // CONTROLS
 
-function DomeControls({ layout, view, time, timeLine, narrow, gear, canFollow, following, badge, onFind, onLayers, onList, onTurn, onTime, onGear, onFollow, onBadge, children }) {
+function DomeControls({ layout, view, time, timeLine, narrow, canFollow, following, badge, onFind, onLayers, onList, onTurn, onTime, onFollow, onBadge, children }) {
   const full = layout === 'full'
   const follow = layout === 'following'
   const facing = wideCompass(view.az)
@@ -102,7 +102,6 @@ function DomeControls({ layout, view, time, timeLine, narrow, gear, canFollow, f
       )}
 
       <div className="dome-float dome-under">
-        {gear && <button className="dome-pill dome-gear-pill" type="button" onClick={onGear}>{gear.name} · {gear.field.toFixed(1)}°</button>}
         {children}
       </div>
 

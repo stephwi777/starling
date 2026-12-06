@@ -104,7 +104,7 @@ On 2026-11-30 the user tentatively decided ("for now perhaps") that Phone sky vi
 
 ## Time
 
-- **Opens on right now.** In daylight it opens at the start of full darkness tonight and says so in one line ("It's daytime, so here's tonight at 6:12pm").
+- **Opens on right now.** In daylight it opens at the start of full darkness tonight. The time pill's "Tonight" says so; there is no visible daytime notice, because the user found a floating notice in the way and extra pill lines cluttered (2026-12-06). Screen readers hear the full sentence once when the dome opens ("It's daytime, so the dome shows tonight at …", or the Sun-never-sets version).
 - **Night ruler:** a horizontal tick ruler from sunset to sunrise, like Apple Weather's Moon scrubber. Sunset, end of twilight, moonrise or moonset, start of dawn and sunrise are marked with small icons. Dragging it moves the sky smoothly.
 - **Date button** opens a date picker to jump to any night. **▶** plays the night forward (about 1 hour per second). **Now** returns to the present.
 - The time shown always appears in words for screen readers ("Sky at 9:40pm tonight").
@@ -177,7 +177,10 @@ A card slides up from the bottom on phones (about half the screen; swipe down or
 
 
 
-## My gear circle (the Eyepiece view tool, folded in)
+## My gear circle (removed 2026-12-06)
+
+The user removed My gear on 2026-12-06 ("the gear tool feels useless because all it really does is add a circle onto your screen"). Everything below is kept as history only; none of it is in the dome.
+
 
 On 2026-11-26 the user folded the planned Eyepiece view tool into the Star dome: "the purpose of the eyepiece tool is already to be fulfilled by the star dome tool, because when you zoom in you can see the space objects better." Zooming alone can't answer "will it fit in MY eyepiece, and how big will it look there?", so the user picked an optional gear circle (like Stellarium's Oculars plugin and SkySafari's field-of-view rings).
 
@@ -255,6 +258,22 @@ Checked against Starling's accessibility-first list:
 - **d3-celestial demo, captured:** Starling's data source; shows how busy a chart gets with every label on.
 - **theskylive.com planetarium:** blocks automated visits; not captured.
 - **Apple Weather's Moon scrubber** (reference-sites memory): the tick-ruler model for the night ruler.
+
+
+
+## Revision of 2026-12-06 (the user's review)
+
+After comparing the dome with stellarium-web.org side by side, the user said it "pales in comparison" and chose option B: trim to a dependable core, then polish, with the tool scrapped if it still doesn't look good. The user's list and what changed:
+
+- **Super pixelated ground** → the hills, snowfield and pines are now drawn as smooth vector shapes (`src/sky/dome/groundShapes.js`), with the horizon edge worked out exactly. The pines use the same outline as Home's pines, and their tips are never cut off.
+- **Layered sky looks bad** → the flat bands are replaced by a smooth gradient from the zenith to the horizon, still from the softened palette tokens, with a soft twilight glow toward the Sun. This reverses the November flat-bands decision, at the user's request.
+- **Galaxy looks bad** → the Milky Way is now ESA's Gaia EDR3 all-sky colour map (equirectangular, galactic coordinates; ESA/Gaia/DPAC, CC BY-SA 3.0 IGO; credited on the Credits page). It's served as `public/dome/milky-way.jpg` (1600×800, ~0.4 MB) and blended over the sky only above its own background glow, fading in twilight and under a bright Moon, and tinted red with red light. The raw 4K PNG is kept in the git-ignored `data/raw/gaia/`.
+- **Zooming in doesn't make what you're looking at bigger** → stars swell gently with zoom (up to 2.4×), planets grow, and nebulae, galaxies and clusters grow to their real size with a soft glow.
+- **The gear tool feels useless** → removed.
+- **Labels doesn't get rid of every label** → Labels off now hides every label, constellation names included. The compass letters stay as directions.
+- **The screen should move more swiftly and smoothly** → after a fling the sky keeps gliding and eases to a stop (not with reduced motion).
+- **Zooming in should become easier the more you zoom in** → the scroll wheel and pinch now zoom toward the pointer or your fingers, so what you're aiming at stays put.
+- **Selection circles look ugly** → the yellow circle is replaced by four soft corner brackets sized to the object.
 
 
 

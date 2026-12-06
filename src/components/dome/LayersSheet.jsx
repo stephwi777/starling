@@ -14,7 +14,6 @@ const ICONS = {
   grid: <><circle cx="12" cy="12" r="9" fill="none" stroke="var(--bronze)" strokeWidth="2" /><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="var(--bronze)" strokeWidth="2" /><path d="M3 12 H21" stroke="var(--bronze)" strokeWidth="2" /></>,
   ground: <><path d="M2 16 Q7 11 12 14 Q17 10 22 14 V21 H2 Z" fill="var(--snow)" /><path d="M8 5 L11 11 H5 Z M8 8 L12 15 H4 Z" fill="var(--ink)" /></>,
   labels: <><circle cx="6" cy="15" r="2.6" fill="var(--frost)" /><path d="M11 11 H21 M11 15 H18" stroke="var(--mist)" strokeWidth="2.4" strokeLinecap="round" /></>,
-  gear: <><circle cx="12" cy="12" r="8.5" fill="none" stroke="var(--snow)" strokeWidth="2.4" /><circle cx="10" cy="11" r="1.6" fill="var(--frost)" /><circle cx="14.5" cy="14" r="1.1" fill="var(--frost)" /><circle cx="13" cy="8.5" r="0.9" fill="var(--frost)" /></>,
   red: <><rect x="2" y="7" width="20" height="10" rx="5" fill="var(--zenith)" /><circle cx="16" cy="12" r="3.4" fill="var(--moon)" /></>,
 }
 
@@ -51,14 +50,13 @@ function Tile({ icon, label, pressed, onClick }) {
 
 // SHEET
 
-function LayersSheet({ layers, onLayers, gearOn, onGear, light, onLight, onClose }) {
+function LayersSheet({ layers, onLayers, light, onLight, onClose }) {
   return (
     <DomePanel open title="Layers" subtitle="Choose what the dome shows" onClose={onClose}>
       <div className="dome-tiles">
         {LAYER_TILES.map(([key, label]) => (
           <Tile key={key} icon={key} label={label} pressed={Boolean(layers[key])} onClick={() => onLayers({ ...layers, [key]: !layers[key] })} />
         ))}
-        <Tile icon="gear" label="My gear" pressed={Boolean(gearOn)} onClick={onGear} />
         <Tile icon="red" label="Red light" pressed={light === 'red'} onClick={() => onLight(light === 'red' ? 'normal' : 'red')} />
       </div>
     </DomePanel>

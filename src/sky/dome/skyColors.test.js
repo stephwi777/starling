@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { bandColors, bandIndex, skyPalette } from './skyColors.js'
+import { glowLift, skyGradient, skyPalette, skyStops } from './skyColors.js'
 
 const TOKENS = {
   '--clear-top': '#000000', '--clear-middle': '#101010', '--clear-low': '#202020',
@@ -14,11 +14,6 @@ const TOKENS = {
 // PALETTE
 
 describe('skyColors', () => {
-  test('twilight lifts the bands toward the Sun', () => {
-    const sun = { alt: -7, az: 250 }
-    expect(bandIndex(20, 250, sun)).toBeGreaterThan(bandIndex(20, 70, sun))
-  })
-
   test('the palette follows the Sun and a bright Moon', () => {
     expect(skyPalette({ sunAlt: -30, morning: false, moonBright: false })).toBe('night')
     expect(skyPalette({ sunAlt: -30, morning: false, moonBright: true })).toBe('moonlit')
@@ -27,14 +22,22 @@ describe('skyColors', () => {
     expect(skyPalette({ sunAlt: 10, morning: false, moonBright: false })).toBe('day')
   })
 
-  test('no lift at night or by day, and five bands mix between the tokens', () => {
-    expect(bandIndex(20, 250, { alt: -30, az: 250 })).toBe(2)
-    expect(bandIndex(60, 0, { alt: 20, az: 0 })).toBe(0)
-    const bands = bandColors(TOKENS, 'night')
-    expect(bands).toHaveLength(5)
-    expect(bands[0]).toEqual([0, 0, 0])
-    expect(bands[1]).toEqual([8, 8, 8])
-    expect(bands[4]).toEqual([32, 32, 32])
-    expect(bandColors(TOKENS, 'day')[0]).toEqual([0, 0, 255])
+  test('the gradient runs smoothly from the top color overhead to the low color at the horizon', () => {
+    const stops = skyStops(TOKENS, 'night')
+    const shades = [90, 70, 50, 35, 25, 15, 5, 0].map(alt => skyGradient(alt, stops)[0])
+
+    expect(skyGradient(90, stops)).toEqual([0, 0, 0])
+    expect(skyGradient(0, stops)).toEqual([32, 32, 32])
+    expect(skyGradient(-10, stops)).toEqual([32, 32, 32])
+    expect(shades).toEqual([...shades].sort((a, b) => a - b))
+    expect(new Set(shades).size).toBeGreaterThan(5)
+  })
+
+  test('twilight glows higher toward the Sun, and not at night or by day', () => {
+    const sun = { alt: -7, az: 250 }
+
+    expect(glowLift(250, sun)).toBeGreaterThan(glowLift(70, sun))
+    expect(glowLift(250, { alt: -30, az: 250 })).toBe(0)
+    expect(glowLift(250, { alt: 20, az: 250 })).toBe(0)
   })
 })

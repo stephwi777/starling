@@ -203,7 +203,7 @@
 
 
 
-/* GEAR */
+/* LISTS */
 
 .dome-list {
   display: grid;
@@ -227,8 +227,7 @@
   cursor: pointer;
 }
 
-.dome-list button:hover,
-.dome-list [aria-checked="true"] {
+.dome-list button:hover {
   background: var(--raised);
 }
 
@@ -248,33 +247,6 @@
   color: var(--mist);
   font-size: 0.88rem;
   font-weight: 700;
-}
-
-.dome-add {
-  margin-top: 14px;
-}
-
-.dome-form {
-  display: grid;
-  gap: 12px;
-  margin-top: 14px;
-}
-
-.dome-form label {
-  display: grid;
-  gap: 4px;
-  color: var(--mist);
-  font-weight: 700;
-}
-
-.dome-form input {
-  min-height: 46px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--raised);
-  color: var(--frost);
-  font: 800 1rem var(--font-body);
 }
 
 .dome-hint {

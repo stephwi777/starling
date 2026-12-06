@@ -85,6 +85,7 @@ const sources = [
     credits: [
       { text: 'MIT License, by Don Cross', href: 'https://github.com/cosinekitty/astronomy' },
       { text: 'Star lists: d3-celestial, BSD', href: 'https://github.com/ofrohn/d3-celestial' },
+      { text: 'Milky Way picture: ESA/Gaia/DPAC, CC BY-SA 3.0 IGO, with thanks to A. Moitinho', href: 'https://sci.esa.int/web/gaia/-/the-colour-of-the-sky-from-gaia-s-early-data-release-3-equirectangular-projection' },
       { text: 'Space station orbits: CelesTrak', href: 'https://celestrak.org' },
       { text: 'Orbit math: satellite.js, MIT', href: 'https://github.com/shashwatak/satellite-js' },
     ],

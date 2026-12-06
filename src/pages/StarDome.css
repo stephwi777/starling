@@ -211,17 +211,12 @@ button.dome-pill:hover,
   color: var(--mist);
   font-size: 0.8rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 
 
 /* NOTES */
-
-.dome-gear-pill {
-  min-height: 44px;
-  font-size: 0.95rem;
-  white-space: nowrap;
-}
 
 .dome-note {
   min-height: 44px;

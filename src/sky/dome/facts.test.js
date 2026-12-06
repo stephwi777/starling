@@ -5,7 +5,7 @@ import * as Astronomy from 'astronomy-engine'
 import { observerFor } from '../night.js'
 import { clock } from '../words.js'
 import { STARS } from '../catalog/stars.js'
-import { brightnessWords, cardFacts, fitWords, kindLine } from './facts.js'
+import { brightnessWords, cardFacts, kindLine } from './facts.js'
 import { searchEntries } from './search.js'
 
 
@@ -41,20 +41,6 @@ test('Hobbyist has 4 rows and Advanced 8', () => {
 
   expect(cardFacts(saturn, sky, SAMPLE_PLACE, { mode: 'hobbyist' }).rows.map(entry => entry.label)).toEqual(['Where', 'Tonight', 'Brightness', 'See it with'])
   expect(cardFacts(saturn, sky, SAMPLE_PLACE, { mode: 'advanced' }).rows.map(entry => entry.label)).toEqual(['Where', 'Tonight', 'Brightness', 'See it with', 'Magnitude', 'Distance', 'RA / Dec', 'Az / Alt'])
-})
-
-test('a gear row is added by kind', () => {
-  const gear = { id: 'a', name: '10x50', kind: 'binoculars', power: 10, field: 6.5 }
-  const facts = cardFacts(body('Saturn'), sky, SAMPLE_PLACE, { mode: 'hobbyist', gear })
-
-  expect(row(facts, 'In your binoculars').lines).toEqual(['Yes, with room around it'])
-})
-
-test('fitWords compares size with the field', () => {
-  expect(fitWords(110 / 60, 6.5)).toBe('Yes, with room around it')
-  expect(fitWords(5, 6.5)).toBe('Just fits, edge to edge')
-  expect(fitWords(3.2, 1.08)).toBe('Too big: you’ll see part of it at a time')
-  expect(fitWords(undefined, 1.08)).toBe('Fits easily')
 })
 
 test('below the horizon says when it rises', () => {
@@ -140,8 +126,7 @@ test('a faint item’s kind line names its magnitude', () => {
 
 // EVERY OBJECT
 
-test('every searchable object and a sample of faint stars get a card in both modes, with and without gear', () => {
-  const gear = { id: 'b1050', name: 'Binoculars 10×50', kind: 'binoculars', power: 10, field: 6.5 }
+test('every searchable object and a sample of faint stars get a card in both modes', () => {
   const dusk = new Date('2026-11-26T23:20Z')
   const duskSky = skyAt(dusk, SAMPLE_PLACE, prepared)
   const faints = [0, 1000, 2500, 4000, 5000].map(index => starItem(prepared, index))
@@ -151,12 +136,10 @@ test('every searchable object and a sample of faint stars get a card in both mod
 
     for (const item of items) {
       for (const mode of ['hobbyist', 'advanced']) {
-        for (const chosen of [undefined, gear]) {
-          const facts = cardFacts(item, shown, SAMPLE_PLACE, { mode, gear: chosen })
-          const text = facts.rows.flatMap(entry => [entry.label, ...entry.lines]).join(' ')
+        const facts = cardFacts(item, shown, SAMPLE_PLACE, { mode })
+        const text = facts.rows.flatMap(entry => [entry.label, ...entry.lines]).join(' ')
 
-          expect(text, `${item.id} ${mode}`).not.toMatch(/null|undefined|NaN/)
-        }
+        expect(text, `${item.id} ${mode}`).not.toMatch(/null|undefined|NaN/)
       }
     }
   }
@@ -166,14 +149,12 @@ test('every searchable object and a sample of faint stars get a card in both mod
 
 // THE SUN
 
-test('the Sun’s card warns instead of suggesting gear', () => {
-  const gear = { id: 'b1050', name: 'Binoculars 10×50', kind: 'binoculars', power: 10, field: 6.5 }
-  const facts = cardFacts(body('Sun'), sky, SAMPLE_PLACE, { mode: 'hobbyist', gear })
+test('the Sun’s card warns instead of suggesting what to see it with', () => {
+  const facts = cardFacts(body('Sun'), sky, SAMPLE_PLACE, { mode: 'hobbyist' })
   const labels = facts.rows.map(entry => entry.label)
 
   expect(row(facts, 'Safety').lines).toEqual(['Never look at the Sun directly, or through binoculars or a telescope, without a proper solar filter.'])
   expect(labels).not.toContain('See it with')
-  expect(labels).not.toContain('In your binoculars')
   expect(facts.icon).toEqual({ kind: 'star', tint: 'yellow', mag: -1.5 })
 })
 

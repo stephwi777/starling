@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
-import { FOV_MAX, FOV_MIN } from '../../sky/dome/view.js'
-import { dragView, isTap, keyView, pickAtCenter, pinchView, wheelView } from './gestures.js'
+import { FOV_MAX, FOV_MIN, camera, project, unproject } from '../../sky/dome/view.js'
+import { coast, dragView, flingSpeed, isTap, keyView, pickAtCenter, zoomAt } from './gestures.js'
 
 
 
@@ -34,13 +34,9 @@ test('other keys do nothing', () => {
 
 // POINTERS
 
-test('pinching out stops at the widest view', () => {
-  expect(pinchView({ az: 0, alt: 30, fov: 200 }, 200, 50).fov).toBe(FOV_MAX)
-})
-
-test('pinching in narrows the view by the change in finger distance', () => {
-  expect(pinchView({ az: 0, alt: 30, fov: 100 }, 100, 200).fov).toBeCloseTo(50, 9)
-  expect(pinchView({ az: 0, alt: 30, fov: 0.1 }, 100, 1000).fov).toBe(FOV_MIN)
+test('zooming stops at the widest and the closest view', () => {
+  expect(zoomAt({ az: 0, alt: 30, fov: 200 }, 4, 400, 300, 800, 600).fov).toBe(FOV_MAX)
+  expect(zoomAt({ az: 0, alt: 30, fov: 0.1 }, 0.1, 400, 300, 800, 600).fov).toBe(FOV_MIN)
 })
 
 test('dragging right turns the view left by fov per pixel', () => {
@@ -48,16 +44,6 @@ test('dragging right turns the view left by fov per pixel', () => {
 
   expect(view.az).toBeCloseTo(170, 9)
   expect(view.alt).toBeCloseTo(35, 9)
-})
-
-test('a wheel event with no movement changes nothing', () => {
-  const view = { az: 12, alt: 30, fov: 90 }
-
-  expect(wheelView(view, 0)).toEqual(view)
-})
-
-test('the wheel zooms by exp(deltaY × 0.0012)', () => {
-  expect(wheelView({ az: 12, alt: 30, fov: 90 }, 100).fov).toBeCloseTo(90 * Math.exp(0.12), 9)
 })
 
 test('a tap moves less than 6 pixels', () => {
@@ -85,4 +71,61 @@ test('Enter picks nothing farther than the radius', () => {
 test('Enter picks nothing when only faint stars are near', () => {
   expect(pickAtCenter([star(201, 200, 'faint')], 200, 200, 60)).toBe(null)
   expect(pickAtCenter([], 200, 200, 60)).toBe(null)
+})
+
+
+
+// ZOOM AT A POINT
+
+test('zooming keeps the sky under the pointer right where it was', () => {
+  for (const [px, py] of [[120, 90], [400, 300], [700, 520]]) {
+    const view = { az: 200, alt: 30, fov: 90 }
+    const spot = unproject(camera(view, 800, 600), px, py)
+    const next = zoomAt(view, 0.5, px, py, 800, 600)
+    const [x, y] = project(camera(next, 800, 600), spot)
+
+    expect(next.fov).toBeCloseTo(45, 6)
+    expect(x).toBeCloseTo(px, 0)
+    expect(y).toBeCloseTo(py, 0)
+  }
+})
+
+test('zooming at the middle only changes the zoom', () => {
+  const view = { az: 120, alt: 20, fov: 60 }
+  const next = zoomAt(view, 2, 400, 300, 800, 600)
+
+  expect(next.az).toBeCloseTo(120, 6)
+  expect(next.alt).toBeCloseTo(20, 6)
+  expect(next.fov).toBeCloseTo(120, 6)
+})
+
+
+
+// COASTING
+
+test('a fling coasts, slows down and stops', () => {
+  let velocity = { x: 2, y: -1 }
+  let travelled = 0
+  let frames = 0
+
+  while (velocity && frames < 1000) {
+    const step = coast(velocity, 16)
+
+    travelled += Math.hypot(step.dx, step.dy)
+    velocity = step.velocity
+    frames++
+  }
+
+  expect(velocity).toBeNull()
+  expect(frames).toBeLessThan(200)
+  expect(travelled).toBeGreaterThan(200)
+  expect(travelled).toBeLessThan(1500)
+})
+
+test('the fling speed comes from the last moments of the drag', () => {
+  const samples = [{ t: 0, x: 0, y: 0 }, { t: 400, x: 10, y: 0 }, { t: 450, x: 60, y: 10 }, { t: 500, x: 110, y: 20 }]
+
+  expect(flingSpeed(samples, 500)).toEqual({ x: 1, y: 0.2 })
+  expect(flingSpeed(samples, 700)).toBeNull()
+  expect(flingSpeed([{ t: 0, x: 0, y: 0 }], 0)).toBeNull()
 })

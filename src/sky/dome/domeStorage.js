@@ -1,36 +1,19 @@
-import { GEAR_PRESETS } from './gear.js'
-
-
-
 // DEFAULTS
 
 const STORAGE_KEY = 'starling.dome'
 const VERSION = 1
 const MAX_RECENTS = 8
-const KINDS = ['binoculars', 'telescope']
 
 
 
 // HELPERS
 
 function emptyDome() {
-  return { favorites: [], recents: [], setups: [], gearId: null }
+  return { favorites: [], recents: [] }
 }
 
 function isStrings(list) {
   return Array.isArray(list) && list.every(item => typeof item === 'string')
-}
-
-function isSetup(setup) {
-  return (
-    typeof setup?.id === 'string' &&
-    typeof setup.name === 'string' &&
-    KINDS.includes(setup.kind) &&
-    Number.isFinite(setup.power) &&
-    setup.power > 0 &&
-    Number.isFinite(setup.field) &&
-    setup.field > 0
-  )
 }
 
 function cleanDome(saved) {
@@ -42,14 +25,6 @@ function cleanDome(saved) {
 
   if (isStrings(saved.recents)) {
     dome.recents = saved.recents.slice(0, MAX_RECENTS)
-  }
-
-  if (Array.isArray(saved.setups) && saved.setups.every(isSetup)) {
-    dome.setups = saved.setups
-  }
-
-  if (typeof saved.gearId === 'string') {
-    dome.gearId = saved.gearId
   }
 
   return dome
@@ -74,8 +49,8 @@ export function loadDome(storage) {
 }
 
 export function saveDome(state, storage) {
-  const { favorites, recents, setups, gearId } = state
-  const saved = JSON.stringify({ version: VERSION, favorites, recents, setups, gearId })
+  const { favorites, recents } = state
+  const saved = JSON.stringify({ version: VERSION, favorites, recents })
 
   try {
     const place = storage ?? globalThis.localStorage
@@ -104,16 +79,4 @@ export function toggleFavorite(state, id) {
     : [...state.favorites, id]
 
   return { ...state, favorites }
-}
-
-export function chosenSetup(state) {
-  if (!state.gearId) {
-    return null
-  }
-
-  return (
-    GEAR_PRESETS.find(setup => setup.id === state.gearId) ??
-    state.setups.find(setup => setup.id === state.gearId) ??
-    null
-  )
 }

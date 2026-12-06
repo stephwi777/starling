@@ -41,3 +41,9 @@ test('the passes credits name CelesTrak and satellite.js', () => {
   expect(html).toContain('Space station orbits: CelesTrak')
   expect(html).toContain('Orbit math: satellite.js, MIT')
 })
+
+test('the Star dome’s Milky Way credits ESA’s Gaia with its licence', () => {
+  const html = renderToStaticMarkup(<MemoryRouter><Credits /></MemoryRouter>)
+
+  expect(html).toContain('Milky Way picture: ESA/Gaia/DPAC, CC BY-SA 3.0 IGO')
+})

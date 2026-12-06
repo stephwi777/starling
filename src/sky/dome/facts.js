@@ -14,7 +14,6 @@ import { altAzOf } from './view.js'
 const HOUR = 3600e3
 const KM_PER_AU = 149597870.7
 
-const GEAR_KINDS = { binoculars: 'In your binoculars', telescope: 'In your telescope' }
 const SEE_WITH = { 1: 'Just your eyes', 2: 'Binoculars', 3: 'A small telescope' }
 const NO_MAG_WORDS = { 2: 'Binoculars', 3: 'Needs a telescope' }
 export const SUN_ICON = { kind: 'star', tint: 'yellow', mag: -1.5 }
@@ -44,13 +43,6 @@ export function brightnessWords(mag, gear = 1) {
   return 'Binoculars or a telescope'
 }
 
-export function fitWords(sizeDeg, field) {
-  if (sizeDeg === undefined || sizeDeg === null) return 'Fits easily'
-  if (sizeDeg < 0.6 * field) return 'Yes, with room around it'
-  if (sizeDeg < field) return 'Just fits, edge to edge'
-
-  return 'Too big: you’ll see part of it at a time'
-}
 
 
 
@@ -215,7 +207,7 @@ function brightestStars(constellation) {
 
 // CARD
 
-export function cardFacts(item, sky, place, { mode, gear } = {}) {
+export function cardFacts(item, sky, place, { mode } = {}) {
   const detail = details(item, sky, place)
   const v = horizonVector(item.ra, item.dec, sky.lst, place.latitude)
   const { alt, az } = altAzOf(v)
@@ -230,7 +222,6 @@ export function cardFacts(item, sky, place, { mode, gear } = {}) {
     sun ? { label: 'Safety', lines: [SUN_SAFETY] } : { label: 'See it with', lines: [SEE_WITH[detail.gear]] },
   ]
 
-  if (gear && !sun) rows.push({ label: GEAR_KINDS[gear.kind], lines: [fitWords(detail.sizeDeg, gear.field)] })
   if (item.kind === 'shape') rows.push({ label: 'Brightest stars', lines: brightestStars(item.object.id) })
 
   if (mode === 'advanced') {

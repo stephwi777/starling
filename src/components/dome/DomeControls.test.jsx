@@ -9,12 +9,11 @@ import DomeControls, { nextTurn } from './DomeControls.jsx'
 // HELPERS
 
 const none = () => {}
-const binoculars = { id: 'b1050', name: 'Binoculars 10×50', kind: 'binoculars', power: 10, field: 6.5 }
 
 function draw(overrides = {}) {
   return renderToStaticMarkup(
     <MemoryRouter>
-      <DomeControls layout="full" view={{ az: 180, alt: 40, fov: 90 }} time="9:40pm" timeLine={null} narrow gear={null} onFind={none} onLayers={none} onList={none} onTurn={none} onTime={none} onGear={none} {...overrides} />
+      <DomeControls layout="full" view={{ az: 180, alt: 40, fov: 90 }} time="9:40pm" timeLine={null} narrow onFind={none} onLayers={none} onList={none} onTurn={none} onTime={none} {...overrides} />
     </MemoryRouter>,
   )
 }
@@ -88,18 +87,6 @@ test('the time pill shows the time with no Now line', () => {
 
 test('the time pill says Tonight when the dome isn’t showing right now', () => {
   expect(draw({ timeLine: 'Tonight' })).toContain('Tonight')
-})
-
-
-
-// GEAR
-
-test('the gear pill shows the chosen setup and its field', () => {
-  expect(draw({ gear: binoculars })).toContain('Binoculars 10×50 · 6.5°')
-})
-
-test('no gear pill shows without gear', () => {
-  expect(draw()).not.toContain(' · ')
 })
 
 

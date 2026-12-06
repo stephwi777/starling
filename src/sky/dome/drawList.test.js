@@ -4,7 +4,7 @@ import { circleRadius } from '../print/projections.js'
 import { altAzOf, camera, direction, project } from './view.js'
 import { nearHeight } from './horizon.js'
 import { prepareSky, skyAt } from './skyAt.js'
-import { buildDrawList, thinLabels, starTint } from './drawList.js'
+import { buildDrawList, starBoost, starTint, thinLabels } from './drawList.js'
 
 
 
@@ -308,4 +308,43 @@ test('the reserved bands are parameters', () => {
 
   expect(thinLabels([label], 800, 600)).toEqual([])
   expect(thinLabels([label], 800, 600, [], { top: 10, bottom: 10 }).map(one => one.text)).toEqual(['Near the top'])
+})
+
+
+
+// GROWING AS YOU ZOOM
+
+test('stars and deep sky grow as you zoom in, up to a limit', () => {
+  expect(starBoost(10)).toBeGreaterThan(starBoost(90))
+  expect(starBoost(0.1)).toBe(2.4)
+  expect(starBoost(200)).toBe(0.8)
+
+  const m31 = sky.deep.find(entry => entry.item.id === 'M31')
+  const wide = list({ view: lookAt(m31.v, 70), layers: { deep: true } }).deep.find(entry => entry.item.id === 'M31')
+  const close = list({ view: lookAt(m31.v, 20), layers: { deep: true } }).deep.find(entry => entry.item.id === 'M31')
+
+  expect(close.half).toBeGreaterThan(wide.half)
+  expect(close.half).toBeLessThanOrEqual(22)
+})
+
+test('the selection marker fits around what you picked', () => {
+  const jupiter = body('Jupiter')
+  const near = list({ view: lookAt(jupiter.v, 30), layers: { planets: true }, selected: jupiter.item })
+  const close = list({ view: lookAt(jupiter.v, 0.2), layers: { planets: true }, selected: jupiter.item })
+
+  expect(near.ring.size).toBeGreaterThanOrEqual(14)
+  expect(close.ring.size).toBeGreaterThan(close.bodies.find(entry => entry.item.id === 'Jupiter').radiusPx)
+})
+
+
+
+// LABELS OFF
+
+test('turning Labels off hides every label, constellation names too', () => {
+  const view = { az: 180, alt: 40, fov: 100 }
+  const on = list({ view, layers: { names: true, planets: true, labels: true, lines: true } })
+  const off = list({ view, layers: { names: true, planets: true, labels: false, lines: true } })
+
+  expect(on.labels.some(label => label.style === 'shape')).toBe(true)
+  expect(off.labels).toEqual([])
 })

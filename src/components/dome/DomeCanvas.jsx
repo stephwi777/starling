@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { paintBackground } from '../../sky/dome/background.js'
 import { buildDrawList } from '../../sky/dome/drawList.js'
 import { camera } from '../../sky/dome/view.js'
-import { circleRadius } from '../../sky/print/projections.js'
-import { dragView, isTap, keyView, pickAtCenter, pinchView, wheelView } from './gestures.js'
+import { groundShapes } from '../../sky/dome/groundShapes.js'
+import { hexToRgb } from '../../sky/dome/skyColors.js'
+import { coast, dragView, flingSpeed, isTap, keyView, pickAtCenter, zoomAt } from './gestures.js'
 import { iconImage, zoomsIn } from './iconImages.js'
-import { milkyWayLevel } from './milkyWayGrid.js'
+import { loadMilkyWay, milkyWayColor, stopWaiting } from './milkyWayTexture.js'
 import { horizonLine, labelFont, paintDome } from './paintDome.js'
 import PlanetZoom from './PlanetZoom.jsx'
 import './DomeCanvas.css'
@@ -14,12 +15,14 @@ import './DomeCanvas.css'
 
 // SETTINGS
 
-const QUICK = 3
-const SETTLE = 160
+const STEP = 3
 const DAYTIME = -0.8
 const LINE_PIXELS = 16
 const ENTER_REACH = 60
 const ZOOM_MARGIN = 100
+const WHEEL = 0.0012
+const LONGEST_FRAME = 32
+const SAMPLES = 8
 
 const TOKENS = [
   ...['clear', 'moonlit', 'dusk', 'dawn', 'day'].flatMap(name => [`--${name}-top`, `--${name}-middle`, `--${name}-low`]),
@@ -81,6 +84,14 @@ function useSize(ref) {
 
 // HELPERS
 
+function motionOff() {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still')
+}
+
+function midpoint(points, rect) {
+  return [(points[0][0] + points[1][0]) / 2 - rect.left, (points[0][1] + points[1][1]) / 2 - rect.top]
+}
+
 function nearest(hits, x, y) {
   const distance = hit => Math.hypot(hit.x - x, hit.y - y)
 
@@ -122,23 +133,26 @@ function sameZooms(a, b) {
 
 // DOME CANVAS
 
-function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPick, onHits, pickCenter, label, latitude, morning }) {
+function DomeCanvas({ view, onView, sky, prepared, layers, selected, onPick, onHits, pickCenter, label, latitude, morning }) {
   const box = useRef(null)
   const canvas = useRef(null)
   const hits = useRef([])
-  const last = useRef(null)
   const pointers = useRef(new Map())
   const gesture = useRef(null)
   const viewNow = useRef(view)
   const onViewNow = useRef(onView)
   const onHitsNow = useRef(onHits)
+  const coasting = useRef(0)
+  const sent = useRef(new WeakSet())
+  const samples = useRef([])
   const [width, height] = useSize(box)
   const tokens = useTokens()
   const [loaded, setLoaded] = useState(0)
   const [zooms, setZooms] = useState([])
 
   useEffect(() => {
-    viewNow.current = view
+    if (!sent.current.has(view)) viewNow.current = view
+
     onViewNow.current = onView
     onHitsNow.current = onHits
   }, [view, onView, onHits])
@@ -146,10 +160,14 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
   useEffect(() => {
     let live = true
 
-    document.fonts?.ready.then(() => live && setLoaded(n => n + 1))
+    const ready = () => live && setLoaded(n => n + 1)
+
+    document.fonts?.ready.then(ready)
+    loadMilkyWay(ready)
 
     return () => {
       live = false
+      stopWaiting(ready)
     }
   }, [])
 
@@ -159,11 +177,7 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
   useEffect(() => {
     if (!width || !height) return
 
-    const before = last.current
-    const moving = before && (before.view !== view || before.sky !== sky || before.width !== width || before.height !== height)
     const images = object => iconImage(object, tokens, sky.moon.angle, () => setLoaded(n => n + 1))
-
-    last.current = { view, sky, width, height }
 
     const draw = step => {
       const element = canvas.current
@@ -185,14 +199,14 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
       const built = buildDrawList({ cam, sky, prepared, layers, selected, width, height, measure })
       const list = sky.sun.alt > DAYTIME ? withoutStars(built) : built
       const zoomed = list.bodies.filter(body => zoomsIn(body.item, body.radiusPx) && nearCanvas(body, width, height))
-      const spot = list.ring ?? { x: width / 2, y: height / 2 }
-      const background = paintBackground({ cam, sky, tokens, layers, width, height, step, milkyWayLevel, latitude, morning })
+      const red = document.documentElement.dataset.light === 'red'
+      const background = paintBackground({ cam, sky, tokens, layers, width, height, step, milkyWay: milkyWayColor, latitude, morning, tint: red ? hexToRgb(tokens['--lilac']) : null })
 
       paintDome(ctx, {
         ...list,
         labels: besideZooms(list.labels, zoomed),
         horizon: layers.ground ? [] : horizonLine(cam),
-        gear: gear ? { ...spot, radius: circleRadius(view.fov, width, gear.field) } : null,
+        ground: { ...groundShapes(cam, view), faint: !layers.ground },
       }, { ...background, step }, tokens, images, dpr)
 
       hits.current = list.hits.map(hit => {
@@ -204,38 +218,66 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
       onHitsNow.current?.(hits.current, width, height)
     }
 
-    const frame = requestAnimationFrame(() => draw(moving ? QUICK : 1))
-    const settle = moving ? setTimeout(() => draw(1), SETTLE) : null
+    const frame = requestAnimationFrame(() => draw(STEP))
 
-    return () => {
-      cancelAnimationFrame(frame)
-      clearTimeout(settle)
-    }
-  }, [view, sky, prepared, layers, selected, gear, latitude, morning, tokens, width, height, loaded])
+    return () => cancelAnimationFrame(frame)
+  }, [view, sky, prepared, layers, selected, latitude, morning, tokens, width, height, loaded])
 
 
   // GESTURES
+
+  function send(next) {
+    sent.current.add(next)
+    viewNow.current = next
+    onViewNow.current(next)
+  }
 
   useEffect(() => {
     const element = canvas.current
 
     function wheel(event) {
       event.preventDefault()
+      cancelAnimationFrame(coasting.current)
 
-      const next = wheelView(viewNow.current, event.deltaMode === 1 ? event.deltaY * LINE_PIXELS : event.deltaY)
+      const rect = element.getBoundingClientRect()
+      const delta = event.deltaMode === 1 ? event.deltaY * LINE_PIXELS : event.deltaY
+      const next = zoomAt(viewNow.current, Math.exp(delta * WHEEL), event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height)
 
-      viewNow.current = next
-      onViewNow.current(next)
+      send(next)
     }
 
     element.addEventListener('wheel', wheel, { passive: false })
 
-    return () => element.removeEventListener('wheel', wheel)
+    return () => {
+      element.removeEventListener('wheel', wheel)
+      cancelAnimationFrame(coasting.current)
+    }
   }, [])
 
+  function coastFrom(velocity) {
+    let speed = velocity
+    let last = performance.now()
+    let current = viewNow.current
+
+    const step = now => {
+      const moved = coast(speed, Math.min(LONGEST_FRAME, now - last))
+
+      current = dragView(current, moved.dx, moved.dy, canvas.current.clientWidth)
+      last = now
+      speed = moved.velocity
+      send(current)
+
+      if (speed) coasting.current = requestAnimationFrame(step)
+    }
+
+    coasting.current = requestAnimationFrame(step)
+  }
+
   const down = event => {
+    cancelAnimationFrame(coasting.current)
     canvas.current.setPointerCapture(event.pointerId)
     pointers.current.set(event.pointerId, [event.clientX, event.clientY])
+    samples.current = [{ t: performance.now(), x: event.clientX, y: event.clientY }]
     gesture.current = { view: viewNow.current, start: [...pointers.current.values()], moved: pointers.current.size > 1 ? Infinity : 0 }
   }
 
@@ -254,9 +296,9 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
 
       const next = dragView(g.view, dx, dy, canvas.current.clientWidth)
 
+      samples.current = [...samples.current.slice(-SAMPLES), { t: performance.now(), x: points[0][0], y: points[0][1] }]
       g.moved = Math.max(g.moved, Math.abs(dx) + Math.abs(dy))
-      viewNow.current = next
-      onView(next)
+      send(next)
     } else if (points.length === 2 && g.start.length === 2) {
       const before = Math.hypot(g.start[0][0] - g.start[1][0], g.start[0][1] - g.start[1][1])
       const after = Math.hypot(points[0][0] - points[1][0], points[0][1] - points[1][1])
@@ -264,10 +306,13 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
       g.moved = Infinity
 
       if (before > 0 && after > 0) {
-        const next = pinchView(g.view, before, after)
+        const rect = canvas.current.getBoundingClientRect()
+        const [startX, startY] = midpoint(g.start, rect)
+        const [nowX, nowY] = midpoint(points, rect)
+        const zoomed = zoomAt(g.view, before / after, startX, startY, rect.width, rect.height)
+        const next = dragView(zoomed, nowX - startX, nowY - startY, rect.width)
 
-        viewNow.current = next
-        onView(next)
+        send(next)
       }
     }
   }
@@ -282,6 +327,10 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
       const hit = nearest(hits.current, event.clientX - rect.left, event.clientY - rect.top)
 
       if (hit) onPick(hit.item)
+    } else if (tapped && g && g.start.length === 1 && pointers.current.size === 0 && !motionOff()) {
+      const velocity = flingSpeed(samples.current, performance.now())
+
+      if (velocity) coastFrom(velocity)
     }
 
     gesture.current = pointers.current.size ? { view: viewNow.current, start: [...pointers.current.values()], moved: Infinity } : null
@@ -291,8 +340,7 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
     if (event.metaKey || event.ctrlKey || event.altKey) return
 
     if (event.key === 'Enter') {
-      const reach = Math.max(ENTER_REACH, gear ? circleRadius(view.fov, width, gear.field) : 0)
-      const item = pickCenter ? pickCenter(hits.current, width, height) : pickAtCenter(hits.current, width / 2, height / 2, reach)
+      const item = pickCenter ? pickCenter(hits.current, width, height) : pickAtCenter(hits.current, width / 2, height / 2, ENTER_REACH)
 
       if (item) {
         event.preventDefault()
@@ -302,11 +350,11 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, gear, onPic
       return
     }
 
-    const next = keyView(view, event.key)
+    const next = keyView(viewNow.current, event.key)
 
     if (next) {
       event.preventDefault()
-      onView(next)
+      send(next)
     }
   }
 

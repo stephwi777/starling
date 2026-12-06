@@ -85,6 +85,36 @@ function eastPair(v, degrees) {
   return [at(-1), at(1)]
 }
 
+export function starBoost(fov) {
+  return Math.max(0.8, Math.min(2.4, (90 / fov) ** 0.35))
+}
+
+function deepHalf(fov) {
+  return Math.max(9, Math.min(22, 9 * Math.sqrt(75 / fov)))
+}
+
+function iconHalf(radiusPx) {
+  return Math.max(8, radiusPx * 1.3)
+}
+
+function markerSize(item, out) {
+  if (item.kind === 'body') {
+    const body = out.bodies.find(entry => entry.item.id === item.id)
+
+    return body ? Math.max(14, Math.max(body.least, iconHalf(body.radiusPx)) + 6) : 14
+  }
+
+  if (item.kind === 'deep') {
+    const deep = out.deep.find(entry => entry.item.id === item.id)
+
+    return deep ? Math.max(14, deep.half + 4, Math.min(deep.rx, 400) + 4) : 14
+  }
+
+  if (item.kind === 'shape') return 18
+
+  return 12
+}
+
 function nameLimit(fov) {
   if (fov > 150) return 0.6
   if (fov > 95) return 1.4
@@ -198,7 +228,7 @@ export function buildDrawList({ cam, sky, prepared, layers, selected, width, hei
 
   const { stars } = prepared
   const limit = sky.limit + (fov < 20 ? 2 : fov < 40 ? 0.8 : 0)
-  const boost = Math.max(0.8, Math.min(1.6, 90 / fov))
+  const boost = starBoost(fov)
 
   for (let i = 0; i < stars.mag.length; i++) {
     const mag = stars.mag[i]
@@ -255,7 +285,7 @@ export function buildDrawList({ cam, sky, prepared, layers, selected, width, hei
       const rx = object.size ? circleRadius(fov, width, object.size[0] / 60) : 0
       const ry = object.size ? circleRadius(fov, width, object.size[1] / 60) : 0
 
-      out.deep.push({ x: p[0], y: p[1], item, rx, ry })
+      out.deep.push({ x: p[0], y: p[1], item, rx, ry, half: deepHalf(fov) })
       hits.push({ x: p[0], y: p[1], r: 16, item })
 
       if (layers.labels) addLabel(p[0] + 11, p[1] + 4, object.name && fov < 45 ? `${object.id} ${object.name}` : object.id, 4 + (Number.isFinite(object.mag) ? object.mag : 12) / 10, 'deep')
@@ -285,7 +315,7 @@ export function buildDrawList({ cam, sky, prepared, layers, selected, width, hei
     if (item.name === 'Neptune' && fov > 60) continue
     if (item.name === 'Uranus' && fov > 90) continue
 
-    out.bodies.push({ x: p[0], y: p[1], item, radiusPx: circleRadius(fov, width, entry.sizeDeg) })
+    out.bodies.push({ x: p[0], y: p[1], item, radiusPx: circleRadius(fov, width, entry.sizeDeg), least: 8 * Math.max(1, Math.min(2, (90 / fov) ** 0.3)) })
     hits.push({ x: p[0], y: p[1], r: (kind === 'moon' ? 18 : 16) + 6, item })
 
     const beside = entry === jupiter && moonsShown ? jupiterRoom + 4 : kind === 'moon' ? 20 : 11
@@ -331,7 +361,7 @@ export function buildDrawList({ cam, sky, prepared, layers, selected, width, hei
       if (fov > 150 && rank > 1) continue
 
       hits.push({ x: p[0], y: p[1], r: 26, item: shape.item })
-      addLabel(p[0], p[1], shape.item.name, 1.5 + rank, 'shape', true)
+      if (layers.labels) addLabel(p[0], p[1], shape.item.name, 1.5 + rank, 'shape', true)
     }
   }
 
@@ -350,7 +380,7 @@ export function buildDrawList({ cam, sky, prepared, layers, selected, width, hei
     const v = vectorOf(selected, sky, prepared)
     const p = v && project(cam, v)
 
-    if (p) out.ring = { x: p[0], y: p[1] }
+    if (p) out.ring = { x: p[0], y: p[1], size: markerSize(selected, out) }
   }
 
   return { ...out, labels: thinLabels(candidates, width, height, blocked, reserve), hits }

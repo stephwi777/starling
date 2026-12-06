@@ -17,7 +17,7 @@ function hillHeights() {
 
 const HILLS = hillHeights()
 
-const PINES = [
+export const PINES = [
   { az: 12, h: 6, w: 2.1 }, { az: 16.5, h: 4.2, w: 1.5 }, { az: 96, h: 5, w: 1.8 },
   { az: 150, h: 6.6, w: 2.3 }, { az: 155, h: 4.4, w: 1.6 }, { az: 208, h: 4, w: 1.4 },
   { az: 262, h: 6.2, w: 2.2 }, { az: 267, h: 4.6, w: 1.6 }, { az: 271, h: 3.6, w: 1.3 }, { az: 318, h: 5.4, w: 1.9 },

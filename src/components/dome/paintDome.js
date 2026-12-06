@@ -8,8 +8,8 @@ import { iconSize, zoomsIn } from './iconImages.js'
 
 const RAD = Math.PI / 180
 const FULL = Math.PI * 2
-const DEEP_SIZE = 9
-const RING = 20
+const CORNER = 0.45
+const SHORTEST_CORNER = 5
 const FONT = 'Nunito, system-ui, sans-serif'
 
 const TINTS = { icy: '--star-icy', blue: '--star-blue', white: '--frost', cream: '--star-cream', warm: '--star-warm', orange: '--star-orange', red: '--star-red' }
@@ -93,6 +93,44 @@ export function horizonLine(cam) {
 
 
 
+// GROUND
+
+function fillShapes(ctx, shapes) {
+  ctx.beginPath()
+
+  for (const shape of shapes) {
+    shape.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))
+    ctx.closePath()
+  }
+
+  ctx.fill()
+}
+
+function paintGround(ctx, ground, tokens) {
+  const { cap } = ground
+
+  ctx.globalAlpha = ground.faint ? 0.35 : 1
+  ctx.fillStyle = tokens['--far-hills']
+  fillShapes(ctx, ground.far)
+  ctx.fillStyle = tokens['--snow-shade']
+  fillShapes(ctx, ground.near)
+  ctx.beginPath()
+
+  if (cap.inside) {
+    ctx.arc(cap.x, cap.y, cap.r, 0, FULL)
+  } else {
+    ctx.rect(-1, -1, ctx.canvas.width + 2, ctx.canvas.height + 2)
+    ctx.arc(cap.x, cap.y, cap.r, 0, FULL, true)
+  }
+
+  ctx.fill('evenodd')
+  ctx.fillStyle = tokens['--ink']
+  fillShapes(ctx, ground.pines)
+  ctx.globalAlpha = 1
+}
+
+
+
 // STARS
 
 function paintStars(ctx, stars, tokens) {
@@ -122,21 +160,23 @@ function paintStars(ctx, stars, tokens) {
 function paintDeep(ctx, deep, tokens, images) {
   const lilac = tokens['--lilac']
 
-  for (const { x, y, item, rx, ry } of deep) {
-    if (rx > 10) {
-      ctx.fillStyle = rgba(lilac, 0.22)
-      ctx.strokeStyle = rgba(lilac, 0.8)
-      ctx.lineWidth = 1.5
-      ctx.beginPath()
-      ctx.ellipse(x, y, rx, ry, item.object.kind === 'galaxy' ? -0.6 : 0, 0, FULL)
-      ctx.fill()
-      ctx.setLineDash([4, 5])
-      ctx.stroke()
-      ctx.setLineDash([])
-      continue
+  for (const { x, y, item, rx, ry, half } of deep) {
+    if (rx > half) {
+      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+
+      glow.addColorStop(0, rgba(lilac, 0.5))
+      glow.addColorStop(0.6, rgba(lilac, 0.22))
+      glow.addColorStop(1, rgba(lilac, 0))
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.rotate(item.object.kind === 'galaxy' ? -0.6 : 0)
+      ctx.scale(rx, Math.max(1, ry))
+      ctx.fillStyle = glow
+      disc(ctx, 0, 0, 1)
+      ctx.restore()
     }
 
-    drawIcon(ctx, images(item.object), x, y, DEEP_SIZE)
+    drawIcon(ctx, images(item.object), x, y, half)
   }
 }
 
@@ -145,7 +185,7 @@ function paintDeep(ctx, deep, tokens, images) {
 // BODIES
 
 function paintBodies(ctx, bodies, tokens, images) {
-  for (const { x, y, item, radiusPx } of bodies) {
+  for (const { x, y, item, radiusPx, least = 8 } of bodies) {
     const { object } = item
 
     if (zoomsIn(item, radiusPx)) continue
@@ -156,7 +196,7 @@ function paintBodies(ctx, bodies, tokens, images) {
       continue
     }
 
-    const half = iconSize(object, radiusPx)
+    const half = Math.max(least, iconSize(object, radiusPx))
 
     if (object.kind === 'moon') {
       const r = half * 10 / 13
@@ -180,18 +220,24 @@ function paintMoons(ctx, moons, tokens) {
 
 
 
-// GEAR CIRCLE
+// SELECTION
 
-function paintGear(ctx, gear, tokens, width, height) {
-  ctx.fillStyle = rgba(tokens['--zenith'], 0.6)
-  ctx.beginPath()
-  ctx.rect(0, 0, width, height)
-  ctx.arc(gear.x, gear.y, gear.radius, 0, FULL, true)
-  ctx.fill('evenodd')
-  ctx.strokeStyle = tokens['--snow']
+function paintMarker(ctx, { x, y, size }, tokens) {
+  const arm = Math.max(SHORTEST_CORNER, size * CORNER)
+
+  ctx.strokeStyle = rgba(tokens['--frost'], 0.9)
   ctx.lineWidth = 2.5
   ctx.beginPath()
-  ctx.arc(gear.x, gear.y, gear.radius, 0, FULL)
+
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    const cx = x + sx * size
+    const cy = y + sy * size
+
+    ctx.moveTo(cx, cy - sy * arm)
+    ctx.lineTo(cx, cy)
+    ctx.lineTo(cx - sx * arm, cy)
+  }
+
   ctx.stroke()
 }
 
@@ -232,9 +278,6 @@ function paintLabels(ctx, labels, tokens) {
 // PAINT
 
 export function paintDome(ctx, list, background, tokens, images, dpr) {
-  const width = ctx.canvas.width / dpr
-  const height = ctx.canvas.height / dpr
-
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.imageSmoothingEnabled = true
   ctx.lineCap = 'round'
@@ -259,9 +302,7 @@ export function paintDome(ctx, list, background, tokens, images, dpr) {
   paintBodies(ctx, list.bodies, tokens, images)
   paintMoons(ctx, list.moons, tokens)
 
-  if (list.gear) paintGear(ctx, list.gear, tokens, width, height)
-
-  drawPixels(ctx, background.ground, background)
+  paintGround(ctx, list.ground, tokens)
 
   if (list.horizon?.length) {
     ctx.strokeStyle = tokens['--snow']
@@ -272,11 +313,5 @@ export function paintDome(ctx, list, background, tokens, images, dpr) {
   paintCompass(ctx, list.compass, tokens)
   paintLabels(ctx, list.labels, tokens)
 
-  if (list.ring) {
-    ctx.strokeStyle = tokens['--beak']
-    ctx.lineWidth = 2.5
-    ctx.beginPath()
-    ctx.arc(list.ring.x, list.ring.y, RING, 0, FULL)
-    ctx.stroke()
-  }
+  if (list.ring) paintMarker(ctx, list.ring, tokens)
 }

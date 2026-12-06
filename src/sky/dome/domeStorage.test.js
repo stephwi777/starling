@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest'
-import { addRecent, chosenSetup, loadDome, saveDome, toggleFavorite } from './domeStorage.js'
-import { telescope } from './gear.js'
+import { addRecent, loadDome, saveDome, toggleFavorite } from './domeStorage.js'
 
 
 
@@ -22,7 +21,7 @@ function throwingStorage() {
   }
 }
 
-const EMPTY = { favorites: [], recents: [], setups: [], gearId: null }
+const EMPTY = { favorites: [], recents: [] }
 
 
 
@@ -30,7 +29,7 @@ const EMPTY = { favorites: [], recents: [], setups: [], gearId: null }
 
 test('saved things load back exactly', () => {
   const storage = fakeStorage()
-  const state = { favorites: ['moon'], recents: ['saturn', 'moon'], setups: [telescope({ focal: 1200, eyepiece: 25 })], gearId: 't-1200-25-52' }
+  const state = { favorites: ['moon'], recents: ['saturn', 'moon'] }
   saveDome(state, storage)
   expect(JSON.parse(storage.getItem('starling.dome'))).toEqual({ version: 1, ...state })
   expect(loadDome(storage)).toEqual(state)
@@ -54,7 +53,7 @@ test('blocked, broken or old storage gives the empty state', () => {
 
 test('wrong shapes fall back piece by piece', () => {
   const storage = fakeStorage()
-  storage.setItem('starling.dome', JSON.stringify({ version: 1, favorites: 'moon', recents: ['a', 3], setups: [{ id: 'x' }], gearId: 7 }))
+  storage.setItem('starling.dome', JSON.stringify({ version: 1, favorites: 'moon', recents: ['a', 3] }))
   expect(loadDome(storage)).toEqual(EMPTY)
 })
 
@@ -78,12 +77,4 @@ test('favorites toggle on and off', () => {
   const on = toggleFavorite(EMPTY, 'moon')
   expect(on.favorites).toEqual(['moon'])
   expect(toggleFavorite(on, 'moon').favorites).toEqual([])
-})
-
-test('the chosen setup comes from the presets, then the saved setups', () => {
-  const scope = telescope({ focal: 1200, eyepiece: 25 })
-  expect(chosenSetup(EMPTY)).toBe(null)
-  expect(chosenSetup({ ...EMPTY, gearId: 'b1050' }).name).toBe('Binoculars 10×50')
-  expect(chosenSetup({ ...EMPTY, setups: [scope], gearId: scope.id })).toEqual(scope)
-  expect(chosenSetup({ ...EMPTY, gearId: 'gone' })).toBe(null)
 })

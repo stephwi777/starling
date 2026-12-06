@@ -2,8 +2,6 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import ObjectCard from './ObjectCard.jsx'
 import LayersSheet from './LayersSheet.jsx'
-import GearPicker, { telescopeReady } from './GearPicker.jsx'
-import { GEAR_PRESETS } from '../../sky/dome/gear.js'
 
 
 
@@ -32,12 +30,9 @@ function card(facts) {
 }
 
 function sheet(overrides = {}) {
-  return renderToStaticMarkup(<LayersSheet layers={layers} onLayers={none} gearOn={false} onGear={none} light="normal" onLight={none} onClose={none} {...overrides} />)
+  return renderToStaticMarkup(<LayersSheet layers={layers} onLayers={none} light="normal" onLight={none} onClose={none} {...overrides} />)
 }
 
-function picker(chosenId) {
-  return renderToStaticMarkup(<GearPicker setups={GEAR_PRESETS} chosenId={chosenId} onChoose={none} onAddTelescope={none} onClose={none} />)
-}
 
 
 
@@ -71,7 +66,7 @@ test('the Ground tile is not pressed when the ground is off', () => {
 
 test('the tiles come in order and Layers has a close button', () => {
   const html = sheet()
-  const order = ['Lines', 'Names', 'Borders', 'Planets', 'Deep sky', 'Milky Way', 'Grid', 'Ground', 'Labels', 'My gear', 'Red light'].map(name => html.indexOf(`>${name}<`))
+  const order = ['Lines', 'Names', 'Borders', 'Planets', 'Deep sky', 'Milky Way', 'Grid', 'Ground', 'Labels', 'Red light'].map(name => html.indexOf(`>${name}<`))
 
   expect(order.every(index => index > 0)).toBe(true)
   expect([...order].sort((a, b) => a - b)).toEqual(order)
@@ -80,47 +75,4 @@ test('the tiles come in order and Layers has a close button', () => {
 
 test('Red light is pressed when the light is red', () => {
   expect(sheet({ light: 'red' })).toMatch(/aria-pressed="true"[^>]*>(?:(?!<button).)*Red light/)
-})
-
-
-
-// GEAR
-
-test('the picker lists No circle first and marks the chosen setup', () => {
-  const html = picker('b1050')
-
-  expect(html).toContain('role="radiogroup"')
-  expect(html.indexOf('No circle')).toBeLessThan(html.indexOf('Binoculars 7×35'))
-  expect(html).toMatch(/aria-checked="true"[^>]*>(?:(?!<button).)*Binoculars 10×50/)
-  expect(html).toContain('aria-label="Close My gear"')
-})
-
-test('with nothing chosen, No circle is the checked one', () => {
-  expect(picker(null)).toMatch(/aria-checked="true"[^>]*>(?:(?!<button).)*No circle/)
-})
-
-
-
-// READY
-
-test('Save is ready only when all three are numbers above 0', () => {
-  expect(telescopeReady({ focal: '1200', eyepiece: '25', apparent: '52' })).toBe(true)
-  expect(telescopeReady({ focal: 1200, eyepiece: 25, apparent: 52 })).toBe(true)
-  expect(telescopeReady({ focal: '', eyepiece: '25', apparent: '52' })).toBe(false)
-  expect(telescopeReady({ focal: '1200', eyepiece: '  ', apparent: '52' })).toBe(false)
-  expect(telescopeReady({ focal: '0', eyepiece: '25', apparent: '52' })).toBe(false)
-  expect(telescopeReady({ focal: '1200', eyepiece: '-25', apparent: '52' })).toBe(false)
-  expect(telescopeReady({ focal: 'abc', eyepiece: '25', apparent: '52' })).toBe(false)
-  expect(telescopeReady({ focal: '1200', eyepiece: '25', apparent: 'Infinity' })).toBe(false)
-})
-
-
-
-test('only the chosen gear radio is a tab stop, so arrow keys move between them', () => {
-  const html = renderToStaticMarkup(<GearPicker setups={GEAR_PRESETS} chosenId="b1050" onChoose={() => {}} onAddTelescope={() => {}} onClose={() => {}} />)
-  const stops = [...html.matchAll(/role="radio"[^>]*>/g)].map(match => match[0])
-
-  expect(stops.filter(tag => tag.includes('tabindex="0"'))).toHaveLength(1)
-  expect(stops.find(tag => tag.includes('tabindex="0"'))).toContain('aria-checked="true"')
-  expect(stops.filter(tag => tag.includes('tabindex="-1"'))).toHaveLength(stops.length - 1)
 })

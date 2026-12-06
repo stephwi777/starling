@@ -1,24 +1,61 @@
-import { groundAt } from './horizon.js'
-import { bandColors, bandIndex, hexToRgb, skyPalette } from './skyColors.js'
+import { glowLift, skyGradient, skyPalette, skyStops } from './skyColors.js'
+
+
+
+// SETTINGS
+
+const RAD = Math.PI / 180
+const MW_FLOOR = 40
+const MW_RANGE = 170
+const MW_MOST = 0.55
+const MW_CURVE = 1.3
+const MOONLIGHT = 0.65
+
+const TO_GALACTIC = [
+  [-0.0548755604, -0.8734370902, -0.4838350155],
+  [0.4941094279, -0.4448296300, 0.7469822445],
+  [-0.8676661490, -0.1980763734, 0.4559837762],
+]
+
+
+
+// GALACTIC
+
+export function galactic(raDeg, dec) {
+  const a = raDeg * RAD
+  const d = dec * RAD
+  const x = Math.cos(d) * Math.cos(a)
+  const y = Math.cos(d) * Math.sin(a)
+  const z = Math.sin(d)
+  const [gx, gy, gz] = TO_GALACTIC.map(row => row[0] * x + row[1] * y + row[2] * z)
+
+  return { l: (Math.atan2(gy, gx) / RAD + 360) % 360, b: Math.asin(Math.max(-1, Math.min(1, gz))) / RAD }
+}
+
+
+
+// MILKY WAY STRENGTH
+
+function milkyWayStrength(sky) {
+  const dark = Math.max(0, Math.min(1, (-12 - sky.sun.alt) / 6))
+  const moon = sky.moon.alt > 0 ? 1 - MOONLIGHT * sky.moon.lit : 1
+
+  return dark * moon
+}
 
 
 
 // BACKGROUND
 
-const RAD = Math.PI / 180
-
-export function paintBackground({ cam, sky, tokens, layers, width, height, step, milkyWayLevel, latitude, morning = false }) {
+export function paintBackground({ cam, sky, tokens, layers, width, height, step, milkyWay, latitude, morning = false, tint = null }) {
   const w = Math.ceil(width / step)
   const h = Math.ceil(height / step)
-  const skyPixels = new Uint8ClampedArray(w * h * 4)
-  const groundPixels = new Uint8ClampedArray(w * h * 4)
+  const pixels = new Uint8ClampedArray(w * h * 4)
   const moonBright = sky.moon.alt > 0 && sky.moon.lit > 0.6
-  const bands = bandColors(tokens, skyPalette({ sunAlt: sky.sun.alt, morning, moonBright }))
-  const lilac = hexToRgb(tokens['--lilac'])
-  const ground = { near: hexToRgb(tokens['--snow-shade']), far: hexToRgb(tokens['--far-hills']), pine: hexToRgb(tokens['--ink']) }
+  const stops = skyStops(tokens, skyPalette({ sunAlt: sky.sun.alt, morning, moonBright }))
   const sinLat = Math.sin(latitude * RAD)
   const cosLat = Math.cos(latitude * RAD)
-  const showMilkyWay = layers.milkyWay && sky.sun.alt < -14
+  const strength = layers.milkyWay ? milkyWayStrength(sky) : 0
   const { cx, cy, scale, right, up, forward } = cam
 
   for (let j = 0; j < h; j++) {
@@ -34,33 +71,30 @@ export function paintBackground({ cam, sky, tokens, layers, width, height, step,
       const upward = x * k * right[2] + y * k * up[2] + z * forward[2]
       const alt = Math.asin(Math.max(-1, Math.min(1, upward))) / RAD
       const az = (Math.atan2(east, north) / RAD + 360) % 360
+      const color = skyGradient(alt - glowLift(az, sky.sun), stops)
       const index = (j * w + i) * 4
-      let color = bands[bandIndex(alt, az, sky.sun)]
 
-      if (showMilkyWay && alt > 0) {
+      if (strength > 0 && alt > -2) {
         const dec = Math.asin(Math.max(-1, Math.min(1, sinLat * upward + cosLat * north))) / RAD
         const hourAngle = Math.atan2(-east, cosLat * upward - sinLat * north) / RAD
-        const level = milkyWayLevel(sky.lst * 15 - hourAngle, dec)
+        const { l, b } = galactic(sky.lst * 15 - hourAngle, dec)
+        const glow = milkyWay(l, b)
 
-        if (level) color = color.map((value, k) => Math.round(value + (lilac[k] - value) * Math.min(level, 4) * 0.05))
+        if (glow) {
+          const lum = 0.3 * glow[0] + 0.59 * glow[1] + 0.11 * glow[2]
+          const amount = Math.max(0, Math.min(1, (lum - MW_FLOOR) / MW_RANGE)) ** MW_CURVE * MW_MOST * strength
+          const light = tint ? tint.map(value => value * Math.min(1, lum / 180)) : glow
+
+          for (let c = 0; c < 3; c++) color[c] += (light[c] - color[c]) * amount
+        }
       }
 
-      skyPixels[index] = color[0]
-      skyPixels[index + 1] = color[1]
-      skyPixels[index + 2] = color[2]
-      skyPixels[index + 3] = 255
-
-      const part = groundAt(az, alt)
-
-      if (part) {
-        const fill = ground[part]
-        groundPixels[index] = fill[0]
-        groundPixels[index + 1] = fill[1]
-        groundPixels[index + 2] = fill[2]
-        groundPixels[index + 3] = layers.ground ? 255 : 90
-      }
+      pixels[index] = color[0]
+      pixels[index + 1] = color[1]
+      pixels[index + 2] = color[2]
+      pixels[index + 3] = 255
     }
   }
 
-  return { sky: skyPixels, ground: groundPixels, w, h }
+  return { sky: pixels, w, h }
 }

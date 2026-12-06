@@ -109,3 +109,12 @@ export function timeLine(time, now, night, timeZone, place) {
 export function sunNeverSets(night) {
   return Math.min(...night.sun) > -0.8
 }
+
+
+
+
+// DAYTIME WORDS
+
+export function daytimeWords(sunUp, shownClock) {
+  return sunUp ? 'The Sun doesn’t set here tonight, so the dome shows the darkest part of the night.' : `It’s daytime, so the dome shows tonight at ${shownClock}.`
+}

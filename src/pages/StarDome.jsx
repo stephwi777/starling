@@ -4,7 +4,7 @@ import { useSettings } from '../settings/useSettings.js'
 import { useNow } from '../sky/useNow.js'
 import { buildNight, localParts, nightStart } from '../sky/night.js'
 import { clock, fists, wideCompass } from '../sky/words.js'
-import { openingTime, rulerMarks, rulerRange, sunNeverSets, timeLine } from '../sky/dome/domeTime.js'
+import { daytimeWords, openingTime, rulerMarks, rulerRange, sunNeverSets, timeLine } from '../sky/dome/domeTime.js'
 import { horizonVector, prepareSky, skyAt } from '../sky/dome/skyAt.js'
 import { altAzOf, camera, project, startView } from '../sky/dome/view.js'
 import { cardFacts } from '../sky/dome/facts.js'
@@ -12,8 +12,7 @@ import { cardLift, coveredBySheet, pickFov } from '../sky/dome/placement.js'
 import { searchEntries, searchSky } from '../sky/dome/search.js'
 import { savedEntries } from '../sky/dome/savedEntries.js'
 import { whatsUp } from '../sky/dome/whatsUp.js'
-import { GEAR_PRESETS } from '../sky/dome/gear.js'
-import { addRecent, chosenSetup, loadDome, saveDome, toggleFavorite } from '../sky/dome/domeStorage.js'
+import { addRecent, loadDome, saveDome, toggleFavorite } from '../sky/dome/domeStorage.js'
 import { HOLD, heroWords, holdHero, inViewGroups, pickHero } from '../sky/dome/hero.js'
 import { arrowSpot, guideWords, isFound } from '../sky/dome/guide.js'
 import { askForMotion, canFollow, NO_SENSOR_WAIT, waitForReading } from '../components/dome/phoneSensors.js'
@@ -22,7 +21,6 @@ import DomeCanvas from '../components/dome/DomeCanvas.jsx'
 import DomeControls from '../components/dome/DomeControls.jsx'
 import ObjectCard from '../components/dome/ObjectCard.jsx'
 import LayersSheet from '../components/dome/LayersSheet.jsx'
-import GearPicker from '../components/dome/GearPicker.jsx'
 import NightRuler from '../components/dome/NightRuler.jsx'
 import FindPanel from '../components/dome/FindPanel.jsx'
 import WhatsUpList from '../components/dome/WhatsUpList.jsx'
@@ -53,7 +51,7 @@ const FOLLOW_FOV = 38
 const FOLLOW_MIN = 12
 const FOLLOW_MAX = 90
 const DAYLIGHT = -0.8
-const CLOSE_ON_FOLLOW = ['ruler', 'layers', 'gear']
+const CLOSE_ON_FOLLOW = ['ruler', 'layers']
 
 const FIRST_LAYERS = { lines: true, names: true, borders: false, planets: true, deep: true, milkyWay: true, grid: false, ground: true, labels: true }
 const NO_HERO = { item: null, pending: null, since: 0 }
@@ -193,12 +191,10 @@ function StarDome({ phone = false }) {
 
 
 
-  // GEAR AND LISTS
+  // LISTS
 
-  const setups = [...GEAR_PRESETS, ...dome.setups]
-  const setup = chosenSetup(dome)
   const item = currentItem(selected, sky)
-  const facts = useMemo(() => panel === 'card' && item ? cardFacts(item, sky, place, { mode, gear: setup }) : null, [panel, item, sky, place, mode, setup])
+  const facts = useMemo(() => panel === 'card' && item ? cardFacts(item, sky, place, { mode }) : null, [panel, item, sky, place, mode])
   const entries = useMemo(() => panel === 'find' ? searchEntries(sky, prepared).filter(entry => !following || !isSun(entry.item)) : [], [panel, sky, prepared, following])
   const rows = useMemo(() => panel === 'up' ? whatsUp(sky, place.timeZone, prepared) : [], [panel, sky, place, prepared])
 
@@ -308,6 +304,16 @@ function StarDome({ phone = false }) {
     }, Math.max(0, words.at + SAY_EVERY - Date.now()))
   }, [told])
 
+  const opensInDaytime = !phone && when.daytime ? daytimeWords(sunNeverSets(night), shownClock) : ''
+
+  useEffect(() => {
+    if (!opensInDaytime) return undefined
+
+    const timer = setTimeout(() => setSpoken(opensInDaytime), SAY_EVERY)
+
+    return () => clearTimeout(timer)
+  }, [opensInDaytime])
+
   useEffect(() => {
     const words = speech.current
     const heard = seen.current
@@ -411,14 +417,6 @@ function StarDome({ phone = false }) {
   function closeCard() {
     setPanel(null)
     setSelected(null)
-  }
-
-  function addTelescope(added) {
-    setDome(current => ({
-      ...current,
-      setups: current.setups.some(one => one.id === added.id) ? current.setups : [...current.setups, added],
-      gearId: added.id,
-    }))
   }
 
   const close = useCallback(() => setPanel(null), [])
@@ -623,7 +621,6 @@ function StarDome({ phone = false }) {
         prepared={prepared}
         layers={layers}
         selected={item}
-        gear={following ? null : setup}
         onPick={pickOnDome}
         onHits={following ? holdOn : undefined}
         pickCenter={following ? () => heroNow.current.item : undefined}
@@ -651,7 +648,6 @@ function StarDome({ phone = false }) {
         time={shownClock}
         timeLine={dayLine}
         narrow={narrow}
-        gear={following ? null : setup}
         canFollow={canFollowHere && (phone || FOLLOW_IN_DOME)}
         following={following}
         badge={{ shaky: aim.shaky }}
@@ -660,11 +656,9 @@ function StarDome({ phone = false }) {
         onList={() => following ? openInView() : show('up')}
         onTurn={az => glideTo({ az, alt: viewNow.current.alt })}
         onTime={() => show('ruler')}
-        onGear={() => show('gear')}
         onFollow={toggleFollow}
         onBadge={() => show('compass')}
       >
-        {!starting && !following && when.daytime && <p className="dome-pill dome-note">{sunNeverSets(night) ? 'The Sun doesn’t set here tonight' : `It’s daytime, so here’s tonight at ${shownClock}`}</p>}
         {daylight && <p className="dome-pill dome-note">It’s daytime. Here’s where everything is behind the sunlight.</p>}
         {following && !plate && lined && <p className="dome-pill dome-note">Lined up ✓ <button className="follow-link" type="button" onClick={undoLineUp}>Undo</button></p>}
         {saidNo && !following && <p className="dome-pill dome-note dome-wrap">No problem! You can drag to look around. To use your phone’s motion later, <button className="follow-link" type="button" onClick={() => show('compass')}>see how</button>.</p>}
@@ -680,8 +674,7 @@ function StarDome({ phone = false }) {
       <WhatsUpList open={panel === 'up'} rows={rows} time={time} timeZone={place.timeZone} onPick={following ? findIt : pickAndCenter} onClose={close} />
       <InViewList open={following && panel === 'inview'} groups={inView?.groups ?? []} subtitle={inView?.subtitle ?? ''} onPick={findIt} onClose={close} />
       <CompassSheet open={panel === 'compass'} following={following} light={light} onLineUp={startLineUp} onFollow={toggleFollow} onLight={setLight} onClose={close} />
-      {panel === 'layers' && <LayersSheet layers={layers} onLayers={setLayers} gearOn={Boolean(setup)} onGear={() => show('gear')} light={light} onLight={setLight} onClose={close} />}
-      {panel === 'gear' && <GearPicker setups={setups} chosenId={dome.gearId} onChoose={id => setDome(current => ({ ...current, gearId: id }))} onAddTelescope={addTelescope} onClose={close} />}
+      {panel === 'layers' && <LayersSheet layers={layers} onLayers={setLayers} light={light} onLight={setLight} onClose={close} />}
       {facts && <ObjectCard facts={facts} saved={dome.favorites.includes(item.id)} onSave={() => setDome(current => toggleFavorite(current, item.id))} onCenter={() => following ? findIt(item) : center(item)} onClose={closeCard} moonAngle={sky.moon.angle} centerLabel={following ? 'Find it' : 'Center it'} />}
     </main>
   )
