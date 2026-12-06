@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import Chevron from '../ui/Chevron.jsx'
 import IconWell from '../ui/IconWell.jsx'
 import PressButton from '../ui/PressButton.jsx'
+import CloudAnswer from './CloudAnswer.jsx'
 import MapSearch from './MapSearch.jsx'
 import StepPill from './StepPill.jsx'
 import { placeIcon } from './placeIcons.js'
@@ -99,7 +100,7 @@ export function PlaceList({ title, places, home, light, pill = true, first, show
 
 // HOME SKY
 
-function HomeSky({ placeName, step, light }) {
+function HomeSky({ placeName, step, light, clouds }) {
   const facts = skyFacts(step)
 
   return (
@@ -112,6 +113,8 @@ function HomeSky({ placeName, step, light }) {
           {`${facts.word} · ${step} of 9`}
         </p>
       )}
+
+      {clouds !== undefined && <CloudAnswer answer={clouds} />}
 
       <details className="map-how">
         <summary>What 1–9 means</summary>
@@ -138,7 +141,7 @@ function HomeSky({ placeName, step, light }) {
 
 // LIST VIEW
 
-function ListView({ isSample, placeName, home = null, homeStep = null, places = [], light, answerReady = true, searchPlaces = places, onSearchStart, onSetPlace, onTown, onPlace, onChoose, onHover = () => {} }) {
+function ListView({ isSample, placeName, home = null, homeStep = null, places = [], light, answerReady = true, clouds, searchPlaces = places, onSearchStart, onSetPlace, onTown, onPlace, onChoose, onHover = () => {} }) {
   const [shown, setShown] = useState(FIRST)
   const [shownDomes, setShownDomes] = useState(FIRST_OBSERVATORIES)
   const picks = isSample || !answerReady ? [] : skyPicks({ home, homeStep, places })
@@ -157,7 +160,7 @@ function ListView({ isSample, placeName, home = null, homeStep = null, places = 
     <>
       <MapSearch places={searchPlaces} home={home} onTown={onTown} onPlace={onPlace} onStart={onSearchStart} />
 
-      {!isSample && home && <HomeSky placeName={placeName} step={homeStep} light={light} />}
+      {!isSample && home && <HomeSky placeName={placeName} step={homeStep} light={light} clouds={clouds} />}
 
       {picks.length > 0 && (
         <div className="map-places">

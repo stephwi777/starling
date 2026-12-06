@@ -139,6 +139,40 @@
   margin-top: 10px;
 }
 
+.map-answer-box a {
+  color: var(--beak);
+  font-weight: 800;
+}
+
+.map-answer-box small,
+.map-answer-box > p:not([class]) {
+  color: var(--mist);
+  font-size: 0.85rem;
+}
+
+.map-answer-box .map-how.cloud-hours {
+  margin: 2px 0 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.cloud-hours table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--frost);
+  font-size: 0.9rem;
+}
+
+.cloud-hours td {
+  padding: 6px 4px;
+  border-top: 1px solid var(--raised);
+}
+
+.cloud-hours td:last-child {
+  color: var(--mist);
+  text-align: right;
+}
+
 .map-answer-box .map-steps i {
   width: 14px;
   height: 14px;
