@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 // TOOL TILE
 
 function ToolTile({ tool }) {
-  const { title, line, to, ready, Scene } = tool
+  const { title, line, to, ready, Scene, PhoneScene } = tool
 
   return (
     <li className="tool">
@@ -15,7 +15,10 @@ function ToolTile({ tool }) {
       </div>
 
       <div className="tool-art">
-        {ready ? Scene && <Scene /> : <span>Coming soon</span>}
+        {!ready && <span>Coming soon</span>}
+        {ready && !PhoneScene && Scene && <Scene />}
+        {ready && PhoneScene && <div className="tool-art-computer"><Scene /></div>}
+        {ready && PhoneScene && <div className="tool-art-phone"><PhoneScene /></div>}
       </div>
     </li>
   )

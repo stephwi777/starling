@@ -51,3 +51,16 @@ test('a ready tool shows its scene in the picture block', () => {
 
   expect(draw({ ...ready, Scene })).toContain('<div class="tool-art"><svg aria-hidden="true"></svg></div>')
 })
+
+
+
+// PHONE PICTURE
+
+test('a tile with a phone picture draws both, one for computers and one for phones', () => {
+  const Computer = () => <svg data-art="computer" />
+  const Phone = () => <svg data-art="phone" />
+  const html = draw({ ...ready, Scene: Computer, PhoneScene: Phone })
+
+  expect(html).toContain('<div class="tool-art-computer"><svg data-art="computer"></svg></div>')
+  expect(html).toContain('<div class="tool-art-phone"><svg data-art="phone"></svg></div>')
+})

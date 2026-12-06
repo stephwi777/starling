@@ -6,7 +6,7 @@ import { SAMPLE_PLACE } from '../place/placeStorage.js'
 import { SettingsContext } from '../settings/useSettings.js'
 import ObjectCard from '../components/dome/ObjectCard.jsx'
 import CompassSheet from '../components/dome/CompassSheet.jsx'
-import StarDome, { FOLLOW_IN_DOME } from './StarDome.jsx'
+import StarDome from './StarDome.jsx'
 
 
 
@@ -41,7 +41,7 @@ function drawPage(page) {
   const settings = { mode: 'hobbyist', setMode: none, light: 'normal', setLight: none }
 
   return renderToStaticMarkup(
-    <MemoryRouter initialEntries={['/tools/phone']}>
+    <MemoryRouter initialEntries={['/tools/dome']}>
       <PlaceContext value={place}>
         <SettingsContext value={settings}>
           {page}
@@ -53,39 +53,30 @@ function drawPage(page) {
 
 
 
-// PHONE PAGE
+// ON A PHONE
 
-test('the phone page opens on the Start step on a phone', () => {
+test('on a phone the dome opens on the Start step, with Follow ready', () => {
   stubWindow({ coarse: true })
 
-  const html = drawPage(<StarDome phone />)
+  const html = drawPage(<StarDome />)
 
   expect(html).toContain('Hold up your phone and see what you’re looking at!')
   expect(html).toContain('Near St. Louis')
-  expect(html).toContain('<title>Phone sky view | Starling</title>')
+  expect(html).toContain('<title>Star dome | Starling</title>')
 })
 
-test('the phone page on a computer shows the made-for-your-phone note', () => {
+
+
+// ON A COMPUTER
+
+test('on a computer the dome has no Start step, no Follow and no phone note', () => {
   stubWindow({ coarse: false })
 
-  const html = drawPage(<StarDome phone />)
+  const html = drawPage(<StarDome />)
 
-  expect(html).toContain('This one’s made for your phone.')
   expect(html).not.toContain('Hold up your phone')
-})
-
-
-
-// STAR DOME
-
-test('the plain dome keeps Follow hidden until the phone checks are done, on a phone and a computer', () => {
-  expect(FOLLOW_IN_DOME).toBe(false)
-
-  stubWindow({ coarse: true })
-  expect(drawPage(<StarDome />)).not.toContain('Follow my phone')
-
-  stubWindow({ coarse: false })
-  expect(drawPage(<StarDome />)).not.toContain('Follow my phone')
+  expect(html).not.toContain('Follow my phone')
+  expect(html).not.toContain('This one’s made for your phone.')
 })
 
 test('the plain dome keeps its own title and never shows the phone note', () => {

@@ -7,6 +7,9 @@ import { altAzOf, camera } from './view.js'
 const RAD = Math.PI / 180
 
 export const SMOOTHING = 0.25
+export const YAW_SETTLE = 6
+export const QUICK_SETTLE = 0.8
+export const STEADY_SPEED = 30
 
 
 
@@ -44,18 +47,24 @@ export function screenAngle(win) {
 
 // AIM
 
-export function aimVectors(reading, screen, declination = 0) {
-  const a = (360 - reading.heading - declination) * RAD
-  const b = reading.beta * RAD
-  const g = reading.gamma * RAD
-  const s = screen * RAD
+function rotation(alpha, beta, gamma) {
+  const a = alpha * RAD
+  const b = beta * RAD
+  const g = gamma * RAD
   const cA = Math.cos(a), sA = Math.sin(a)
   const cB = Math.cos(b), sB = Math.sin(b)
   const cG = Math.cos(g), sG = Math.sin(g)
 
-  const m11 = cA * cG - sA * sB * sG, m21 = cG * sA + cA * sB * sG, m31 = -cB * sG
-  const m12 = -cB * sA, m22 = cA * cB, m32 = sB
-  const m13 = cG * sA * sB + cA * sG, m23 = sA * sG - cA * cG * sB, m33 = cB * cG
+  return [
+    [cA * cG - sA * sB * sG, -cB * sA, cG * sA * sB + cA * sG],
+    [cG * sA + cA * sB * sG, cA * cB, sA * sG - cA * cG * sB],
+    [-cB * sG, sB, cB * cG],
+  ]
+}
+
+export function aimVectors(reading, screen, declination = 0) {
+  const s = screen * RAD
+  const [[m11, m12, m13], [m21, m22, m23], [m31, m32, m33]] = rotation(360 - reading.heading - declination, reading.beta, reading.gamma)
 
   const ux = Math.sin(s)
   const uy = Math.cos(s)
@@ -82,6 +91,40 @@ export function viewFromAim(aim, fov) {
   const roll = Math.atan2(-dot(up, cam.right), dot(up, cam.up)) / RAD
 
   return { az, alt, roll, fov }
+}
+
+
+
+// COMPASS AND GYRO
+
+export function yawGap(compass, gyro) {
+  const c = rotation(compass.alpha, compass.beta, compass.gamma)
+  const g = rotation(gyro.alpha, gyro.beta, gyro.gamma)
+  let x = 0
+  let y = 0
+
+  for (const column of [1, 2]) {
+    const cx = c[0][column], cy = c[1][column]
+    const gx = g[0][column], gy = g[1][column]
+
+    x += cx * gx + cy * gy
+    y += cy * gx - cx * gy
+  }
+
+  return Math.atan2(y, x) / RAD
+}
+
+export function settleYaw(current, target, seconds, steady, settle = YAW_SETTLE) {
+  if (current == null) return target
+  if (!steady) return current
+
+  const gap = ((target - current + 540) % 360) - 180
+
+  return current + gap * (1 - Math.exp(-seconds / settle))
+}
+
+export function fusedReading(gyro, yaw, compass) {
+  return { alpha: gyro.alpha + yaw, beta: gyro.beta, gamma: gyro.gamma, heading: (((360 - gyro.alpha - yaw) % 360) + 360) % 360, accuracy: compass.accuracy }
 }
 
 

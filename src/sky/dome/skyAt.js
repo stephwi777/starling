@@ -15,6 +15,15 @@ import { MOON, PLANETS } from '../catalog/planets.js'
 
 const RAD = Math.PI / 180
 const KM_PER_AU = 149597870.7
+const DARKEST = 6.2
+const MOON_HIDES = 1.6
+const MOON_RISE = 6
+const MOON_DIM = 0.15
+const MOON_FULL = 0.6
+const DAYTIME_LIMIT = 1.5
+const STARS_GONE = 3
+const STARS_START = -1
+const STARS_ALL = -16
 
 const SUN = { name: 'Sun', kind: 'sun', body: 'Sun' }
 
@@ -34,9 +43,35 @@ const RADIUS_KM = {
 
 const NAMED = new Map(STARS.map(star => [star.hip, star]))
 
+function alreadyDrawn(double) {
+  const home = domeSky.stars.find(row => row[4] === double.hip)
+
+  if (!home) return true
+
+  const reach = Math.cos((double.apart * 1.5) / 3600 * RAD)
+  const along = ([ra, dec]) => [Math.cos(dec * RAD) * Math.cos(ra * RAD), Math.cos(dec * RAD) * Math.sin(ra * RAD), Math.sin(dec * RAD)]
+  const [x, y, z] = along(home)
+
+  return domeSky.stars.some(row => {
+    if (row === home) return false
+
+    const [a, b, c] = along(row)
+
+    return x * a + y * b + z * c > reach
+  })
+}
+
+const COMPANIONS = new Set(STARS.filter(star => star.kind === 'double' && star.apart && !alreadyDrawn(star)).map(star => star.hip))
+
 
 
 // MATH
+
+function smooth(t) {
+  const x = Math.max(0, Math.min(1, t))
+
+  return x * x * (3 - 2 * x)
+}
 
 export function horizonVector(raHours, dec, lstHours, latitude) {
   const hourAngle = (lstHours - raHours) * 15 * RAD
@@ -50,12 +85,14 @@ export function horizonVector(raHours, dec, lstHours, latitude) {
 }
 
 export function starLimit({ sunAlt, moonAlt, moonLit }) {
-  if (sunAlt > -6) return 1.5
-  if (sunAlt > -12) return 3
-  if (moonAlt > 0 && moonLit > 0.6) return 4.6
-  if (moonAlt > 0 && moonLit > 0.3) return 5.3
+  const moon = smooth(moonAlt / MOON_RISE) * Math.max(0, Math.min(1, (moonLit - MOON_DIM) / MOON_FULL))
+  const dark = DARKEST - MOON_HIDES * moon
 
-  return 6.2
+  return DAYTIME_LIMIT + (dark - DAYTIME_LIMIT) * smooth((STARS_START - sunAlt) / (STARS_START - STARS_ALL))
+}
+
+export function starGlow(sunAlt) {
+  return smooth((STARS_GONE - sunAlt) / (STARS_GONE - STARS_START))
 }
 
 
@@ -65,7 +102,7 @@ export function starLimit({ sunAlt, moonAlt, moonLit }) {
 export function prepareSky(date) {
   const rotation = Astronomy.Rotation_EQJ_EQD(date)
   const count = domeSky.stars.length
-  const stars = { ra: new Float64Array(count), dec: new Float64Array(count), mag: new Float64Array(count), bv: new Float64Array(count), hip: new Int32Array(count), named: NAMED }
+  const stars = { ra: new Float64Array(count), dec: new Float64Array(count), mag: new Float64Array(count), bv: new Float64Array(count), hip: new Int32Array(count), named: NAMED, companions: COMPANIONS }
 
   domeSky.stars.forEach(([raDeg, dec, mag, bv, hip], i) => {
     const place = ofDate((raDeg % 360) / 15, dec, rotation)
@@ -189,6 +226,7 @@ export function skyAt(time, place, prepared) {
     sun: altAzOf(sun.v),
     moon: { ...altAzOf(moon.v), lit: moonLit, angle: Astronomy.MoonPhase(time) },
     limit: starLimit({ sunAlt, moonAlt, moonLit }),
+    glow: starGlow(sunAlt),
     stars: vectors,
     bodies,
     shapes: prepared.shapes.map(shape => ({

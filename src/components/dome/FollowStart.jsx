@@ -14,7 +14,7 @@ function HoldUpArt() {
       <circle cx="150" cy="16" r="7" fill="var(--jupiter)" />
       <path d="M150 34 Q150 48 132 56" fill="none" stroke="var(--beak)" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 7" />
       <g transform="rotate(-14 110 96)">
-        <rect x="80" y="46" width="62" height="104" rx="16" fill="var(--ink)" />
+        <rect x="80" y="46" width="62" height="104" rx="16" fill="var(--lilac)" />
         <rect x="86" y="54" width="50" height="86" rx="11" fill="var(--zenith)" />
         <path d="M94 74 L106 84 L124 78" fill="none" stroke="var(--teal)" strokeWidth="2" strokeLinecap="round" />
         <circle cx="94" cy="74" r="2.4" fill="var(--frost)" />

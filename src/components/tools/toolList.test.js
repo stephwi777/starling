@@ -11,7 +11,7 @@ test('tools sit in four groups of similar tools, most used first', () => {
 
 test('each group lists its tools from most to least used', () => {
   expect(TOOL_GROUPS.map(group => group.tools.map(tool => tool.id))).toEqual([
-    ['dome', 'phone', 'photo', 'solar-system'],
+    ['dome', 'photo', 'solar-system'],
     ['passes', 'aurora', 'sky-colors'],
     ['map', 'almanac', 'printables'],
     ['moon-map', 'sun'],
@@ -25,8 +25,8 @@ test('each group lists its tools from most to least used', () => {
 test('every planned tool is listed once', () => {
   const ids = TOOLS.map(tool => tool.id)
 
-  expect(ids).toHaveLength(12)
-  expect(new Set(ids).size).toBe(12)
+  expect(ids).toHaveLength(11)
+  expect(new Set(ids).size).toBe(11)
 })
 
 test('the Star dome is ready, with its own scene and page', () => {
@@ -37,12 +37,11 @@ test('the Star dome is ready, with its own scene and page', () => {
   expect(dome.to).toBe('/tools/dome')
 })
 
-test('the phone sky view points at its own page and has its scene, but waits to be ready', () => {
-  const phone = TOOLS.find(tool => tool.id === 'phone')
+test('the Star dome tile has a second picture for phones, and no separate phone tile', () => {
+  const dome = TOOLS.find(tool => tool.id === 'dome')
 
-  expect(phone.to).toBe('/tools/phone')
-  expect(phone.Scene).toBeTypeOf('function')
-  expect(phone.ready).toBe(false)
+  expect(dome.PhoneScene).toBeTypeOf('function')
+  expect(TOOLS.find(tool => tool.id === 'phone')).toBeUndefined()
 })
 
 test('printable charts is ready, with its own scene', () => {

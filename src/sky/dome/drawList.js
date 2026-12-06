@@ -14,6 +14,10 @@ const DEEP_WIDE_MAG = 4.5
 const MOONS_FOV = 2
 const JUPITER_ROOM = 1.4
 const JUPITER_SMALLEST = 11
+const COMPANION_SIZE = 0.55
+const FAINTEST = 0.2
+const FADE_MAGS = 1.2
+const COMPANION_GLOW = 0.7
 
 const COMPASS = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]]
 
@@ -73,16 +77,19 @@ function trace(cam, vectors, behind) {
   return strokes
 }
 
-function eastPair(v, degrees) {
+function eastOf(v, degrees) {
   const length = Math.hypot(v[0], v[1])
 
   if (length < 1e-6) return null
 
   const east = [-v[1] / length, v[0] / length, 0]
   const angle = degrees * RAD
-  const at = sign => v.map((c, i) => c * Math.cos(angle) + sign * east[i] * Math.sin(angle))
 
-  return [at(-1), at(1)]
+  return v.map((c, i) => c * Math.cos(angle) + east[i] * Math.sin(angle))
+}
+
+function starAlpha(mag, limit) {
+  return FAINTEST + (1 - FAINTEST) * Math.max(0, Math.min(1, (limit - mag) / FADE_MAGS))
 }
 
 export function starBoost(fov) {
@@ -243,18 +250,16 @@ export function buildDrawList({ cam, sky, prepared, layers, selected, width, hei
 
     const r = Math.max(0.7, 3.3 - 0.45 * mag) * boost
     const named = stars.named.get(stars.hip[i])
-    const dot = { r, tint: starTint(stars.bv[i]), halo: mag < 1.2, alpha: mag > limit - 0.8 ? 0.6 : 1 }
-    const split = named && named.kind === 'double' && named.apart ? circleRadius(fov, width, named.apart / 3600) : 0
-    const pair = split * 2 > 3 ? eastPair(v, named.apart / 3600 / 2) : null
+    const dot = { r, tint: starTint(stars.bv[i]), halo: mag < 1.2, alpha: starAlpha(mag, limit) * (sky.glow ?? 1) }
+    const split = named && stars.companions?.has(named.hip) ? circleRadius(fov, width, named.apart / 3600) : 0
+    const companion = split * 2 > 3 ? eastOf(v, named.apart / 3600) : null
 
-    if (pair) {
-      for (const half of pair) {
-        const q = project(cam, half)
+    out.stars.push({ x: p[0], y: p[1], ...dot })
 
-        if (q) out.stars.push({ x: q[0], y: q[1], ...dot })
-      }
-    } else {
-      out.stars.push({ x: p[0], y: p[1], ...dot })
+    if (companion) {
+      const q = project(cam, companion)
+
+      if (q) out.stars.push({ x: q[0], y: q[1], r: Math.max(0.7, r * COMPANION_SIZE), tint: dot.tint, halo: false, alpha: dot.alpha * COMPANION_GLOW })
     }
 
     if (named) {

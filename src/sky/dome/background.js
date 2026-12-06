@@ -1,4 +1,4 @@
-import { glowLift, skyGradient, skyPalette, skyStops } from './skyColors.js'
+import { glowLift, moonGlow, skyBlend, skyGradient } from './skyColors.js'
 
 
 
@@ -51,8 +51,7 @@ export function paintBackground({ cam, sky, tokens, layers, width, height, step,
   const w = Math.ceil(width / step)
   const h = Math.ceil(height / step)
   const pixels = new Uint8ClampedArray(w * h * 4)
-  const moonBright = sky.moon.alt > 0 && sky.moon.lit > 0.6
-  const stops = skyStops(tokens, skyPalette({ sunAlt: sky.sun.alt, morning, moonBright }))
+  const stops = skyBlend(tokens, { sunAlt: sky.sun.alt, morning, moon: moonGlow(sky.moon.alt, sky.moon.lit) })
   const sinLat = Math.sin(latitude * RAD)
   const cosLat = Math.cos(latitude * RAD)
   const strength = layers.milkyWay ? milkyWayStrength(sky) : 0

@@ -56,6 +56,11 @@ test('the card has Center it, a Save button that says Saved when saved, and a cl
   expect(renderToStaticMarkup(<ObjectCard facts={saturn} saved onSave={none} onCenter={none} onClose={none} />)).toContain('♥ Saved')
 })
 
+test('once saved, the card says where to find it again', () => {
+  expect(card(saturn)).not.toContain('under Saved')
+  expect(renderToStaticMarkup(<ObjectCard facts={saturn} saved onSave={none} onCenter={none} onClose={none} />)).toContain('Find it again in Find, under Saved.')
+})
+
 
 
 // LAYERS

@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import { Routes, Route, useLocation } from 'react-router'
+import { Navigate, Routes, Route, useLocation } from 'react-router'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -73,7 +73,7 @@ function App() {
         <Route path="tools/aurora" element={<AuroraTool />} />
         <Route path="tools/sky-colors" element={<SkyColors />} />
         <Route path="tools/dome" element={<StarDome />} />
-        <Route path="tools/phone" element={<StarDome phone />} />
+        <Route path="tools/phone" element={<Navigate to="/tools/dome" replace />} />
         <Route path="tools/solar-system" element={<SolarSystem />} />
         <Route path="tools/almanac" element={<Almanac />} />
         <Route path="tools/passes" element={<Passes />} />

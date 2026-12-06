@@ -65,7 +65,7 @@ function FindPanel({ open, entries, recents, favorites, search, onPick, onClose 
   }, [open])
 
   return (
-    <DomePanel open={open} title="Find" subtitle="Planets, stars, shapes and more" onClose={onClose}>
+    <DomePanel open={open} side="top" title="Find" subtitle="Planets, stars, shapes and more" onClose={onClose}>
       <input className="dome-search" type="search" placeholder="Try Saturn, Orion or M31" aria-label="Search the sky" ref={input} autoFocus value={query} onChange={event => setQuery(event.target.value)} />
 
       {query.trim() ? (
@@ -78,16 +78,16 @@ function FindPanel({ open, entries, recents, favorites, search, onPick, onClose 
         </>
       ) : (
         <>
+          {favorites.length > 0 && (
+            <>
+              <p className="dome-list-title">Saved</p>
+              <EntryList entries={favorites} onPick={onPick} />
+            </>
+          )}
           {recents.length > 0 && (
             <>
               <p className="dome-list-title">Recent</p>
               <EntryList entries={recents} onPick={onPick} />
-            </>
-          )}
-          {favorites.length > 0 && (
-            <>
-              <p className="dome-list-title">Favorites</p>
-              <EntryList entries={favorites} onPick={onPick} />
             </>
           )}
           <p className="dome-list-title">Browse</p>

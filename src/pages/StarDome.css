@@ -216,6 +216,23 @@ button.dome-pill:hover,
 
 
 
+/* DAYTIME */
+
+.dome-day {
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px 0 10px;
+  color: var(--mist);
+  font-size: 0.85rem;
+}
+
+.dome-day svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+
 /* NOTES */
 
 .dome-note {
@@ -252,6 +269,11 @@ button.dome-pill:hover,
     padding: 2px;
   }
 
+  .dome-day {
+    padding: 0 9px;
+  }
+
+  .dome-day-word,
   .dome-title-short h1 {
     position: absolute;
     width: 1px;

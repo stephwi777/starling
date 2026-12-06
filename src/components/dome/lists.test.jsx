@@ -93,10 +93,12 @@ test('find with an empty query shows Recent and Browse', () => {
   expect(html).toContain('Planets and the Moon')
 })
 
-test('find lists favorites when there are some and autofocuses the search', () => {
+test('find lists saved things first, under the same word as the Save button, and autofocuses the search', () => {
   const html = find({ favorites: [vega] })
 
-  expect(html).toContain('Favorites')
+  expect(html).toContain('>Saved<')
+  expect(html).not.toContain('Favorites')
+  expect(html.indexOf('>Saved<')).toBeLessThan(html.indexOf('Browse'))
   expect(html).toContain('Vega')
   expect(html).toContain('type="search"')
 })

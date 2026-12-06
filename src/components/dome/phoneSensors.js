@@ -38,8 +38,9 @@ export function askForMotion(win) {
 
 // LISTENING
 
-export function listenToMotion(win, onReading) {
-  const type = 'ondeviceorientationabsolute' in win ? 'deviceorientationabsolute' : 'deviceorientation'
+export function listenToMotion(win, onReading, onGyro) {
+  const both = 'ondeviceorientationabsolute' in win
+  const type = both ? 'deviceorientationabsolute' : 'deviceorientation'
 
   function handle(event) {
     const reading = readingOf(event)
@@ -47,9 +48,19 @@ export function listenToMotion(win, onReading) {
     if (reading) onReading(reading)
   }
 
-  win.addEventListener(type, handle)
+  function gyro(event) {
+    if (event.absolute || event.alpha == null || event.beta == null || event.gamma == null) return
 
-  return () => win.removeEventListener(type, handle)
+    onGyro({ alpha: event.alpha, beta: event.beta, gamma: event.gamma })
+  }
+
+  win.addEventListener(type, handle)
+  if (both && onGyro) win.addEventListener('deviceorientation', gyro)
+
+  return () => {
+    win.removeEventListener(type, handle)
+    if (both && onGyro) win.removeEventListener('deviceorientation', gyro)
+  }
 }
 
 export function waitForReading(win, ms) {

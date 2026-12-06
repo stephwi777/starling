@@ -1,37 +1,48 @@
 import { test, expect } from 'vitest'
 import { camera } from './view.js'
-import { pickHero, holdHero, heroWords, heroRank, inViewGroups } from './hero.js'
+import { pickHero, holdHero, heroWords, heroRank, inViewGroups, RING_REACH } from './hero.js'
 
 const body = (name, kind, mag, x, y) => ({ x, y, r: 22, item: { kind: 'body', id: name, name, mag, object: { kind } } })
 const star = (name, mag, x, y) => ({ x, y, r: 14, item: { kind: 'star', id: name, name, mag, object: {} } })
 const shape = (name, x, y) => ({ x, y, r: 26, item: { kind: 'shape', id: name, name, object: { rank: 1 } } })
 
 
-test('the Moon at the edge never steals the label from Jupiter in the ring', () => {
+const deep = (name, x, y) => ({ x, y, r: 14, item: { kind: 'deep', id: name, name, mag: 4, object: {} } })
+
+
+test('only what sits inside the ring counts, however bright the rest is', () => {
   expect(pickHero([body('Moon', 'moon', -12, 20, 90), body('Jupiter', 'planet', -2.7, 205, 410)], 390, 844).name).toBe('Jupiter')
+  expect(pickHero([body('Sun', 'sun', -26, 10, 10), star('Vega', 0.03, 240, 422)], 390, 844)).toBe(null)
 })
 
-test('inside the ring the Moon beats a planet, and a planet beats Sirius', () => {
-  expect(pickHero([body('Jupiter', 'planet', -2.7, 200, 430), body('Moon', 'moon', -12, 230, 400)], 390, 844).name).toBe('Moon')
-  expect(pickHero([star('Sirius', -1.46, 190, 420), body('Mars', 'planet', 0.4, 230, 400)], 390, 844).name).toBe('Mars')
+test('the ring reaches 36 pixels from the middle', () => {
+  expect(pickHero([star('Vega', 0.03, 195 + RING_REACH, 422)], 390, 844).name).toBe('Vega')
+  expect(pickHero([star('Vega', 0.03, 195 + RING_REACH + 1, 422)], 390, 844)).toBe(null)
 })
 
-test('the Sun anywhere on screen wins', () => {
-  expect(pickHero([body('Sun', 'sun', -26, 10, 10), body('Moon', 'moon', -12, 195, 422)], 390, 844).name).toBe('Sun')
+test('inside the ring the Moon beats a planet, a planet beats Sirius, and a star beats a cluster', () => {
+  expect(pickHero([body('Jupiter', 'planet', -2.7, 200, 430), body('Moon', 'moon', -12, 210, 410)], 390, 844).name).toBe('Moon')
+  expect(pickHero([star('Sirius', -1.46, 190, 420), body('Mars', 'planet', 0.4, 215, 410)], 390, 844).name).toBe('Mars')
+  expect(pickHero([deep('M45', 196, 422), star('Alcyone', 2.9, 210, 430)], 390, 844).name).toBe('Alcyone')
 })
 
-test('Uranus and Neptune never count', () => {
-  expect(pickHero([body('Uranus', 'planet', 5.7, 195, 422), body('Neptune', 'planet', 7.8, 195, 422)], 390, 844)).toBe(null)
+test('faint stars and Uranus and Neptune count when they are in the ring, and the Sun keeps its warning', () => {
+  expect(pickHero([star('Mizar', 2.2, 200, 420)], 390, 844).name).toBe('Mizar')
+  expect(pickHero([body('Uranus', 'planet', 5.7, 195, 422)], 390, 844).name).toBe('Uranus')
+  expect(heroWords(body('Sun', 'sun', -26, 0, 0).item, { icon: null }).line).toBe('Never look at it directly.')
 })
 
-test('with nothing bright in the ring, the nearest constellation is the hero', () => {
-  expect(pickHero([star('Vega', 0.03, 20, 20), shape('Orion', 220, 470), shape('Taurus', 300, 200)], 390, 844).name).toBe('Orion')
+test('a constellation counts only when its name sits in the ring', () => {
+  expect(pickHero([shape('Orion', 220, 470)], 390, 844)).toBe(null)
+  expect(pickHero([shape('Orion', 205, 430)], 390, 844).name).toBe('Orion')
+  expect(pickHero([shape('Orion', 200, 425), star('Rigel', 0.1, 210, 430)], 390, 844).name).toBe('Rigel')
 })
 
-test('ranks put the Sun first and others in order', () => {
+test('ranks put the Sun first, then the Moon, planets, stars, clusters and constellations', () => {
   expect(heroRank(body('Sun', 'sun', -26, 0, 0).item)).toBe(-10)
-  expect(heroRank(star('Dim', 2, 0, 0).item)).toBe(Infinity)
-  expect(heroRank(shape('Orion', 0, 0).item)).toBe(5)
+  expect(heroRank(star('Dim', 2, 0, 0).item)).toBe(3.2)
+  expect(heroRank(deep('M31', 0, 0).item)).toBe(6)
+  expect(heroRank(shape('Orion', 0, 0).item)).toBe(8)
 })
 
 test('a new hero waits before it shows', () => {

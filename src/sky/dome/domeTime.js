@@ -1,5 +1,5 @@
 import * as Astronomy from 'astronomy-engine'
-import { buildNight, nightStart, observerFor } from '../night.js'
+import { nightStart } from '../night.js'
 import { dayName } from '../words.js'
 
 
@@ -9,44 +9,6 @@ import { dayName } from '../words.js'
 const MINUTE = 60 * 1000
 const HOUR = 60 * MINUTE
 const PADDING = 30 * MINUTE
-const DAYLIGHT = -0.8
-
-
-
-// SUN
-
-function sunAltitude(date, observer) {
-  const equator = Astronomy.Equator('Sun', date, observer, true, true)
-
-  return Astronomy.Horizon(date, observer, equator.ra, equator.dec, 'normal').altitude
-}
-
-function darkestPoint(night) {
-  let darkest = 0
-
-  night.sun.forEach((altitude, index) => {
-    if (altitude < night.sun[darkest]) darkest = index
-  })
-
-  return night.times[darkest]
-}
-
-
-
-// OPENING
-
-export function openingTime(place, now) {
-  const observer = observerFor(place)
-
-  if (sunAltitude(now, observer) < DAYLIGHT) return { time: now, daytime: false }
-
-  const dusk = night => night.astroDusk ?? night.nauticalDusk ?? darkestPoint(night)
-  const first = dusk(buildNight(place, 0, now))
-
-  if (first >= now) return { time: first, daytime: true }
-
-  return { time: dusk(buildNight(place, 1, now)), daytime: true }
-}
 
 
 
@@ -100,21 +62,4 @@ export function timeLine(time, now, night, timeZone, place) {
   if (tonight && inNight(time)) return 'Tonight'
 
   return dayName(time, timeZone)
-}
-
-
-
-// MIDNIGHT SUN
-
-export function sunNeverSets(night) {
-  return Math.min(...night.sun) > -0.8
-}
-
-
-
-
-// DAYTIME WORDS
-
-export function daytimeWords(sunUp, shownClock) {
-  return sunUp ? 'The Sun doesn’t set here tonight, so the dome shows the darkest part of the night.' : `It’s daytime, so the dome shows tonight at ${shownClock}.`
 }

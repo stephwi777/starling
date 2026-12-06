@@ -14,6 +14,8 @@ export const EVERY = 100
 
 export const HOLD = 3000
 
+export const SETTLING = 1.5
+
 
 
 // SAMPLES
@@ -54,6 +56,21 @@ export function isShaky(samples, accuracy) {
   if (Math.max(...alts) > TOP) return false
 
   return still && jitter(samples) > JUMP
+}
+
+
+
+// SETTLING
+
+export function isSettling(samples) {
+  if (samples.length < 6 || samples[samples.length - 1].t - samples[0].t < WINDOW * 0.8) return false
+
+  const from = samples[0].az
+  const along = samples.map(s => step(from, s.az))
+  const third = Math.floor(along.length / 3)
+  const mean = values => values.reduce((sum, one) => sum + one, 0) / values.length
+
+  return Math.abs(mean(along.slice(-third)) - mean(along.slice(0, third))) > SETTLING
 }
 
 

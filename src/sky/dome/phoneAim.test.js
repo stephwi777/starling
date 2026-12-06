@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { aimVectors, readingOf, smoothAim, viewFromAim } from './phoneAim.js'
+import { aimVectors, readingOf, smoothAim, viewFromAim, fusedReading, settleYaw, yawGap, YAW_SETTLE, QUICK_SETTLE } from './phoneAim.js'
 
 
 
@@ -68,4 +68,46 @@ test('readingOf prefers the iPhone compass heading', () => {
 test('readingOf ignores an iPhone heading of -1, which means unknown', () => {
   expect(readingOf({ alpha: 10, beta: 80, gamma: 0, webkitCompassHeading: -1 })).toBe(null)
   expect(readingOf({ absolute: true, alpha: 90, beta: 80, gamma: 0, webkitCompassHeading: -1 }).heading).toBe(270)
+})
+
+
+
+// COMPASS AND GYRO
+
+test('the gyro and compass agree when their alphas match', () => {
+  expect(yawGap({ alpha: 120, beta: 70, gamma: 5 }, { alpha: 120, beta: 70, gamma: 5 })).toBeCloseTo(0, 6)
+})
+
+test('yawGap finds how far the gyro frame is turned from north', () => {
+  expect(yawGap({ alpha: 100, beta: 60, gamma: 10 }, { alpha: 70, beta: 60, gamma: 10 })).toBeCloseTo(30, 6)
+  expect(yawGap({ alpha: 10, beta: 60, gamma: 10 }, { alpha: 350, beta: 60, gamma: 10 })).toBeCloseTo(20, 6)
+})
+
+test('yawGap stays right with the phone held straight up, where alpha and gamma trade places', () => {
+  expect(yawGap({ alpha: 200, beta: 90, gamma: 40 }, { alpha: 160, beta: 90, gamma: 40 })).toBeCloseTo(40, 6)
+})
+
+test('the fused reading points where the compass does once settled', () => {
+  const compass = { alpha: 100, beta: 60, gamma: 10, heading: 260, accuracy: null }
+  const gyro = { alpha: 70, beta: 60, gamma: 10 }
+  const fused = fusedReading(gyro, yawGap(compass, gyro), compass)
+
+  expect(fused.heading).toBeCloseTo(260, 6)
+  expect(viewFromAim(aimVectors(fused, 0), 60).az).toBeCloseTo(viewFromAim(aimVectors(compass, 0), 60).az, 6)
+})
+
+test('settleYaw starts on the compass, eases toward it while steady, and holds still while turning', () => {
+  expect(settleYaw(null, 30, 0.016, false)).toBe(30)
+  expect(settleYaw(0, 30, YAW_SETTLE, true)).toBeCloseTo(30 * (1 - Math.exp(-1)), 6)
+  expect(settleYaw(0, 30, 1, false)).toBe(0)
+  expect(settleYaw(350, 10, YAW_SETTLE, true)).toBeCloseTo(350 + 20 * (1 - Math.exp(-1)), 6)
+})
+
+test('a compass that wanders by 20° moves the view only a little in one frame', () => {
+  expect(settleYaw(0, 20, 1 / 60, true)).toBeLessThan(0.1)
+})
+
+test('after the compass has finished settling, the view catches up quickly instead of sliding for seconds', () => {
+  expect(settleYaw(0, 30, QUICK_SETTLE, true, QUICK_SETTLE)).toBeCloseTo(30 * (1 - Math.exp(-1)), 6)
+  expect(QUICK_SETTLE).toBeLessThan(YAW_SETTLE / 4)
 })

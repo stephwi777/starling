@@ -4,7 +4,7 @@ import { useSettings } from '../settings/useSettings.js'
 import { useNow } from '../sky/useNow.js'
 import { buildNight, localParts, nightStart } from '../sky/night.js'
 import { clock, fists, wideCompass } from '../sky/words.js'
-import { daytimeWords, openingTime, rulerMarks, rulerRange, sunNeverSets, timeLine } from '../sky/dome/domeTime.js'
+import { rulerMarks, rulerRange, timeLine } from '../sky/dome/domeTime.js'
 import { horizonVector, prepareSky, skyAt } from '../sky/dome/skyAt.js'
 import { altAzOf, camera, project, startView } from '../sky/dome/view.js'
 import { cardFacts } from '../sky/dome/facts.js'
@@ -34,8 +34,6 @@ import './StarDome.css'
 
 
 // SETTINGS
-
-export const FOLLOW_IN_DOME = false
 
 const MINUTE = 60 * 1000
 const HOUR = 60 * MINUTE
@@ -87,14 +85,8 @@ function openingDark(night) {
   return night.astroDusk ?? night.nauticalDusk ?? (night.sunset ? new Date(night.sunset.getTime() + HOUR) : night.midnight)
 }
 
-function opening(place, now, key) {
-  const start = openingTime(place, now)
-
-  if (!start.daytime) return { key, live: true, daytime: false, tell: false }
-
-  const later = start.time > rulerRange(buildNight(place, 0, now)).end
-
-  return { key, live: false, daytime: true, tell: false, base: now, night: later ? 1 : 0, time: start.time }
+function opening(key) {
+  return { key, live: true, tell: false }
 }
 
 function nightsFromTonight(value, place, now) {
@@ -122,14 +114,14 @@ function isSun(item) {
 
 // STAR DOME
 
-function StarDome({ phone = false }) {
+function StarDome() {
   const { place, isSample, openPicker } = usePlace()
   const { mode, light, setLight } = useSettings()
   const now = useNow(MINUTE)
   const narrow = useNarrow()
   const placeKey = `${place.latitude},${place.longitude}`
 
-  const [when, setWhen] = useState(() => opening(place, new Date(), placeKey))
+  const [when, setWhen] = useState(() => opening(placeKey))
   const [view, setView] = useState(() => startView(place.latitude, isNarrow()))
   const [layers, setLayers] = useState(FIRST_LAYERS)
   const [selected, setSelected] = useState(null)
@@ -156,7 +148,7 @@ function StarDome({ phone = false }) {
   const seen = useRef({ hits: [], width: 0, height: 0, timer: 0 })
 
   if (when.key !== placeKey) {
-    setWhen(opening(place, now, placeKey))
+    setWhen(opening(placeKey))
     setView(startView(place.latitude, narrow))
     setPlaying(false)
     setSelected(null)
@@ -176,12 +168,6 @@ function StarDome({ phone = false }) {
   const range = useMemo(() => rulerRange(night), [night])
   const span = useMemo(() => ({ start: range.start.getTime(), end: range.end.getTime() }), [range])
   const marks = useMemo(() => rulerMarks(night, night.observer), [night])
-
-  if (when.live && (now < range.start || now > range.end)) {
-    const next = opening(place, now, placeKey)
-
-    if (!next.live) setWhen(next)
-  }
 
   const prepared = useMemo(() => prepareSky(night.midnight), [night])
   const sky = useMemo(() => skyAt(time, place, prepared), [time, place, prepared])
@@ -214,7 +200,6 @@ function StarDome({ phone = false }) {
   const moveTime = useCallback((value, tell) => setWhen(current => ({
     ...current,
     live: false,
-    daytime: false,
     tell,
     base: current.live ? new Date() : current.base,
     night: current.live ? 0 : current.night,
@@ -231,18 +216,13 @@ function StarDome({ phone = false }) {
     const index = nightsFromTonight(value, place, today)
 
     setPlaying(false)
-    setWhen(current => ({ ...current, live: false, daytime: false, tell: true, base: today, night: index, time: openingDark(buildNight(place, index, today)) }))
+    setWhen(current => ({ ...current, live: false, tell: true, base: today, night: index, time: openingDark(buildNight(place, index, today)) }))
   }
 
   function goNow() {
-    const today = new Date()
-    const tonight = rulerRange(buildNight(place, 0, today))
-
     setPlaying(false)
     setSpoken('')
-
-    if (today < tonight.start || today > tonight.end) setWhen(opening(place, today, placeKey))
-    else setWhen(current => ({ key: current.key, live: true, daytime: false, tell: false }))
+    setWhen(current => opening(current.key))
   }
 
   function play() {
@@ -303,16 +283,6 @@ function StarDome({ phone = false }) {
       setSpoken(told)
     }, Math.max(0, words.at + SAY_EVERY - Date.now()))
   }, [told])
-
-  const opensInDaytime = !phone && when.daytime ? daytimeWords(sunNeverSets(night), shownClock) : ''
-
-  useEffect(() => {
-    if (!opensInDaytime) return undefined
-
-    const timer = setTimeout(() => setSpoken(opensInDaytime), SAY_EVERY)
-
-    return () => clearTimeout(timer)
-  }, [opensInDaytime])
 
   useEffect(() => {
     const words = speech.current
@@ -427,10 +397,10 @@ function StarDome({ phone = false }) {
 
   const aim = usePhoneAim({ on: following, place, fov: view.fov, offset })
   const shown = following && aim.view ? aim.view : view
-  const starting = phone && canFollowHere && motion === 'idle'
+  const starting = canFollowHere && motion === 'idle'
   const plate = Boolean(target || lineUp)
-  const daylight = following && !plate && sky.sun.alt > DAYLIGHT
-  const phoneNote = (phone && !canFollowHere) || motion === 'none'
+  const daylight = !plate && sky.sun.alt > DAYLIGHT
+  const phoneNote = motion === 'none'
 
   function follow() {
     cancelAnimationFrame(glide.current)
@@ -608,7 +578,7 @@ function StarDome({ phone = false }) {
 
   return (
     <main className={`dome-page${starting ? ' dome-dim' : ''}${following ? ' dome-following' : ''}`}>
-      <title>{`${phone ? 'Phone sky view' : 'Star dome'} | Starling`}</title>
+      <title>Star dome | Starling</title>
 
 
 
@@ -648,9 +618,10 @@ function StarDome({ phone = false }) {
         time={shownClock}
         timeLine={dayLine}
         narrow={narrow}
-        canFollow={canFollowHere && (phone || FOLLOW_IN_DOME)}
+        canFollow={canFollowHere}
         following={following}
         badge={{ shaky: aim.shaky }}
+        daytime={daylight}
         onFind={() => show('find')}
         onLayers={() => show('layers')}
         onList={() => following ? openInView() : show('up')}
@@ -659,7 +630,6 @@ function StarDome({ phone = false }) {
         onFollow={toggleFollow}
         onBadge={() => show('compass')}
       >
-        {daylight && <p className="dome-pill dome-note">It’s daytime. Here’s where everything is behind the sunlight.</p>}
         {following && !plate && lined && <p className="dome-pill dome-note">Lined up ✓ <button className="follow-link" type="button" onClick={undoLineUp}>Undo</button></p>}
         {saidNo && !following && <p className="dome-pill dome-note dome-wrap">No problem! You can drag to look around. To use your phone’s motion later, <button className="follow-link" type="button" onClick={() => show('compass')}>see how</button>.</p>}
         {phoneNote && <PhoneNote />}

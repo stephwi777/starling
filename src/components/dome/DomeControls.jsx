@@ -26,6 +26,7 @@ const ICONS = {
   list: <><circle cx="5" cy="7" r="2" fill="var(--beak)" /><circle cx="5" cy="12" r="2" fill="var(--teal)" /><circle cx="5" cy="17" r="2" fill="var(--lilac)" /><path d="M10 7 H20 M10 12 H20 M10 17 H17" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></>,
   phone: <><rect x="7" y="3" width="10" height="18" rx="3" fill="var(--teal)" /><circle cx="12" cy="10" r="2.4" fill="var(--ink)" /></>,
   check: <><circle cx="12" cy="12" r="10" fill="var(--teal)" /><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--ink)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></>,
+  sun: <><circle cx="12" cy="12" r="4.6" fill="var(--beak)" /><path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7 7M17 17L18.7 18.7M5.3 18.7L7 17M17 7L18.7 5.3" stroke="var(--beak)" strokeWidth="2.2" strokeLinecap="round" /></>,
   shaky: <><circle cx="12" cy="12" r="10" fill="var(--bronze)" /><path d="M5.5 13 Q8 8 10 12 T14.5 12 T18.5 11" fill="none" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" /></>,
 }
 
@@ -49,7 +50,7 @@ function CompassDial({ az }) {
 
 // CONTROLS
 
-function DomeControls({ layout, view, time, timeLine, narrow, canFollow, following, badge, onFind, onLayers, onList, onTurn, onTime, onFollow, onBadge, children }) {
+function DomeControls({ layout, view, time, timeLine, narrow, canFollow, following, badge, daytime, onFind, onLayers, onList, onTurn, onTime, onFollow, onBadge, children }) {
   const full = layout === 'full'
   const follow = layout === 'following'
   const facing = wideCompass(view.az)
@@ -75,6 +76,7 @@ function DomeControls({ layout, view, time, timeLine, narrow, canFollow, followi
 
       <div className="dome-float dome-top-left">
         <div className={showsFollow ? 'dome-pill dome-title dome-title-short' : 'dome-pill dome-title'}><ToolTitle>Star dome</ToolTitle></div>
+        {daytime && <p className="dome-pill dome-day"><Icon name="sun" /><span className="dome-day-word">Daytime</span><span className="visually-hidden">. Here’s where everything is behind the sunlight.</span></p>}
       </div>
 
       {full && !narrow && (

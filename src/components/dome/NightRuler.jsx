@@ -76,7 +76,7 @@ function NightRuler({ open, time: shown, onTime, range: bounds, marks: given, ti
   }
 
   return (
-    <DomePanel open={open} title="Tonight" subtitle="Drag to move through the night" onClose={onClose}>
+    <DomePanel open={open} side="right" title="Tonight" subtitle="Drag to move through the night" onClose={onClose}>
       <div className="dome-now">
         <strong>{clock(time, timeZone)}</strong>
         {dayLine && <span>{dayLine}</span>}

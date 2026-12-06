@@ -18,11 +18,11 @@ function draw() {
 
 // PAGE
 
-test('the page lists all 12 tools under its title', () => {
+test('the page lists all 11 tools under its title', () => {
   const html = draw()
 
   expect(html).toContain('<h1>Sky tools</h1>')
-  expect(html.match(/<li class="tool"/g)).toHaveLength(12)
+  expect(html.match(/<li class="tool"/g)).toHaveLength(11)
 })
 
 test('each group of tools has its own heading and grid, in order', () => {

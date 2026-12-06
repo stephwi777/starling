@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { glowLift, skyGradient, skyPalette, skyStops } from './skyColors.js'
+import { glowLift, moonGlow, skyBlend, skyGradient, skyStops } from './skyColors.js'
 
 const TOKENS = {
   '--clear-top': '#000000', '--clear-middle': '#101010', '--clear-low': '#202020',
@@ -14,12 +14,34 @@ const TOKENS = {
 // PALETTE
 
 describe('skyColors', () => {
-  test('the palette follows the Sun and a bright Moon', () => {
-    expect(skyPalette({ sunAlt: -30, morning: false, moonBright: false })).toBe('night')
-    expect(skyPalette({ sunAlt: -30, morning: false, moonBright: true })).toBe('moonlit')
-    expect(skyPalette({ sunAlt: -7, morning: true, moonBright: false })).toBe('dawn')
-    expect(skyPalette({ sunAlt: -7, morning: false, moonBright: false })).toBe('dusk')
-    expect(skyPalette({ sunAlt: 10, morning: false, moonBright: false })).toBe('day')
+  test('the sky colors follow the Sun and a bright Moon', () => {
+    expect(skyBlend(TOKENS, { sunAlt: -30, morning: false, moon: 0 })).toEqual(skyStops(TOKENS, 'night'))
+    expect(skyBlend(TOKENS, { sunAlt: -30, morning: false, moon: 1 })).toEqual(skyStops(TOKENS, 'moonlit'))
+    expect(skyBlend(TOKENS, { sunAlt: -4, morning: true, moon: 0 })).toEqual(skyStops(TOKENS, 'dawn'))
+    expect(skyBlend(TOKENS, { sunAlt: -4, morning: false, moon: 0 })).toEqual(skyStops(TOKENS, 'dusk'))
+    expect(skyBlend(TOKENS, { sunAlt: 10, morning: false, moon: 0 })).toEqual(skyStops(TOKENS, 'day'))
+  })
+
+  test('from day through sunset to night the colors change a little at a time, never in a jump', () => {
+    let last = skyBlend(TOKENS, { sunAlt: 12, morning: false, moon: 0 })
+
+    for (let sunAlt = 12; sunAlt >= -24; sunAlt -= 0.25) {
+      const next = skyBlend(TOKENS, { sunAlt, morning: false, moon: 0 })
+
+      for (const part of ['top', 'middle', 'low']) {
+        for (let c = 0; c < 3; c++) expect(Math.abs(next[part][c] - last[part][c])).toBeLessThanOrEqual(20)
+      }
+
+      last = next
+    }
+  })
+
+  test('a rising Moon brightens the sky gradually', () => {
+    expect(moonGlow(-5, 0.95)).toBe(0)
+    expect(moonGlow(30, 0.95)).toBe(1)
+    expect(moonGlow(30, 0.1)).toBe(0)
+    expect(moonGlow(2, 0.95)).toBeGreaterThan(0)
+    expect(moonGlow(2, 0.95)).toBeLessThan(1)
   })
 
   test('the gradient runs smoothly from the top color overhead to the low color at the horizon', () => {
@@ -39,5 +61,16 @@ describe('skyColors', () => {
     expect(glowLift(250, sun)).toBeGreaterThan(glowLift(70, sun))
     expect(glowLift(250, { alt: -30, az: 250 })).toBe(0)
     expect(glowLift(250, { alt: 20, az: 250 })).toBe(0)
+  })
+
+  test('the sunset glow comes and goes gradually', () => {
+    let last = 0
+
+    for (let alt = 12; alt >= -24; alt -= 0.25) {
+      const next = glowLift(250, { alt, az: 250 })
+
+      expect(Math.abs(next - last)).toBeLessThan(1)
+      last = next
+    }
   })
 })

@@ -16,7 +16,6 @@ import './DomeCanvas.css'
 // SETTINGS
 
 const STEP = 3
-const DAYTIME = -0.8
 const LINE_PIXELS = 16
 const ENTER_REACH = 60
 const ZOOM_MARGIN = 100
@@ -197,7 +196,7 @@ function DomeCanvas({ view, onView, sky, prepared, layers, selected, onPick, onH
       }
 
       const built = buildDrawList({ cam, sky, prepared, layers, selected, width, height, measure })
-      const list = sky.sun.alt > DAYTIME ? withoutStars(built) : built
+      const list = sky.glow === 0 ? withoutStars(built) : built
       const zoomed = list.bodies.filter(body => zoomsIn(body.item, body.radiusPx) && nearCanvas(body, width, height))
       const red = document.documentElement.dataset.light === 'red'
       const background = paintBackground({ cam, sky, tokens, layers, width, height, step, milkyWay: milkyWayColor, latitude, morning, tint: red ? hexToRgb(tokens['--lilac']) : null })

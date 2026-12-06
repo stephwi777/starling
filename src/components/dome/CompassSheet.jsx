@@ -7,7 +7,7 @@ import './Follow.css'
 
 function CompassSheet({ open, following, light, onLineUp, onFollow, onLight, onClose }) {
   return (
-    <DomePanel open={open} title="Compass help" subtitle="Phone compasses get confused sometimes" onClose={onClose}>
+    <DomePanel open={open} side="right" title="Compass help" subtitle="Phone compasses get confused sometimes" onClose={onClose}>
       <ul className="follow-tips">
         <li>Step away from cars, railings and metal.</li>
         <li>Wave your phone in a slow figure 8 a few times.</li>

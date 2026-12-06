@@ -16,10 +16,10 @@ const sky = skyAt(TIME, SAMPLE_PLACE, prepared)
 
 const NO_LAYERS = { lines: false, names: false, borders: false, planets: false, deep: false, milkyWay: false, grid: false, ground: false, labels: false }
 
-function list({ view, width = 800, height = 600, layers = {}, selected = null }) {
+function list({ view, width = 800, height = 600, layers = {}, selected = null, change = {} }) {
   const cam = camera(view, width, height)
 
-  return buildDrawList({ cam, sky, prepared, layers: { ...NO_LAYERS, ...layers }, selected, width, height })
+  return buildDrawList({ cam, sky: { ...sky, ...change }, prepared, layers: { ...NO_LAYERS, ...layers }, selected, width, height })
 }
 
 function lookAt(v, fov) {
@@ -110,6 +110,44 @@ test('Castor splits into two dots at fov 0.5, more than 3px apart', () => {
   expect(dots).toHaveLength(2)
   expect(Math.abs(dots[0].x - dots[1].x)).toBeGreaterThan(3)
   expect(Math.abs(dots[0].x - dots[1].x)).toBeCloseTo(2 * circleRadius(0.5, 1600, 5 / 3600), 1)
+})
+
+test('stars fade in by brightness, and all of them dim together as daylight comes', () => {
+  const view = { az: 180, alt: 60, fov: 90 }
+  const night = list({ view, change: { limit: 5, glow: 1 } }).stars
+  const dawn = list({ view, change: { limit: 5, glow: 0.5 } }).stars
+  const alphas = night.map(star => star.alpha)
+
+  expect(Math.max(...alphas)).toBe(1)
+  expect(Math.min(...alphas)).toBeLessThan(0.4)
+  expect(new Set(alphas.map(alpha => alpha.toFixed(2))).size).toBeGreaterThan(5)
+  expect(dawn.map(star => star.alpha)).toEqual(alphas.map(alpha => alpha * 0.5))
+})
+
+function dotsAround(hip, fov, reach) {
+  const index = prepared.stars.hip.indexOf(hip)
+  const v = [sky.stars[index * 3], sky.stars[index * 3 + 1], sky.stars[index * 3 + 2]]
+  const result = list({ view: lookAt(v, fov), width: 1600, height: 1000 })
+
+  return result.stars.filter(star => Math.hypot(star.x - 800, star.y - 500) < reach)
+}
+
+test('zoomed far in, Polaris stays in its own spot and its companion is a smaller, fainter dot beside it', () => {
+  const gap = 2 * circleRadius(0.1, 1600, 18 / 3600)
+  const dots = dotsAround(11767, 0.1, gap + 20)
+  const [star, companion] = [...dots].sort((a, b) => Math.hypot(a.x - 800, a.y - 500) - Math.hypot(b.x - 800, b.y - 500))
+
+  expect(dots).toHaveLength(2)
+  expect(Math.hypot(star.x - 800, star.y - 500)).toBeLessThan(1)
+  expect(Math.hypot(companion.x - 800, companion.y - 500)).toBeCloseTo(gap, 0)
+  expect(companion.r).toBeLessThan(star.r)
+  expect(companion.alpha).toBeLessThan(star.alpha)
+})
+
+test('Mizar gets no made-up companion, because Alcor is already drawn as its own star', () => {
+  const gap = 2 * circleRadius(2, 1600, 709 / 3600)
+
+  expect(dotsAround(65378, 2, gap * 1.2)).toHaveLength(2)
 })
 
 

@@ -91,3 +91,26 @@ test('Wake Lock asks again when the page comes back, and is fine when missing', 
   stop()
   expect(() => keepAwake({}, doc)()).not.toThrow()
 })
+
+test('with the absolute event it also hears the gyro, and stops both', () => {
+  const win = fakeWindow()
+  const compass = []
+  const gyro = []
+  const stop = listenToMotion(win, reading => compass.push(reading), reading => gyro.push(reading))
+  win.fire('deviceorientation', { absolute: false, alpha: 12, beta: 80, gamma: 3 })
+  win.fire('deviceorientation', { absolute: false, alpha: null, beta: 80, gamma: 3 })
+  win.fire('deviceorientationabsolute', { absolute: true, alpha: 90, beta: 80, gamma: 3 })
+  expect(gyro).toEqual([{ alpha: 12, beta: 80, gamma: 3 }])
+  expect(compass.map(r => r.heading)).toEqual([270])
+  stop()
+  expect(win.listeners.deviceorientation).toBeUndefined()
+  expect(win.listeners.deviceorientationabsolute).toBeUndefined()
+})
+
+test('an iPhone has no absolute event, so the gyro is not asked for', () => {
+  const win = fakeWindow({ absolute: false })
+  const gyro = []
+  listenToMotion(win, () => {}, reading => gyro.push(reading))
+  win.fire('deviceorientation', { webkitCompassHeading: 40, alpha: 0, beta: 80, gamma: 0 })
+  expect(gyro).toEqual([])
+})

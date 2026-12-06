@@ -4,7 +4,7 @@ import { SAMPLE_PLACE } from '../../place/placeStorage.js'
 import { observerFor } from '../night.js'
 import { ofDate } from '../fastSky.js'
 import { altAzOf } from './view.js'
-import { prepareSky, skyAt, starLimit, horizonVector, starItem } from './skyAt.js'
+import { prepareSky, skyAt, starGlow, starLimit, horizonVector, starItem } from './skyAt.js'
 
 
 
@@ -64,11 +64,33 @@ test('from Sydney, Crux is up on a November morning', () => {
 })
 
 test('a bright Moon hides faint stars', () => {
-  expect(starLimit({ sunAlt: -30, moonAlt: 30, moonLit: 0.91 })).toBe(4.6)
+  expect(starLimit({ sunAlt: -30, moonAlt: 30, moonLit: 0.91 })).toBeCloseTo(4.6, 5)
   expect(starLimit({ sunAlt: -30, moonAlt: -5, moonLit: 0.91 })).toBe(6.2)
-  expect(starLimit({ sunAlt: -8, moonAlt: -5, moonLit: 0 })).toBe(3)
-  expect(starLimit({ sunAlt: -30, moonAlt: 30, moonLit: 0.4 })).toBe(5.3)
+  expect(starLimit({ sunAlt: -30, moonAlt: 30, moonLit: 0.4 })).toBeGreaterThan(4.6)
+  expect(starLimit({ sunAlt: -30, moonAlt: 30, moonLit: 0.4 })).toBeLessThan(6.2)
   expect(starLimit({ sunAlt: 10, moonAlt: 30, moonLit: 0.4 })).toBe(1.5)
+})
+
+test('stars come out a few at a time as the Sun sinks and the Moon sets', () => {
+  let last = starLimit({ sunAlt: 5, moonAlt: -5, moonLit: 0 })
+
+  for (let sunAlt = 5; sunAlt >= -24; sunAlt -= 0.25) {
+    const next = starLimit({ sunAlt, moonAlt: -5, moonLit: 0 })
+
+    expect(next).toBeGreaterThanOrEqual(last)
+    expect(next - last).toBeLessThan(0.15)
+    last = next
+  }
+
+  expect(starLimit({ sunAlt: -8, moonAlt: -5, moonLit: 0 })).toBeGreaterThan(2.5)
+  expect(starLimit({ sunAlt: -8, moonAlt: -5, moonLit: 0 })).toBeLessThan(5)
+})
+
+test('stars fade out around sunrise instead of vanishing at once', () => {
+  expect(starGlow(5)).toBe(0)
+  expect(starGlow(-3)).toBe(1)
+  expect(starGlow(0)).toBeGreaterThan(0)
+  expect(starGlow(0)).toBeLessThan(1)
 })
 
 test('Jupiter’s four moons sit within 0.3° of Jupiter', () => {

@@ -52,7 +52,7 @@ function Tile({ icon, label, pressed, onClick }) {
 
 function LayersSheet({ layers, onLayers, light, onLight, onClose }) {
   return (
-    <DomePanel open title="Layers" subtitle="Choose what the dome shows" onClose={onClose}>
+    <DomePanel open side="left" title="Layers" subtitle="Choose what the dome shows" onClose={onClose}>
       <div className="dome-tiles">
         {LAYER_TILES.map(([key, label]) => (
           <Tile key={key} icon={key} label={label} pressed={Boolean(layers[key])} onClick={() => onLayers({ ...layers, [key]: !layers[key] })} />

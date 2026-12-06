@@ -5,11 +5,9 @@ import { altAzOf, unproject } from './view.js'
 
 // SETTINGS
 
-export const HERO_REACH = 72
-export const SHAPE_REACH = 0.42
+export const RING_REACH = 36
 export const HOLD = 400
 
-const BRIGHT_STAR = 1.5
 const OVERHEAD = 80
 const GROUPS = [
   ['Planets and the Moon', item => item.kind === 'body'],
@@ -32,8 +30,9 @@ export function heroRank(item) {
     return 1 + item.mag / 10
   }
 
-  if (item.kind === 'star' && item.mag < BRIGHT_STAR) return 3 + item.mag / 10
-  if (item.kind === 'shape') return 5
+  if (item.kind === 'star') return 3 + item.mag / 10
+  if (item.kind === 'deep') return 6
+  if (item.kind === 'shape') return 8
 
   return Infinity
 }
@@ -46,27 +45,11 @@ export function pickHero(hits, width, height) {
   const cx = width / 2
   const cy = height / 2
   const far = hit => Math.hypot(hit.x - cx, hit.y - cy)
-  const candidates = hits.filter(hit => {
-    const { item } = hit
+  const inRing = hits.filter(hit => heroRank(hit.item) < Infinity && far(hit) <= RING_REACH)
 
-    if (item.kind === 'shape') return false
-    if (item.kind === 'body' && (item.name === 'Uranus' || item.name === 'Neptune')) return false
-    if (item.kind === 'body' && item.object.kind === 'sun') return true
+  inRing.sort((a, b) => heroRank(a.item) - heroRank(b.item) || far(a) - far(b))
 
-    return heroRank(item) < Infinity && far(hit) < HERO_REACH
-  })
-
-  if (!candidates.length) {
-    const shapes = hits.filter(hit => hit.item.kind === 'shape' && far(hit) < SHAPE_REACH * Math.min(width, height))
-
-    shapes.sort((a, b) => far(a) - far(b))
-
-    return shapes[0]?.item ?? null
-  }
-
-  candidates.sort((a, b) => heroRank(a.item) - heroRank(b.item) || far(a) - far(b))
-
-  return candidates[0].item
+  return inRing[0]?.item ?? null
 }
 
 

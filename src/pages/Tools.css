@@ -97,6 +97,23 @@
   height: 100%;
 }
 
+.tool-art-computer,
+.tool-art-phone {
+  display: contents;
+}
+
+@media (pointer: coarse) {
+  .tool-art-computer {
+    display: none;
+  }
+}
+
+@media not (pointer: coarse) {
+  .tool-art-phone {
+    display: none;
+  }
+}
+
 .tool-art span {
   color: var(--mist);
   font-size: 0.9rem;
