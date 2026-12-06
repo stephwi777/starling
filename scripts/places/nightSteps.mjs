@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { BLUR, NIGHT_LIGHTS, TILE, allAround, blurSize, lightNear, lightOf, skyLight, stepFor, tilePoint } from '../../src/map/lightSteps.js'
+import { recent } from '../light/atlas.mjs'
 import { readPng } from './png.mjs'
 
 
@@ -16,20 +17,6 @@ const TILES_KEPT = 64
 
 
 // TILES
-
-export function recent(limit, make) {
-  const kept = new Map()
-
-  return key => {
-    const value = kept.has(key) ? kept.get(key) : make(key)
-
-    kept.delete(key)
-    kept.set(key, value)
-    if (kept.size > limit) kept.delete(kept.keys().next().value)
-
-    return value
-  }
-}
 
 async function download(z, x, y) {
   const file = `${CACHE}/${z}/${y}/${x}.png`
