@@ -1,0 +1,62 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { expect, test } from 'vitest'
+import CloudTimeline, { nextFrame } from './CloudTimeline.jsx'
+
+
+
+// HELPERS
+
+const none = () => {}
+const NEWEST = Date.UTC(2026, 11, 5, 16, 58)
+const NOW = NEWEST + 8 * 60 * 1000
+const FRAMES = Array.from({ length: 13 }, (_, i) => ({ time: NEWEST - (12 - i) * 15 * 60 * 1000, world: 0, worldNext: 0, blend: 0, sharp: true }))
+const draw = props => renderToStaticMarkup(
+  <CloudTimeline frames={FRAMES} index={12} playing={false} still={false} now={NOW} timeZone="UTC" worldwide={false} failed={false} onIndex={none} onPlay={none} onPause={none} {...props} />,
+)
+
+
+
+// CLOUD TIMELINE
+
+test('the newest photo reads Latest with its time on the same line', () => {
+  const html = draw({ index: 12 })
+
+  expect(html).toContain('<strong>Latest satellite photo of clouds</strong>')
+  expect(html).toContain('Taken at 4:58pm · 8 minutes ago')
+})
+
+test('older photos drop Latest', () => {
+  expect(draw({ index: 3 })).toContain('<strong>Satellite photo of clouds</strong>')
+})
+
+test('the slider speaks the time and age', () => {
+  expect(draw({ index: 12 })).toMatch(/aria-label="Photo time"[^>]*aria-valuetext="4:58pm, 8 minutes ago"/)
+})
+
+test('Play is hidden when motion is off', () => {
+  expect(draw({ still: true })).not.toContain('Play the last 3 hours')
+  expect(draw({ still: false })).toContain('Play the last 3 hours')
+})
+
+test('Earlier and Later are disabled at the ends', () => {
+  expect(draw({ index: 0 })).toMatch(/aria-label="Earlier photo"[^>]*disabled/)
+  expect(draw({ index: 12 })).toMatch(/aria-label="Later photo"[^>]*disabled/)
+})
+
+test('Worldwide notes the hourly pictures', () => {
+  expect(draw({ worldwide: true })).toContain('Outside the US and Mexico, photos update hourly.')
+  expect(draw({ worldwide: false })).not.toContain('update hourly')
+})
+
+test('before the photos arrive it says they’re loading', () => {
+  expect(draw({ frames: [], failed: false })).toContain('Loading the satellite photos…')
+})
+
+test('no frames says the photos didn’t load', () => {
+  expect(draw({ frames: [], failed: true })).toContain('The satellite photos didn’t load. Try again later.')
+})
+
+test('nextFrame steps forward and stops at the newest', () => {
+  expect(nextFrame(3, 13)).toBe(4)
+  expect(nextFrame(12, 13)).toBe(null)
+})

@@ -312,6 +312,8 @@
   left: 16px;
   right: 76px;
   z-index: 6;
+  display: grid;
+  gap: 8px;
   pointer-events: none;
 }
 
@@ -328,6 +330,100 @@
     bottom: 40px;
     left: 402px;
   }
+}
+
+
+
+/* CLOUD TIMELINE */
+
+.cloud-timeline {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px 12px;
+  border-radius: 16px;
+  background: var(--zenith);
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.4);
+  color: var(--frost);
+  font-family: var(--font-body);
+}
+
+.cloud-timeline > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.cloud-readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.cloud-readout strong {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.cloud-readout span {
+  color: var(--mist);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cloud-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.cloud-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--frost);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cloud-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cloud-controls svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cloud-controls button:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 2px;
+}
+
+.cloud-ruler {
+  display: grid;
+  gap: 4px;
+}
+
+.cloud-ruler input {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--beak);
+}
+
+.cloud-parts {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mist);
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 
 
