@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { KINDS, fromDarkSky, isVague, nameKey, placePosition, restep } from './places/certified.mjs'
 import { atlasPath, openAtlas } from './light/atlas.mjs'
 import { atlasStepAt } from './light/atlasSteps.mjs'
+import { roundedPlace } from './light/placeStep.mjs'
 import { withoutDeadLinks } from './places/links.mjs'
 
 
@@ -171,19 +172,21 @@ for (const place of places) {
     await save()
   }
 
+  const spot = roundedPlace(position.longitude, position.latitude, (lon, lat) => atlasStepAt(atlas, lon, lat))
+
   counts[position.from]++
   written.push({
     id: place.id,
     name: place.name,
     kind: place.kind,
-    latitude: Number(position.latitude.toFixed(4)),
-    longitude: Number(position.longitude.toFixed(4)),
+    latitude: spot.latitude,
+    longitude: spot.longitude,
     country: position.country,
     timeZone,
     year: place.year,
     website: place.website,
     darkSky: place.darkSky,
-    step: atlasStepAt(atlas, position.longitude, position.latitude),
+    step: spot.step,
   })
 }
 

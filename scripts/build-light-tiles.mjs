@@ -1,6 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { STEPS_MAX_ZOOM, TILE, grayForStep, skyStep } from '../src/map/lightSteps.js'
+import { allowedOut } from './light/allowedOut.mjs'
 import { atlasPath, openAtlas } from './light/atlas.mjs'
 import { parentTile, tileRowBrightness } from './light/atlasSteps.mjs'
 import { writeGrayPng } from './light/grayPng.mjs'
@@ -28,6 +29,11 @@ const maxZoom = option('max-zoom') === null ? STEPS_MAX_ZOOM : Number(option('ma
 const out = option('out') ?? OUT
 
 if (!Number.isInteger(maxZoom) || maxZoom < 0) throw new Error(`--max-zoom must be a whole number from 0 up, not ${option('max-zoom')}`)
+
+if (!allowedOut(out, process.cwd())) {
+  console.error(`Refusing to empty ${out}: --out must be public/light or a folder inside .cache.`)
+  process.exit(1)
+}
 
 
 

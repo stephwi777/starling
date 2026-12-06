@@ -6,6 +6,7 @@ import { withoutDeadLinks } from './places/links.mjs'
 import { cutDown, download, exportPlaces, files } from './places/osmium.mjs'
 import { atlasPath, openAtlas } from './light/atlas.mjs'
 import { atlasStepAt } from './light/atlasSteps.mjs'
+import { round4, roundedPlace } from './light/placeStep.mjs'
 import { cellId } from '../src/map/osmCells.js'
 
 
@@ -49,7 +50,7 @@ async function readJson(file) {
   return JSON.parse(await readFile(file, 'utf8'))
 }
 
-const round = value => Math.round(value * 10000) / 10000
+const round = round4
 
 
 
@@ -98,7 +99,7 @@ function addSteps(places) {
   const ordered = [...places].sort((a, b) => cellId(a.latitude, a.longitude).localeCompare(cellId(b.latitude, b.longitude)) || a.latitude - b.latitude)
 
   for (const [i, place] of ordered.entries()) {
-    place.step = atlasStepAt(atlas, place.longitude, place.latitude)
+    place.step = roundedPlace(place.longitude, place.latitude, (lon, lat) => atlasStepAt(atlas, lon, lat)).step
     if (i && i % 10000 === 0) console.log(`steps: ${i.toLocaleString('en-US')} of ${ordered.length.toLocaleString('en-US')}`)
   }
 
