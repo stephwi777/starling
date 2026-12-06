@@ -23,7 +23,7 @@ function CloudAnswer({ answer }) {
       {answer?.note && <small>{answer.note}</small>}
       {answer?.place && <a href={directionsUrl(answer.place)} target="_blank" rel="noreferrer">Get directions</a>}
 
-      {answer?.rows.length > 0 && (
+      {answer?.rows?.length > 0 && (
         <details className="map-how cloud-hours">
           <summary>Clouds here tonight, hour by hour</summary>
           <table>
@@ -47,7 +47,7 @@ function CloudAnswer({ answer }) {
         </details>
       )}
 
-      <p>Weather data by <a href={OPEN_METEO}>Open-Meteo.com</a></p>
+      <p className="map-credit">Weather data by <a className="map-suggest" href={OPEN_METEO} target="_blank" rel="noreferrer">Open-Meteo.com</a></p>
     </>
   )
 }

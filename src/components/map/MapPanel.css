@@ -139,13 +139,21 @@
   margin-top: 10px;
 }
 
-.map-answer-box a {
+.map-answer a,
+.map-answer-box > a {
   color: var(--beak);
   font-weight: 800;
 }
 
-.map-answer-box small,
-.map-answer-box > p:not([class]) {
+.map-answer-box > a {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 4px;
+}
+
+.map-answer-box > small {
   color: var(--mist);
   font-size: 0.85rem;
 }

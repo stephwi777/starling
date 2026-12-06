@@ -33,7 +33,17 @@ test('the answer shows its heading, sentence, directions and a closed hour-by-ho
   expect(html).toContain(`href="${directionsUrl(HAWN).replaceAll('&', '&amp;')}"`)
   expect(html).toMatch(/<details class="map-how cloud-hours"><summary>Clouds here tonight, hour by hour<\/summary>/)
   expect(html).not.toContain('<details class="map-how cloud-hours" open')
-  expect(html).toContain('Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>')
+  expect(html).toMatch(/<p class="map-credit">Weather data by <a [^>]*href="https:\/\/open-meteo\.com\/"[^>]*>Open-Meteo\.com<\/a><\/p>/)
+})
+
+test('the note sits in a small tag', () => {
+  expect(draw({ text: 'Clear skies here all night!', note: 'Check it’s open at night before you go.', rows: ROWS })).toContain('<small>Check it’s open at night before you go.</small>')
+})
+
+test('without a place or note there is no directions link and no small tag', () => {
+  const html = draw({ text: 'Clear skies here all night!', rows: ROWS })
+  expect(html).not.toContain('Get directions')
+  expect(html).not.toContain('<small')
 })
 
 test('Maybe tomorrow? links to Tonight inside the sentence', () => {
