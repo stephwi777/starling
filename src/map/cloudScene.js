@@ -1,5 +1,12 @@
 import { CLOUDY, REACH_MILES, milesBetween } from './cloudMath.js'
 import { ringBounds } from './cloudStyle.js'
+import { nextFrame } from './cloudTimes.js'
+
+
+
+// SETTINGS
+
+export const FRESH_MS = 10 * 60 * 1000
 
 
 
@@ -15,6 +22,30 @@ export function cloudScene({ on, frames, wanted, shown, preload, home, reach, li
     near: reach === 'near' && home ? home : null,
     light,
   }
+}
+
+
+
+// PHOTOS
+
+export function photosFor(photos, key) {
+  return photos.key === key ? photos : { list: [], loadedAt: null, key, failed: false }
+}
+
+export function photosFailed(photos, key) {
+  return { ...photosFor(photos, key), failed: true }
+}
+
+export function photosFresh(photos, key, now) {
+  return photos.key === key && photos.loadedAt !== null && now - photos.loadedAt < FRESH_MS
+}
+
+
+
+// PLAY
+
+export function playStep({ index, shown, count }) {
+  return index === shown ? nextFrame(index, count) : index
 }
 
 

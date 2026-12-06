@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { nextFrame } from '../../map/cloudTimes.js'
+import { playStep } from '../../map/cloudScene.js'
 import { photoWords } from '../../map/cloudWords.js'
 
 
@@ -30,14 +30,16 @@ function Icon({ d, filled }) {
 
 // CLOUD TIMELINE
 
-export default function CloudTimeline({ frames, index, playing, still, now, timeZone, worldwide, failed, onIndex, onPlay, onPause }) {
+export default function CloudTimeline({ frames, index, shown = index, playing, still, now, timeZone, worldwide, failed, onIndex, onPlay, onPause }) {
   const count = frames.length
 
   const indexRef = useRef(index)
+  const shownRef = useRef(shown)
 
   useEffect(() => {
     indexRef.current = index
-  }, [index])
+    shownRef.current = shown
+  }, [index, shown])
 
   useEffect(() => {
     if (!playing) return undefined
@@ -49,7 +51,7 @@ export default function CloudTimeline({ frames, index, playing, still, now, time
     }
 
     const timer = setInterval(() => {
-      const next = nextFrame(indexRef.current, count)
+      const next = playStep({ index: indexRef.current, shown: shownRef.current, count })
 
       if (next === null) {
         onPause()
@@ -57,7 +59,7 @@ export default function CloudTimeline({ frames, index, playing, still, now, time
         return
       }
 
-      onIndex(next)
+      if (next !== indexRef.current) onIndex(next)
     }, STEP_MS)
 
     return () => clearInterval(timer)
@@ -72,8 +74,9 @@ export default function CloudTimeline({ frames, index, playing, still, now, time
   }
 
   const at = Math.min(index, count - 1)
+  const seen = Math.min(shown, count - 1)
   const newest = at === count - 1
-  const { title, taken, spoken } = photoWords({ time: frames[at].time, latest: newest, now, timeZone })
+  const { title, taken, spoken } = photoWords({ time: frames[seen].time, latest: seen === count - 1, now, timeZone })
 
   function seek(next) {
     onPause()

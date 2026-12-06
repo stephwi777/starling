@@ -80,6 +80,10 @@ test('a clouds link with a saved home starts checking the clouds and loading the
   expect(html).toContain('Loading the satellite photos…')
 })
 
+test('any linked view, including a park link that loads later, keeps its place instead of fitting the clouds ring', () => {
+  expect(readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')).toMatch(/Boolean\(address\.at \|\| address\.place\)/)
+})
+
 test('without the clouds layer there is no clouds answer or timeline', () => {
   const html = page('', false)
 

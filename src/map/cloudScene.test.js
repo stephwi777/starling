@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { ringBounds } from './cloudStyle.js'
-import { cloudLookup, cloudScene, ringInView } from './cloudScene.js'
+import { FRESH_MS, cloudLookup, cloudScene, photosFailed, photosFor, photosFresh, playStep, ringInView } from './cloudScene.js'
 
 
 
@@ -90,4 +90,40 @@ test('ringInView finds the ring on a world copy of the view', () => {
   const [[w, s], [e, n]] = ringBounds(HOME)
 
   expect(ringInView([[w + 360, s], [e + 360, n]], HOME)).toBe(true)
+})
+
+
+
+// PHOTOS
+
+const LOADED = { list: FRAMES, loadedAt: 5_000_000, key: 'home', failed: false }
+
+test('photos belong to one home; another home starts with none', () => {
+  expect(photosFor(LOADED, 'home')).toBe(LOADED)
+  expect(photosFor(LOADED, 'away')).toEqual({ list: [], loadedAt: null, key: 'away', failed: false })
+})
+
+test('a failed reload keeps this home’s photos but drops another home’s', () => {
+  expect(photosFailed(LOADED, 'home')).toEqual({ ...LOADED, failed: true })
+  expect(photosFailed(LOADED, 'away')).toEqual({ list: [], loadedAt: null, key: 'away', failed: true })
+})
+
+test('photo times are reused for ten minutes, for the same home only', () => {
+  expect(photosFresh(LOADED, 'home', LOADED.loadedAt + FRESH_MS - 1)).toBe(true)
+  expect(photosFresh(LOADED, 'home', LOADED.loadedAt + FRESH_MS)).toBe(false)
+  expect(photosFresh(LOADED, 'away', LOADED.loadedAt)).toBe(false)
+  expect(photosFresh({ list: [], loadedAt: null, key: 'home', failed: true }, 'home', 0)).toBe(false)
+})
+
+
+
+// PLAY
+
+test('Play waits on a photo until it is on screen', () => {
+  expect(playStep({ index: 4, shown: 3, count: 13 })).toBe(4)
+})
+
+test('Play moves on once the wanted photo is shown, and stops after the newest', () => {
+  expect(playStep({ index: 4, shown: 4, count: 13 })).toBe(5)
+  expect(playStep({ index: 12, shown: 12, count: 13 })).toBe(null)
 })
