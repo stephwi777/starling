@@ -71,13 +71,17 @@ async function readSteps(z, x, y) {
     if (!response.ok) return null
 
     const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
-    const canvas = new OffscreenCanvas(TILE, TILE)
-    const pen = canvas.getContext('2d', { willReadFrequently: true })
 
-    pen.drawImage(image, 0, 0, TILE, TILE)
-    image.close()
+    try {
+      const canvas = new OffscreenCanvas(TILE, TILE)
+      const pen = canvas.getContext('2d', { willReadFrequently: true })
 
-    return stepsFromGray(pen.getImageData(0, 0, TILE, TILE).data)
+      pen.drawImage(image, 0, 0, TILE, TILE)
+
+      return stepsFromGray(pen.getImageData(0, 0, TILE, TILE).data)
+    } finally {
+      image.close()
+    }
   } catch {
     return null
   }

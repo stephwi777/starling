@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, rmSync, statSync, truncateSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, test } from 'vitest'
@@ -106,4 +106,19 @@ test('only the most recently used tiles stay in memory', () => {
   keep('b')
 
   expect(made).toEqual(['a', 'b', 'c', 'b'])
+})
+
+
+
+// CUT SHORT
+
+test('refuses a file that stops before its last tile ends', () => {
+  const whole = smallAtlas('whole.tif')
+  const cut = join(folder, 'cut.tif')
+
+  copyFileSync(whole, cut)
+  truncateSync(cut, statSync(whole).size - 4)
+
+  expect(() => openAtlas(cut)).toThrow('Not the atlas file Starling expects: the file is cut short')
+  openAtlas(whole).close()
 })

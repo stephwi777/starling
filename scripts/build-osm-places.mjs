@@ -103,6 +103,8 @@ function addSteps(places) {
     if (i && i % 10000 === 0) console.log(`steps: ${i.toLocaleString('en-US')} of ${ordered.length.toLocaleString('en-US')}`)
   }
 
+  atlas.close()
+
   return places
 }
 

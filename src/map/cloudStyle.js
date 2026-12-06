@@ -1,4 +1,4 @@
-import { toRed } from './baseStyle.js'
+import { toRed } from './redLight.js'
 import { ringLine } from './cloudMath.js'
 import { cloudTileUrl } from './cloudUrls.js'
 

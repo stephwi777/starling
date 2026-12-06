@@ -124,6 +124,7 @@ if (process.argv.includes('--steps-only')) {
 
   await writeFile(OUT, `${JSON.stringify(after, null, 2)}\n`)
   console.log(`${after.length} certified places: ${changed} steps changed`)
+  atlas.close()
   process.exit(0)
 }
 
@@ -203,3 +204,5 @@ const vague = written.filter(place => placePosition(place, { fixes, wikidata, fo
 
 if (vague.length) console.log(`Found only as a region's middle, check by hand (add to ${FIXES}):\n- ${vague.map(place => place.name).join('\n- ')}`)
 if (missing.length) console.log(`Left out, no position yet (add to ${FIXES}):\n- ${missing.join('\n- ')}`)
+
+atlas.close()

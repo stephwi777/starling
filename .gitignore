@@ -29,5 +29,5 @@ dist-ssr
 # Downloaded sky data (rebuild with the catalog script)
 data/raw
 
-# Night-light tiles the places scripts download
+# Scratch files the scripts keep: OSM exports, link checks, scratch builds
 .cache/

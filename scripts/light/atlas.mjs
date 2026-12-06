@@ -1,4 +1,4 @@
-import { closeSync, openSync, readSync } from 'node:fs'
+import { closeSync, fstatSync, openSync, readSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
@@ -151,6 +151,8 @@ export function openAtlas(path) {
 
   try {
     grid = layout(readTags(reader(fd)))
+
+    if (Math.max(...grid.offsets) + grid.tileWidth * grid.tileHeight * 4 > fstatSync(fd).size) throw refuse('the file is cut short')
   } catch (error) {
     closeSync(fd)
     throw error
