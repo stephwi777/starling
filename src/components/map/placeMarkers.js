@@ -65,10 +65,22 @@ export function placesInView(places, { project, width, height, center, zoom = 0,
 
 export function showPlaces(maplibregl, map, places, { home, chosen = null, still = () => motionOff(), onChoose }) {
   const shown = new Map()
+  const drawn = new Map()
   let current = chosen
   let all = places
   let lit = null
   let extra = null
+  let clouds = null
+  let there = null
+
+  function tint(place, element) {
+    const cloudy = clouds?.(place) ?? null
+
+    if (cloudy === null) element.removeAttribute('data-clear')
+    else element.setAttribute('data-clear', cloudy ? 'no' : 'yes')
+
+    element.setAttribute('aria-label', markerName(place, home, cloudy))
+  }
 
   function star(place) {
     const button = document.createElement('button')
@@ -79,6 +91,7 @@ export function showPlaces(maplibregl, map, places, { home, chosen = null, still
     button.setAttribute('data-name', place.name)
     button.innerHTML = placeIcon(place.kind)
     button.addEventListener('click', () => onChoose(place, button))
+    tint(place, button)
 
     return new maplibregl.Marker(markerOptions({ element: button }))
   }
@@ -89,6 +102,8 @@ export function showPlaces(maplibregl, map, places, { home, chosen = null, still
     marker.setLngLat([each.longitude, each.latitude])
     if (!shown.has(each.id)) marker.addTo(map)
     shown.set(each.id, marker)
+    drawn.set(each.id, each)
+    tint(each, marker.getElement())
 
     const element = marker.getElement()
 
@@ -126,6 +141,7 @@ export function showPlaces(maplibregl, map, places, { home, chosen = null, still
       if (keep.has(key)) continue
 
       shown.delete(key)
+      drawn.delete(key)
       fade(marker)
     }
 
@@ -155,7 +171,7 @@ export function showPlaces(maplibregl, map, places, { home, chosen = null, still
 
     if (!next) return
 
-    const there = nearCenter(next, map.getCenter().lng)
+    there = nearCenter(next, map.getCenter().lng)
 
     extra = shown.has(next.id) ? null : star(there).setLngLat([there.longitude, there.latitude]).addTo(map)
     lit = (shown.get(next.id) ?? extra).getElement()
@@ -174,6 +190,11 @@ export function showPlaces(maplibregl, map, places, { home, chosen = null, still
       current = next
       draw()
     },
+    setClouds(lookup) {
+      clouds = lookup
+      shown.forEach((marker, id) => tint(drawn.get(id), marker.getElement()))
+      if (extra) tint(there, extra.getElement())
+    },
     setPlaces(next) {
       all = next
       draw()
@@ -185,6 +206,7 @@ export function showPlaces(maplibregl, map, places, { home, chosen = null, still
       map.getContainer().removeAttribute('data-far')
       shown.forEach(marker => marker.remove())
       shown.clear()
+      drawn.clear()
     },
   }
 }

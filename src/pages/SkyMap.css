@@ -203,6 +203,10 @@
   outline-offset: -2px;
 }
 
+.place-icon[data-clear="no"]:not([aria-current]) svg {
+  opacity: 0.35;
+}
+
 .place-icon[data-leaving] path {
   pointer-events: none;
 }

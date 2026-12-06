@@ -137,3 +137,13 @@ test('the near rule says how far parks and observatories reach, or asks for a lo
   expect(nearRule({ country: 'CA', latitude: 43.65, longitude: -79.38 })).toBe('Parks, campgrounds, viewpoints and observatories show within 500 kilometers of your location.')
   expect(nearRule(null)).toBe('Set your location to see parks, campgrounds, viewpoints and observatories near you.')
 })
+
+
+
+// CLOUDS
+
+test('markerName says cloudy or clear in this photo', () => {
+  expect(markerName(hawn, stLouis, true)).toMatch(/, cloudy in this photo$/)
+  expect(markerName(hawn, stLouis, false)).toMatch(/, clear in this photo$/)
+  expect(markerName(hawn, stLouis)).not.toMatch(/this photo/)
+})

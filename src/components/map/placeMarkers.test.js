@@ -166,6 +166,7 @@ function fakeElement() {
     setAttribute: (name, value) => attributes.set(name, value),
     removeAttribute: name => attributes.delete(name),
     getAttribute: name => attributes.get(name) ?? null,
+    hasAttribute: name => attributes.has(name),
     addEventListener() {},
     contains: () => false,
   }
@@ -327,4 +328,55 @@ test('dots are the square shrunk with its picture hidden, growing back smoothly 
   expect(css).toMatch(/:root:not\(\.still\) \.place-icon\s*{[^}]*animation: place-in 0\.2s ease-out/)
   expect(css).toMatch(/:root:not\(\.still\) \.place-icon\[data-leaving\]\s*{[^}]*animation: place-out 0\.2s ease-in forwards/)
   expect(css).toMatch(/\.place-icon\[data-leaving\] path\s*{[^}]*pointer-events: none/)
+})
+
+
+
+// UNDER CLOUD
+
+function shownMarker(place) {
+  stubPage()
+  const { lib, map, onMap } = fakeWorld()
+  const handle = markers.showPlaces(lib, map, [place], { home: null, still: () => true, onChoose() {} })
+
+  return { handle, element: [...onMap][0].getElement(), onMap, lib, map }
+}
+
+test('setClouds marks markers and their names, and null clears them', () => {
+  const { handle, element } = shownMarker(park)
+
+  handle.setClouds(() => true)
+  expect(element.getAttribute('data-clear')).toBe('no')
+  expect(element.getAttribute('aria-label')).toMatch(/cloudy in this photo$/)
+  handle.setClouds(() => false)
+  expect(element.getAttribute('data-clear')).toBe('yes')
+  expect(element.getAttribute('aria-label')).toMatch(/clear in this photo$/)
+  handle.setClouds(null)
+  expect(element.hasAttribute('data-clear')).toBe(false)
+  expect(element.getAttribute('aria-label')).not.toMatch(/this photo/)
+  vi.unstubAllGlobals()
+})
+
+test('markers outside the lookup’s reach are left alone', () => {
+  const { handle, element } = shownMarker(park)
+
+  handle.setClouds(() => null)
+  expect(element.hasAttribute('data-clear')).toBe(false)
+  vi.unstubAllGlobals()
+})
+
+test('markers drawn after setClouds, and hover markers, get the lookup too', () => {
+  const { handle, onMap } = shownMarker(park)
+  const other = { ...park, id: 'other', name: 'Other', longitude: 12 }
+
+  handle.setClouds(() => true)
+  handle.setPlaces([park, other])
+  expect([...onMap].map(marker => marker.getElement().getAttribute('data-clear'))).toEqual(['no', 'no'])
+  vi.unstubAllGlobals()
+})
+
+test('cloudy markers fade to 35%, except the chosen one', () => {
+  const css = readFileSync('src/pages/SkyMap.css', 'utf8')
+
+  expect(css).toMatch(/\.place-icon\[data-clear="no"\]:not\(\[aria-current\]\) svg \{[^}]*opacity: 0\.35/)
 })

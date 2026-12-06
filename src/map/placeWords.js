@@ -45,12 +45,13 @@ export function placeLine(place, home) {
   return home ? `${kind} · ${shortAway(place.away ?? awayFrom(home, place))}` : kind
 }
 
-export function markerName(place, home) {
+export function markerName(place, home, cloudy = null) {
   const facts = skyFacts(place.step)
   const parts = [place.name, kindWord(place.kind).toLowerCase()]
 
   if (facts) parts.push(facts.word.toLowerCase())
   if (home) parts.push(shortAway(awayFrom(home, place)))
+  if (cloudy !== null) parts.push(cloudy ? 'cloudy in this photo' : 'clear in this photo')
 
   return parts.join(', ')
 }
