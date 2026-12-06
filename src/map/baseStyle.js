@@ -1,5 +1,5 @@
 import { addClouds } from './cloudStyle.js'
-import { STEPS_MAX_ZOOM } from './lightSteps.js'
+import { STEPS_SMOOTH_ZOOM } from './lightSteps.js'
 import { lightTileUrl } from './lightUrls.js'
 import { toRed } from './redLight.js'
 
@@ -105,7 +105,7 @@ function restyle(layer, colors, roads) {
 function addLights(style, light, lights) {
   const views = {
     'night-lights': { view: 'night', maxzoom: LIGHTS_MAX_ZOOM, attribution: 'NASA Black Marble' },
-    'darkness-steps': { view: 'steps', maxzoom: STEPS_MAX_ZOOM, attribution: 'Light pollution: Falchi et al. 2016, CC BY-NC 4.0' },
+    'darkness-steps': { view: 'steps', maxzoom: STEPS_SMOOTH_ZOOM, attribution: 'Light pollution: Falchi et al. 2016, CC BY-NC 4.0' },
   }
   const firstRoad = style.layers.findIndex(layer => /^(road_|highway)/.test(layer.id))
   const layers = Object.entries(views).map(([id, { view, maxzoom, attribution }]) => {

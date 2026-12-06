@@ -1,4 +1,4 @@
-import { NIGHT_LIGHTS, STEPS_MAX_ZOOM, TILE, paintSteps, stepAt, stepTileUrl, stepsFromGray, tilePoint } from './lightSteps.js'
+import { NIGHT_LIGHTS, STEPS_MAX_ZOOM, TILE, ancestorSquare, borderedSquare, paintSteps, smoothSteps, stepAt, stepTileUrl, stepsFromGray, tilePoint } from './lightSteps.js'
 import { PROTOCOL, readTileUrl } from './lightUrls.js'
 
 
@@ -93,6 +93,20 @@ function buildSteps(z, x, y) {
   return steps.get(key) ?? remember(steps, key, readSteps(z, x, y))
 }
 
+async function closeSteps(z, x, y) {
+  const { x: ax, y: ay, left, top, side } = ancestorSquare(z, x, y)
+  const n = 2 ** STEPS_MAX_ZOOM
+  const across = [...new Set([left === 0 ? -1 : 0, 0, left + side === TILE ? 1 : 0])]
+  const down = [...new Set([top === 0 ? -1 : 0, 0, top + side === TILE ? 1 : 0])]
+  const tiles = new Map()
+
+  await Promise.all(down.flatMap(dy => across.map(async dx => tiles.set(`${dx},${dy}`, await buildSteps(STEPS_MAX_ZOOM, (((ax + dx) % n) + n) % n, ay + dy)))))
+
+  if (!tiles.get('0,0')) return null
+
+  return smoothSteps(borderedSquare((dx, dy) => tiles.get(`${dx},${dy}`) ?? null, left, top, side), side)
+}
+
 export async function skyStepAt(lon, lat) {
   const { x, y, px, py } = tilePoint(lon, lat, SPOT_ZOOM)
 
@@ -134,7 +148,7 @@ async function nightTile(z, x, y, light) {
 }
 
 async function stepsTile(z, x, y, light) {
-  const found = await buildSteps(z, x, y)
+  const found = z > STEPS_MAX_ZOOM ? await closeSteps(z, x, y) : await buildSteps(z, x, y)
   const canvas = new OffscreenCanvas(TILE, TILE)
 
   if (found) canvas.getContext('2d').putImageData(new ImageData(paintSteps(found, light), TILE, TILE), 0, 0)

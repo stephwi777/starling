@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import source from './openfreemap-dark.json'
 import { CALM, paletteFor, starlingStyle, toRed } from './baseStyle.js'
-import { STEPS_MAX_ZOOM } from './lightSteps.js'
+import { STEPS_SMOOTH_ZOOM } from './lightSteps.js'
 import { lightTileUrl } from './lightUrls.js'
 
 
@@ -107,7 +107,7 @@ test('light pollution sits under the roads, borders and labels, in two views', (
   expect(ids.indexOf('night-lights')).toBe(firstRoad - 2)
   expect(ids.indexOf('darkness-steps')).toBe(firstRoad - 1)
   expect(style.sources['night-lights']).toMatchObject({ type: 'raster', tileSize: 256, maxzoom: 8, tiles: [lightTileUrl('night', 'normal')], attribution: 'NASA Black Marble' })
-  expect(style.sources['darkness-steps']).toMatchObject({ type: 'raster', tileSize: 256, maxzoom: STEPS_MAX_ZOOM, tiles: [lightTileUrl('steps', 'normal')], attribution: 'Light pollution: Falchi et al. 2016, CC BY-NC 4.0' })
+  expect(style.sources['darkness-steps']).toMatchObject({ type: 'raster', tileSize: 256, maxzoom: STEPS_SMOOTH_ZOOM, tiles: [lightTileUrl('steps', 'normal')], attribution: 'Light pollution: Falchi et al. 2016, CC BY-NC 4.0' })
   for (const id of ['night-lights', 'darkness-steps']) expect(find(style, id).paint['raster-fade-duration']).toBe(0)
 })
 
