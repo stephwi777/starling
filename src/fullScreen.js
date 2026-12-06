@@ -21,3 +21,11 @@ export function isFullScreen(pathname) {
 export function isMapPage(pathname) {
   return trimmed(pathname) === '/map'
 }
+
+
+
+// FOOTER
+
+export function hasFooter(pathname) {
+  return !isFullScreen(pathname) && !isMapPage(pathname)
+}

@@ -76,17 +76,21 @@ function MapPanel({ panelRef, sheet, open, expanded, onClose, onExpand, onSettle
 
     if (!now.moving && Math.abs(moved) < SLOP) return
 
+    const element = panelRef.current
+    const stage = element.parentElement
+
     if (!now.moving) {
       now.moving = true
       event.currentTarget.setPointerCapture(event.pointerId)
-      panelRef.current.dataset.dragging = ''
+      element.dataset.dragging = ''
     }
 
     if (event.timeStamp > now.time) now.speed = (event.clientY - now.last) / (event.timeStamp - now.time)
     now.last = event.clientY
     now.time = event.timeStamp
     now.offset = dragOffset({ expanded, moved, travel: now.travel })
-    panelRef.current.style.transform = `translateY(${now.offset}px)`
+    element.style.transform = `translateY(${now.offset}px)`
+    stage.style.setProperty('--sheet-drag', `${stage.clientHeight - element.offsetTop - now.offset}px`)
   }
 
   function drop(event) {
@@ -97,11 +101,13 @@ function MapPanel({ panelRef, sheet, open, expanded, onClose, onExpand, onSettle
     if (!now?.moving) return
 
     const element = panelRef.current
+    const stage = element.parentElement
     const speed = event.timeStamp - now.time > STALE_MS ? 0 : now.speed
     const next = settleSheet({ offset: now.offset, speed, travel: now.travel })
 
     delete element.dataset.dragging
     element.style.transform = ''
+    stage.style.removeProperty('--sheet-drag')
     dragged.current = true
 
     if (next !== expanded) onSettle(next)

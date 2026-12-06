@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { isFullScreen, isMapPage } from './fullScreen.js'
+import { hasFooter, isFullScreen, isMapPage } from './fullScreen.js'
 
 
 
@@ -31,3 +31,16 @@ test('the map page is /map, with or without a trailing slash, and nothing else',
   expect(isMapPage('/mapping')).toBe(false)
   expect(isMapPage('/tools/map')).toBe(false)
 })
+
+
+
+// FOOTER
+
+test('the map page has no footer, so a stray swipe never scrolls the page away from the map', () => {
+  expect(hasFooter('/map')).toBe(false)
+  expect(hasFooter('/map/')).toBe(false)
+  expect(hasFooter('/tools/dome')).toBe(false)
+  expect(hasFooter('/tonight')).toBe(true)
+  expect(hasFooter('/tools/map')).toBe(true)
+})
+

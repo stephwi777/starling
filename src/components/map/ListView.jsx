@@ -201,6 +201,7 @@ function ListView({ isSample, placeName, home = null, homeStep = null, places = 
         )}
 
         <Link className="map-suggest" to="/contact?topic=suggestion">Suggest a place we missed</Link>
+        <p className="map-credit"><Link className="map-suggest" to="/about">About Starling</Link> · <Link className="map-suggest" to="/credits">Where our sky data comes from</Link></p>
       </footer>
     </>
   )

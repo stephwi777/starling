@@ -5,7 +5,7 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import Placeholder from './pages/Placeholder.jsx'
-import { isFullScreen } from './fullScreen.js'
+import { hasFooter, isFullScreen } from './fullScreen.js'
 import './App.css'
 
 
@@ -41,7 +41,8 @@ const UpTonightPanel = lazy(() => import('./components/uptonight/UpTonightPanel.
 // APP
 
 function App() {
-  const full = isFullScreen(useLocation().pathname)
+  const { pathname } = useLocation()
+  const full = isFullScreen(pathname)
 
   return (
     <>
@@ -88,7 +89,7 @@ function App() {
 
       {/* FOOTER */}
 
-      {!full && <Footer />}
+      {hasFooter(pathname) && <Footer />}
     </>
   )
 }

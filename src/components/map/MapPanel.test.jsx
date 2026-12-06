@@ -374,6 +374,7 @@ test('the closing links sit together in one footer: star parties, then the credi
   expect(foot).toContain('Find star parties near you')
   expect(foot).toContain('Parks and observatories © <a class="map-suggest" href="https://www.openstreetmap.org/copyright"')
   expect(foot).toContain('Suggest a place we missed')
+  expect(foot).toMatch(/<p class="map-credit"><a class="map-suggest" href="\/about"[^>]*>About Starling<\/a> · <a class="map-suggest" href="\/credits"[^>]*>Where our sky data comes from<\/a><\/p>/)
   expect(css).toMatch(/\.map-foot\s*{[^}]*gap: 4px;[^}]*border-top: 1px solid/)
 })
 
