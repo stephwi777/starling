@@ -65,7 +65,3 @@ export function shortName(place) {
 
   return suffix ? `${place.name}, ${suffix}` : place.name
 }
-
-export function longName(place) {
-  return place.region ? `${place.name}, ${place.region}` : place.name
-}

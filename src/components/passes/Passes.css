@@ -278,7 +278,6 @@
 }
 
 .path-fist,
-.path-fist-title,
 .path-note {
   fill: var(--mist);
   font: 700 12px var(--font-body);

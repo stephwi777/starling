@@ -96,10 +96,6 @@ export function lookKey({ name, clouds, fall, moon }) {
 
 // HOME NIGHT
 
-export function phaseAngle(lit) {
-  return (Math.acos(1 - 2 * lit) * 180) / Math.PI
-}
-
 export function nightLook({ moonAngle, moonLit, south = false }) {
   const look = skyLook({ sunAlt: -30, moonAlt: 30, moonLit: 0, moonAngle, cloudCover: null, isHome: true, south })
 

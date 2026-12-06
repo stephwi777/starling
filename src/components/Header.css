@@ -241,10 +241,6 @@
     transition: none;
   }
 
-  .sparkles svg {
-    animation: none !important;
-  }
-
   .logo-star {
     animation: none !important;
   }

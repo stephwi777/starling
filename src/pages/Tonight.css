@@ -531,12 +531,6 @@
 
 /* UP TONIGHT */
 
-.see-all {
-  margin-left: auto;
-  color: var(--beak);
-  font-weight: 800;
-}
-
 .up-count {
   display: inline-flex;
   align-items: center;

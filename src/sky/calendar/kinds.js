@@ -54,7 +54,3 @@ export const KINDS = [
 ]
 
 export const DEFAULT_KINDS = KINDS.filter(kind => kind.on).map(kind => kind.id)
-
-export function groupOf(kindId) {
-  return KINDS.find(kind => kind.id === kindId)?.group ?? null
-}
