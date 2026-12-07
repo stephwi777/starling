@@ -115,7 +115,7 @@ function MapSearch({ places, home = null, onTown, onPlace, onStart }) {
     <form className="map-search" role="search" onSubmit={submit}>
       <label>
         <SearchGlyph size={20} />
-        <input ref={input} onFocus={onStart} type="search" aria-label="Search a place" placeholder="Search a place" autoComplete="off" value={query} onChange={change} onKeyDown={keyDown} />
+        <input ref={input} onFocus={onStart} type="search" aria-label="Search for a place" placeholder="Search for a place" autoComplete="off" value={query} onChange={change} onKeyDown={keyDown} />
 
         {query && (
           <button type="button" aria-label="Clear search" onClick={() => { clear(); input.current.focus() }}>

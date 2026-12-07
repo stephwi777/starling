@@ -50,7 +50,7 @@ function FollowStart({ place, isSample, waiting = false, onPlace, onStart, onDra
         {isSample ? (
           <button className="follow-place-pill" type="button" onClick={onPlace}><Pin /> Set your location first</button>
         ) : (
-          <p className="follow-place-line"><Pin /> Near {place.name} · <button className="follow-link" type="button" onClick={onPlace}>Change</button></p>
+          <p className="follow-place-line"><Pin /> Near {place.name} · <button className="follow-link" type="button" aria-label="Change location" onClick={onPlace}>Change</button></p>
         )}
         {waiting
           ? <button className="follow-start-button" type="button" aria-disabled="true">Starting…</button>

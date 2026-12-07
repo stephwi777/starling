@@ -44,7 +44,7 @@ function PrintSettings({ chart, options, set, place, isSample, openPicker, advan
       <div className="print-place">
         <span className="print-label">Made for</span>
         <span><b>{place.name}</b>{isSample && ' (sample)'} · {Math.abs(place.latitude).toFixed(1)}°{place.latitude >= 0 ? 'N' : 'S'}</span>
-        <button type="button" className="print-link" onClick={openPicker}>Change</button>
+        <button type="button" className="print-link" aria-label="Change location" onClick={openPicker}>Change</button>
       </div>
 
       <fieldset className="print-setting">
