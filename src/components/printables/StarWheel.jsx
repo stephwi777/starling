@@ -148,7 +148,7 @@ export function WheelCover({ paper, place, options, made }) {
   const ruler = paper.ruler
 
   return (
-    <Paper paper={paper} label={`Star wheel cover for ${place.name}: an oval window shaped like the horizon at ${latitudeWords(place.latitude)}, with the hours from 5 pm to 7 am along the top.`}>
+    <Paper paper={paper} label={`Star wheel cover for ${place.name}: an oval window shaped like the horizon at ${latitudeWords(place.latitude)}, with the hours from 5pm to 7am along the top.`}>
       <Title x={sizes.cx} y={40} size={17} anchor="middle">Star wheel · the cover</Title>
       <text x={sizes.cx} y="55" textAnchor="middle" fontFamily="Nunito" fontSize="8.5" fill={INK}>Cut along the solid circle, then cut out the shaded window. Keep the thin strip in the middle.</text>
 

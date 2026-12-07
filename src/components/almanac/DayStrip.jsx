@@ -20,7 +20,7 @@ const LANE_COLOR = {
 }
 
 const TICKS = [
-  [0, '12am'],
+  [0, 'midnight'],
   [3, '3am'],
   [6, '6am'],
   [9, '9am'],
@@ -28,7 +28,7 @@ const TICKS = [
   [15, '3pm'],
   [18, '6pm'],
   [21, '9pm'],
-  [24, '12am'],
+  [24, 'midnight'],
 ]
 
 

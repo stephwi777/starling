@@ -48,7 +48,9 @@ export function moonTonight(place, span, now) {
 // WORDS
 
 export function hourWord(date, timeZone) {
-  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone }).format(date).replace(':00', '').replace(/\s/g, '').toLowerCase()
+  const word = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone }).format(date).replace(':00', '').replace(/\s/g, '').toLowerCase()
+
+  return { '12am': 'midnight', '12pm': 'noon' }[word] ?? word
 }
 
 export function darkWords(span, timeZone) {
