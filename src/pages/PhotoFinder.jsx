@@ -82,14 +82,16 @@ function PhotoFinder() {
     <main className="ph-page" ref={page}>
       <title>{TITLES[screen]}</title>
 
-      <ToolTitle>Photo star finder</ToolTitle>
-      <p className="ph-line">Share a night photo and we’ll name what’s in it!</p>
+      <div className="inner">
+        <ToolTitle>Photo star finder</ToolTitle>
+        <p className="ph-line">Share a night photo and we’ll name what’s in it!</p>
 
-      {screen === 'start' && <PhotoStart helper={import.meta.env.DEV} onChoose={choose} onSample={openSample} />}
-      {screen === 'ask' && <PhotoAsk photo={photo} onSend={send} onCancel={cancel} />}
-      {screen === 'wait' && <PhotoWait photo={photo} step={state.step} onStop={stop} />}
-      {screen === 'result' && result()}
-      {screen === 'fail' && <PhotoFail reason={state.reason} photo={photo} onAgain={again} />}
+        {screen === 'start' && <PhotoStart helper={import.meta.env.DEV} onChoose={choose} onSample={openSample} />}
+        {screen === 'ask' && <PhotoAsk photo={photo} onSend={send} onCancel={cancel} />}
+        {screen === 'wait' && <PhotoWait photo={photo} step={state.step} onStop={stop} />}
+        {screen === 'result' && result()}
+        {screen === 'fail' && <PhotoFail reason={state.reason} photo={photo} onAgain={again} />}
+      </div>
     </main>
   )
 }
