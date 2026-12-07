@@ -81,7 +81,7 @@ function App() {
         <Route path="about" element={<About />} />
         <Route path="credits" element={<Credits />} />
         <Route path="contact" element={<Contact />} />
-        <Route path="*" element={<Placeholder title="Lost in space" text="We couldn't find that page." />} />
+        <Route path="*" element={<Placeholder title="Lost in space" text="We couldn’t find that page." />} />
       </Routes>
       </Suspense>
 

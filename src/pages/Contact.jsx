@@ -85,7 +85,7 @@ function Contact() {
         <section className="contact-intro">
           <div className="inner">
             <h1>Get in touch</h1>
-            <p className="intro">Have any ideas and suggestions, or want to work together? We'd love to hear from you!</p>
+            <p className="intro">Have any ideas and suggestions, or want to work together? We’d love to hear from you!</p>
           </div>
         </section>
       </div>
@@ -185,8 +185,8 @@ function Contact() {
                   </button>
 
                   <p className="form-status" role="status">
-                    {status === 'sent' && "Thanks! Your message is on its way. We'll reply within a few days."}
-                    {status === 'error' && <>Sorry, your message didn't send. Please try again, or email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+                    {status === 'sent' && "Thanks! Your message is on its way. We’ll reply within a few days."}
+                    {status === 'error' && <>Sorry, your message didn’t send. Please try again, or email us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
                   </p>
                 </div>
               </form>
@@ -208,7 +208,7 @@ function Contact() {
               <h2>Helpful details</h2>
               <ul>
                 <li><strong>Data corrections:</strong> the event or place, what looks wrong, and a source if you have one.</li>
-                <li><strong>Suggestions:</strong> features you'd love to see, or a dark-sky spot we should add to the map.</li>
+                <li><strong>Suggestions:</strong> features you’d love to see, or a dark-sky spot we should add to the map.</li>
                 <li><strong>Press and partnerships:</strong> astronomy clubs, observatories, planetariums and writers are all welcome.</li>
               </ul>
 

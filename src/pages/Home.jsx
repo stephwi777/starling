@@ -37,9 +37,9 @@ function Home() {
 
       <SkyScene look={look} size="tall" decor={<Meteors />}>
         <div className="hero">
-          <h1>Meet tonight's sky</h1>
+          <h1>Meet tonight’s sky</h1>
           <p>See what’s up there tonight, right where you’re standing. Just look up!</p>
-          <PressButton to="/tonight">See tonight's sky</PressButton>
+          <PressButton to="/tonight">See tonight’s sky</PressButton>
         </div>
       </SkyScene>
 
