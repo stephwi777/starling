@@ -19,21 +19,28 @@ export function sunAltitude(date, latitude, longitude) {
 
 export function darkSpan(place, now) {
   const observer = new Astronomy.Observer(place.latitude, place.longitude, 0)
-  const from = sunAltitude(now, place.latitude, place.longitude) < -12 ? new Date(now.getTime() - 16 * HOUR) : now
+  const darkNow = sunAltitude(now, place.latitude, place.longitude) < -12
+  const from = darkNow ? new Date(now.getTime() - 16 * HOUR) : now
   const begin = Astronomy.SearchAltitude('Sun', observer, -1, from, 2, -12)
+
+  if (!begin && darkNow) {
+    const end = Astronomy.SearchAltitude('Sun', observer, 1, now, 1, -12)
+    return { begin: end ? now : null, end: end?.date ?? null, allDark: !end }
+  }
+
   const end = begin && Astronomy.SearchAltitude('Sun', observer, 1, begin.date, 2, -12)
-  return { begin: begin?.date ?? null, end: end?.date ?? null }
+  return { begin: begin?.date ?? null, end: end?.date ?? null, allDark: false }
 }
 
-export function moonTonight(place, span) {
-  if (!span.begin) return null
+export function moonTonight(place, span, now) {
+  const at = span.begin ?? now
   const observer = new Astronomy.Observer(place.latitude, place.longitude, 0)
-  const lit = Astronomy.Illumination('Moon', span.begin).phase_fraction
-  const waxing = Astronomy.MoonPhase(span.begin) < 180
-  const rise = Astronomy.SearchRiseSet('Moon', observer, 1, new Date(span.begin.getTime() - 12 * HOUR), 1)
-  const set = Astronomy.SearchRiseSet('Moon', observer, -1, span.begin, 1)
+  const lit = Astronomy.Illumination('Moon', at).phase_fraction
+  const waxing = Astronomy.MoonPhase(at) < 180
+  const rise = Astronomy.SearchRiseSet('Moon', observer, 1, new Date(at.getTime() - 12 * HOUR), 1)
+  const set = Astronomy.SearchRiseSet('Moon', observer, -1, at, 1)
   const name = lit < 0.05 ? 'New Moon' : lit < 0.4 ? `${waxing ? 'Waxing' : 'Waning'} crescent` : lit < 0.6 ? `${waxing ? 'First' : 'Last'} quarter` : lit < 0.95 ? `${waxing ? 'Waxing' : 'Waning'} gibbous` : 'Full Moon'
-  return { name, lit: Math.round(lit * 100), angle: Astronomy.MoonPhase(span.begin), rise: rise?.date ?? null, set: set?.date ?? null, bright: lit > 0.6 }
+  return { name, lit: Math.round(lit * 100), angle: Astronomy.MoonPhase(at), rise: rise?.date ?? null, set: set?.date ?? null, bright: lit > 0.6 }
 }
 
 
@@ -42,6 +49,12 @@ export function moonTonight(place, span) {
 
 export function hourWord(date, timeZone) {
   return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone }).format(date).replace(':00', '').replace(/\s/g, '').toLowerCase()
+}
+
+export function darkWords(span, timeZone) {
+  if (span.allDark) return 'Dark all day'
+  if (!span.begin) return 'Not dark enough tonight'
+  return `${hourWord(span.begin, timeZone)} to ${span.end ? hourWord(span.end, timeZone) : 'morning'}`
 }
 
 export function dayWord(date, timeZone) {

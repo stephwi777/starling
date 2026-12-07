@@ -138,4 +138,28 @@ function AuroraGlobe({ grid, place, land, estimate, mid, advanced, updated, chil
   )
 }
 
+
+
+// WAITING
+
+export function WaitingGlobe({ place, land, children }) {
+  const projection = geoOrthographic().rotate(homeRotation(place)).fitExtent([[24, 24], [SIZE - 24, SIZE - 24]], { type: 'Sphere' })
+  const path = geoPath(projection)
+  const here = projection([place.longitude, place.latitude])
+
+  return (
+    <div className="globe-waiting">
+      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`Globe with ${place.name} marked. The aurora appears here when NOAA answers.`}>
+        <circle cx={SIZE / 2} cy={SIZE / 2} r={projection.scale() + 12} fill="var(--raised)" />
+        <path d={path({ type: 'Sphere' })} fill="var(--globe-ocean)" />
+        <path d={path(land)} fill="var(--globe-land)" />
+        <circle cx={here[0]} cy={here[1]} r="9" fill="var(--zenith)" />
+        <circle cx={here[0]} cy={here[1]} r="6" fill="var(--beak)" />
+        <text className="globe-town" x={here[0] + 12} y={here[1] + 5}>You</text>
+      </svg>
+      <p className="aurora-line" role="status">{children}</p>
+    </div>
+  )
+}
+
 export default AuroraGlobe

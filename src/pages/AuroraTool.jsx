@@ -3,17 +3,17 @@ import { feature } from 'topojson-client'
 import world from 'world-atlas/land-110m.json'
 import { usePlace } from '../place/usePlace.js'
 import { useSettings } from '../settings/useSettings.js'
-import { estimateGrid, valueAt } from '../sky/auroraGrid.js'
+import { estimateGrid, ringAt, valueAt } from '../sky/auroraGrid.js'
 import { viewLines } from '../sky/auroraLines.js'
 import { bestBets, cloudAt } from '../sky/auroraPlaces.js'
 import { darkSpan, firstBlock, hourWord, makeBlocks, moonTonight, stormSentence, sunAltitude } from '../sky/auroraTimes.js'
-import { judge } from '../sky/auroraWords.js'
+import { judge, lookWay } from '../sky/auroraWords.js'
 import { useAuroraData } from '../sky/useAuroraData.js'
 import { TOOLS } from '../components/tools/toolList.js'
 import Card from '../components/ui/Card.jsx'
 import ToolTitle from '../components/tools/ToolTitle.jsx'
 import AnswerCard from '../components/aurora/AnswerCard.jsx'
-import AuroraGlobe from '../components/aurora/AuroraGlobe.jsx'
+import AuroraGlobe, { WaitingGlobe } from '../components/aurora/AuroraGlobe.jsx'
 import { globeHeading } from '../components/aurora/globeView.js'
 import TimeStrip from '../components/aurora/TimeStrip.jsx'
 import { BestBets, DrivingCard, HowToLook, PlaceTonight } from '../components/aurora/SideCards.jsx'
@@ -43,12 +43,14 @@ function AuroraView({ data }) {
   const grid = useMemo(() => (chosen.isNow ? data.grid : estimateGrid(data.grid, chosen.kp - data.kpNow, (chosen.mid - data.forecastTime) / HOUR)), [chosen, data])
   const lines = useMemo(() => viewLines(grid, hemisphere), [grid, hemisphere])
   const span = useMemo(() => darkSpan(place, data.now), [place, data])
-  const moon = useMemo(() => moonTonight(place, span), [place, span])
+  const moon = useMemo(() => moonTonight(place, span, data.now), [place, span, data])
 
   const cloud = cloudAt(data.weather?.[0] ?? null, chosen.mid)
   const alt = sunAltitude(chosen.mid, place.latitude, place.longitude)
-  const eyes = judge(place.latitude, lines.eyesAt(place.longitude), alt, cloud)
-  const camera = judge(place.latitude, lines.cameraAt(place.longitude), alt, cloud)
+  const darkComing = span.begin !== null || span.allDark
+  const eyes = judge(place.latitude, lines.eyesAt(place.longitude), alt, cloud, darkComing)
+  const camera = judge(place.latitude, lines.cameraAt(place.longitude), alt, cloud, darkComing)
+  const way = lookWay(place.latitude, ringAt(grid, place.longitude, hemisphere), hemisphere)
   const overhead = valueAt(grid, place.longitude, place.latitude)
   const bets = bestBets(grid, chosen.mid, hemisphere, data.weather)
   const sunReady = TOOLS.find(tool => tool.id === 'sun')?.ready ?? false
@@ -66,7 +68,7 @@ function AuroraView({ data }) {
         {/* ANSWER AND GLOBE */}
 
         <div className="aurora-main">
-          <AnswerCard block={chosen} place={place} isSample={isSample} eyes={eyes} camera={camera} hemisphere={hemisphere} cloud={cloud} overhead={overhead} />
+          <AnswerCard block={chosen} place={place} isSample={isSample} eyes={eyes} camera={camera} hemisphere={hemisphere} cloud={cloud} way={way} overhead={overhead} />
 
           <Card labelledBy="aurora-globe" className="aurora-globe-card">
             <h2 id="aurora-globe">{globeHeading(chosen)}</h2>
@@ -109,7 +111,13 @@ function AuroraTool() {
       <title>Aurora | Starling</title>
       <div className="inner">
         <ToolTitle>Aurora</ToolTitle>
-        <p className="aurora-line">{error ? 'Couldn’t reach NOAA right now. Try again in a few minutes.' : 'Asking NOAA where the aurora is…'}</p>
+        <p className="aurora-line">Could you catch an aurora tonight?</p>
+
+        {error ? (
+          <p className="aurora-line" role="status">Couldn’t reach NOAA right now. Try again in a few minutes.</p>
+        ) : (
+          <WaitingGlobe place={place} land={LAND}>Asking NOAA where the aurora is…</WaitingGlobe>
+        )}
       </div>
     </main>
   )

@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import Card from '../ui/Card.jsx'
-import { hourWord } from '../../sky/auroraTimes.js'
+import { darkWords, hourWord } from '../../sky/auroraTimes.js'
 import { cloudWord, stepIndex, strengthWord } from '../../sky/auroraWords.js'
 import { ClearIcon, CloudIcon, PatchyIcon, PhaseMoon, TwilightIcon } from '../ui/icons.jsx'
 import './Aurora.css'
@@ -49,22 +49,20 @@ export function PlaceTonight({ place, span, moon, cloud, block }) {
         <li>
           <TwilightIcon />
           <strong>Dark enough</strong>
-          <span>{span.begin ? `${hourWord(span.begin, zone)} to ${span.end ? hourWord(span.end, zone) : 'morning'}` : 'Not tonight'}</span>
+          <span>{darkWords(span, zone)}</span>
         </li>
         <li>
           <CloudShape />
           <strong>Clouds {block.isNow ? 'now' : `at ${block.time}`}</strong>
           <span>{cloudWord(cloud)}{cloud !== null && ` (${cloud}%)`}</span>
         </li>
-        {moon && (
-          <li>
-            <PhaseMoon angle={moon.angle} size={30} south={place.latitude < 0} />
-            <strong>Moon</strong>
-            <span>{moon.name}, {moon.lit}% lit{moon.rise && `. Rises ${hourWord(moon.rise, zone)}`}{moon.set && `, sets ${hourWord(moon.set, zone)}`}</span>
-          </li>
-        )}
+        <li>
+          <PhaseMoon angle={moon.angle} size={30} south={place.latitude < 0} />
+          <strong>Moon</strong>
+          <span>{moon.name}, {moon.lit}% lit{moon.rise && `. Rises ${hourWord(moon.rise, zone)}`}{moon.set && `, sets ${hourWord(moon.set, zone)}`}</span>
+        </li>
       </ul>
-      {moon?.bright && <p className="aurora-quiet">A bright Moon washes out faint aurora, so look when it’s low or down.</p>}
+      {moon.bright && <p className="aurora-quiet">A bright Moon washes out faint aurora, so look when it’s low or down.</p>}
     </Card>
   )
 }

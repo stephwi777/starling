@@ -1,7 +1,7 @@
 import { range } from 'd3-array'
 import { geoArea, geoContains } from 'd3-geo'
 import { expect, test } from 'vitest'
-import { auroraShapes, estimateGrid, nightCircle, strongest, toGrid, valueAt } from './auroraGrid.js'
+import { auroraShapes, blurWrapped, estimateGrid, nightCircle, ringAt, strongest, toGrid, valueAt } from './auroraGrid.js'
 
 
 
@@ -59,7 +59,31 @@ test('strongest looks only in the asked hemisphere', () => {
 
 
 
+// RING
+
+test('the ring at a place’s longitude runs from its equator edge to its pole edge', () => {
+  const grid = toGrid({ coordinates: range(0, 360).flatMap(lon => range(64, 73).map(lat => [lon, lat, lat === 64 || lat === 72 ? 5 : 30])) })
+
+  expect(ringAt(grid, 15.6, 1)).toEqual({ from: 65, to: 71 })
+  expect(ringAt(grid, 15.6, -1)).toBeNull()
+})
+
+
+
 // SHAPES
+
+test('the blur wraps around the date line like everywhere else', () => {
+  const grid = toGrid({ coordinates: [[180, 65, 30], [0, 65, 30]] })
+  const values = blurWrapped(grid)
+  const at = (lon, lat) => values[(lat + 90) * 361 + lon + 180]
+
+  for (const step of [0, 1, 2, 3]) {
+    expect(at(-180 + step, 65)).toBeCloseTo(at(step, 65), 10)
+    expect(at(180 - step, 65)).toBeCloseTo(at(-step, 65), 10)
+  }
+  expect(at(-180, 66)).toBeCloseTo(at(0, 66), 10)
+})
+
 
 test('globe shapes never fill the wrong side of the sphere', () => {
   const ring = toGrid({ coordinates: range(0, 360).flatMap(lon => range(60, 71).map(lat => [lon, lat, 30])) })

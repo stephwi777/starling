@@ -4,7 +4,7 @@ import { feature } from 'topojson-client'
 import { expect, test } from 'vitest'
 import world from 'world-atlas/land-110m.json'
 import { toGrid } from '../../sky/auroraGrid.js'
-import AuroraGlobe from './AuroraGlobe.jsx'
+import AuroraGlobe, { WaitingGlobe } from './AuroraGlobe.jsx'
 
 
 
@@ -45,4 +45,19 @@ test('the time strip sits right under the globe, before the readout', () => {
 
   expect(html.indexOf('class="globe"')).toBeLessThan(html.indexOf('class="strip"'))
   expect(html.indexOf('class="strip"')).toBeLessThan(html.indexOf('globe-readout'))
+})
+
+
+
+// WAITING
+
+test('while NOAA answers, the globe shows the land and the visitor’s place, with the message in words', () => {
+  const html = renderToStaticMarkup(<WaitingGlobe place={KC} land={LAND}>Asking NOAA where the aurora is…</WaitingGlobe>)
+
+  expect(html).toContain('fill="var(--globe-land)"')
+  expect(html).toContain('>You<')
+  expect(html).toContain('aria-label="Globe with Kansas City marked. The aurora appears here when NOAA answers."')
+  expect(html).toMatch(/role="status"[^>]*>Asking NOAA where the aurora is…</)
+  expect(html).not.toContain('--aurora-')
+  expect(html).not.toContain('--frost')
 })

@@ -24,6 +24,10 @@ const EVERY = [
   [60 * MINUTE, ['weather']],
 ]
 
+export function dueFeeds(askedAt, now) {
+  return EVERY.flatMap(([every, keys]) => keys.filter(key => now - (askedAt[key] ?? 0) >= every))
+}
+
 export function weatherUrl(place) {
   const spots = [{ lat: place.latitude, lon: place.longitude }, ...TOWNS]
   const lats = spots.map(spot => spot.lat.toFixed(2)).join(',')
@@ -66,8 +70,10 @@ export function useAuroraData(place) {
   useEffect(() => {
     const controller = new AbortController()
     const urls = { ...SOURCES, weather: weatherUrl(place) }
+    const askedAt = {}
 
     function load(key) {
+      askedAt[key] = Date.now()
       fetch(urls[key], { signal: controller.signal })
         .then(response => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
         .then(json => setParts(current => ({ ...current, [key]: json, now: new Date(), ...(key === 'weather' && { weatherFor: `${place.latitude},${place.longitude}` }) })))
@@ -78,13 +84,18 @@ export function useAuroraData(place) {
 
     Object.keys(urls).forEach(load)
 
-    const timers = EVERY.map(([every, keys]) => setInterval(() => {
-      if (!document.hidden) keys.forEach(load)
-    }, every))
+    const check = () => {
+      if (!document.hidden) dueFeeds(askedAt, Date.now()).forEach(load)
+    }
+
+    const timer = setInterval(check, MINUTE)
+
+    document.addEventListener('visibilitychange', check)
 
     return () => {
       controller.abort()
-      timers.forEach(clearInterval)
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', check)
     }
   }, [place])
 

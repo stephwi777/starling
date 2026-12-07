@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { darkSpan, firstBlock, hourWord, kpNow, makeBlocks, moonTonight, parseKp, stormSentence, sunAltitude } from './auroraTimes.js'
+import { darkSpan, darkWords, firstBlock, hourWord, kpNow, makeBlocks, moonTonight, parseKp, stormSentence, sunAltitude } from './auroraTimes.js'
 
 
 
@@ -7,6 +7,7 @@ import { darkSpan, firstBlock, hourWord, kpNow, makeBlocks, moonTonight, parseKp
 
 const KC = { name: 'Kansas City', latitude: 39.1, longitude: -94.58, timeZone: 'America/Chicago' }
 const TROMSO = { name: 'Tromsø', latitude: 69.65, longitude: 18.96, timeZone: 'Europe/Oslo' }
+const ALERT = { name: 'Alert', latitude: 82.5, longitude: -62.35, timeZone: 'America/Toronto' }
 const FAIRBANKS = { name: 'Fairbanks', latitude: 64.84, longitude: -147.72, timeZone: 'America/Anchorage' }
 
 function fakeRows(startIso) {
@@ -91,13 +92,32 @@ test('storm sentence', () => {
 test('tonight’s darkness and Moon in Kansas City', () => {
   const now = new Date('2026-12-01T20:00:00Z')
   const span = darkSpan(KC, now)
-  const moon = moonTonight(KC, span)
+  const moon = moonTonight(KC, span, now)
 
   expect(hourWord(span.begin, KC.timeZone)).toMatch(/^(5|6):\d\dpm$/)
   expect(span.end > span.begin).toBe(true)
   expect(moon.lit).toBeGreaterThanOrEqual(0)
   expect(moon.lit).toBeLessThanOrEqual(100)
   expect(typeof moon.name).toBe('string')
+  expect(darkWords(span, KC.timeZone)).toMatch(/^(5|6):\d\dpm to (6|7):\d\dam$/)
+})
+
+test('in true polar night it is dark all day, and the Moon row stays', () => {
+  const now = new Date('2026-12-21T17:00:00Z')
+  const span = darkSpan(ALERT, now)
+
+  expect(span.allDark).toBe(true)
+  expect(darkWords(span, ALERT.timeZone)).toBe('Dark all day')
+  expect(moonTonight(ALERT, span, now)).not.toBeNull()
+})
+
+test('under the midnight sun it never gets dark enough, and the Moon row stays', () => {
+  const now = new Date('2026-06-21T12:00:00Z')
+  const span = darkSpan(TROMSO, now)
+
+  expect(span.allDark).toBe(false)
+  expect(darkWords(span, TROMSO.timeZone)).toBe('Not dark enough tonight')
+  expect(moonTonight(TROMSO, span, now)).not.toBeNull()
 })
 
 

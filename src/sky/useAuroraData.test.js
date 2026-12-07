@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { cloudAt } from './auroraPlaces.js'
-import { buildData, weatherUrl } from './useAuroraData.js'
+import { buildData, dueFeeds, weatherUrl } from './useAuroraData.js'
 
 
 
@@ -8,6 +8,7 @@ import { buildData, weatherUrl } from './useAuroraData.js'
 
 const OVATION_SAMPLE = { 'Forecast Time': '2026-12-01T03:30:00Z', coordinates: [[0, 65, 10]] }
 const NOW = new Date('2026-12-01T03:00:00Z')
+const MINUTE = 60 * 1000
 
 
 
@@ -57,4 +58,25 @@ test('the weather request asks for the place first, then the towns, in UTC', () 
   expect(url).toMatch(/^https:\/\/api\.open-meteo\.com\/v1\/forecast\?latitude=39\.10,64\.80/)
   expect(url).toContain('longitude=-94.58,-147.70')
   expect(url).toContain('hourly=cloud_cover&forecast_days=4&timezone=GMT')
+})
+
+
+
+// REFRESH
+
+test('a visitor coming back reloads only the feeds past their normal wait', () => {
+  const start = NOW.getTime()
+  const askedAt = { ovation: start, minutes: start, speed: start, field: start, kp: start, weather: start }
+
+  expect(dueFeeds(askedAt, start + 4 * MINUTE)).toEqual([])
+  expect(dueFeeds(askedAt, start + 6 * MINUTE)).toEqual(['ovation', 'minutes', 'speed', 'field'])
+  expect(dueFeeds(askedAt, start + 31 * MINUTE)).toEqual(['ovation', 'minutes', 'speed', 'field', 'kp'])
+  expect(dueFeeds(askedAt, start + 61 * MINUTE)).toEqual(['ovation', 'minutes', 'speed', 'field', 'kp', 'weather'])
+})
+
+test('a feed asked again recently waits its full time', () => {
+  const start = NOW.getTime()
+  const askedAt = { ovation: start + 3 * MINUTE, minutes: start, speed: start, field: start, kp: start, weather: start }
+
+  expect(dueFeeds(askedAt, start + 6 * MINUTE)).toEqual(['minutes', 'speed', 'field'])
 })

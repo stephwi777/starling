@@ -11,6 +11,7 @@ export const STEPS = [3, 8, 15, 25, 40]
 
 const WIDTH = 361
 const HEIGHT = 181
+const PAD = 12
 const toMagnetic = geoRotation([-MAG_POLE[0], 90 - MAG_POLE[1]])
 
 
@@ -33,6 +34,17 @@ export function valueAt(grid, lon, lat) {
   const x = (((Math.round(lon) + 180) % 360) + 360) % 360
   const y = Math.max(0, Math.min(180, Math.round(lat) + 90))
   return grid.values[y * grid.width + x]
+}
+
+export function ringAt(grid, lon, hemisphere) {
+  let ring = null
+
+  for (let lat = 40; lat <= 90; lat++) {
+    if (valueAt(grid, lon, hemisphere * lat) < STEPS[1]) continue
+    ring = { from: ring?.from ?? lat, to: lat }
+  }
+
+  return ring
 }
 
 export function strongest(grid, hemisphere) {
@@ -74,11 +86,26 @@ export function estimateGrid(grid, kpChange, hours) {
 
 // SHAPES
 
-export function auroraShapes(grid) {
-  const data = { data: Float64Array.from(grid.values), width: grid.width, height: grid.height }
-  blur2(data, 1)
+export function blurWrapped(grid) {
+  const width = 360 + 2 * PAD + 1
+  const data = new Float64Array(width * grid.height)
+  const values = new Float64Array(grid.values.length)
 
-  return contours().size([grid.width, grid.height]).thresholds(STEPS)(data.data).map(shape => {
+  for (let y = 0; y < grid.height; y++) {
+    for (let x = 0; x < width; x++) data[y * width + x] = grid.values[y * grid.width + (((x - PAD) % 360) + 360) % 360]
+  }
+
+  blur2({ data, width, height: grid.height }, 1)
+
+  for (let y = 0; y < grid.height; y++) {
+    for (let x = 0; x < grid.width; x++) values[y * grid.width + x] = data[y * width + x + PAD]
+  }
+
+  return values
+}
+
+export function auroraShapes(grid) {
+  return contours().size([grid.width, grid.height]).thresholds(STEPS)(blurWrapped(grid)).map(shape => {
     shape.coordinates = shape.coordinates.map(polygon => {
       const rings = polygon.map(ring => ring.map(([x, y]) => [x - 180.5, y - 90.5]))
       return geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI ? rings.map(ring => ring.reverse()) : rings
