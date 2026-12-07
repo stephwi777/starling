@@ -297,7 +297,7 @@
 
 .colors-page .note {
   padding: 22px 24px;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 
@@ -379,7 +379,7 @@
 
 .colors-page .why-card {
   overflow: hidden;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 

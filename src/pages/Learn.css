@@ -50,6 +50,10 @@
   flex-direction: column;
 }
 
+.learn-top-row h2 {
+  font-size: 1.4rem;
+}
+
 .learn-page h2 {
   margin-bottom: 16px;
   font-size: 1.6rem;

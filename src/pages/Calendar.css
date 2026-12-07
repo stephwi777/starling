@@ -280,7 +280,7 @@
 .calendar-side {
   align-self: start;
   padding: 20px 18px;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 
@@ -684,7 +684,7 @@
 .month {
   overflow-x: clip;
   padding: 18px 18px 20px;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 
@@ -1128,7 +1128,7 @@
 .day-list {
   margin-top: 16px;
   padding: 16px 14px;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 
@@ -1146,7 +1146,7 @@
 .year-list {
   margin-top: 20px;
   padding: 4px 20px;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 
@@ -1213,13 +1213,13 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  height: calc(12px + var(--radius-tile));
-  margin: 0 -20px calc(-12px - var(--radius-tile));
+  height: calc(12px + var(--radius-card));
+  margin: 0 -20px calc(-12px - var(--radius-card));
   visibility: hidden;
   background:
     linear-gradient(var(--zenith), var(--zenith)) top / 100% 12px no-repeat,
-    radial-gradient(circle at 100% 100%, transparent calc(var(--radius-tile) - 0.5px), var(--zenith) var(--radius-tile)) left 0 top 12px / var(--radius-tile) var(--radius-tile) no-repeat,
-    radial-gradient(circle at 0 100%, transparent calc(var(--radius-tile) - 0.5px), var(--zenith) var(--radius-tile)) right 0 top 12px / var(--radius-tile) var(--radius-tile) no-repeat;
+    radial-gradient(circle at 100% 100%, transparent calc(var(--radius-card) - 0.5px), var(--zenith) var(--radius-card)) left 0 top 12px / var(--radius-card) var(--radius-card) no-repeat,
+    radial-gradient(circle at 0 100%, transparent calc(var(--radius-card) - 0.5px), var(--zenith) var(--radius-card)) right 0 top 12px / var(--radius-card) var(--radius-card) no-repeat;
   box-shadow: 0 -20px 0 var(--zenith);
   pointer-events: none;
 }

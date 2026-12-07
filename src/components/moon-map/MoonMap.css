@@ -96,7 +96,7 @@
 .moon-map-stage-box {
   position: relative;
   padding: clamp(16px, 4vw, 40px);
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   background: var(--zenith);
 }
 
@@ -284,8 +284,8 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  border-radius: 28px;
-  background: var(--panel);
+  border-radius: var(--radius-card);
+  background: var(--high);
 }
 
 .moon-map-side h2 {
@@ -529,8 +529,8 @@
     max-height: 72vh;
     padding: 16px 24px 32px;
     overflow-y: auto;
-    border-radius: 28px 28px 0 0;
-    background: var(--panel);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    background: var(--high);
     box-shadow: 0 -12px 40px rgb(0 0 0 / 0.45);
   }
 }
@@ -542,8 +542,8 @@
 
 .moon-map-ruler-box {
   padding: 16px 12px 12px;
-  border-radius: 28px;
-  background: var(--panel);
+  border-radius: var(--radius-card);
+  background: var(--high);
 }
 
 .moon-map-ruler-box .moon-title {
@@ -598,8 +598,8 @@
   gap: 0 28px;
   margin-top: 20px;
   padding: 16px;
-  border-radius: 28px;
-  background: var(--panel);
+  border-radius: var(--radius-card);
+  background: var(--high);
 }
 
 .moon-map-group + .moon-map-group {
