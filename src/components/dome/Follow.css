@@ -77,28 +77,17 @@
 }
 
 .follow-start-button {
+  justify-content: center;
   width: 100%;
   min-height: 56px;
   margin-top: 4px;
-  border: 0;
-  border-radius: 20px;
-  background: var(--beak);
-  color: var(--ink);
-  font: 900 1.15rem var(--font-body);
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--beak) 72%, var(--ink));
-  cursor: pointer;
-}
-
-.follow-start-button:not([aria-disabled="true"]):active {
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--beak) 72%, var(--ink));
-  translate: 0 4px;
+  font-size: 1.15rem;
 }
 
 .follow-start-button:disabled {
   background: var(--raised);
   color: var(--mist);
-  box-shadow: none;
-  cursor: not-allowed;
+  opacity: 1;
 }
 
 .follow-start-button[aria-disabled="true"] {

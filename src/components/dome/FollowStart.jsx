@@ -53,8 +53,8 @@ function FollowStart({ place, isSample, waiting = false, onPlace, onStart, onDra
           <p className="follow-place-line"><Pin /> Near {place.name} · <button className="follow-link" type="button" onClick={onPlace}>Change</button></p>
         )}
         {waiting
-          ? <button className="follow-start-button" type="button" aria-disabled="true">Starting…</button>
-          : <button className="follow-start-button" type="button" onClick={onStart} disabled={isSample}>Start</button>}
+          ? <button className="press follow-start-button" type="button" aria-disabled="true">Starting…</button>
+          : <button className="press follow-start-button" type="button" onClick={onStart} disabled={isSample}>Start</button>}
         <button className="follow-link follow-drag" type="button" onClick={onDrag}>Look around by dragging instead</button>
       </div>
     </div>

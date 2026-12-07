@@ -70,7 +70,7 @@ function FollowOverlay({ hero, target, found, guide, arrow, lineUp, onHero, onSt
         <div className="follow-plate follow-lineup-plate">
           <p>{lineUpWords(lineUp)}</p>
           <CloseButton label="Stop lining up" onClick={onStopLineUp} />
-          {lineUp.step !== 'tap' && <button className="dome-soft dome-yellow" type="button" onClick={onLinedUp}>Lined up</button>}
+          {lineUp.step !== 'tap' && <button className="press" type="button" onClick={onLinedUp}>Lined up</button>}
         </div>
       )}
     </>

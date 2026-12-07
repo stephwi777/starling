@@ -240,18 +240,6 @@
   cursor: pointer;
 }
 
-.dome-yellow {
-  background: var(--beak);
-  color: var(--ink);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--beak) 72%, var(--ink));
-}
-
-.dome-yellow:disabled {
-  opacity: 0.5;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
 
 
 /* LAYERS */

@@ -1,6 +1,7 @@
 import { UNITS, clampTime, longDate, stepTime } from '../../sky/solarWords.js'
 import DayRuler from './DayRuler.jsx'
 import Chevron from '../ui/Chevron.jsx'
+import PlayButton from '../ui/PlayButton.jsx'
 
 
 
@@ -58,9 +59,7 @@ function TimeControls({ time, onTime, unit, onUnit, playing, onPlaying, still, a
           </button>
 
           {!still && (
-            <button type="button" className="press play" onClick={() => onPlaying(!playing)}>
-              {playing ? 'Pause' : 'Play'}
-            </button>
+            <PlayButton playing={playing} className="play" onClick={() => onPlaying(!playing)} />
           )}
 
           <button type="button" className="soft-button icon" aria-label={`Forward one ${one}`} title={`Forward one ${one}`} onClick={() => step(1)}>

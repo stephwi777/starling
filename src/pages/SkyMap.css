@@ -402,8 +402,9 @@
   place-items: center;
   min-width: 44px;
   min-height: 44px;
+  padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--raised);
   color: var(--frost);
   font: inherit;

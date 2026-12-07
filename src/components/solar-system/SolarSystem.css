@@ -364,9 +364,8 @@
   color: var(--ink);
 }
 
-.press.play {
+.play-button.play {
   min-width: 108px;
-  justify-content: center;
 }
 
 

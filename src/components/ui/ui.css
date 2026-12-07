@@ -103,6 +103,12 @@
   transform: none;
 }
 
+.press:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
 
 
 /* SOFT BUTTON */
@@ -147,6 +153,27 @@
 
 .chevron.left {
   rotate: 180deg;
+}
+
+
+
+/* PLAY BUTTON */
+
+.play-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font: 800 0.98rem var(--font-body);
+}
+
+.play-button svg {
+  width: 18px;
+  height: 18px;
 }
 
 

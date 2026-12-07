@@ -18,7 +18,7 @@ function ObjectCard({ facts, saved, onSave, onCenter, onClose, moonAngle, center
         ))}
       </dl>
       <div className="dome-actions">
-        <button className="dome-soft dome-yellow" type="button" onClick={onCenter}>{centerLabel}</button>
+        <button className="press" type="button" onClick={onCenter}>{centerLabel}</button>
         <button className="dome-soft" type="button" aria-pressed={Boolean(saved)} onClick={onSave}>{saved ? '♥ Saved' : '♡ Save'}</button>
       </div>
       <p className="dome-hint dome-saved-note" role="status">{saved ? 'Find it again in Find, under Saved.' : ''}</p>
