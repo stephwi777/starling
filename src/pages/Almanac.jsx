@@ -38,7 +38,7 @@ function useNow() {
 
 function Almanac() {
   const { place: home } = usePlace()
-  const { mode, setMode } = useSettings()
+  const { mode } = useSettings()
   const [params, setParams] = useSearchParams()
   const [picking, setPicking] = useState(false)
   const now = useNow()
@@ -75,12 +75,10 @@ function Almanac() {
           isHome={!address.place}
           d={d}
           view={view}
-          details={details}
           onDate={date => go({ date })}
           onStep={n => go({ date: stepDate(d, view, n) })}
           onToday={() => go({ date: today })}
           onView={next => go({ view: next })}
-          onDetails={on => setMode(on ? 'advanced' : 'hobbyist')}
           onChangePlace={() => setPicking(true)}
           onHome={() => go({ place: null })}
         />

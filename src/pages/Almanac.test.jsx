@@ -101,7 +101,6 @@ test('clock-change days say so in the zone line', () => {
   expect(page('?date=2026-11-01')).toContain('Clocks go back an hour today.')
 })
 
-test('the Show details switch follows the site’s Advanced mode', () => {
-  expect(page('?date=2026-11-26')).toContain('aria-checked="false"')
-  expect(page('?date=2026-11-26', 'advanced')).toContain('aria-checked="true"')
+test('the Almanac leaves the Show details switch to the site footer', () => {
+  expect(page('?date=2026-11-26')).not.toContain('Show details')
 })
