@@ -24,7 +24,7 @@ import { cloudinessAt } from '../map/cloudTiles.js'
 import { loadAuroraLine } from '../map/auroraLine.js'
 import { cloudLookup, ringInView, ringPadding } from '../map/cloudScene.js'
 import { useClouds } from '../map/useClouds.js'
-import { useFreshRound, useWake } from '../map/useWake.js'
+import { useFreshRound, useFreshTime, useWake } from '../map/useWake.js'
 import useMedia from '../hooks/useMedia.js'
 import MapCanvas from '../components/map/MapCanvas.jsx'
 import MapButtons from '../components/map/MapButtons.jsx'
@@ -123,16 +123,17 @@ function SkyMap() {
   const spotBack = useRef(null)
   const clicks = useRef(null)
   const [chosen, setChosen] = useState(linked)
-  const weatherRound = useFreshRound(spot ? `spot ${spot.id}` : chosen?.id ?? null)
+  const weatherFresh = useFreshTime(spot ? `spot ${spot.id}` : chosen?.id ?? null)
+  const weatherRound = weatherFresh.round
   const spotRound = useRef(weatherRound)
   const [placeSky, setPlaceSky] = useState({ id: null, clouds: CHECKING, timeZone: undefined })
   const zone = chosen?.timeZone ?? (placeSky.id === chosen?.id ? placeSky.timeZone : undefined)
   const tonight = useMemo(() => {
     if (!chosen) return null
-    if (zone) return placeTonight({ ...chosen, timeZone: zone }, new Date())
+    if (zone && weatherFresh.at) return placeTonight({ ...chosen, timeZone: zone }, weatherFresh.at)
 
     return zone === null ? { moon: UNAVAILABLE, dark: UNAVAILABLE } : { moon: CHECKING, dark: CHECKING }
-  }, [chosen, zone])
+  }, [chosen, zone, weatherFresh.at])
   const cells = useMemo(() => makeCellLoader({ base: OSM_BASE }), [])
   const [osmPlaces, setOsmPlaces] = useState(() => new Map())
   const [homeLoaded, setHomeLoaded] = useState(null)

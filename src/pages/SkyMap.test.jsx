@@ -209,6 +209,15 @@ test('a chosen place sits above the tall phone sheet, from a link, a park that l
   expect(code).toMatch(/motionOff\(\), tallRoom\(map\)\)/)
 })
 
+test('an open place view’s Moon and Fully dark lines move on with the weather round, so a page left open stays current', () => {
+  const code = readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')
+
+  expect(code).toMatch(/const weatherFresh = useFreshTime\(spot \? `spot \$\{spot\.id\}` : chosen\?\.id \?\? null\)/)
+  expect(code).toMatch(/const weatherRound = weatherFresh\.round/)
+  expect(code).toMatch(/placeTonight\(\{ \.\.\.chosen, timeZone: zone \}, weatherFresh\.at\)/)
+  expect(code).toMatch(/\}, \[chosen, zone, weatherFresh\.at\]\)/)
+})
+
 test('choosing a place moves the map to its copy nearest the middle', () => {
   expect(readFileSync(new URL('./SkyMap.jsx', import.meta.url), 'utf8')).toMatch(/nearCenter\(next, map\.getCenter\(\)\.lng\)/)
 })

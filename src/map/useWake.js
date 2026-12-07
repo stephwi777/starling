@@ -79,3 +79,16 @@ export function useFreshRound(active) {
 
   return round
 }
+
+export function useFreshTime(active) {
+  const round = useFreshRound(active)
+  const [fresh, setFresh] = useState(() => ({ active, at: new Date() }))
+
+  useEffect(() => {
+    const timer = setTimeout(() => setFresh({ active, at: new Date() }))
+
+    return () => clearTimeout(timer)
+  }, [active, round])
+
+  return { round, at: fresh.active === active ? fresh.at : null }
+}
