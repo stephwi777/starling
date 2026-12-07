@@ -245,7 +245,7 @@ function Calendar() {
   const heading = (
     <div className="calendar-title">
       <h1>Calendar</h1>
-      <p>Every special sky event, from {place.name}{isSample ? ' (sample location)' : ''}.</p>
+      <p>Every special sky event, from {place.name}{isSample ? ' (sample)' : ''}.</p>
     </div>
   )
 

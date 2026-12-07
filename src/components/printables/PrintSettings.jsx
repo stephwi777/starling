@@ -34,7 +34,7 @@ function hourWords(hour) {
 
 // SETTINGS
 
-function PrintSettings({ chart, options, set, place, openPicker, advanced, targetMissing }) {
+function PrintSettings({ chart, options, set, place, isSample, openPicker, advanced, targetMissing }) {
   const nearEquator = Math.abs(place.latitude) < 20
 
   return (
@@ -43,7 +43,7 @@ function PrintSettings({ chart, options, set, place, openPicker, advanced, targe
 
       <div className="print-place">
         <span className="print-label">Made for</span>
-        <span><b>{place.name}</b> · {Math.abs(place.latitude).toFixed(1)}°{place.latitude >= 0 ? 'N' : 'S'}</span>
+        <span><b>{place.name}</b>{isSample && ' (sample)'} · {Math.abs(place.latitude).toFixed(1)}°{place.latitude >= 0 ? 'N' : 'S'}</span>
         <button type="button" className="print-link" onClick={openPicker}>Change</button>
       </div>
 

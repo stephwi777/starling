@@ -85,7 +85,7 @@ function CopyLink() {
 
 // CONTROLS
 
-function AlmanacControls({ place, isHome, d, view, onDate, onStep, onToday, onView, onChangePlace, onHome }) {
+function AlmanacControls({ place, isHome, isSample, d, view, onDate, onStep, onToday, onView, onChangePlace, onHome }) {
   const timeZone = place.timeZone
   const where = place.region ? `${place.name}, ${place.region}` : place.name
   const shift = view === 'day' ? clockWords(d, timeZone) : null
@@ -95,7 +95,7 @@ function AlmanacControls({ place, isHome, d, view, onDate, onStep, onToday, onVi
     <div className="controls card">
       <div className="control-row">
         <p className="place">
-          <strong>{where}</strong>
+          <strong>{where}{isSample && ' (sample)'}</strong>
           <button type="button" className="soft-button small-button" onClick={onChangePlace}>Change place</button>
           {!isHome && <button type="button" className="soft-button small-button" onClick={onHome}>Back to my place</button>}
         </p>

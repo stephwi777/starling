@@ -84,7 +84,7 @@ test('a place in the address shows only here, with a way back, and never changes
 test('the home place has no back link', () => {
   const html = page('?date=2026-11-26')
 
-  expect(html).toContain('<strong>Kansas City, Missouri</strong>')
+  expect(html).toContain('<strong>Kansas City, Missouri (sample)</strong>')
   expect(html).not.toContain('Back to my place')
 })
 

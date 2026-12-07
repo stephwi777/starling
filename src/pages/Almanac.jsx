@@ -37,7 +37,7 @@ function useNow() {
 // PAGE
 
 function Almanac() {
-  const { place: home } = usePlace()
+  const { place: home, isSample } = usePlace()
   const { mode } = useSettings()
   const [params, setParams] = useSearchParams()
   const [picking, setPicking] = useState(false)
@@ -73,6 +73,7 @@ function Almanac() {
         <AlmanacControls
           place={place}
           isHome={!address.place}
+          isSample={isSample && !address.place}
           d={d}
           view={view}
           onDate={date => go({ date })}
