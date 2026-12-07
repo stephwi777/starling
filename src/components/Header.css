@@ -75,8 +75,8 @@
 }
 
 .header nav a {
-  padding-block: 9px;
-  margin-block: -9px;
+  padding: 9px 6px;
+  margin: -9px -6px;
   color: var(--mist);
   font-size: 1.0625rem;
   font-weight: 600;

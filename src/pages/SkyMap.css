@@ -426,7 +426,7 @@
 
 .cloud-ruler input {
   width: 100%;
-  min-height: 32px;
+  min-height: 44px;
   accent-color: var(--beak);
 }
 
@@ -531,6 +531,12 @@
 .map-stage .maplibregl-ctrl-attrib-button,
 .map-stage .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button {
   background-color: var(--frost);
+}
+
+.map-stage .maplibregl-ctrl-attrib-button::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
 }
 
 .map-stage .maplibregl-ctrl-attrib-button:focus {

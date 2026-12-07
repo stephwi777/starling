@@ -137,7 +137,7 @@
 
 .almanac .views button {
   min-width: 74px;
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -537,7 +537,7 @@
 }
 
 .almanac .date-link {
-  min-height: 32px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;

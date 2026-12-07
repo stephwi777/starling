@@ -121,8 +121,6 @@
 }
 
 .dome-panel[data-scrolled] .dome-close {
-  width: 38px;
-  height: 38px;
   font-size: 0.95rem;
 }
 
