@@ -95,8 +95,8 @@ function noteGap(frame, tile, gap) {
   watchers.forEach(heard => heard())
 }
 
-export function photoHasGaps(frame) {
-  return gaps.has(photoKey(frame))
+export function photoHasGaps(frame, seen = () => true) {
+  return [...(gaps.get(photoKey(frame)) ?? [])].some(seen)
 }
 
 export function gapsVersion() {

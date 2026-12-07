@@ -181,6 +181,16 @@ test('a world photo that fails to load marks its photo as having a gap, and tell
   expect(gapsVersion()).not.toBe(before)
 })
 
+test('a gap counts only while its tile is one the visitor can see', async () => {
+  const frame = frameAt(Date.UTC(2026, 11, 6, 12))
+
+  failing.add(frame.world)
+  await handler({ url: tileUrl(frame, 6, 15, 24) }, new AbortController())
+
+  expect(photoHasGaps(frame, tile => tile === '6/15/24')).toBe(true)
+  expect(photoHasGaps(frame, tile => tile === '6/40/24')).toBe(false)
+})
+
 test('the gap clears once that tile loads whole', async () => {
   const frame = frameAt(Date.UTC(2026, 11, 6, 9))
 

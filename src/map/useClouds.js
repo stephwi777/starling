@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { loadFrames } from './cloudTimes.js'
-import { cloudId } from './cloudStyle.js'
+import { cloudId, cloudView, inCloudView } from './cloudStyle.js'
 import { gapsVersion, photoHasGaps, watchGaps } from './cloudTiles.js'
 import { cloudAnswer } from './cloudAnswer.js'
 import { FAILED } from './cloudWords.js'
@@ -40,6 +40,24 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   }
 
   useSyncExternalStore(watchGaps, gapsVersion, gapsVersion)
+
+  const watchView = useCallback(heard => {
+    if (!map) return () => {}
+
+    map.on('moveend', heard)
+
+    return () => map.off('moveend', heard)
+  }, [map])
+
+  const viewNow = useCallback(() => {
+    if (!map) return null
+
+    const bounds = map.getBounds()
+
+    return cloudView({ west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() }, map.getZoom())
+  }, [map])
+
+  const view = useSyncExternalStore(watchView, viewNow, () => null)
 
   const scene = useMemo(() => cloudScene({ on, frames: frames.list, wanted, shown: cloudShown, preload, home, reach, light }), [on, frames.list, wanted, cloudShown, preload, home, reach, light])
 
@@ -165,7 +183,7 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
     scene,
     playing,
     setPlaying,
-    gaps: scene ? photoHasGaps(scene.shownFrame) : false,
+    gaps: scene ? photoHasGaps(scene.shownFrame, tile => inCloudView(tile, view)) : false,
     answer: answer.key === placeKey ? answer.found : null,
     now: cloudNow,
     restart,

@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import source from './openfreemap-dark.json'
 import { starlingStyle, toRed } from './baseStyle.js'
 import { ringLine } from './cloudMath.js'
 import { cloudTileUrl } from './cloudUrls.js'
-import { cloudId, ringBounds } from './cloudStyle.js'
+import { cloudId, cloudView, inCloudView, ringBounds } from './cloudStyle.js'
 
 
 
@@ -102,4 +103,38 @@ test('ringBounds contains the whole ring', () => {
     expect(lat).toBeGreaterThanOrEqual(south)
     expect(lat).toBeLessThanOrEqual(north)
   })
+})
+
+
+
+// TILES IN VIEW
+
+test('the view names the cloud tiles MapLibre draws: one zoom up from the map, rounded, and no deeper than the clouds go', () => {
+  const stLouis = cloudView({ west: -91, south: 38, east: -89, north: 39 }, 5)
+
+  expect(inCloudView('6/15/24', stLouis)).toBe(true)
+  expect(inCloudView('6/16/24', stLouis)).toBe(true)
+  expect(inCloudView('6/17/24', stLouis)).toBe(false)
+  expect(inCloudView('6/15/30', stLouis)).toBe(false)
+  expect(inCloudView('5/7/12', stLouis)).toBe(false)
+  expect(inCloudView('6/15/24', cloudView({ west: -91, south: 38, east: -89, north: 39 }, 5.4))).toBe(true)
+  expect(inCloudView('7/31/48', cloudView({ west: -91, south: 38, east: -89, north: 39 }, 5.6))).toBe(true)
+  expect(inCloudView('8/63/98', cloudView({ west: -90.3, south: 38.5, east: -90.1, north: 38.7 }, 12))).toBe(true)
+})
+
+test('a view across the date line wraps round to the first tiles, and a whole-world view sees every tile', () => {
+  const pacific = cloudView({ west: 170, south: 10, east: 190, north: 39 }, 2)
+
+  expect(inCloudView('3/7/3', pacific)).toBe(true)
+  expect(inCloudView('3/0/3', pacific)).toBe(true)
+  expect(inCloudView('3/3/3', pacific)).toBe(false)
+  expect(inCloudView('3/2/3', cloudView({ west: -400, south: -80, east: 400, north: 80 }, 2))).toBe(true)
+  expect(inCloudView('3/2/3', null)).toBe(false)
+})
+
+test('the clouds hook asks about gaps only in the tiles in view, rechecked when the map stops moving', () => {
+  const code = readFileSync(new URL('./useClouds.js', import.meta.url), 'utf8')
+
+  expect(code).toMatch(/map\.on\('moveend', heard\)/)
+  expect(code).toMatch(/photoHasGaps\(scene\.shownFrame, tile => inCloudView\(tile, view\)\)/)
 })
