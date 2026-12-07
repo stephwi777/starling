@@ -79,9 +79,9 @@ const sources = [
   {
     planet: 'ringed',
     tone: 'dark',
-    size: '300px',
+    size: '390px',
     name: 'Astronomy Engine',
-    use: 'Finds where everything is in your sky, space stations included.',
+    use: 'Finds where the Sun, Moon, planets and stars are in your sky.',
     credits: [
       { text: 'MIT License, by Don Cross', href: 'https://github.com/cosinekitty/astronomy' },
       { text: 'Star lists: d3-celestial, BSD', href: 'https://github.com/ofrohn/d3-celestial' },
@@ -95,7 +95,7 @@ const sources = [
     tone: 'dark',
     size: '310px',
     name: 'Open-Meteo',
-    use: 'Cloud cover forecasts for Tonight and Sky colors, plus the place search for setting your location.',
+    use: 'Cloud forecasts for Tonight, Sky colors, Passes, Aurora and the Sky map, plus the place search for setting your location.',
     credits: [
       { text: 'Weather data by Open-Meteo.com, CC BY 4.0', href: 'https://open-meteo.com' },
       { text: 'Place names from GeoNames, CC BY 4.0', href: 'https://www.geonames.org' },
@@ -104,9 +104,9 @@ const sources = [
   {
     planet: 'aurora',
     tone: 'light',
-    size: '345px',
+    size: '380px',
     name: 'NOAA Space Weather Prediction Center',
-    use: 'The Kp index and live aurora forecast for the Aurora tool, plus today’s sunspots and flares, and magnetic north for Phone sky view.',
+    use: 'The Kp index and live aurora forecast for the Aurora tool, plus today’s sunspots and flares, and magnetic north for the Star dome.',
     credits: [
       { text: 'Public domain, U.S. government work', href: 'https://www.swpc.noaa.gov' },
       { text: 'Coastlines: Natural Earth, public domain', href: 'https://www.naturalearthdata.com' },
@@ -119,7 +119,7 @@ const sources = [
     tone: 'dark',
     size: '370px',
     name: 'NASA pictures and Moon maps',
-    use: 'A new space picture every day, the real Moon on the Moon map, and the real Sun today.',
+    use: 'A new space picture every day, the real Moon on the Moon map, and the real Sun in The Sun today.',
     credits: [
       { text: 'APOD: each picture’s credit appears with it', href: 'https://apod.nasa.gov' },
       { text: 'CGI Moon Kit, NASA SVS, public domain', href: 'https://svs.gsfc.nasa.gov/4720' },
@@ -130,9 +130,9 @@ const sources = [
   {
     planet: 'night',
     tone: 'light',
-    size: '360px',
+    size: '480px',
     name: 'MapLibre, OpenFreeMap and OpenStreetMap',
-    use: 'The Sky map: how bright the night sky is, Earth’s city lights at night, and stargazing places: certified dark sky places, parks, campgrounds, viewpoints and observatories.',
+    use: 'The Sky map: how bright the night sky is, city lights from space, and places to go stargazing.',
     credits: [
       { text: 'MapLibre GL JS, BSD 3-Clause License', href: 'https://maplibre.org' },
       { text: 'Map: OpenFreeMap © OpenMapTiles', href: 'https://openfreemap.org' },

@@ -43,10 +43,8 @@
   animation: float 8s ease-in-out var(--delay) infinite;
 }
 
-.sources > li.planet-ringed {
-  justify-content: flex-end;
-  padding-top: calc(var(--size) * 0.06);
-  padding-bottom: calc(var(--size) * 0.37);
+.sources > li.planet-aurora {
+  padding-top: calc(var(--size) * 0.26);
 }
 
 .sources > li > svg {
@@ -214,7 +212,7 @@
   }
 
   .sources > li + li {
-    margin-top: calc(var(--size) * var(--overlap));
+    margin-top: calc(min(var(--size), 380px) * var(--overlap));
   }
 }
 
@@ -238,8 +236,12 @@
 
 @media (max-width: 639px) {
   .sources > li {
-    width: min(var(--size), 86vw);
-    padding: calc(min(var(--size), 86vw) * 0.14);
+    width: min(var(--size), 94vw);
+    padding: calc(min(var(--size), 94vw) * 0.1);
+  }
+
+  .sources > li.planet-aurora {
+    padding-top: calc(min(var(--size), 94vw) * 0.2);
   }
 
   .sources > li:nth-child(odd) {
@@ -252,9 +254,8 @@
 
   .sources > li.planet-ringed {
     justify-self: center;
-    width: min(var(--size), 70vw);
-    padding: calc(min(var(--size), 70vw) * 0.08);
-    padding-bottom: calc(min(var(--size), 70vw) * 0.37);
+    width: min(var(--size), 80vw);
+    padding: calc(min(var(--size), 80vw) * 0.09);
   }
 
   .sources > li.planet-ringed h2 {
