@@ -34,6 +34,10 @@
   z-index: 2;
 }
 
+.sky-layer.arriving .falling {
+  animation: fall-arrive 2s ease both;
+}
+
 
 
 /* MOTION */
@@ -57,6 +61,12 @@
 @keyframes spin {
   to {
     rotate: 60deg;
+  }
+}
+
+@keyframes fall-arrive {
+  from {
+    opacity: 0;
   }
 }
 

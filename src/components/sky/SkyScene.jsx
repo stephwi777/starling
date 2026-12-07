@@ -35,11 +35,11 @@ function colorsOf(look) {
   return { '--sky-top': look.colors.top, '--sky-middle': look.colors.middle, '--sky-low': look.colors.low }
 }
 
-function SkyLayer({ look, decor, leaving }) {
+function SkyLayer({ look, decor, leaving, arriving }) {
   const day = look.phase === 'day'
 
   return (
-    <div className={leaving ? `sky-layer ${look.phase} leaving` : `sky-layer ${look.phase}`} style={colorsOf(look)}>
+    <div className={`sky-layer ${look.phase}${leaving ? ' leaving' : ''}${arriving ? ' arriving' : ''}`} style={colorsOf(look)}>
       <Stars amount={look.stars} />
       {decor}
       {look.sun && <Sun />}
@@ -88,7 +88,7 @@ function SkyScene({ look, size, decor, children }) {
 
   return (
     <section className={`sky-scene ${size} ${look.phase}`} style={colorsOf(look)}>
-      <SkyLayer look={look} decor={decor} />
+      <SkyLayer look={look} decor={decor} arriving={Boolean(leaving)} />
       {leaving && <SkyLayer key={leaving.key} look={leaving.look} leaving />}
       <div className="sky-content">{children}</div>
       <Ground size={size} snow={look.snow} />
