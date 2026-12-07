@@ -61,7 +61,7 @@ function PrintSettings({ chart, options, set, place, openPicker, advanced, targe
           <Radio name="disk" value="constellations" current={options.disk} onChange={disk => set({ disk })} hint="Star patterns with their names">Constellations</Radio>
           <Radio name="disk" value="treasures" current={options.disk} onChange={disk => set({ disk })} hint="Adds clusters and galaxies to find">Binocular treasures</Radio>
           <Radio name="disk" value="blank" current={options.disk} onChange={disk => set({ disk })} hint="Stars only: draw your own patterns">Blank</Radio>
-          {nearEquator && <p className="print-note">Near the equator, one wheel stretches the southern sky a lot. A two-wheel version is on its way.</p>}
+          {nearEquator && <p className="print-note">Near the equator, one wheel can’t show the whole sky well, so the {place.latitude < 0 ? 'northern' : 'southern'} edge gets stretched. For that part of the sky, try Tonight’s sky or a finder chart.</p>}
         </fieldset>
       )}
 
