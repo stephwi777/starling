@@ -359,6 +359,20 @@
 
 
 
+/* RED LIGHT */
+
+.learn-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+:root[data-light="red"] :is(.learn-apod-photo, .learn-con-photo) img {
+  filter: url(#learn-red);
+}
+
+
+
 /* MOTION */
 
 @media (prefers-reduced-motion: no-preference) {

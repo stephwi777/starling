@@ -16,6 +16,12 @@ export function LearnView({ apod, status, constellation, constellationFailed = f
     <main className="learn-page">
       <title>Learn | Starling</title>
 
+      <svg className="learn-filters" aria-hidden="true">
+        <filter id="learn-red" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.13 0.25 0.05 0 0  0.09 0.18 0.03 0 0  0 0 0 1 0" />
+        </filter>
+      </svg>
+
       <div className="inner">
         <div className="learn-head">
           <h1>Learn</h1>
