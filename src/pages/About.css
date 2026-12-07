@@ -8,21 +8,18 @@
 .about-intro .inner {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
-  align-items: center;
+  align-items: start;
   gap: 40px;
 }
 
 .about-intro h1 {
-  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   color: var(--moon);
 }
 
 .about-intro .lede {
-  max-width: 28ch;
-  margin-top: 20px;
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
-  line-height: 1.4;
+  max-width: 40ch;
+  margin-top: 16px;
   color: var(--mist);
 }
 
