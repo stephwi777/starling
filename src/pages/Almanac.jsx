@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { usePlace } from '../place/usePlace.js'
 import { useSettings } from '../settings/useSettings.js'
+import { useNow } from '../sky/useNow.js'
 import { fromKey, keyOf, stepDate, todayOf } from '../sky/almanac/days.js'
 import { readAddress, writeAddress } from '../sky/almanac/share.js'
 import ToolTitle from '../components/tools/ToolTitle.jsx'
@@ -16,21 +17,12 @@ import '../components/almanac/Almanac.css'
 
 // DATES
 
+const MINUTE = 60 * 1000
+
 function daysBetween(a, b) {
   return Math.round((Date.UTC(b.year, b.month - 1, b.day) - Date.UTC(a.year, a.month - 1, a.day)) / 86400000)
 }
 
-function useNow() {
-  const [now, setNow] = useState(() => Date.now())
-
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 60000)
-
-    return () => clearInterval(timer)
-  }, [])
-
-  return now
-}
 
 
 
@@ -41,7 +33,7 @@ function Almanac() {
   const { mode } = useSettings()
   const [params, setParams] = useSearchParams()
   const [picking, setPicking] = useState(false)
-  const now = useNow()
+  const now = useNow(MINUTE).getTime()
   const search = params.toString()
   const homeKey = keyOf(todayOf(home.timeZone, new Date(now)))
   const picked = useMemo(() => readAddress(search, homeKey).place, [search, homeKey])
@@ -54,7 +46,7 @@ function Almanac() {
   const ahead = daysBetween(today, d)
 
   function go(change) {
-    setParams(writeAddress({ ...address, ...change }), { replace: true })
+    setParams(writeAddress({ ...address, ...change }, todayKey), { replace: true })
   }
 
   function openDay(day) {

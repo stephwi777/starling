@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { fetchJson } from '../fetchWithin.js'
 import { toGrid } from './auroraGrid.js'
 import { TOWNS } from './auroraPlaces.js'
 import { kpNow, parseKp } from './auroraTimes.js'
@@ -74,8 +75,7 @@ export function useAuroraData(place) {
 
     function load(key) {
       askedAt[key] = Date.now()
-      fetch(urls[key], { signal: controller.signal })
-        .then(response => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+      fetchJson(urls[key], { signal: controller.signal })
         .then(json => setParts(current => ({ ...current, [key]: json, now: new Date(), ...(key === 'weather' && { weatherFor: `${place.latitude},${place.longitude}` }) })))
         .catch(() => {
           if (!controller.signal.aborted && key === 'ovation') setFailed(true)

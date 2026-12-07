@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { useLocation, useNavigate } from 'react-router'
 import { usePlace } from '../place/usePlace.js'
 import { useSettings } from '../settings/useSettings.js'
+import { fetchJson } from '../fetchWithin.js'
 import source from '../map/openfreemap-dark.json'
 import { starlingStyle } from '../map/baseStyle.js'
 import { startLayers } from '../map/layers.js'
@@ -418,8 +419,7 @@ function SkyMap() {
     if (parksAsked.current) return
 
     parksAsked.current = true
-    fetch(`${OSM_BASE}parks.json`)
-      .then(response => (response.ok ? response.json() : []))
+    fetchJson(`${OSM_BASE}parks.json`)
       .then(found => setParks(found.map(park => ({ ...park, kindName: kindWord(park.kind, park) }))))
       .catch(() => {
         parksAsked.current = false

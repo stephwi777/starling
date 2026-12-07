@@ -1,3 +1,7 @@
+import { fetchJson } from '../fetchWithin.js'
+
+
+
 // REQUEST
 
 export function airUrl(place) {
@@ -13,10 +17,6 @@ export function airUrl(place) {
   return `https://air-quality-api.open-meteo.com/v1/air-quality?${params}`
 }
 
-export async function fetchAir(place, signal, fetcher = fetch) {
-  const response = await fetcher(airUrl(place), { signal })
-
-  if (!response.ok) throw new Error(`Haze request failed with ${response.status}`)
-
-  return response.json()
+export function fetchAir(place, signal, fetcher) {
+  return fetchJson(airUrl(place), { signal, fetcher })
 }

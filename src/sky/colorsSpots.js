@@ -1,3 +1,7 @@
+import { fetchJson } from '../fetchWithin.js'
+
+
+
 // SETTINGS
 
 const EARTH_KM = 6371
@@ -54,12 +58,8 @@ export function colorsUrl(spots) {
   return `https://api.open-meteo.com/v1/forecast?${params}`
 }
 
-export async function fetchColors(spots, signal, fetcher = fetch) {
-  const response = await fetcher(colorsUrl(spots), { signal })
-
-  if (!response.ok) throw new Error(`Sky colors request failed with ${response.status}`)
-
-  return parseColors(await response.json(), spots)
+export async function fetchColors(spots, signal, fetcher) {
+  return parseColors(await fetchJson(colorsUrl(spots), { signal, fetcher }), spots)
 }
 
 

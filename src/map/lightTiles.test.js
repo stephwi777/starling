@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { TILE, grayForStep, tilePoint } from './lightSteps.js'
 import { lightTileUrl } from './lightUrls.js'
 import { RETRY_WAIT, hasLightGaps, lightGapsVersion, registerLightTiles, retryLightTiles, skyStepAt, watchLightGaps } from './lightTiles.js'
-import { WAIT_MS } from './fetchWithin.js'
+import { WAIT_MS } from '../fetchWithin.js'
 
 
 

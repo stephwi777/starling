@@ -47,7 +47,7 @@ function Learn() {
   const { place } = usePlace()
   const now = useNow()
   const { constellation, failed } = useConstellationState(now, place)
-  const { apod, status } = useApod()
+  const { apod, status } = useApod(now)
 
   return <LearnView apod={apod} status={status} constellation={constellation} constellationFailed={failed} />
 }

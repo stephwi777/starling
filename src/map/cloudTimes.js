@@ -1,3 +1,4 @@
+import { fetchWithin } from '../fetchWithin.js'
 import { SHARP_AREA } from './cloudMath.js'
 import { capabilitiesUrl, SHARP_LAYER, WORLD_LAYER } from './cloudUrls.js'
 
@@ -24,11 +25,7 @@ export function readTimes(xml) {
 
 async function listTimes(layer, signal, fetcher) {
   try {
-    const response = await fetcher(capabilitiesUrl(layer), { signal })
-
-    if (!response.ok) return []
-
-    return readTimes(await response.text())
+    return await fetchWithin(capabilitiesUrl(layer), async response => (response.ok ? readTimes(await response.text()) : []), { signal, fetcher })
   } catch (error) {
     if (error.name === 'AbortError') throw error
 
@@ -63,7 +60,7 @@ export function photoFrames({ sharp, world, home }) {
   })
 }
 
-export async function loadFrames(home, { signal, fetcher = fetch } = {}) {
+export async function loadFrames(home, { signal, fetcher } = {}) {
   const [sharp, world] = await Promise.all([listTimes(SHARP_LAYER, signal, fetcher), listTimes(WORLD_LAYER, signal, fetcher)])
 
   return photoFrames({ sharp, world, home })

@@ -1,3 +1,4 @@
+import { fetchJson } from '../fetchWithin.js'
 import { roundCoordinate } from './placeStorage.js'
 
 
@@ -47,9 +48,7 @@ async function findResults(query, signal) {
   let data
 
   try {
-    const response = await fetch(url, { signal })
-    if (!response.ok) throw new SearchError()
-    data = await response.json()
+    data = await fetchJson(url, { signal })
   } catch (error) {
     if (error.name === 'AbortError') throw error
     throw new SearchError()

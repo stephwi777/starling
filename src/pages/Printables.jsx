@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { usePlace } from '../place/usePlace.js'
 import { useSettings } from '../settings/useSettings.js'
+import { useNow } from '../sky/useNow.js'
 import { localNoon, localParts } from '../sky/night.js'
 import { findTarget, suggestTarget } from '../sky/print/finder.js'
 import { PAPERS, guessPaper } from '../sky/print/paper.js'
@@ -58,7 +59,7 @@ function Printables() {
   const { place, isSample, openPicker } = usePlace()
   const { mode } = useSettings()
   const [params] = useSearchParams()
-  const [now] = useState(() => new Date())
+  const now = useNow()
   const advanced = mode === 'advanced'
   const [options, setOptions] = useState(() => ({
     chart: CHARTS.some(chart => chart.id === params.get('chart')) ? params.get('chart') : 'wheel',
@@ -68,19 +69,20 @@ function Printables() {
     mirror: false,
     large: false,
     object: findTarget(params.get('object') ?? '')?.label ?? suggestTarget(place, now).label,
-    skyDate: dateText(now, place.timeZone),
+    skyDate: null,
     skyHour: 21,
   }))
   const set = change => setOptions(current => ({ ...current, ...change }))
   const paper = PAPERS[options.paper]
   const chart = options.chart
   const made = madeWords(now)
-  const sheetOptions = { ...options, advanced, year: now.getFullYear() }
+  const skyDate = options.skyDate ?? dateText(now, place.timeZone)
+  const sheetOptions = { ...options, skyDate, advanced, year: now.getFullYear() }
   const found = findTarget(options.object)
   const [lastTarget, setLastTarget] = useState(found)
   const [viewing, setViewing] = useState(null)
   const target = found ?? lastTarget
-  const time = useMemo(() => skyTime(options.skyDate, options.skyHour, place.timeZone), [options.skyDate, options.skyHour, place.timeZone])
+  const time = useMemo(() => skyTime(skyDate, options.skyHour, place.timeZone), [skyDate, options.skyHour, place.timeZone])
 
   if (found && found !== lastTarget) setLastTarget(found)
 
@@ -141,7 +143,7 @@ function Printables() {
         {/* WORKSPACE */}
 
         <div className="print-workspace">
-          <PrintSettings chart={chart} options={options} set={set} place={place} isSample={isSample} openPicker={openPicker} advanced={advanced} targetMissing={chart === 'finder' && !found} />
+          <PrintSettings chart={chart} options={sheetOptions} set={set} place={place} isSample={isSample} openPicker={openPicker} advanced={advanced} targetMissing={chart === 'finder' && !found} />
 
           <section className="card print-preview" aria-labelledby="print-preview-title">
             <h2 id="print-preview-title">What you’ll print</h2>

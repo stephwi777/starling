@@ -3,7 +3,7 @@ import * as math from './cloudMath.js'
 import { cloudinessAt, gapsVersion, photoHasGaps, registerCloudTiles, watchGaps } from './cloudTiles.js'
 import { cloudTileUrl } from './cloudUrls.js'
 import { ST_LOUIS } from './cloudFixtures.js'
-import { WAIT_MS } from './fetchWithin.js'
+import { WAIT_MS } from '../fetchWithin.js'
 
 vi.mock('./cloudMath.js', async original => {
   const real = await original()

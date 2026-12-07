@@ -1,3 +1,4 @@
+import { fetchJson } from '../fetchWithin.js'
 import { estimateGrid } from '../sky/auroraGrid.js'
 import { viewLines } from '../sky/auroraLines.js'
 import { cloudAt } from '../sky/auroraPlaces.js'
@@ -71,9 +72,7 @@ export function homeWeatherUrl(home) {
 
 async function grab(url, signal, fetcher) {
   try {
-    const response = await fetcher(url, { signal })
-
-    return response.ok ? await response.json() : null
+    return await fetchJson(url, { signal, fetcher })
   } catch (error) {
     if (error.name === 'AbortError') throw error
 
@@ -81,7 +80,7 @@ async function grab(url, signal, fetcher) {
   }
 }
 
-export async function loadAuroraLine(home, now, { signal, fetcher = fetch } = {}) {
+export async function loadAuroraLine(home, now, { signal, fetcher } = {}) {
   const [ovation, kp, weather] = await Promise.all([SOURCES.ovation, SOURCES.kp, homeWeatherUrl(home)].map(url => grab(url, signal, fetcher)))
 
   if (!ovation || !kp) return null
