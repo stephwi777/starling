@@ -119,6 +119,7 @@
 
   .sun-today-ruler-box {
     grid-area: ruler;
+    align-self: start;
   }
 
   .sun-today-groups {
@@ -348,6 +349,16 @@
 .sun-today-zoom button:disabled {
   color: var(--mist);
   opacity: 0.45;
+}
+
+@media (min-width: 900px) {
+  .sun-today-stage-box {
+    padding-block: 20px;
+  }
+
+  .sun-today-stage {
+    max-width: clamp(280px, calc(100svh - 520px), 620px);
+  }
 }
 
 @media (max-width: 599px) {

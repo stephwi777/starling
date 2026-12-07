@@ -44,7 +44,7 @@
 .moon-map-line {
   max-width: 62ch;
   min-height: 1.6em;
-  margin: 6px 0 28px;
+  margin: 6px 0 18px;
   color: var(--mist);
   font-size: 1.15rem;
 }
@@ -169,6 +169,16 @@
 .moon-map-zoom button:disabled {
   color: var(--mist);
   opacity: 0.45;
+}
+
+@media (min-width: 900px) {
+  .moon-map-stage-box {
+    padding-block: 20px;
+  }
+
+  .moon-map-stage {
+    max-width: clamp(280px, calc(100svh - 520px), 620px);
+  }
 }
 
 @media (max-width: 599px) {
