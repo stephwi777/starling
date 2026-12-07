@@ -180,7 +180,7 @@ function Contact() {
                 <input className="visually-hidden" type="text" name="_gotcha" tabIndex="-1" autoComplete="off" aria-hidden="true" />
 
                 <div className="form-actions">
-                  <button className="action" type="submit" disabled={status === 'sending'}>
+                  <button className="press" type="submit" disabled={status === 'sending'}>
                     {status === 'sending' ? 'Sending…' : 'Send message'}
                   </button>
 
