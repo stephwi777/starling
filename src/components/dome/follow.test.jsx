@@ -25,6 +25,12 @@ test('Start asks for motion kindly and offers dragging', () => {
   expect(html).toContain('Look around by dragging instead')
 })
 
+test('after Start it waits calmly for the phone’s motion, without dropping focus', () => {
+  const html = renderToStaticMarkup(<FollowStart place={{ name: 'St. Louis' }} isSample={false} waiting onPlace={none} onStart={none} onDrag={none} />)
+  expect(html).toMatch(/<button class="follow-start-button" type="button" aria-disabled="true">Starting…<\/button>/)
+  expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Start/)
+})
+
 test('without a real place, Start waits for one', () => {
   const html = renderToStaticMarkup(<FollowStart place={{ name: 'Sample' }} isSample onPlace={none} onStart={none} onDrag={none} />)
   expect(html).toContain('Set your location first')

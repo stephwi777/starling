@@ -142,6 +142,7 @@ function StarDome() {
 
   const viewNow = useRef(view)
   const timeNow = useRef(null)
+  const asking = useRef(0)
   const glide = useRef(0)
   const speech = useRef({ at: 0, timer: 0, hero: 0, guideAt: 0, guide: 0, foundFor: null })
   const heroNow = useRef(NO_HERO)
@@ -397,7 +398,7 @@ function StarDome() {
 
   const aim = usePhoneAim({ on: following, place, fov: view.fov, offset })
   const shown = following && aim.view ? aim.view : view
-  const starting = canFollowHere && motion === 'idle'
+  const starting = canFollowHere && (motion === 'idle' || motion === 'starting')
   const plate = Boolean(target || lineUp)
   const daylight = !plate && sky.sun.alt > DAYLIGHT
   const phoneNote = motion === 'none'
@@ -414,11 +415,18 @@ function StarDome() {
   }
 
   function askToFollow() {
+    if (motion === 'starting') return
+
+    asking.current += 1
+
     const asked = askForMotion(window)
+    const round = asking.current
 
     setMotion('starting')
 
     asked.then(answer => {
+      if (round !== asking.current) return
+
       if (answer !== 'granted') {
         setMotion('refused')
         setSaidNo(true)
@@ -426,8 +434,17 @@ function StarDome() {
         return
       }
 
-      waitForReading(window, NO_SENSOR_WAIT).then(heard => heard ? follow() : setMotion('none'))
+      waitForReading(window, NO_SENSOR_WAIT).then(heard => {
+        if (round !== asking.current) return
+        if (heard) follow()
+        else setMotion('none')
+      })
     })
+  }
+
+  function dragInstead() {
+    asking.current += 1
+    setMotion('refused')
   }
 
   function stopFollowing() {
@@ -606,7 +623,7 @@ function StarDome() {
       {/* FOLLOWING */}
 
       {following && <FollowOverlay hero={heroLine} target={targetLine} found={found} guide={guide} arrow={arrow} lineUp={lineUp} onHero={() => pick(heroItem)} onStopFinding={() => setTarget(null)} onLinedUp={linedUp} onStopLineUp={() => setLineUp(null)} />}
-      {starting && <FollowStart place={place} isSample={isSample} onPlace={openPicker} onStart={askToFollow} onDrag={() => setMotion('refused')} />}
+      {starting && <FollowStart place={place} isSample={isSample} onPlace={openPicker} waiting={motion === 'starting'} onStart={askToFollow} onDrag={dragInstead} />}
 
 
 

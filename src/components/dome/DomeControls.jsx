@@ -65,8 +65,8 @@ function DomeControls({ layout, view, time, timeLine, narrow, canFollow, followi
   const showsFollow = canFollow && (full || follow)
 
   const followPill = canFollow && (
-    <button className="dome-pill dome-follow" type="button" aria-label="Follow my phone" aria-pressed={following} onClick={onFollow}>
-      <Icon name="phone" />{following ? 'Following' : 'Follow'}
+    <button className="dome-pill dome-follow" type="button" aria-pressed={following} onClick={onFollow}>
+      <Icon name="phone" />{following ? 'Following' : 'Follow'}<span className="visually-hidden"> my phone</span>
     </button>
   )
 

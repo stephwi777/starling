@@ -40,7 +40,7 @@ function Pin() {
 
 // START
 
-function FollowStart({ place, isSample, onPlace, onStart, onDrag }) {
+function FollowStart({ place, isSample, waiting = false, onPlace, onStart, onDrag }) {
   return (
     <div className="follow-start">
       <div className="follow-start-card">
@@ -52,7 +52,9 @@ function FollowStart({ place, isSample, onPlace, onStart, onDrag }) {
         ) : (
           <p className="follow-place-line"><Pin /> Near {place.name} · <button className="follow-link" type="button" onClick={onPlace}>Change</button></p>
         )}
-        <button className="follow-start-button" type="button" onClick={onStart} disabled={isSample}>Start</button>
+        {waiting
+          ? <button className="follow-start-button" type="button" aria-disabled="true">Starting…</button>
+          : <button className="follow-start-button" type="button" onClick={onStart} disabled={isSample}>Start</button>}
         <button className="follow-link follow-drag" type="button" onClick={onDrag}>Look around by dragging instead</button>
       </div>
     </div>

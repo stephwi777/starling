@@ -98,8 +98,9 @@ const followed = { layout: 'following', canFollow: true, following: true, badge:
 test('following shows only Find, In view now, the badge and the Following pill', () => {
   const html = draw(followed)
 
-  expect(html).toContain('aria-label="Follow my phone" aria-pressed="true"')
-  expect(html).toContain('>Following<')
+  expect(html).toContain('aria-pressed="true"')
+  expect(html).toContain('>Following<span class="visually-hidden"> my phone</span>')
+  expect(html).not.toContain('aria-label="Follow my phone"')
   expect(html).toContain('aria-label="In view now list"')
   expect(html).toContain('>Find<')
   expect(html).toContain('aria-label="Compass is steady. Tap for help"')
@@ -120,10 +121,10 @@ test('the full dome on a phone offers Follow first; computers see it too when it
   const phone = draw({ canFollow: true, following: false, onFollow: none })
 
   expect(phone).toContain('aria-pressed="false"')
-  expect(phone).toContain('>Follow<')
-  expect(phone.indexOf('Follow my phone')).toBeLessThan(phone.indexOf('Find something'))
-  expect(draw({ canFollow: true, following: false, onFollow: none, narrow: false })).toContain('Follow my phone')
-  expect(draw({ canFollow: false })).not.toContain('Follow my phone')
+  expect(phone).toContain('>Follow<span class="visually-hidden"> my phone</span>')
+  expect(phone.indexOf('dome-follow')).toBeLessThan(phone.indexOf('Find something'))
+  expect(draw({ canFollow: true, following: false, onFollow: none, narrow: false })).toContain('dome-follow')
+  expect(draw({ canFollow: false })).not.toContain('dome-follow')
 })
 
 test('the following pill and badge are styled with theme colors', () => {
