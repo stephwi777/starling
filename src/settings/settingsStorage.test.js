@@ -27,15 +27,37 @@ function throwingStorage() {
 
 test('saved settings load back exactly', () => {
   const storage = fakeStorage()
-  const settings = { mode: 'advanced', gear: 2, light: 'red' }
+  const settings = { mode: 'advanced', gear: 2, light: 'red', still: true }
   saveSettings(settings, storage)
   expect(JSON.parse(storage.getItem('starling.settings'))).toEqual({ version: 1, settings })
   expect(loadSettings(storage)).toEqual(settings)
 })
 
 test('nothing saved gives the defaults', () => {
-  expect(loadSettings(fakeStorage())).toEqual({ mode: 'hobbyist', gear: 3, light: 'normal' })
-  expect(DEFAULT_SETTINGS).toEqual({ mode: 'hobbyist', gear: 3, light: 'normal' })
+  expect(loadSettings(fakeStorage())).toEqual({ mode: 'hobbyist', gear: 3, light: 'normal', still: false })
+  expect(DEFAULT_SETTINGS).toEqual({ mode: 'hobbyist', gear: 3, light: 'normal', still: false })
+})
+
+test('settings saved before Pause animations moved in still load, keeping the old paused choice', () => {
+  const storage = fakeStorage()
+  storage.setItem('starling.settings', JSON.stringify({ version: 1, settings: { mode: 'advanced', gear: 2, light: 'red' } }))
+  expect(loadSettings(storage)).toEqual({ mode: 'advanced', gear: 2, light: 'red', still: false })
+
+  storage.setItem('starling-still', 'yes')
+  expect(loadSettings(storage)).toEqual({ mode: 'advanced', gear: 2, light: 'red', still: true })
+})
+
+test('an old paused choice counts even with no settings saved', () => {
+  const storage = fakeStorage()
+  storage.setItem('starling-still', 'yes')
+  expect(loadSettings(storage).still).toBe(true)
+})
+
+test('a saved still choice wins over the old paused choice', () => {
+  const storage = fakeStorage()
+  storage.setItem('starling-still', 'yes')
+  saveSettings({ ...DEFAULT_SETTINGS, still: false }, storage)
+  expect(loadSettings(storage).still).toBe(false)
 })
 
 test('broken JSON gives the defaults', () => {
@@ -58,6 +80,7 @@ test('unknown values give the defaults', () => {
     { mode: 'advanced', gear: 4, light: 'normal' },
     { mode: 'advanced', gear: '2', light: 'normal' },
     { mode: 'advanced', gear: 2, light: 'green' },
+    { mode: 'advanced', gear: 2, light: 'normal', still: 'yes' },
   ]) {
     storage.setItem('starling.settings', JSON.stringify({ version: 1, settings }))
     expect(loadSettings(storage)).toEqual(DEFAULT_SETTINGS)

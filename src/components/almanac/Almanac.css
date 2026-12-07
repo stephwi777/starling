@@ -170,7 +170,6 @@
   padding: 4px;
   border-radius: 14px;
   background: var(--raised);
-  transition: background-color 0.2s;
 }
 
 .almanac .switch-track i {
@@ -178,7 +177,6 @@
   height: 20px;
   border-radius: 50%;
   background: var(--mist);
-  transition: transform 0.2s;
 }
 
 .almanac .detail-switch[aria-checked='true'] .switch-track {
@@ -677,6 +675,20 @@
   color: var(--mist);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+
+
+/* MOTION */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .almanac .switch-track {
+    transition: background-color 0.2s;
+  }
+
+  :root:not(.still) .almanac .switch-track i {
+    transition: transform 0.2s;
+  }
 }
 
 
