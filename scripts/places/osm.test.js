@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { applyFixes, areaHectares, keepPlace, labelPoint, osmKind, osmPlace, withParkNames, withoutDoubles } from './osm.mjs'
 import { cellId } from '../../src/map/osmCells.js'
@@ -354,4 +355,19 @@ test('drop, move and add fixes still work beside edits', () => {
 
   expect(fixed.map(place => place.id)).toEqual([`dark-sky-viewing-area-${cellId(45.2, -77.4)}-n6210489917`, `hand-place-${cellId(44, -78)}-hand`])
   expect(fixed[1]).toMatchObject({ source: 'osm', area: 0, added: true })
+})
+
+test('the Mayo Dark Sky Park fixes are kept for future builds and already applied to the built places', () => {
+  const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
+  const fixes = read('./osm-fixes.json')
+  const cell = read('../../public/places/osm/50n10w.json').places
+  const parks = read('../../public/places/osm/parks.json')
+  const gone = ['healy-s-bar-50n10w-w1206613662', 'wild-nephin-wilderness-50n10w-n8035495186']
+  const bothy = 'north-of-bothy-50n10w-n13522509630'
+
+  expect(fixes.drop).toEqual(expect.arrayContaining(gone))
+  expect(fixes.edit[bothy]).toEqual({ name: 'Campsite north of the bothy' })
+  expect(cell.filter(place => gone.includes(place.id))).toEqual([])
+  expect(JSON.stringify(parks)).not.toMatch(/healy-s-bar|wild-nephin-wilderness/)
+  expect(cell.find(place => place.id === bothy)).toMatchObject({ name: 'Campsite north of the bothy', kind: 'campground' })
 })

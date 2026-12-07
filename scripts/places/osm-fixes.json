@@ -46,6 +46,9 @@
     "dark-sky-viewing-area-40n80w-n6210489917": {
       "name": "Lennox and Addington Dark Sky Viewing Area",
       "kind": "viewpoint"
+    },
+    "north-of-bothy-50n10w-n13522509630": {
+      "name": "Campsite north of the bothy"
     }
   },
   "drop": [
@@ -61,6 +64,8 @@
     "pomenis-astrograph-30n115w-w1091147105",
     "dbs-security-solutions-ltd-40n80w-n7457099211",
     "bicentennial-house-40n80w-w8033844",
-    "parc-cenedlaethol-eryri-50n5w-r287245"
+    "parc-cenedlaethol-eryri-50n5w-r287245",
+    "healy-s-bar-50n10w-w1206613662",
+    "wild-nephin-wilderness-50n10w-n8035495186"
   ]
 }
