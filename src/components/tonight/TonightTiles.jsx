@@ -51,8 +51,8 @@ function CloudBars({ bars }) {
 
 // CLOUDS TILE
 
-export function CloudsTile({ sky, place, status, link, panelClose }) {
-  const words = cloudWords({ night: sky.night, clouds: sky.clouds, falls: sky.falls, status, timeZone: place.timeZone })
+export function CloudsTile({ sky, place, now, status, link, panelClose }) {
+  const words = cloudWords({ night: sky.night, clouds: sky.clouds, falls: sky.falls, status, timeZone: place.timeZone, now })
 
   return (
     <section className="tile" aria-labelledby="tile-clouds">
@@ -172,7 +172,7 @@ function TonightTiles({ sky, place, now, status, links, panelClose }) {
 
       <DarknessTile sky={sky} place={place} now={now} link={links.darkness} panelClose={panelClose} />
 
-      <CloudsTile sky={sky} place={place} status={status} link={links.clouds} panelClose={panelClose} />
+      <CloudsTile sky={sky} place={place} now={now} status={status} link={links.clouds} panelClose={panelClose} />
 
       <SeeingTile sky={sky} place={place} status={status} link={links.seeing} panelClose={panelClose} />
     </div>

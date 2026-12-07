@@ -1,5 +1,6 @@
+import { nightBegun } from './best.js'
 import { STEP } from './night.js'
-import { cloudKind, fallSentence, wholeHours } from './hours.js'
+import { cloudKind, fallSentence, hoursAhead, wholeHours } from './hours.js'
 import { clock } from './words.js'
 
 
@@ -49,13 +50,13 @@ function mostly(hours) {
 
 export function cloudWords(options) {
   const words = skyWords(options)
-  const fall = options.clouds && fallSentence(options.night, options.falls, options.timeZone)
+  const fall = options.clouds && fallSentence(options.night, options.falls, options.timeZone, options.now)
 
   return fall ? { ...words, line: fall } : words
 }
 
-function skyWords({ night, clouds, status, timeZone }) {
-  const hours = wholeHours(night)
+function skyWords({ night, clouds, status, timeZone, now }) {
+  const hours = hoursAhead(night, now)
 
   if (!hours.length) return { value: 'No night', line: 'The Sun doesn’t set tonight.' }
   if (!clouds) return status === 'loading' ? { value: 'Loading', line: 'Getting the cloud forecast.' } : UNKNOWN
@@ -70,7 +71,7 @@ function skyWords({ night, clouds, status, timeZone }) {
   const start = known[0].kind
   const change = known.findIndex(hour => hour.kind !== start)
 
-  if (change === -1) return { value: `${KINDS[start]} all night`, line: MEANINGS[start] }
+  if (change === -1) return { value: `${KINDS[start]} ${nightBegun(night, now) ? 'rest of night' : 'all night'}`, line: MEANINGS[start] }
 
   const rest = known.slice(change)
   const back = rest.findIndex(hour => hour.kind === start)

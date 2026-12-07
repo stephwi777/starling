@@ -1,3 +1,4 @@
+import { allNight, nightBegun } from './best.js'
 import { STEP } from './night.js'
 import { moonCrossings } from './moon.js'
 import { goodShowers } from './meteors.js'
@@ -39,10 +40,10 @@ const FALLS = {
   both: 'Rain and snow',
 }
 
-const ALL_NIGHT = {
-  clear: 'Clear all night.',
-  patchy: 'Patchy clouds all night.',
-  cloudy: 'Cloudy all night.',
+const STEADY = {
+  clear: 'Clear',
+  patchy: 'Patchy clouds',
+  cloudy: 'Cloudy',
 }
 
 const CHANGES = {
@@ -76,6 +77,16 @@ export function wholeHours(night) {
       ? [{ hour: i / PER_HOUR, time, dark: night.sun[i] < -18 }]
       : []
   ))
+}
+
+export function hoursAhead(night, now) {
+  const hours = wholeHours(night)
+
+  if (!nightBegun(night, now)) return hours
+
+  const ahead = hours.filter(hour => hour.time.getTime() + HOUR > now)
+
+  return ahead.length ? ahead : hours
 }
 
 function whileDark(time, night) {
@@ -149,10 +160,10 @@ export function hourCells({ night, moon, clouds, falls, temps, timeZone, now }) 
 
 // SUMMARY
 
-function cloudSentence({ night, clouds, status, timeZone }) {
+function cloudSentence({ night, clouds, status, timeZone, now }) {
   if (!clouds) return status === 'loading' ? 'Checking the forecast…' : UNAVAILABLE
 
-  const hours = wholeHours(night)
+  const hours = hoursAhead(night, now)
   const pool = hours.some(hour => hour.dark) ? hours.filter(hour => hour.dark) : hours
   const known = pool
     .map(hour => ({ time: hour.time, kind: cloudKind(clouds[hour.hour]) }))
@@ -163,7 +174,7 @@ function cloudSentence({ night, clouds, status, timeZone }) {
   const start = known[0].kind
   const change = known.find(hour => hour.kind !== start)
 
-  if (!change) return ALL_NIGHT[start]
+  if (!change) return `${STEADY[start]} ${allNight(night, now)}.`
 
   return `${CHANGES[`${start} ${change.kind}`]} around ${clock(change.time, timeZone)}.`
 }
@@ -184,16 +195,16 @@ function extraSentence({ night, moon, showers, timeZone }) {
   return null
 }
 
-export function wetHours(night, falls) {
-  const hours = wholeHours(night)
+export function wetHours(night, falls, now) {
+  const hours = hoursAhead(night, now)
   const wet = hours.filter(({ hour }) => falls?.[hour])
   const kinds = new Set(wet.map(({ hour }) => falls[hour]))
 
   return { hours, wet, word: wet.length ? FALLS[kinds.size > 1 ? 'both' : [...kinds][0]] : null }
 }
 
-export function fallSentence(night, falls, timeZone) {
-  const { hours, wet, word } = wetHours(night, falls)
+export function fallSentence(night, falls, timeZone, now) {
+  const { hours, wet, word } = wetHours(night, falls, now)
 
   if (!wet.length) return null
 
@@ -201,7 +212,7 @@ export function fallSentence(night, falls, timeZone) {
   const last = wet.at(-1)
   const end = new Date(last.time.getTime() + HOUR)
 
-  if (wet.length === hours.length) return `${word} likely all night.`
+  if (wet.length === hours.length) return `${word} likely ${allNight(night, now)}.`
   if (wet.length === 1) return `${word} likely around ${hourLabel(first.time, timeZone)}.`
   if (last.hour - first.hour + 1 > wet.length) return `${word} on and off ${hourLabel(first.time, timeZone)}–${hourLabel(end, timeZone)}.`
 
@@ -211,7 +222,7 @@ export function fallSentence(night, falls, timeZone) {
 export function hoursSummary(options) {
   if (!wholeHours(options.night).length) return 'The Sun doesn’t set tonight.'
 
-  const fall = options.clouds ? fallSentence(options.night, options.falls, options.timeZone) : null
+  const fall = options.clouds ? fallSentence(options.night, options.falls, options.timeZone, options.now) : null
 
   return [cloudSentence(options), fall ?? extraSentence(options)].filter(Boolean).join(' ')
 }

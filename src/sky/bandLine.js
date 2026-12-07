@@ -15,10 +15,10 @@ const PER_HOUR = HOUR / STEP
 // BAND LINE
 
 export function bandLine({ night, clouds, falls, best, timeZone, now }) {
-  const { hours, wet, word } = wetHours(night, falls)
+  const { hours, wet, word } = wetHours(night, falls, now)
 
   if (!wet.length) return shortVerdict({ night, clouds, best, timeZone, now })
-  if (wet.length === hours.length) return fallSentence(night, falls, timeZone)
+  if (wet.length === hours.length) return fallSentence(night, falls, timeZone, now)
 
   const first = wet[0]
   const last = wet.at(-1)
@@ -35,5 +35,5 @@ export function bandLine({ night, clouds, falls, best, timeZone, now }) {
     return `Clear and dark until ${clock(first.time, timeZone)}, then ${word.toLowerCase()} likely.`
   }
 
-  return fallSentence(night, falls, timeZone)
+  return fallSentence(night, falls, timeZone, now)
 }

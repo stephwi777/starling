@@ -77,3 +77,18 @@ test('a clear stretch that starts after dark is not called clear from dusk', () 
   const clouds = hours(h => (h <= 4 ? 90 : 5))
   expect(line(falls, clouds)).toBe(fallSentence(NIGHT, falls, ZONE))
 })
+
+test('after dark, rain all the way to dawn lasts for the rest of the night', () => {
+  const falls = hours(h => (h >= 4 ? 'rain' : null))
+  const now = at(400)
+
+  expect(bandLine({ night: NIGHT, clouds: CLEAR, falls, best: bestWindow(NIGHT, CLEAR, now), timeZone: ZONE, now })).toBe('Rain likely for the rest of the night.')
+})
+
+test('after dark, rain that has ended leaves the usual sentence', () => {
+  const falls = hours(h => (h <= 3 ? 'rain' : null))
+  const now = at(400)
+  const best = bestWindow(NIGHT, CLEAR, now)
+
+  expect(bandLine({ night: NIGHT, clouds: CLEAR, falls, best, timeZone: ZONE, now })).toBe(shortVerdict({ night: NIGHT, clouds: CLEAR, best, timeZone: ZONE, now }))
+})

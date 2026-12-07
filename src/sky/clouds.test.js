@@ -142,3 +142,32 @@ test('wet bars carry their rain or snow', () => {
 
   expect(bars.filter(bar => bar.fall).map(bar => bar.fall)).toEqual(['snow'])
 })
+
+
+
+// AFTER DARK
+
+test('once it is fully dark, an unchanging sky lasts the rest of the night', () => {
+  expect(words(hours(() => 5), { now: at(400) })).toEqual({ value: 'Clear rest of night', line: 'A clear view of the stars.' })
+  expect(words(hours(() => 90), { now: at(400) })).toEqual({ value: 'Cloudy rest of night', line: 'Clouds will hide most stars.' })
+})
+
+test('a change that already happened is left behind', () => {
+  expect(words(hours(hour => (hour < 5 ? 90 : 5)), { now: at(400) })).toEqual({ value: 'Clear rest of night', line: 'A clear view of the stars.' })
+})
+
+test('a change still ahead is named after dark', () => {
+  expect(words(hours(hour => (hour < 8 ? 5 : 40)), { now: at(400) })).toEqual({ value: 'Clear till 1am', line: 'Then patchy until dawn.' })
+})
+
+test('before full darkness the tile still says all night', () => {
+  expect(words(hours(() => 5), { now: at(60) }).value).toBe('Clear all night')
+})
+
+test('the rain line after dark covers only the hours ahead', () => {
+  const rainy = hours(() => 'rain')
+  const early = hours(hour => (hour < 3 ? 'rain' : null))
+
+  expect(words(hours(() => 90), { falls: rainy, now: at(400) }).line).toBe('Rain likely for the rest of the night.')
+  expect(words(hours(() => 5), { falls: early, now: at(400) }).line).toBe('A clear view of the stars.')
+})

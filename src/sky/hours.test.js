@@ -317,3 +317,47 @@ test('a night with no sunset or sunrise keeps the hours at both ends', () => {
   expect(hours[0].label).toBe('5pm')
   expect(hours.at(-1).label).toBe('7am')
 })
+
+
+
+// AFTER DARK
+
+test('once it is fully dark, an unchanging sky lasts for the rest of the night', () => {
+  expect(summary({ now: at(400) })).toBe('Clear for the rest of the night.')
+  expect(summary({ clouds: clouds(() => 90), now: at(400) })).toBe('Cloudy for the rest of the night.')
+  expect(summary({ clouds: clouds(() => 40), now: at(400) })).toBe('Patchy clouds for the rest of the night.')
+})
+
+test('a change that already happened is not described as coming', () => {
+  expect(summary({ clouds: clouds(h => (h >= 4 ? 90 : 5)), now: at(400) })).toBe('Cloudy for the rest of the night.')
+  expect(summary({ clouds: clouds(h => (h < 5 ? 90 : 5)), now: at(400) })).toBe('Clear for the rest of the night.')
+})
+
+test('a change still ahead is named after dark', () => {
+  expect(summary({ clouds: clouds(h => (h >= 8 ? 90 : 5)), now: at(400) })).toBe('Clouds roll in around 1am.')
+})
+
+test('the hour under way still counts', () => {
+  expect(summary({ clouds: clouds(h => (h === 6 ? 90 : 5)), now: at(410) })).toBe('Clouds clear around midnight.')
+})
+
+test('before full darkness, or without a time, the wording is unchanged', () => {
+  expect(summary({ now: at(60) })).toBe('Clear all night.')
+  expect(summary({ clouds: clouds(h => (h >= 4 ? 90 : 5)), now: at(60) })).toBe('Clouds roll in around 9pm.')
+  expect(summary({ clouds: clouds(h => (h >= 4 ? 90 : 5)) })).toBe('Clouds roll in around 9pm.')
+})
+
+test('rain sentences after dark describe only the hours ahead', () => {
+  const sentence = (falls, now) => fallSentence(NIGHT, falls, ZONE, now)
+
+  expect(sentence(clouds(() => 'rain'), at(400))).toBe('Rain likely for the rest of the night.')
+  expect(sentence(clouds(h => (h >= 4 ? 'snow' : null)), at(400))).toBe('Snow likely for the rest of the night.')
+  expect(sentence(clouds(h => (h === 2 || h === 3 ? 'rain' : null)), at(400))).toBeNull()
+  expect(sentence(WET, at(450))).toBe('Rain likely 12am–2am.')
+  expect(sentence(WET, at(490))).toBe('Rain likely around 1am.')
+  expect(sentence(clouds(() => 'rain'), at(60))).toBe('Rain likely all night.')
+})
+
+test('the summary passes the time on to the rain sentence', () => {
+  expect(summary({ falls: clouds(() => 'rain'), now: at(400) })).toBe('Clear for the rest of the night. Rain likely for the rest of the night.')
+})
