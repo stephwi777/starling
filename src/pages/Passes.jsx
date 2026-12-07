@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { usePlace } from '../place/usePlace.js'
 import { useSettings } from '../settings/useSettings.js'
 import { useNow } from '../sky/useNow.js'
@@ -54,6 +54,19 @@ export function PassesView({ place, isSample, now, status, passes, advanced, onR
   const shown = passes.find(pass => pass.id === pickedId) ?? next
   const where = place.region ? `${place.name}, ${place.region}` : place.name
   const ready = status === 'ready' || status === 'stale'
+
+  useEffect(() => {
+    if (!pickedId) return
+
+    function escape(event) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+
+      setPickedId(null)
+    }
+
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [pickedId])
 
   function choose(id) {
     setPickedId(id === next.id ? null : id)
