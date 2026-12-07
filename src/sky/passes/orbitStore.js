@@ -12,9 +12,9 @@ export const STATIONS = [
 
 const KEY = 'starling.orbits'
 const HOUR = 60 * 60 * 1000
-const FRESH = 12 * HOUR
+export const FRESH = 12 * HOUR
 const GAP = 2 * HOUR
-const STALE = 72 * HOUR
+export const STALE = 72 * HOUR
 const EMPTY = { iss: null, tiangong: null, hubble: null }
 
 function source(station) {

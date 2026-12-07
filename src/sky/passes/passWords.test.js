@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { fistsUp, minutes, nightLabel, notes, nowWords, passTime, quietLine, rowLabel, steps, tip, tonightPass, until } from './passWords.js'
+import { fistsUp, minutes, nightLabel, notes, nowWords, passTime, quietLine, rowLabel, stepWords, steps, tip, tonightPass, until } from './passWords.js'
 
 
 
@@ -33,6 +33,11 @@ test('pass times keep their minutes, with seconds in Advanced', () => {
   expect(passTime(at(3, 18, 12, 50), TZ)).toBe('6:12pm')
   expect(passTime(at(3, 18, 0), TZ)).toBe('6:00pm')
   expect(passTime(at(3, 18, 12, 10), TZ, true)).toBe('6:12:10pm')
+})
+
+test('stepping to another pass says which station and when, once, without the counter', () => {
+  expect(stepWords(pass(), NOW, TZ)).toBe('ISS, Tonight at 6:12pm')
+  expect(stepWords(pass({ station: 'tiangong', start: at(4, 17, 24) }), NOW, TZ)).toBe('Tiangong, Tomorrow night at 5:24pm')
 })
 
 test('nights are named from now', () => {

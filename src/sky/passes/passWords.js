@@ -157,6 +157,10 @@ export function tip(pass) {
   return `Step out a minute early and face the ${compass(pass.a.az)}.`
 }
 
+export function stepWords(pass, now, timeZone) {
+  return `${stationName(pass.station)}, ${nightLabel(pass, now, timeZone)} at ${passTime(pass.start, timeZone)}`
+}
+
 export function rowLabel(pass, now, timeZone) {
   const list = notes(pass)
   const extra = list.length ? `, ${list.join(', ').toLowerCase()}` : ''

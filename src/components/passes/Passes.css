@@ -399,8 +399,10 @@
   text-align: left;
 }
 
-.week-row:hover {
-  background: var(--panel-raised, var(--horizon));
+@media (hover: hover) {
+  .week-row:hover {
+    background: var(--panel-raised, var(--horizon));
+  }
 }
 
 .week-row.picked {

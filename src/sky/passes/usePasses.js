@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useForecast } from '../useForecast.js'
 import { moments } from '../weather.js'
-import { loadOrbits, orbitState, setOrbitState, subscribeOrbits } from './orbitStore.js'
+import { FRESH, loadOrbits, orbitState, setOrbitState, STALE, STATIONS, subscribeOrbits } from './orbitStore.js'
 import { findPasses } from './passSearch.js'
 
 
@@ -10,7 +10,12 @@ import { findPasses } from './passSearch.js'
 
 const MINUTE = 60 * 1000
 const HOUR = 60 * MINUTE
-let started = false
+const RECHECK = 3 * HOUR
+const KEEP = 6
+const NONE = []
+const searched = new WeakMap()
+let askedAt = 0
+let busy = false
 
 
 
@@ -44,12 +49,59 @@ export function isUrgent(passes, now) {
 
 
 
+// SEARCH
+
+function spotKey(place) {
+  return `${place.latitude},${place.longitude}`
+}
+
+export function knownPasses(orbits, place, hour) {
+  if (!STATIONS.some(station => orbits?.[station.id])) return NONE
+  return searched.get(orbits)?.get(`${spotKey(place)}|${hour}`) ?? null
+}
+
+export function searchPasses(orbits, place, hour) {
+  const found = findPasses(orbits, place, searchFrom(new Date(hour * HOUR)), 7)
+  const known = searched.get(orbits) ?? new Map()
+
+  known.set(`${spotKey(place)}|${hour}`, found)
+  if (known.size > KEEP) known.delete(known.keys().next().value)
+  searched.set(orbits, known)
+  return found
+}
+
+function whenIdle(run) {
+  if (globalThis.requestIdleCallback) {
+    const id = requestIdleCallback(run, { timeout: 300 })
+
+    return () => cancelIdleCallback(id)
+  }
+
+  const id = setTimeout(run, 0)
+
+  return () => clearTimeout(id)
+}
+
+
+
 // LOADING
 
+export function orbitsDue({ status, fetchedAt, askedAt: asked, now }) {
+  if (fetchedAt !== null && now - fetchedAt > STALE && status !== 'stale') return true
+  return now - asked >= RECHECK && (fetchedAt === null || now - fetchedAt >= FRESH)
+}
+
 function load(force = false) {
-  started = true
+  askedAt = Date.now()
+  busy = true
   if (force) setOrbitState({ status: 'loading' })
-  loadOrbits({ force }).then(next => setOrbitState(next))
+  loadOrbits({ force }).then(next => setOrbitState(next)).finally(() => {
+    busy = false
+  })
+}
+
+function checkOrbits() {
+  if (!busy && orbitsDue({ ...orbitState(), askedAt, now: Date.now() })) load()
 }
 
 
@@ -60,17 +112,31 @@ export function usePasses(place, now) {
   const store = useSyncExternalStore(subscribeOrbits, orbitState)
   const hour = Math.floor(now.getTime() / HOUR)
   const forecast = useForecast(place, hour)
+  const [latest, setLatest] = useState(null)
+  const spot = spotKey(place)
+  const ready = store.status === 'loading' ? null : knownPasses(store.orbits, place, hour)
 
   useEffect(() => {
-    if (!started) load()
+    checkOrbits()
+
+    const timer = setInterval(checkOrbits, MINUTE)
+
+    document.addEventListener('visibilitychange', checkOrbits)
+
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', checkOrbits)
+    }
   }, [])
 
-  const found = useMemo(
-    () => (store.status === 'loading' ? [] : findPasses(store.orbits, place, searchFrom(new Date(hour * HOUR)), 7)),
-    [store.status, store.orbits, place, hour],
-  )
+  useEffect(() => {
+    if (store.status === 'loading' || ready) return
 
-  const passes = withClouds(found.filter(pass => pass.end > now), forecast.raw)
+    return whenIdle(() => setLatest({ spot, found: searchPasses(store.orbits, place, hour) }))
+  }, [store.status, store.orbits, place, spot, hour, ready])
 
-  return { status: store.status, passes, retry: () => load(true) }
+  const found = store.status === 'loading' ? NONE : ready ?? (latest?.spot === spot ? latest.found : null)
+  const passes = withClouds((found ?? NONE).filter(pass => pass.end > now), forecast.raw)
+
+  return { status: found === null ? 'loading' : store.status, passes, retry: () => load(true) }
 }

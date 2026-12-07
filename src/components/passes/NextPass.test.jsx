@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import NextPass from './NextPass.jsx'
 
 
@@ -59,17 +59,35 @@ test('the earlier arrow is off on the first pass, with the count for screen read
 
   expect(html).toMatch(/aria-label="Earlier pass" aria-disabled="true"/)
   expect(html).toMatch(/aria-label="Later pass" aria-disabled="false"/)
-  expect(html).toContain('<span class="visually-hidden">Pass </span>1 of 2')
+  expect(html).toContain('<span class="step-count"><span class="visually-hidden">Pass </span>1 of 2</span>')
+  expect(html).toContain('<p class="visually-hidden" aria-live="polite"></p>')
 })
 
 test('under 10 minutes away it says to head outside, with a hidden countdown', () => {
-  const html = card({ now: new Date(PASSES[0].start.getTime() - 6 * MINUTE) })
+  const now = new Date(PASSES[0].start.getTime() - 6 * MINUTE)
+
+  vi.useFakeTimers({ now })
+
+  const html = card({ now })
+
+  vi.useRealTimers()
 
   expect(html).toContain('Head outside now!')
   expect(html).toMatch(/class="soon-count" aria-hidden="true">6:00</)
   expect(html).toContain('<span class="visually-hidden">6 minutes</span>')
   expect(html).not.toContain('in in')
   expect(html).toContain('next-pass soon')
+})
+
+test('the countdown starts from the clock right now, not from a second-old time', () => {
+  const now = new Date(PASSES[0].start.getTime() - 6 * MINUTE)
+
+  vi.useFakeTimers({ now: now.getTime() + 900 })
+
+  const html = card({ now })
+
+  vi.useRealTimers()
+  expect(html).toMatch(/class="soon-count" aria-hidden="true">5:59</)
 })
 
 test('during the pass it says where to look right now', () => {

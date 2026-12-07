@@ -4,7 +4,7 @@ import Chevron from '../ui/Chevron.jsx'
 import PressButton from '../ui/PressButton.jsx'
 import { brightWords } from '../../sky/passes/brightness.js'
 import { downloadPass } from '../../sky/passes/calendarFile.js'
-import { fistsUp, minutes, nightLabel, nowWords, passTime, stationName, steps, tip, until } from '../../sky/passes/passWords.js'
+import { fistsUp, minutes, nightLabel, nowWords, passTime, stationName, steps, stepWords, tip, until } from '../../sky/passes/passWords.js'
 import { Brightness, Clock, Cloud, Fist, Station, StepDot } from './passIcons.jsx'
 import PassPath from './PassPath.jsx'
 
@@ -12,8 +12,8 @@ import PassPath from './PassPath.jsx'
 
 // COUNTDOWN
 
-function Countdown({ start, now }) {
-  const [time, setTime] = useState(now.getTime())
+function Countdown({ start }) {
+  const [time, setTime] = useState(() => Date.now())
 
   useEffect(() => {
     const timer = setInterval(() => setTime(Date.now()), 1000)
@@ -55,6 +55,15 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
   const index = passes.findIndex(each => each.id === pass.id)
   const bright = brightWords(pass.mag)
   const when = `${nightLabel(pass, now, timeZone)} at ${passTime(pass.start, timeZone)}`
+  const [said, setSaid] = useState('')
+
+  function stepTo(by) {
+    const target = passes[index + by]
+
+    if (!target) return
+    setSaid(stepWords(target, now, timeZone))
+    onStep(by)
+  }
 
   return (
     <Card labelledBy="next-pass" className={urgent ? 'next-pass soon' : 'next-pass'}>
@@ -65,10 +74,12 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
             : <p className={urgent ? 'next-kicker soon' : 'next-kicker'}>{KICKERS[state]}</p>}
 
           <div className="next-step">
-            <button type="button" className="step-arrow" aria-label="Earlier pass" aria-disabled={index === 0} onClick={() => index > 0 && onStep(-1)}><Chevron left /></button>
-            <span className="step-count" aria-live="polite"><span className="visually-hidden">Pass </span>{index + 1} of {passes.length}</span>
-            <button type="button" className="step-arrow" aria-label="Later pass" aria-disabled={index === passes.length - 1} onClick={() => index < passes.length - 1 && onStep(1)}><Chevron /></button>
+            <button type="button" className="step-arrow" aria-label="Earlier pass" aria-disabled={index === 0} onClick={() => stepTo(-1)}><Chevron left /></button>
+            <span className="step-count"><span className="visually-hidden">Pass </span>{index + 1} of {passes.length}</span>
+            <button type="button" className="step-arrow" aria-label="Later pass" aria-disabled={index === passes.length - 1} onClick={() => stepTo(1)}><Chevron /></button>
           </div>
+
+          <p className="visually-hidden" aria-live="polite">{said}</p>
         </div>
 
         <h2 id="next-pass" tabIndex={-1}>
@@ -77,7 +88,7 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
         </h2>
 
         <p className="next-when">
-          {state === 'soon' && <><strong>Starts in <Countdown start={pass.start} now={now} /><span className="visually-hidden">{until(pass, now).replace(/^in /, '')}</span></strong><span>{when}</span></>}
+          {state === 'soon' && <><strong>Starts in <Countdown start={pass.start} /><span className="visually-hidden">{until(pass, now).replace(/^in /, '')}</span></strong><span>{when}</span></>}
           {state === 'happening' && <><strong>Happening now!</strong><span>{nowWords(pass, now)}</span></>}
           {state === 'next' && <><strong>{when}</strong><span>{until(pass, now)}</span></>}
         </p>
