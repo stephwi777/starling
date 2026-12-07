@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { MAX_TIME, MIN_TIME } from '../../sky/solarWords.js'
-import DayRuler, { rulerKey } from './DayRuler.jsx'
+import DayRuler, { rulerKey, ticksAround } from './DayRuler.jsx'
 import TimeControls from './TimeControls.jsx'
 import ViewControls from './ViewControls.jsx'
 
@@ -68,8 +68,8 @@ test('every view button has a name and the switch says whether it is on', () => 
 // RULER KEYS
 
 test('ruler keys move by the chosen unit and stop at the edges', () => {
-  expect(rulerKey('ArrowRight', new Date(2026, 0, 31).getTime(), 'months')).toBe(new Date(2026, 1, 28).getTime())
-  expect(rulerKey('PageUp', new Date(2026, 0, 1).getTime(), 'years')).toBe(new Date(2036, 0, 1).getTime())
+  expect(rulerKey('ArrowRight', Date.UTC(2026, 0, 31, 18), 'months', 'America/Chicago')).toBe(Date.UTC(2026, 1, 28, 18))
+  expect(rulerKey('PageUp', Date.UTC(2026, 0, 1, 18), 'years', 'America/Chicago')).toBe(Date.UTC(2036, 0, 1, 18))
   expect(rulerKey('Home', today, 'days')).toBe(MIN_TIME)
   expect(rulerKey('End', today, 'days')).toBe(MAX_TIME)
   expect(rulerKey('a', today, 'days')).toBeNull()
@@ -112,4 +112,23 @@ test('on a wide picture the hint is centered on the solar system, not on the pic
   const wide = css.match(/@container solar-wrap \(width >= 520px\) \{([\s\S]*?)\n\}/)[1]
 
   expect(wide).toMatch(/\.solar-hint \{[^}]*left: calc\(50% - 32px\);/)
+})
+
+
+
+// TIME ZONE
+
+test('the heading shows the date at your place', () => {
+  const evening = Date.UTC(2026, 11, 7, 3, 30)
+  const at = timeZone => renderToStaticMarkup(<TimeControls time={evening} onTime={() => {}} unit="days" onUnit={() => {}} playing={false} onPlaying={() => {}} still announce={() => {}} timeZone={timeZone} />)
+
+  expect(at('America/Chicago')).toContain('<h2>Sunday, December 6, 2026</h2>')
+  expect(at('Asia/Tokyo')).toContain('<h2>Monday, December 7, 2026</h2>')
+})
+
+test('the ruler’s month marks sit at midnight on the 1st at your place', () => {
+  const marks = ticksAround(Date.UTC(2026, 11, 7), 'days', 1000, 'Asia/Tokyo').filter(tick => tick.major)
+
+  expect(marks.map(tick => tick.text)).toContain('Jan')
+  expect(marks.find(tick => tick.text === 'Jan').t).toBe(Date.UTC(2026, 11, 31, 15))
 })

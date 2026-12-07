@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { MAX_TIME, MIN_TIME, UNITS, longDate, stepTime } from '../../sky/solarWords.js'
+import { MAX_TIME, MIN_TIME, UNITS, fromWallClock, longDate, stepTime, wallClock } from '../../sky/solarWords.js'
 import useSize from './useSize.js'
 
 
@@ -8,31 +8,31 @@ import useSize from './useSize.js'
 
 const SPACING = 14
 
-function ticksAround(time, unit, width) {
+export function ticksAround(time, unit, width, timeZone) {
   const ms = UNITS[unit].ms
   const half = width / 2
   const reach = (half / SPACING + 2) * ms
   const ticks = []
-  const cursor = new Date(time - reach)
+  const cursor = new Date(wallClock(time - reach, timeZone))
 
-  if (unit === 'months') cursor.setDate(1)
-  if (unit === 'years') cursor.setMonth(0, 1)
-  cursor.setHours(0, 0, 0, 0)
+  if (unit === 'months') cursor.setUTCDate(1)
+  if (unit === 'years') cursor.setUTCMonth(0, 1)
+  cursor.setUTCHours(0, 0, 0, 0)
 
-  while (cursor.getTime() < time + reach && ticks.length < 400) {
-    const t = cursor.getTime()
-    const major = unit === 'days' ? cursor.getDate() === 1 : unit === 'months' ? cursor.getMonth() === 0 : cursor.getFullYear() % 10 === 0
+  while (fromWallClock(cursor.getTime(), timeZone) < time + reach && ticks.length < 400) {
+    const t = fromWallClock(cursor.getTime(), timeZone)
+    const major = unit === 'days' ? cursor.getUTCDate() === 1 : unit === 'months' ? cursor.getUTCMonth() === 0 : cursor.getUTCFullYear() % 10 === 0
     const text = unit === 'days'
-      ? cursor.toLocaleDateString('en-US', { month: 'short' })
+      ? cursor.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' })
       : unit === 'months'
-        ? String(cursor.getFullYear())
-        : `${cursor.getFullYear()}s`
+        ? String(cursor.getUTCFullYear())
+        : `${cursor.getUTCFullYear()}s`
 
     ticks.push({ t, x: half + ((t - time) / ms) * SPACING, major, text })
 
-    if (unit === 'days') cursor.setDate(cursor.getDate() + 1)
-    if (unit === 'months') cursor.setMonth(cursor.getMonth() + 1)
-    if (unit === 'years') cursor.setFullYear(cursor.getFullYear() + 1)
+    if (unit === 'days') cursor.setUTCDate(cursor.getUTCDate() + 1)
+    if (unit === 'months') cursor.setUTCMonth(cursor.getUTCMonth() + 1)
+    if (unit === 'years') cursor.setUTCFullYear(cursor.getUTCFullYear() + 1)
   }
 
   return ticks
@@ -44,10 +44,10 @@ function ticksAround(time, unit, width) {
 
 const STEPS = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageDown: -10, PageUp: 10 }
 
-export function rulerKey(key, time, unit) {
+export function rulerKey(key, time, unit, timeZone) {
   if (key === 'Home') return MIN_TIME
   if (key === 'End') return MAX_TIME
-  if (STEPS[key]) return stepTime(time, unit, STEPS[key])
+  if (STEPS[key]) return stepTime(time, unit, STEPS[key], timeZone)
 
   return null
 }
@@ -56,11 +56,11 @@ export function rulerKey(key, time, unit) {
 
 // DAY RULER
 
-function DayRuler({ time, unit, onTime }) {
+function DayRuler({ time, unit, onTime, timeZone }) {
   const strip = useRef(null)
   const { width } = useSize(strip)
   const drag = useRef(null)
-  const ticks = ticksAround(time, unit, width)
+  const ticks = ticksAround(time, unit, width, timeZone)
   const half = width / 2
 
   function down(event) {
@@ -80,7 +80,7 @@ function DayRuler({ time, unit, onTime }) {
   }
 
   function key(event) {
-    const next = rulerKey(event.key, time, unit)
+    const next = rulerKey(event.key, time, unit, timeZone)
     if (next === null) return
 
     event.preventDefault()
@@ -97,7 +97,7 @@ function DayRuler({ time, unit, onTime }) {
       aria-valuemin={MIN_TIME}
       aria-valuemax={MAX_TIME}
       aria-valuenow={Math.round(time)}
-      aria-valuetext={longDate(time)}
+      aria-valuetext={longDate(time, timeZone)}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={stop}

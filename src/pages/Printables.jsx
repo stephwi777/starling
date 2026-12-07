@@ -48,8 +48,8 @@ function skyTime(dateString, hour, timeZone) {
   return new Date(noon.getTime() + (hour < 12 ? hour + 12 : hour - 12) * HOUR)
 }
 
-function madeWords(date) {
-  return `Made ${new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(date)}`
+function madeWords(date, timeZone) {
+  return `Made ${new Intl.DateTimeFormat('en-US', { timeZone, month: 'long', day: 'numeric', year: 'numeric' }).format(date)}`
 }
 
 
@@ -71,8 +71,8 @@ function Printables() {
   const options = { ...choices, paper: paperId, object: choices.object ?? suggested, skyDate }
   const paper = PAPERS[paperId]
   const chart = options.chart
-  const made = madeWords(now)
-  const sheetOptions = { ...options, advanced, year: now.getFullYear() }
+  const made = madeWords(now, place.timeZone)
+  const sheetOptions = { ...options, advanced, year: localParts(now, place.timeZone).year }
 
   function set({ paper: nextPaper, ...change }) {
     if (nextPaper) setPaperId(nextPaper)

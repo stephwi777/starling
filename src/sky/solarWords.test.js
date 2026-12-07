@@ -3,31 +3,58 @@ import { MAX_TIME, MIN_TIME, clampTime, kmWords, longDate, pickWords, stepTime, 
 
 
 
+// HELPERS
+
+const CHICAGO = 'America/Chicago'
+const TOKYO = 'Asia/Tokyo'
+
+function inZone(time, timeZone) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(new Date(time))
+
+  return Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]))
+}
+
+
+
 // STEPS
 
 test('stepping a month from the 31st lands on the last day of the next month', () => {
-  const next = new Date(stepTime(new Date(2027, 0, 31, 12).getTime(), 'months', 1))
+  const next = stepTime(Date.UTC(2027, 0, 31, 18), 'months', 1, CHICAGO)
 
-  expect([next.getMonth(), next.getDate()]).toEqual([1, 28])
+  expect(inZone(next, CHICAGO)).toMatchObject({ month: 2, day: 28 })
 })
 
 test('stepping a year from February 29 lands on February 28', () => {
-  const next = new Date(stepTime(new Date(2028, 1, 29, 12).getTime(), 'years', 1))
+  const next = stepTime(Date.UTC(2028, 1, 29, 18), 'years', 1, CHICAGO)
 
-  expect([next.getMonth(), next.getDate()]).toEqual([1, 28])
+  expect(inZone(next, CHICAGO)).toMatchObject({ month: 2, day: 28 })
 })
 
-test('stepping keeps the time of day', () => {
-  const next = new Date(stepTime(new Date(2026, 10, 26, 21, 15).getTime(), 'days', 3))
+test('stepping keeps the time of day, even across a clock change', () => {
+  const next = stepTime(Date.UTC(2026, 2, 7, 3, 15), 'days', 3, CHICAGO)
 
-  expect([next.getDate(), next.getHours(), next.getMinutes()]).toEqual([29, 21, 15])
+  expect(inZone(next, CHICAGO)).toMatchObject({ month: 3, day: 9, hour: 21, minute: 15 })
+})
+
+test('steps count days where your place is, not where your computer is', () => {
+  const late = Date.UTC(2026, 11, 31, 16)
+
+  expect(inZone(stepTime(late, 'months', 1, TOKYO), TOKYO)).toMatchObject({ year: 2027, month: 2, day: 1 })
+  expect(inZone(stepTime(late, 'months', 1, CHICAGO), CHICAGO)).toMatchObject({ year: 2027, month: 1, day: 31 })
 })
 
 test('dates stop at 1900 and 2100', () => {
-  expect(stepTime(new Date(1900, 0, 3).getTime(), 'days', -10)).toBe(MIN_TIME)
-  expect(stepTime(new Date(2100, 11, 1).getTime(), 'years', 1)).toBe(MAX_TIME)
+  expect(stepTime(Date.UTC(1900, 0, 3, 12), 'days', -10, CHICAGO)).toBe(MIN_TIME)
+  expect(stepTime(Date.UTC(2100, 11, 1, 12), 'years', 1, CHICAGO)).toBe(MAX_TIME)
   expect(clampTime(MAX_TIME + 1)).toBe(MAX_TIME)
   expect(clampTime(MIN_TIME - 1)).toBe(MIN_TIME)
+})
+
+test('the first and last dates read as January 1, 1900 and December 31, 2100 from Hawaii to Japan', () => {
+  for (const zone of ['Pacific/Honolulu', CHICAGO, 'Europe/London', TOKYO]) {
+    expect(longDate(MIN_TIME, zone)).toBe('Monday, January 1, 1900')
+    expect(longDate(MAX_TIME, zone)).toBe('Friday, December 31, 2100')
+  }
 })
 
 
@@ -45,7 +72,14 @@ test('distances in plain words', () => {
 })
 
 test('the date reads in full words', () => {
-  expect(longDate(new Date(2026, 10, 26).getTime())).toBe('Thursday, November 26, 2026')
+  expect(longDate(Date.UTC(2026, 10, 26, 18), CHICAGO)).toBe('Thursday, November 26, 2026')
+})
+
+test('the date is the one at your place, not on your computer', () => {
+  const evening = Date.UTC(2026, 11, 7, 3, 30)
+
+  expect(longDate(evening, CHICAGO)).toBe('Sunday, December 6, 2026')
+  expect(longDate(evening, TOKYO)).toBe('Monday, December 7, 2026')
 })
 
 test('picking a planet says its name and how far out it is, once', () => {

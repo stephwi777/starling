@@ -94,8 +94,8 @@ export function FinderChart({ paper, place, target, options, made, now }) {
     const center = hop ? middle(start, goal) : goal
     const fov = Math.min(90, Math.max(constellation ? 55 : 42, (hop ? angleBetween(start, goal) : 0) * 1.5 + 18))
 
-    return { goal, hop, center, fov, best: bestTonight(target, place, now), months: bestMonths(target, place, now.getFullYear()) }
-  }, [target, place, now, constellation])
+    return { goal, hop, center, fov, best: bestTonight(target, place, now), months: bestMonths(target, place, options.year) }
+  }, [target, place, now, options.year, constellation])
 
   const { goal, hop, center, fov, best, months } = plan
   const wide = { x: left, y: 104, w: usable, h: constellation ? 470 : 300 }
