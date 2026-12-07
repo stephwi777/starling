@@ -786,9 +786,17 @@ p.sun-today-panel {
 }
 
 .sun-today-aurora a {
-  color: var(--teal);
+  color: var(--beak);
   font-weight: 800;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
   white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .sun-today-aurora a:hover {
+    color: var(--frost);
+  }
 }
 
 
@@ -839,7 +847,7 @@ p.sun-today-panel {
 }
 
 .sun-today-credit {
-  margin-top: 40px;
+  margin-top: 36px;
   color: var(--mist);
   font-size: 0.85rem;
 }

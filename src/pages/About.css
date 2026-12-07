@@ -55,14 +55,15 @@
 }
 
 .about-body a {
-  color: var(--frost);
-  font-weight: 700;
-  text-underline-offset: 4px;
+  color: var(--beak);
+  font-weight: 800;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
 }
 
 @media (hover: hover) {
   .about-body a:hover {
-    color: var(--beak);
+    color: var(--frost);
   }
 }
 

@@ -24,8 +24,16 @@
 }
 
 .up-pass a {
-  color: var(--teal);
-  font-weight: 900;
+  color: var(--beak);
+  font-weight: 800;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+
+@media (hover: hover) {
+  .up-pass a:hover {
+    color: var(--frost);
+  }
 }
 
 
