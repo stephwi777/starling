@@ -1,5 +1,7 @@
-import { expect, test } from 'vitest'
-import { auroraLine, homeWeatherUrl, loadAuroraLine } from './auroraLine.js'
+import { beforeEach, expect, test } from 'vitest'
+import { auroraLine, loadAuroraLine } from './auroraLine.js'
+import { forgetForecasts } from '../sky/forecastStore.js'
+import { weatherUrl } from '../sky/weather.js'
 import { buildData, SOURCES } from '../sky/useAuroraData.js'
 
 
@@ -37,7 +39,9 @@ function fakeFetch(bodies) {
   return { asked, fetcher }
 }
 
-const bodies = (extra = {}) => ({ [SOURCES.ovation]: ovation(50, NIGHT), [SOURCES.kp]: kpRows([]), [homeWeatherUrl(DULUTH)]: weather(10, NIGHT), ...extra })
+beforeEach(forgetForecasts)
+
+const bodies = (extra = {}) => ({ [SOURCES.ovation]: ovation(50, NIGHT), [SOURCES.kp]: kpRows([]), [weatherUrl(DULUTH)]: weather(10, NIGHT), ...extra })
 
 
 
@@ -110,14 +114,19 @@ test('no data shows nothing', () => {
 
 // LOADING
 
-test('homeWeatherUrl asks for one point, two days, GMT', () => {
-  expect(homeWeatherUrl(DULUTH)).toBe('https://api.open-meteo.com/v1/forecast?latitude=46.78&longitude=-92.10&hourly=cloud_cover&forecast_days=2&timezone=GMT')
+test('home clouds come from the same forecast Tonight uses, downloaded once', async () => {
+  const { asked, fetcher } = fakeFetch(bodies())
+
+  await loadAuroraLine(DULUTH, NIGHT, { fetcher })
+  await loadAuroraLine(DULUTH, NIGHT, { fetcher })
+
+  expect(asked.filter(url => url === weatherUrl(DULUTH))).toHaveLength(1)
 })
 
 test('loads OVATION, Kp and home clouds and returns the line', async () => {
   const { asked, fetcher } = fakeFetch(bodies())
   expect(await loadAuroraLine(DULUTH, NIGHT, { fetcher })).toEqual({ text: LIKELY })
-  expect(asked.toSorted()).toEqual([SOURCES.ovation, SOURCES.kp, homeWeatherUrl(DULUTH)].toSorted())
+  expect(asked.toSorted()).toEqual([SOURCES.ovation, SOURCES.kp, weatherUrl(DULUTH)].toSorted())
 })
 
 test('a failed OVATION fetch gives null', async () => {
@@ -131,19 +140,19 @@ test('a failed Kp fetch gives null', async () => {
 })
 
 test('a failed weather fetch still gives the line without clouds', async () => {
-  const { fetcher } = fakeFetch(bodies({ [homeWeatherUrl(DULUTH)]: new TypeError('Failed to fetch') }))
+  const { fetcher } = fakeFetch(bodies({ [weatherUrl(DULUTH)]: new TypeError('Failed to fetch') }))
   expect(await loadAuroraLine(DULUTH, NIGHT, { fetcher })).toEqual({ text: LIKELY })
 })
 
 test('an odd weather reply only drops the clouds part, keeping the line', async () => {
   for (const odd of [{ hourly: { time: 'soon', cloud_cover: [90] } }, { hourly: { time: ['2026-12-06T04:00'], cloud_cover: 'lots' } }, { hourly: null }]) {
-    const { fetcher } = fakeFetch(bodies({ [homeWeatherUrl(DULUTH)]: odd }))
+    const { fetcher } = fakeFetch(bodies({ [weatherUrl(DULUTH)]: odd }))
     expect(await loadAuroraLine(DULUTH, NIGHT, { fetcher })).toEqual({ text: LIKELY })
   }
 })
 
 test('heavy home clouds from the loader add the clouds sentence', async () => {
-  const { fetcher } = fakeFetch(bodies({ [homeWeatherUrl(DULUTH)]: weather(95, NIGHT) }))
+  const { fetcher } = fakeFetch(bodies({ [weatherUrl(DULUTH)]: weather(95, NIGHT) }))
   expect((await loadAuroraLine(DULUTH, NIGHT, { fetcher })).text).toBe(`${LIKELY} Clouds may be in the way here.`)
 })
 

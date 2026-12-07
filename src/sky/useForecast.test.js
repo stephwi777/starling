@@ -22,12 +22,12 @@ test('a failed request for a new place does not keep the old place’s forecast'
 })
 
 test('a forecast another page already fetched shows right away', () => {
-  const saved = { raw: { hourly: {} }, refresh: 5 }
+  const saved = { hourly: {} }
   const fresh = { key: '', raw: null, status: 'loading' }
 
-  expect(shownForecast(fresh, saved, '39.1 -94.58')).toEqual({ key: '39.1 -94.58', raw: saved.raw, status: 'ready' })
+  expect(shownForecast(fresh, saved, '39.1 -94.58')).toEqual({ key: '39.1 -94.58', raw: saved, status: 'ready' })
 })
 
 test('without a saved forecast the request status shows', () => {
-  expect(shownForecast({ key: '', raw: null, status: 'loading' }, undefined, '39.1 -94.58')).toEqual({ raw: null, status: 'loading' })
+  expect(shownForecast({ key: '', raw: null, status: 'loading' }, null, '39.1 -94.58')).toEqual({ raw: null, status: 'loading' })
 })

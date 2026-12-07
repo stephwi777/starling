@@ -1,4 +1,5 @@
-import { expect, test } from 'vitest'
+import { beforeEach, expect, test } from 'vitest'
+import { forgetForecasts } from '../sky/forecastStore.js'
 import { cloudAnswer } from './cloudAnswer.js'
 import { gridPoints } from './cloudGrid.js'
 import { memoryStorage, PLACES, ST_LOUIS } from './cloudFixtures.js'
@@ -69,6 +70,8 @@ function fakeOpenMeteo({ home, grid, places = {} }) {
 }
 
 const ask = (fetcher, now = NOW) => cloudAnswer({ home: HOME, places: PLACES, now, fetcher, storage: memoryStorage() })
+
+beforeEach(forgetForecasts)
 
 
 

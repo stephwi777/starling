@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest'
 import { cloudAt } from './auroraPlaces.js'
-import { buildData, dueFeeds, weatherUrl } from './useAuroraData.js'
+import { buildData, dueFeeds, loadWeather, townsUrl } from './useAuroraData.js'
+import { forgetForecasts } from './forecastStore.js'
+import { weatherUrl as forecastUrl } from './weather.js'
 
 
 
@@ -52,12 +54,33 @@ test('clouds read from the nearest hour', () => {
   expect(cloudAt(null, NOW)).toBeNull()
 })
 
-test('the weather request asks for the place first, then the towns, in UTC', () => {
-  const url = weatherUrl({ latitude: 39.1, longitude: -94.58 })
+test('the towns’ clouds are asked for together, in UTC', () => {
+  const url = townsUrl()
 
-  expect(url).toMatch(/^https:\/\/api\.open-meteo\.com\/v1\/forecast\?latitude=39\.10,64\.80/)
-  expect(url).toContain('longitude=-94.58,-147.70')
+  expect(url).toMatch(/^https:\/\/api\.open-meteo\.com\/v1\/forecast\?latitude=64\.80/)
+  expect(url).toContain('longitude=-147.70')
   expect(url).toContain('hourly=cloud_cover&forecast_days=4&timezone=GMT')
+})
+
+test('home clouds come from the same forecast Tonight uses, then the towns follow', async () => {
+  const home = { latitude: 39.1, longitude: -94.58, timeZone: 'America/Chicago', country: 'US' }
+  const asked = []
+  const fetcher = async url => {
+    asked.push(url)
+
+    return { ok: true, json: async () => (url === townsUrl() ? [{ town: 1 }, { town: 2 }] : { home: true }) }
+  }
+
+  forgetForecasts()
+
+  expect(await loadWeather(home, { fetcher })).toEqual([{ home: true }, { town: 1 }, { town: 2 }])
+  expect(asked).toContain(forecastUrl(home))
+})
+
+test('a home clouds time in the place’s own time zone is read at the right moment', () => {
+  const series = { utc_offset_seconds: -21600, hourly: { time: ['2026-12-01T20:00', '2026-12-01T21:00'], cloud_cover: [80, 10] } }
+
+  expect(cloudAt(series, new Date('2026-12-02T03:00:00Z'))).toBe(10)
 })
 
 

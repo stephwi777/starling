@@ -1,4 +1,5 @@
-import { weatherUrl, nightWeather } from '../sky/weather.js'
+import { forecastFor } from '../sky/forecastStore.js'
+import { nightWeather } from '../sky/weather.js'
 import { buildNight } from '../sky/night.js'
 import { bestWindow, shortVerdict } from '../sky/best.js'
 
@@ -12,13 +13,9 @@ const UNAVAILABLE = 'Couldn’t get clouds right now.'
 
 // CLOUDS
 
-export async function placeNight(place, now, { signal, fetcher = fetch } = {}) {
+export async function placeNight(place, now, { signal, fetcher } = {}) {
   try {
-    const response = await fetcher(weatherUrl({ latitude: place.latitude, longitude: place.longitude, timeZone: 'auto' }), { signal })
-
-    if (!response.ok) return null
-
-    const raw = await response.json()
+    const raw = await forecastFor({ ...place, timeZone: place.timeZone ?? 'auto' }, { signal, fetcher })
     const night = buildNight({ ...place, timeZone: raw.timezone }, 0, now)
 
     return { night, clouds: nightWeather(raw, night)?.clouds ?? null, timeZone: raw.timezone }

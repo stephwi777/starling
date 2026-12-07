@@ -2,6 +2,7 @@ import { fetchJson } from '../fetchWithin.js'
 import { estimateGrid } from '../sky/auroraGrid.js'
 import { viewLines } from '../sky/auroraLines.js'
 import { cloudAt } from '../sky/auroraPlaces.js'
+import { forecastFor } from '../sky/forecastStore.js'
 import { firstBlock, makeBlocks, sunAltitude } from '../sky/auroraTimes.js'
 import { judge } from '../sky/auroraWords.js'
 import { buildData, SOURCES } from '../sky/useAuroraData.js'
@@ -66,10 +67,6 @@ export function auroraLine(data, home) {
 
 // LOADING
 
-export function homeWeatherUrl(home) {
-  return `https://api.open-meteo.com/v1/forecast?latitude=${home.latitude.toFixed(2)}&longitude=${home.longitude.toFixed(2)}&hourly=cloud_cover&forecast_days=2&timezone=GMT`
-}
-
 async function grab(url, signal, fetcher) {
   try {
     return await fetchJson(url, { signal, fetcher })
@@ -81,7 +78,15 @@ async function grab(url, signal, fetcher) {
 }
 
 export async function loadAuroraLine(home, now, { signal, fetcher } = {}) {
-  const [ovation, kp, weather] = await Promise.all([SOURCES.ovation, SOURCES.kp, homeWeatherUrl(home)].map(url => grab(url, signal, fetcher)))
+  const [ovation, kp, weather] = await Promise.all([
+    grab(SOURCES.ovation, signal, fetcher),
+    grab(SOURCES.kp, signal, fetcher),
+    forecastFor(home, { signal, fetcher }).catch(error => {
+      if (error.name === 'AbortError') throw error
+
+      return null
+    }),
+  ])
 
   if (!ovation || !kp) return null
 
