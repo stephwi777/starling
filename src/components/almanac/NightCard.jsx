@@ -1,8 +1,19 @@
 import { Link } from 'react-router'
 import { addDays, noonOf } from '../../sky/almanac/days.js'
-import { nightOf } from '../../sky/almanac/events.js'
+import { nightOf, sunDay } from '../../sky/almanac/events.js'
 import { fmt, span } from '../../sky/almanac/words.js'
 import { hoursWords } from '../../sky/darkPanel.js'
+
+
+
+// WORDS
+
+function nightWords(night, sun) {
+  if (night.sunset && night.sunrise) return hoursWords(night.sunrise - night.sunset)
+  if (night.sunset) return 'More than a day'
+
+  return sun.high < 0 ? 'The Sun stays down all day' : 'No sunset'
+}
 
 
 
@@ -20,7 +31,7 @@ function NightCard({ place, d, showForecast }) {
       <dl className="rows">
         <div>
           <dt><span>Night<small>Sunset to sunrise</small></span></dt>
-          <dd>{night.sunset && night.sunrise ? hoursWords(night.sunrise - night.sunset) : 'No sunset'}</dd>
+          <dd>{nightWords(night, sunDay(place, d))}</dd>
         </div>
         <div>
           <dt><span>Fully dark<small>Sun more than 18° down</small></span></dt>

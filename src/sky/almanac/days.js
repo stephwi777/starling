@@ -81,6 +81,10 @@ export function noonOf(d, timeZone) {
   return localAt(d, 12, timeZone)
 }
 
+export function atHour(d, hour, timeZone) {
+  return localAt(d, hour, timeZone)
+}
+
 export function bounds(d, timeZone) {
   return { start: localMidnight(d, timeZone), end: localMidnight(addDays(d, 1), timeZone) }
 }
@@ -91,9 +95,16 @@ export function todayOf(timeZone, now = new Date()) {
   return { year, month, day }
 }
 
+export function skipped(d, timeZone) {
+  const { start, end } = bounds(d, timeZone)
+
+  return end <= start
+}
+
 export function clockShift(d, timeZone) {
   const { start, end } = bounds(d, timeZone)
 
+  if (end <= start) return null
   if (end - start > DAY) return 'back'
   if (end - start < DAY) return 'forward'
 

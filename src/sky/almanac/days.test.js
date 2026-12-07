@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest'
-import { addDays, addMonths, bounds, clockShift, daysIn, fromKey, keyOf, localMidnight, noonOf } from './days.js'
+import { addDays, addMonths, atHour, bounds, clockShift, daysIn, fromKey, keyOf, localMidnight, noonOf, skipped } from './days.js'
 
 
 
@@ -59,4 +59,21 @@ test('a clock change at midnight still starts the day on that date', () => {
 
   expect(end - start).toBe(23 * 60 * 60 * 1000)
   expect(clockShift(d, 'Asia/Beirut')).toBe('forward')
+})
+
+
+
+// SKIPPED DAYS
+
+test('a date the clocks jumped over is a skipped day', () => {
+  expect(skipped({ year: 2011, month: 12, day: 30 }, 'Pacific/Apia')).toBe(true)
+  expect(skipped({ year: 2011, month: 12, day: 29 }, 'Pacific/Apia')).toBe(false)
+  expect(skipped({ year: 2026, month: 11, day: 1 }, ZONE)).toBe(false)
+})
+
+test('a clock hour falls where the clock really shows it on a 25-hour day', () => {
+  const d = { year: 2026, month: 11, day: 1 }
+
+  expect(atHour(d, 6, ZONE).toISOString()).toBe('2026-11-01T12:00:00.000Z')
+  expect(atHour(d, 24, ZONE).getTime()).toBe(bounds(d, ZONE).end.getTime())
 })

@@ -1,8 +1,8 @@
 import { phaseName, moonAt } from '../moonFacts.js'
 import { hoursWords } from '../darkPanel.js'
-import { addDays, daysIn, keyOf, noonOf } from './days.js'
+import { addDays, daysIn, keyOf, noonOf, skipped } from './days.js'
 import { bodyDay, nightOf, planetFacts, sunDay } from './events.js'
-import { brightness, changeWords, dayLengthWords, fmt, span, time } from './words.js'
+import { brightness, changeWords, dayLengthWords, fmt, span, sunMissing, time, twilightMissing } from './words.js'
 
 
 
@@ -15,6 +15,12 @@ export const TOPICS = [
   { id: 'moon', name: 'Moon' },
   { id: 'planets', name: 'Planets' },
 ]
+
+
+
+// SETTINGS
+
+const TWILIGHT = [['astroDawn', -18], ['nauticalDawn', -12], ['civilDawn', -6], ['civilDusk', -6], ['nauticalDusk', -12], ['astroDusk', -18]]
 
 
 
@@ -42,8 +48,8 @@ function sunRow(place, day, details) {
   const before = sunDay(place, addDays(day, -1))
 
   return [
-    cell(time(sun.rise, tz), degrees(sun.riseAz, details)),
-    cell(time(sun.set, tz), degrees(sun.setAz, details)),
+    cell(time(sun.rise, tz) ?? sunMissing(sun), degrees(sun.riseAz, details)),
+    cell(time(sun.set, tz) ?? sunMissing(sun), degrees(sun.setAz, details)),
     cell(dayLengthWords(sun, details)),
     cell(sun.length && before.length ? changeWords(sun.length - before.length, details) : null),
     cell(sun.top && time(sun.top.time, tz), upWords(sun.top, details)),
@@ -53,7 +59,7 @@ function sunRow(place, day, details) {
 function twilightRow(place, day) {
   const sun = sunDay(place, day)
 
-  return [sun.astroDawn, sun.nauticalDawn, sun.civilDawn, sun.civilDusk, sun.nauticalDusk, sun.astroDusk].map(at => cell(time(at, place.timeZone)))
+  return TWILIGHT.map(([key, altitude]) => cell(time(sun[key], place.timeZone) ?? twilightMissing(sun, altitude)))
 }
 
 function nightRow(place, day) {
@@ -119,7 +125,7 @@ export function monthTable(place, topic, planet, d, details) {
     title: `${name} in ${fmt(noonOf(d, place.timeZone), place.timeZone, { month: 'long', year: 'numeric' })}`,
     groups: layout.groups,
     columns: layout.columns,
-    rows: days.map(day => ({ day, cells: layout.row(place, day, details, planet) })),
+    rows: days.map(day => ({ day, cells: skipped(day, place.timeZone) ? layout.columns.map(() => cell('Skipped')) : layout.row(place, day, details, planet) })),
   }
 }
 

@@ -10,6 +10,7 @@ import { fmt, lengthWords, time } from './words.js'
 // SETTINGS
 
 const DAY_MINUTES = 1440
+const DAY = 24 * 60 * 60 * 1000
 
 const STEPS = [
   ['astroDawn', 'astro'],
@@ -69,8 +70,19 @@ export function segments(sun, timeZone) {
 
 // SUMMARY
 
+function fromNoon(day, field, timeZone) {
+  const at = day.sun[field]
+  const peak = day.sun.top?.time ?? noonOf(day.d, timeZone)
+  let shift = 0
+
+  if (field === 'set' && at < peak) shift = DAY
+  if (field === 'rise' && at > peak) shift = -DAY
+
+  return at - noonOf(day.d, timeZone) + shift
+}
+
 function pick(list, field, timeZone, better) {
-  return list.reduce((best, day) => (better(minutesOf(day.sun[field], timeZone), minutesOf(best.sun[field], timeZone)) ? day : best))
+  return list.reduce((best, day) => (better(fromNoon(day, field, timeZone), fromNoon(best, field, timeZone)) ? day : best))
 }
 
 function monthSummary(place, year, month, days) {

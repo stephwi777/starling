@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest'
-import { brightness, dayLengthWords, changeWords, flipNote, lengthWords, missingWords, span, time, zoneWords } from './words.js'
+import { brightness, clockWords, dayLengthWords, changeWords, flipNote, lengthWords, missingWords, span, sunMissing, time, twilightMissing, zoneWords } from './words.js'
 
 
 
@@ -66,4 +66,38 @@ test('day length says up or down all day only when the Sun neither rises nor set
   expect(dayLengthWords({ rise: null, set: null, length: null, startBand: 'civil' }, false)).toBe('Down all day')
   expect(dayLengthWords({ rise: 1, set: null, length: null, startBand: 'civil' }, false)).toBe('Rises and stays up')
   expect(dayLengthWords({ rise: null, set: 1, length: null, startBand: 'day' }, false)).toBe('Sets and stays down')
+})
+
+
+
+// CLOCK CHANGES
+
+test('the clock change says how big it really is', () => {
+  expect(clockWords({ year: 2026, month: 11, day: 1 }, ZONE)).toBe('Clocks go back an hour today.')
+  expect(clockWords({ year: 2026, month: 3, day: 8 }, ZONE)).toBe('Clocks go forward an hour today.')
+  expect(clockWords({ year: 2026, month: 10, day: 4 }, 'Australia/Lord_Howe')).toBe('Clocks go forward half an hour today.')
+  expect(clockWords({ year: 2026, month: 4, day: 5 }, 'Australia/Lord_Howe')).toBe('Clocks go back half an hour today.')
+  expect(clockWords({ year: 2026, month: 11, day: 26 }, ZONE)).toBeNull()
+  expect(clockWords({ year: 2011, month: 12, day: 30 }, 'Pacific/Apia')).toBeNull()
+})
+
+
+
+// MISSING TIMES
+
+test('a missing time says why when the Sun never gets that high or low', () => {
+  const up = { low: 3, high: 45 }
+  const light = { low: -15, high: 50 }
+  const dim = { low: -30, high: -10 }
+  const dark = { low: -40, high: -20 }
+  const crossing = { low: -30, high: 40 }
+
+  expect(sunMissing(up)).toBe('Up all day')
+  expect(sunMissing(dark)).toBe('Down all day')
+  expect(sunMissing(crossing)).toBe('None')
+  expect(twilightMissing(up, -6)).toBe('Up all day')
+  expect(twilightMissing(light, -18)).toBe('Twilight all night')
+  expect(twilightMissing(dim, -6)).toBe('Sun too low')
+  expect(twilightMissing(dark, -6)).toBe('Dark all day')
+  expect(twilightMissing(crossing, -18)).toBe('None')
 })

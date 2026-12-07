@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, test } from 'vitest'
 import { SAMPLE_PLACE } from '../../place/placeStorage.js'
 import { sunDay } from './events.js'
 import { segments, yearCsv, yearDays, yearLine, yearSummary } from './year.js'
@@ -53,4 +53,16 @@ describe('almanac year', () => {
     expect(csv.split('\n')[0]).toBe('Date,Astronomical dawn,Nautical dawn,Civil dawn,Sunrise,Sunset,Civil dusk,Nautical dusk,Astronomical dusk,Day length')
     expect(csv.trim().split('\n')).toHaveLength(366)
   })
+})
+
+
+
+// AFTER-MIDNIGHT SUNSETS
+
+test('a sunset just after midnight counts as the latest sunset of the month', () => {
+  const reykjavik = { latitude: 64.15, longitude: -21.94, timeZone: 'Atlantic/Reykjavik' }
+  const summary = yearSummary(reykjavik, yearDays(reykjavik, 2026))
+
+  expect(summary.months[5].set).toMatch(/^12:0\dam on 2\d$/)
+  expect(summary.months[5].rise).toMatch(/^2:5\dam on \d+$/)
 })

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { MAX, MIN, clockShift, fromKey, keyOf, noonOf } from '../../sky/almanac/days.js'
-import { fmt, zoneWords } from '../../sky/almanac/words.js'
+import { MAX, MIN, fromKey, keyOf, noonOf } from '../../sky/almanac/days.js'
+import { clockWords, fmt, zoneWords } from '../../sky/almanac/words.js'
 
 
 
@@ -88,7 +88,7 @@ function CopyLink() {
 function AlmanacControls({ place, isHome, d, view, details, onDate, onStep, onToday, onView, onDetails, onChangePlace, onHome }) {
   const timeZone = place.timeZone
   const where = place.region ? `${place.name}, ${place.region}` : place.name
-  const shift = view === 'day' ? clockShift(d, timeZone) : null
+  const shift = view === 'day' ? clockWords(d, timeZone) : null
   const unit = view
 
   return (
@@ -126,7 +126,7 @@ function AlmanacControls({ place, isHome, d, view, details, onDate, onStep, onTo
       <div className="control-row">
         <p className="zone">
           Times in {zoneWords(noonOf(d, timeZone), timeZone)}.
-          {shift && ` Clocks ${shift === 'back' ? 'go back' : 'go forward'} an hour today.`}
+          {shift && ` ${shift}`}
           {d.year < 1970 && ' Time zones before 1970 may be off by an hour in some places.'}
         </p>
 

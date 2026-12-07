@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { bounds } from '../../sky/almanac/days.js'
+import { atHour, bounds } from '../../sky/almanac/days.js'
 import { BODIES, sunBands, upRuns } from '../../sky/almanac/events.js'
 import BodyIcon from './BodyIcon.jsx'
 import { BANDS, BAND_COLOR } from './bands.js'
@@ -89,7 +89,7 @@ function DayStrip({ place, d, angle, now }) {
       ))}
 
       <div className="strip-ticks">
-        {TICKS.map(([hour, name]) => <span key={hour} className={hour % 12 ? 'minor' : null} style={{ left: `${(hour / 24) * 100}%` }}>{name}</span>)}
+        {TICKS.map(([hour, name]) => <span key={hour} className={hour % 12 ? 'minor' : null} style={{ left: left(atHour(d, hour, place.timeZone)) }}>{name}</span>)}
       </div>
     </div>
   )

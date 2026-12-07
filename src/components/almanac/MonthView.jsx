@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { bounds, keyOf, noonOf } from '../../sky/almanac/days.js'
+import { bounds, keyOf, noonOf, skipped } from '../../sky/almanac/days.js'
 import { PLANETS } from '../../sky/almanac/events.js'
 import { TOPICS, monthTable, toCsv } from '../../sky/almanac/month.js'
 import { fmt } from '../../sky/almanac/words.js'
@@ -18,12 +18,16 @@ const DAY = 24 * 60 * 60 * 1000
 
 function DateCell({ place, day, onOpenDay }) {
   const { start, end } = bounds(day, place.timeZone)
-  const shift = end - start === DAY ? null : end - start > DAY ? 'Clocks go back' : 'Clocks go forward'
+  const noon = noonOf(day, place.timeZone)
+  const label = `${fmt(noon, place.timeZone, { weekday: 'long', month: 'long', day: 'numeric' })}: open this day`
+  let shift = end - start === DAY ? null : end - start > DAY ? 'Clocks go back' : 'Clocks go forward'
+
+  if (skipped(day, place.timeZone)) shift = 'Date skipped'
 
   return (
     <th scope="row">
-      <button type="button" className="date-link" onClick={() => onOpenDay(day)}>
-        <span>{fmt(noonOf(day, place.timeZone), place.timeZone, { weekday: 'short' })}</span> {day.day}
+      <button type="button" className="date-link" aria-label={label} onClick={() => onOpenDay(day)}>
+        <span>{fmt(noon, place.timeZone, { weekday: 'short' })}</span> {day.day}
       </button>
       {shift && <small>{shift}</small>}
     </th>

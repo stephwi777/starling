@@ -38,3 +38,15 @@ test('today’s row stands out and the clock change is noted', () => {
 test('every date opens that day', () => {
   expect(month().match(/class="date-link"/g)).toHaveLength(30)
 })
+
+test('each date button tells screen readers the full date and that it opens the day', () => {
+  expect(month()).toContain('aria-label="Thursday, November 26: open this day"')
+})
+
+test('a skipped date is marked as skipped, not as a clock change', () => {
+  const apia = { latitude: -13.83, longitude: -171.76, timeZone: 'Pacific/Apia' }
+  const html = month({ place: apia, d: { year: 2011, month: 12, day: 1 }, today: '2026-11-26' })
+
+  expect(html).toContain('<small>Date skipped</small>')
+  expect(html).not.toContain('Clocks go forward')
+})

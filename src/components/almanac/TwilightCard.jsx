@@ -1,7 +1,7 @@
 import { addDays } from '../../sky/almanac/days.js'
 import { sunDay } from '../../sky/almanac/events.js'
 import { changeWords, dayLengthWords, span, time } from '../../sky/almanac/words.js'
-import { where } from '../../sky/words.js'
+import { compass, where } from '../../sky/words.js'
 import { BAND_COLOR } from './bands.js'
 
 
@@ -10,7 +10,8 @@ import { BAND_COLOR } from './bands.js'
 
 function twilightRows(sun, details) {
   const top = sun.top
-  const noonGloss = top && (details ? `Sun ${top.alt.toFixed(1)}° up` : `Sun at its highest, ${where(top.alt, top.az).toLowerCase()}`)
+  const position = top && (top.alt < 0 ? `still below the horizon in the ${compass(top.az)}` : where(top.alt, top.az).toLowerCase())
+  const noonGloss = top && (details ? `Sun ${top.alt.toFixed(1)}° up` : `Sun at its highest, ${position}`)
 
   return [
     { band: 'astro', name: 'Astronomical dawn', gloss: 'The first hint of light', at: sun.astroDawn },

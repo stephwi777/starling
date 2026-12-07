@@ -82,6 +82,8 @@ export function sunDay(place, d) {
     const base = bodyDay(place, 'Sun', d)
     const nextSet = base.rise && Astronomy.SearchRiseSet('Sun', observer, -1, base.rise, 1)
     const length = nextSet ? nextSet.date - base.rise : null
+    const highest = Astronomy.SearchHourAngle('Sun', observer, 0, start, 1)
+    const lowest = Astronomy.SearchHourAngle('Sun', observer, 12, start, 1)
 
     return {
       ...base,
@@ -96,6 +98,8 @@ export function sunDay(place, d) {
       nauticalDusk: at(-1, -12),
       astroDusk: at(-1, -18),
       length,
+      high: highest.hor.altitude,
+      low: lowest.hor.altitude,
       startBand: bandOf(sky(observer, 'Sun', start).alt),
     }
   })

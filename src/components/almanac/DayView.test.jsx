@@ -52,3 +52,21 @@ test('the forecast link shows only for the home place in the next week', () => {
   expect(day({ soon: true })).toContain('See the forecast on Tonight')
   expect(day({ soon: true, isHome: false })).not.toContain('See the forecast on Tonight')
 })
+
+test('a polar-night day says the Sun stays down and below the horizon', () => {
+  const html = day({ place: TROMSO, d: { year: 2026, month: 12, day: 21 } })
+
+  expect(html).toContain('Sun at its highest, still below the horizon in the south')
+  expect(html).toContain('The Sun stays down all day')
+  expect(html).not.toContain('<dd>No sunset</dd>')
+})
+
+test('a skipped date says so plainly with no empty rows', () => {
+  const apia = { name: 'Apia', latitude: -13.83, longitude: -171.76, timeZone: 'Pacific/Apia' }
+  const html = day({ place: apia, d: { year: 2011, month: 12, day: 30 } })
+
+  expect(html).toContain('This date was skipped here: clocks jumped a whole day, straight from Thursday, December 29 to Saturday, December 31.')
+  expect(html).not.toContain('No sunrise today')
+  expect(html).not.toContain('class="strip"')
+  expect(html).not.toContain('NaN')
+})
