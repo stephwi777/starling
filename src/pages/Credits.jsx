@@ -130,9 +130,9 @@ const sources = [
   {
     planet: 'night',
     tone: 'light',
-    size: '480px',
+    size: '540px',
     name: 'MapLibre, OpenFreeMap and OpenStreetMap',
-    use: 'The Sky map: how bright the night sky is, city lights from space, and places to go stargazing.',
+    use: 'The Sky map: how bright the night sky is, Earth’s city lights at night, and stargazing places: certified dark sky places, parks, campgrounds, viewpoints and observatories.',
     credits: [
       { text: 'MapLibre GL JS, BSD 3-Clause License', href: 'https://maplibre.org' },
       { text: 'Map: OpenFreeMap © OpenMapTiles', href: 'https://openfreemap.org' },
