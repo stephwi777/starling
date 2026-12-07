@@ -197,12 +197,9 @@
 }
 
 .sun-today-views button[aria-pressed="true"] {
-  background: var(--frost);
-  color: var(--ink);
-}
-
-.sun-today-views [data-view="magnetic"][aria-pressed="true"] span {
-  box-shadow: 0 0 0 1.5px var(--ink);
+  background: var(--raised);
+  color: var(--frost);
+  box-shadow: inset 0 0 0 2px var(--frost);
 }
 
 @media (max-width: 419px) {

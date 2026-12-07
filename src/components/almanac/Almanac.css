@@ -147,8 +147,8 @@
 }
 
 .almanac .views button[aria-pressed='true'] {
-  background: var(--raised);
-  color: var(--frost);
+  background: var(--teal);
+  color: var(--ink);
 }
 
 .almanac .zone {
