@@ -1,6 +1,6 @@
 import { usePlace } from '../place/usePlace.js'
 import { useNow } from '../sky/useNow.js'
-import { useConstellation } from '../sky/useConstellation.js'
+import { useConstellationState } from '../sky/useConstellation.js'
 import { useApod } from '../sky/learn/useApod.js'
 import ApodCard from '../components/learn/ApodCard.jsx'
 import ConstellationCard from '../components/learn/ConstellationCard.jsx'
@@ -11,7 +11,7 @@ import './Learn.css'
 
 // PAGE
 
-export function LearnView({ apod, status, constellation }) {
+export function LearnView({ apod, status, constellation, constellationFailed = false }) {
   return (
     <main className="learn-page">
       <title>Learn | Starling</title>
@@ -24,7 +24,7 @@ export function LearnView({ apod, status, constellation }) {
 
         <div className="learn-top-row">
           <ApodCard apod={apod} status={status} />
-          <ConstellationCard constellation={constellation} />
+          <ConstellationCard constellation={constellation} failed={constellationFailed} />
         </div>
 
         <Shelf />
@@ -40,10 +40,10 @@ export function LearnView({ apod, status, constellation }) {
 function Learn() {
   const { place } = usePlace()
   const now = useNow()
-  const constellation = useConstellation(now, place)
+  const { constellation, failed } = useConstellationState(now, place)
   const { apod, status } = useApod()
 
-  return <LearnView apod={apod} status={status} constellation={constellation} />
+  return <LearnView apod={apod} status={status} constellation={constellation} constellationFailed={failed} />
 }
 
 export default Learn

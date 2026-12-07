@@ -29,6 +29,10 @@ test('it still renders before the constellation has loaded', () => {
   expect(() => page({ constellation: null })).not.toThrow()
 })
 
+test('a constellation that failed to load says so instead of vanishing', () => {
+  expect(page({ constellation: null, constellationFailed: true })).toContain('Couldn’t load this month’s constellation right now.')
+})
+
 test('a southern-hemisphere constellation renders the same as any other', () => {
   const scorpius = SKY_SHAPES.find(shape => shape.name === 'Scorpius')
   expect(page({ constellation: scorpius })).toContain('Scorpius')

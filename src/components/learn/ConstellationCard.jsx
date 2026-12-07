@@ -1,4 +1,5 @@
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
+import ApodPlaceholder from './ApodPlaceholder.jsx'
 import { brightestStars } from '../../sky/learn/constellationStars.js'
 import { artFor } from '../../sky/learn/constellationArt.js'
 
@@ -6,10 +7,8 @@ import { artFor } from '../../sky/learn/constellationArt.js'
 
 // CONSTELLATION CARD
 
-function ConstellationCard({ constellation }) {
-  if (!constellation) return null
-
-  const art = artFor(constellation.name)
+function ConstellationCard({ constellation, failed = false }) {
+  const art = constellation && artFor(constellation.name)
 
   return (
     <section className="learn-con" aria-labelledby="con-h">
@@ -17,24 +16,30 @@ function ConstellationCard({ constellation }) {
 
       <div className="learn-con-media">
         <div className="learn-con-photo">
-          {art
-            ? <img src={art.src} alt={`An antique engraving of ${constellation.name}`} />
-            : <SkyIcon object={constellation} />}
+          {!constellation && <ApodPlaceholder />}
+          {art && <img src={art.src} alt={`An antique engraving of ${constellation.name}`} />}
+          {constellation && !art && <SkyIcon object={constellation} />}
         </div>
       </div>
 
-      <h3>{constellation.name}</h3>
-      <p>{constellation.hint}</p>
-      {art && <p className="learn-con-credit">{art.credit}</p>}
+      {!constellation && <p>{failed ? 'Couldn’t load this month’s constellation right now.' : 'Loading this month’s constellation…'}</p>}
 
-      <ul className="learn-con-stars">
-        {brightestStars(constellation.name).map(star => (
-          <li key={star.id}>
-            <SkyIcon object={{ kind: 'star', tint: star.tint, mag: star.mag }} />
-            {star.tint ? `${star.id} · ${star.tint}` : star.id}
-          </li>
-        ))}
-      </ul>
+      {constellation && (
+        <>
+          <h3>{constellation.name}</h3>
+          <p>{constellation.hint}</p>
+          {art && <p className="learn-con-credit">{art.credit}</p>}
+
+          <ul className="learn-con-stars">
+            {brightestStars(constellation.name).map(star => (
+              <li key={star.id}>
+                <SkyIcon object={{ kind: 'star', tint: star.tint, mag: star.mag }} />
+                {star.tint ? `${star.id} · ${star.tint}` : star.id}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   )
 }
