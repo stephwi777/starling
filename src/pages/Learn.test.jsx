@@ -30,7 +30,7 @@ test('it still renders before the constellation has loaded', () => {
 })
 
 test('a constellation that failed to load says so instead of vanishing', () => {
-  expect(page({ constellation: null, constellationFailed: true })).toContain('Couldn’t load this month’s constellation right now.')
+  expect(page({ constellation: null, constellationFailed: true })).toContain('Couldn’t get this month’s constellation right now.')
 })
 
 test('a southern-hemisphere constellation renders the same as any other', () => {

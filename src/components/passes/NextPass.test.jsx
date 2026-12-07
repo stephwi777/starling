@@ -47,11 +47,11 @@ test('the next pass card has the station, the time in two lines, facts, steps, a
   expect(html).toContain('<strong>Tonight at 6:12pm</strong><span>in about 2 hours</span>')
   expect(html).toContain('class="fact-bright"')
   expect(html).toContain('Brighter than any star')
-  expect(html).toContain('5 fists high')
+  expect(html).toContain('5 fists up')
   expect(html).toContain('6 minutes')
   expect(html.match(/<li><svg/g).length).toBeGreaterThanOrEqual(3)
   expect(html.match(/class="next-tip"/g)).toHaveLength(1)
-  expect(html).toContain('Add to my calendar')
+  expect(html).toContain('Add to calendar')
 })
 
 test('the earlier arrow is off on the first pass, with the count for screen readers', () => {
@@ -97,10 +97,10 @@ test('during the pass it says where to look right now', () => {
   expect(html).toContain('Look about 5 fists up in the south-southwest')
 })
 
-test('a picked pass swaps the kicker for Back to next pass', () => {
+test('a picked pass swaps the kicker for Back to the next pass', () => {
   const html = card({ pass: PASSES[1], picked: true })
 
-  expect(html).toContain('Back to next pass')
+  expect(html).toContain('Back to the next pass')
   expect(html).not.toContain('>Next pass<')
   expect(html).toContain('Tiangong')
   expect(html).toContain('Clouds likely')
@@ -110,7 +110,7 @@ test('Advanced mode shows the magnitude and degrees', () => {
   const html = card({ advanced: true })
 
   expect(html).toContain('Magnitude -3.4')
-  expect(html).toContain('48° high')
+  expect(html).toContain('48° up')
   expect(html).toContain('next-steps exact')
 })
 
@@ -119,11 +119,11 @@ test('a picked pass that is happening says where to look, and keeps the way back
   const html = card({ pass: PASSES[1], picked: true, now: PASSES[1].peak })
 
   expect(html).toContain('Happening now!')
-  expect(html).toContain('Back to next pass')
+  expect(html).toContain('Back to the next pass')
   expect(html).not.toContain('minutes</span></p>')
 })
 
-test('the heading can take focus, for after Back to next pass', () => {
+test('the heading can take focus, for after Back to the next pass', () => {
   expect(card()).toContain('<h2 id="next-pass" tabindex="-1">')
 })
 

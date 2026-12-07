@@ -27,7 +27,7 @@ export function SkyColorsView({ place, isSample, status, days, advanced, onRetry
 
       <div className="inner">
         <ToolTitle>Sky colors</ToolTitle>
-        <p className="colors-intro">Colorful sunsets, rainbows, moonbows and halos: here’s when to look!</p>
+        <p className="colors-intro">Colorful sunsets, rainbows, moonbows and halos: here’s when to look.</p>
         <p className="colors-place">{where}{isSample && ' (sample)'} · {days[0].weekday} to {days.at(-1).weekday}</p>
 
 

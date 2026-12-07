@@ -122,7 +122,7 @@ function YearList({ place, start, filters, south, onPick }) {
 
       {(working || everything.length > 0) && (
         <div className="year-actions">
-          <button type="button" className="soft-button" disabled={working} onClick={addAll}>Add all to your calendar</button>
+          <button type="button" className="soft-button" disabled={working} onClick={addAll}>Add all to calendar</button>
           <p>Works with Apple, Google and Outlook. Follows your checklist and search.</p>
         </div>
       )}

@@ -165,7 +165,7 @@ export function rowLabel(pass, now, timeZone) {
   const list = notes(pass)
   const extra = list.length ? `, ${list.join(', ').toLowerCase()}` : ''
 
-  return `${nightLabel(pass, now, timeZone)}, ${passTime(pass.start, timeZone)}, ${stationName(pass.station)}, ${brightWords(pass.mag).word.toLowerCase()}, ${fistsUp(pass.p.alt)} high, ${minutes(pass).toLowerCase()}${extra}`
+  return `${nightLabel(pass, now, timeZone)}, ${passTime(pass.start, timeZone)}, ${stationName(pass.station)}, ${brightWords(pass.mag).word.toLowerCase()}, ${fistsUp(pass.p.alt)} up, ${minutes(pass).toLowerCase()}${extra}`
 }
 
 

@@ -10,7 +10,7 @@ import './PlaceDialog.css'
 
 const deviceMessages = {
   blocked: 'Location access is blocked. You can search for a place instead.',
-  unavailable: 'We couldn’t find you just now. Try again, or search for a place.',
+  unavailable: 'Couldn’t find you right now. Try again, or search for a place.',
 }
 
 

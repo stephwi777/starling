@@ -70,7 +70,7 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
       <div className="next-head">
         <div className="next-top">
           {picked
-            ? <button type="button" className="back-next" onClick={() => { onBack(); document.getElementById('next-pass')?.focus() }}>Back to next pass</button>
+            ? <button type="button" className="back-next" onClick={() => { onBack(); document.getElementById('next-pass')?.focus() }}>Back to the next pass</button>
             : <p className={urgent ? 'next-kicker soon' : 'next-kicker'}>{KICKERS[state]}</p>}
 
           <div className="next-step">
@@ -101,7 +101,7 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
       <div className="next-details">
         <ul className="next-facts">
           <li className="fact-bright"><Brightness size={bright.size} big /><span>{advanced ? `Magnitude ${pass.mag.toFixed(1)}` : bright.word}</span></li>
-          <li><Fist /><span>{advanced ? `${Math.round(pass.p.alt)}° high` : `${fistsUp(pass.p.alt)} high`}</span></li>
+          <li><Fist /><span>{advanced ? `${Math.round(pass.p.alt)}° up` : `${fistsUp(pass.p.alt)} up`}</span></li>
           <li><Clock /><span>{minutes(pass)}</span></li>
           <li><Cloud clear={cloudWords(pass) === 'Clear skies'} /><span>{cloudWords(pass)}</span></li>
         </ul>
@@ -119,7 +119,7 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
         <p className="next-tip">{tip(pass)}</p>
 
         <div className="next-actions">
-          <PressButton onClick={() => downloadPass(pass, timeZone)}>Add to my calendar</PressButton>
+          <PressButton onClick={() => downloadPass(pass, timeZone)}>Add to calendar</PressButton>
         </div>
       </div>
     </Card>

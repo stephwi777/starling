@@ -79,7 +79,7 @@ function PrintSettings({ chart, options, set, place, isSample, openPicker, advan
           <fieldset className="print-setting">
             <legend className="print-label">Circles for</legend>
             <div className="print-pair">
-              <Radio name="gear" value="eyes" current={options.gear} onChange={gear => set({ gear })}>Just eyes</Radio>
+              <Radio name="gear" value="eyes" current={options.gear} onChange={gear => set({ gear })}>Just your eyes</Radio>
               <Radio name="gear" value="binoculars" current={options.gear} onChange={gear => set({ gear })}>Binoculars</Radio>
               <Radio name="gear" value="finder" current={options.gear} onChange={gear => set({ gear })}>Finder scope</Radio>
               <Radio name="gear" value="telrad" current={options.gear} onChange={gear => set({ gear })}>Telrad</Radio>

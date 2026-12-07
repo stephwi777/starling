@@ -49,6 +49,6 @@ test('while the month’s constellation loads, the card keeps its place with a c
 test('if the month’s constellation can’t load, the card says so plainly', () => {
   const html = renderToStaticMarkup(<ConstellationCard constellation={null} failed />)
   expect(html).toContain('This month’s constellation')
-  expect(html).toContain('Couldn’t load this month’s constellation right now.')
+  expect(html).toContain('Couldn’t get this month’s constellation right now.')
   expect(html).not.toContain('Getting')
 })

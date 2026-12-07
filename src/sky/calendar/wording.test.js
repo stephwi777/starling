@@ -119,7 +119,7 @@ test('comet chips leave out the word Comet', () => {
 })
 
 test('only a comet’s best night carries the naked eye tag', () => {
-  expect(comets.filter(event => event.tags.includes('Naked eye') && !event.id.endsWith('-best'))).toEqual([])
+  expect(comets.filter(event => event.tags.includes('Just your eyes') && !event.id.endsWith('-best'))).toEqual([])
 })
 
 test('comet cards don’t repeat the forecast warning or say reach on arrival', () => {

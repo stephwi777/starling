@@ -7,7 +7,7 @@ import { kindWords, sizeWords } from '../../sky/moonTonight.js'
 
 // SETTINGS
 
-const GEAR_WORDS = { 1: 'Easy with just your eyes', 2: 'Binoculars', 3: 'Small telescope' }
+const GEAR_WORDS = { 1: 'Just your eyes', 2: 'Binoculars', 3: 'A small telescope' }
 
 
 

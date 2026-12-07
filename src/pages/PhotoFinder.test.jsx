@@ -34,6 +34,6 @@ test('the page has the title, the back arrow and the Start screen', () => {
 
   expect(html).toContain('Photo star finder')
   expect(html).toContain('Back to Sky tools')
-  expect(html).toContain('Share a night photo and we’ll name what’s in it!')
+  expect(html).toContain('Share a night photo and we’ll name what’s in it.')
   expect(html).toContain('No photo handy? Try one of ours')
 })

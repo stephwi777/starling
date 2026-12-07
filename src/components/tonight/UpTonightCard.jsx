@@ -39,7 +39,7 @@ function UpTonightCard({ sky, place, link, panelClose, pass = null }) {
       <div className="card-head">
         <IconWell><SparkleIcon /></IconWell>
         <h2 id="up-title">Up tonight</h2>
-        {total > 0 && <span className="up-count" aria-hidden="true">See all {total}<Chevron /></span>}
+        {total > 0 && <span className="up-count" aria-hidden="true">Show all {total}<Chevron /></span>}
       </div>
 
       <TileLink id="up-title" to="up" link={link} panelClose={panelClose} />

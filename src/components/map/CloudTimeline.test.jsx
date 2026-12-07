@@ -108,15 +108,15 @@ test('when newer photos failed to load and the newest is over ten minutes old, i
 
   expect(html).toContain('<strong>Satellite photo of clouds</strong>')
   expect(html).toContain('Taken at 4:58pm · 25 minutes ago')
-  expect(html).toContain('<p class="cloud-note">Couldn’t get newer photos.</p>')
+  expect(html).toContain('<p class="cloud-note">Couldn’t get newer photos right now.</p>')
 })
 
 test('a failed reload while the newest photo is still fresh keeps Latest and adds no note', () => {
   const html = draw({ failed: true })
 
   expect(html).toContain('<strong>Latest satellite photo of clouds</strong>')
-  expect(html).not.toContain('Couldn’t get newer photos.')
-  expect(draw({ failed: false, now: NEWEST + 25 * 60 * 1000 })).not.toContain('Couldn’t get newer photos.')
+  expect(html).not.toContain('Couldn’t get newer photos right now.')
+  expect(draw({ failed: false, now: NEWEST + 25 * 60 * 1000 })).not.toContain('Couldn’t get newer photos right now.')
 })
 
 test('a photo with parts that didn’t load says so in one plain line everyone can see and hear', () => {

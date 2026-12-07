@@ -122,8 +122,8 @@ test('one short tip for every pass', () => {
 })
 
 test('a row is one full sentence for screen readers', () => {
-  expect(rowLabel(pass(), NOW, TZ)).toBe('Tonight, 6:12pm, ISS, brighter than any star, 5 fists high, 6 minutes')
-  expect(rowLabel(pass({ cloudy: true }), NOW, TZ)).toBe('Tonight, 6:12pm, ISS, brighter than any star, 5 fists high, 6 minutes, clouds likely')
+  expect(rowLabel(pass(), NOW, TZ)).toBe('Tonight, 6:12pm, ISS, brighter than any star, 5 fists up, 6 minutes')
+  expect(rowLabel(pass({ cloudy: true }), NOW, TZ)).toBe('Tonight, 6:12pm, ISS, brighter than any star, 5 fists up, 6 minutes, clouds likely')
 })
 
 test('during a pass, says where to look right now', () => {

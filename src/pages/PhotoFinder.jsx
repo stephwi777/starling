@@ -90,7 +90,7 @@ function PhotoFinder() {
 
       <div className="inner">
         <ToolTitle>Photo star finder</ToolTitle>
-        <p className="ph-line">Share a night photo and we’ll name what’s in it!</p>
+        <p className="ph-line">Share a night photo and we’ll name what’s in it.</p>
 
         {screen === 'start' && <PhotoStart helper={import.meta.env.DEV} onChoose={choose} onSample={openSample} />}
         {screen === 'ask' && <PhotoAsk photo={photo} onSend={send} onCancel={cancel} />}

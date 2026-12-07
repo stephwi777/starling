@@ -37,9 +37,9 @@ export const TOOL_GROUPS = [
     id: 'catch',
     title: 'Catch something special',
     tools: [
-      { ...tool('passes', 'Space station passes', 'See when the station flies over you!'), ready: true, Scene: PassesScene },
+      { ...tool('passes', 'Space station passes', 'See when the station flies over you.'), ready: true, Scene: PassesScene },
       { ...tool('aurora', 'Aurora', 'Could you catch an aurora tonight?'), ready: true, Scene: AuroraScene },
-      { ...tool('sky-colors', 'Sky colors', 'Sunsets, rainbows, moonbows and halos: here’s when to look!'), ready: true, Scene: SkyColorsScene },
+      { ...tool('sky-colors', 'Sky colors', 'Sunsets, rainbows, moonbows and halos: here’s when to look.'), ready: true, Scene: SkyColorsScene },
     ],
   },
   {
@@ -56,7 +56,7 @@ export const TOOL_GROUPS = [
     title: 'Look closer',
     tools: [
       { ...tool('moon-map', 'Moon map', 'Seas and craters you can spot with binoculars.'), ready: true, Scene: MoonMapScene },
-      { ...tool('sun', 'The Sun today', 'Today’s sunspots and flares, straight from NASA!'), ready: true, Scene: SunScene },
+      { ...tool('sun', 'The Sun today', 'Today’s sunspots and flares, straight from NASA.'), ready: true, Scene: SunScene },
     ],
   },
 ]
