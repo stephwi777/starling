@@ -82,14 +82,22 @@ function PhotoFinder() {
     <main className="ph-page" ref={page}>
       <title>{TITLES[screen]}</title>
 
-      <ToolTitle>Photo star finder</ToolTitle>
-      <p className="ph-line">Share a night photo and we’ll name what’s in it!</p>
+      <svg className="ph-filters" aria-hidden="true">
+        <filter id="ph-red" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.13 0.25 0.05 0 0  0.09 0.18 0.03 0 0  0 0 0 1 0" />
+        </filter>
+      </svg>
 
-      {screen === 'start' && <PhotoStart helper={import.meta.env.DEV} onChoose={choose} onSample={openSample} />}
-      {screen === 'ask' && <PhotoAsk photo={photo} onSend={send} onCancel={cancel} />}
-      {screen === 'wait' && <PhotoWait photo={photo} step={state.step} onStop={stop} />}
-      {screen === 'result' && result()}
-      {screen === 'fail' && <PhotoFail reason={state.reason} photo={photo} onAgain={again} />}
+      <div className="inner">
+        <ToolTitle>Photo star finder</ToolTitle>
+        <p className="ph-line">Share a night photo and we’ll name what’s in it!</p>
+
+        {screen === 'start' && <PhotoStart helper={import.meta.env.DEV} onChoose={choose} onSample={openSample} />}
+        {screen === 'ask' && <PhotoAsk photo={photo} onSend={send} onCancel={cancel} />}
+        {screen === 'wait' && <PhotoWait photo={photo} step={state.step} onStop={stop} />}
+        {screen === 'result' && result()}
+        {screen === 'fail' && <PhotoFail reason={state.reason} photo={photo} onAgain={again} />}
+      </div>
     </main>
   )
 }

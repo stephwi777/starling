@@ -44,5 +44,5 @@ test('opening a spot says where it is, then its darkness once known, so each new
 
   expect(spotAnnouncement({ spot, step: undefined, home: stLouis })).toBe('Showing this spot: 55 mi south of home.')
   expect(spotAnnouncement({ spot, step: 3, home: stLouis })).toBe('Showing this spot: 55 mi south of home. Light pollution: Dark, 3 of 9.')
-  expect(spotAnnouncement({ spot, step: null, home: null })).toBe('Showing this spot: 37.83° N, 90.20° W. Light pollution unavailable right now.')
+  expect(spotAnnouncement({ spot, step: null, home: null })).toBe('Showing this spot: 37.83° N, 90.20° W. Couldn’t get light pollution right now.')
 })

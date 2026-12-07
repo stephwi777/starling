@@ -58,7 +58,7 @@ test('loading shows a quiet placeholder, not broken markup', () => {
 
 test('a failed request gets a friendly message, not an error', () => {
   const html = renderToStaticMarkup(<ApodCard apod={null} status="failed" />)
-  expect(html).toContain('Couldn’t reach today’s picture right now.')
+  expect(html).toContain('Couldn’t get today’s picture right now. Try again in a few minutes.')
 })
 
 test('a failed request still shows a placeholder image, keeping the card the same size', () => {

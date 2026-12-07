@@ -45,6 +45,8 @@
   transition: height 0.35s ease;
 }
 
+
+
 /* NAV */
 
 .header nav {
@@ -54,8 +56,8 @@
 }
 
 .header nav a {
-  padding-block: 9px;
-  margin-block: -9px;
+  padding: 9px 6px;
+  margin: -9px -6px;
   color: var(--mist);
   font-size: 1.0625rem;
   font-weight: 600;
@@ -63,8 +65,10 @@
   text-decoration: none;
 }
 
-.header nav a:hover {
-  color: var(--frost);
+@media (hover: hover) {
+  .header nav a:hover {
+    color: var(--frost);
+  }
 }
 
 .header nav a.active {
@@ -96,8 +100,10 @@
   transition: background 0.2s;
 }
 
-.location:hover {
-  background: var(--far-hills);
+@media (hover: hover) {
+  .location:hover {
+    background: var(--far-hills);
+  }
 }
 
 .location svg {

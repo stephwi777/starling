@@ -526,8 +526,10 @@
   line-height: 1.3;
 }
 
-.solar-list button:hover {
-  background: color-mix(in srgb, var(--high) 70%, var(--raised));
+@media (hover: hover) {
+  .solar-list button:hover {
+    background: color-mix(in srgb, var(--high) 70%, var(--raised));
+  }
 }
 
 .solar-list button:focus-visible {

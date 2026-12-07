@@ -266,7 +266,7 @@ test('while the forecast loads', () => {
 })
 
 test('when the forecast fails', () => {
-  expect(summary({ clouds: null, status: 'failed' })).toBe('The forecast isn’t available right now, so clouds aren’t shown.')
+  expect(summary({ clouds: null, status: 'failed' })).toBe('Couldn’t get the forecast right now, so clouds aren’t shown.')
 })
 
 

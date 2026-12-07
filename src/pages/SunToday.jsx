@@ -382,7 +382,7 @@ function SunTodayView({ data, now, place }) {
             <>
               <h2>{listTitle}</h2>
               {data.failed.regions ? (
-                <p className="sun-today-empty">NOAA’s sunspot list didn’t load. Try again in a few minutes.</p>
+                <p className="sun-today-empty">Couldn’t get NOAA’s sunspot list right now. Try again in a few minutes.</p>
               ) : groups.length > 0 ? (
                 <ul className="sun-today-groups">
                   {groups.map(group => (
@@ -434,7 +434,7 @@ function SunTodayView({ data, now, place }) {
           <span><strong>Aurora?</strong> {aurora.text}{auroraReady && <> <Link to="/tools/aurora">Aurora tool</Link></>}</span>
         </p>
         {data.failed.flares ? (
-          <p className="sun-today-panel">NOAA’s flare list didn’t load. Try again in a few minutes.</p>
+          <p className="sun-today-panel">Couldn’t get NOAA’s flare list right now. Try again in a few minutes.</p>
         ) : data.flares.length > 0 ? (
           <ul className="sun-today-flares sun-today-panel">
             {flareRows(data.flares, timeZone).map(row => (

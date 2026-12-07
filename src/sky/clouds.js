@@ -25,7 +25,7 @@ const MEANINGS = {
   cloudy: 'Clouds will hide most stars.',
 }
 
-const UNKNOWN = { value: 'No forecast', line: 'It isn’t available right now.' }
+const UNKNOWN = { value: 'No forecast', line: 'Couldn’t get it right now.' }
 
 
 

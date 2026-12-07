@@ -34,7 +34,7 @@ function page(status, level) {
 test('when the weather fails, times still show with a way to try again', () => {
   const html = page('failed', null)
 
-  expect(html).toContain('We couldn’t load the weather, so there are no color guesses right now.')
+  expect(html).toContain('Couldn’t get the weather right now, so there are no color guesses.')
   expect(html).toContain('Try again')
   expect(html).toContain('4:41pm')
 })

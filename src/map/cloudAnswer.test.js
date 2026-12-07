@@ -123,7 +123,7 @@ test('places whose clear spell has passed are neither named nor double-checked',
 test('a failed home forecast says so and keeps no rows', async () => {
   const { fetcher } = fakeOpenMeteo({ home: 'fail' })
 
-  expect(await ask(fetcher)).toEqual({ text: 'We couldn’t get the cloud forecast just now.', rows: [] })
+  expect(await ask(fetcher)).toEqual({ text: 'Couldn’t get the cloud forecast right now.', rows: [] })
 })
 
 test('a failed grid says it is cloudy here and keeps the rows', async () => {

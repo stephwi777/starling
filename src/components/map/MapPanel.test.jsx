@@ -398,5 +398,5 @@ test('the closing links sit together in one footer: star parties, then the credi
 test('a layer’s view choice is one rounded track split into two equal halves', () => {
   expect(css).toMatch(/\.map-choice-track\s*{[^}]*grid-template-columns: 1fr 1fr;[^}]*border-radius: 999px;[^}]*background: var\(--zenith\)/)
   expect(css).toMatch(/\.map-view-choice\s*{[^}]*margin: 0 12px 10px 8px;/)
-  expect(css).toMatch(/\.map-view-choice label\s*{[^}]*min-height: 36px;/)
+  expect(css).toMatch(/\.map-view-choice label\s*{[^}]*min-height: 44px;/)
 })

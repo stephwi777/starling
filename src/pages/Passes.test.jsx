@@ -57,7 +57,7 @@ test('old orbit data gets a gentle note', () => {
 })
 
 test('failed orbit data offers Try again, and no passes says why', () => {
-  expect(page({ status: 'failed', passes: [] })).toContain('Couldn’t reach the orbit data right now.')
+  expect(page({ status: 'failed', passes: [] })).toContain('Couldn’t get the orbit data right now.')
   expect(page({ passes: [] })).toContain('No visible passes this week')
 })
 

@@ -55,7 +55,7 @@ function madeWords(date) {
 // PAGE
 
 function Printables() {
-  const { place, openPicker } = usePlace()
+  const { place, isSample, openPicker } = usePlace()
   const { mode } = useSettings()
   const [params] = useSearchParams()
   const [now] = useState(() => new Date())
@@ -141,7 +141,7 @@ function Printables() {
         {/* WORKSPACE */}
 
         <div className="print-workspace">
-          <PrintSettings chart={chart} options={options} set={set} place={place} openPicker={openPicker} advanced={advanced} targetMissing={chart === 'finder' && !found} />
+          <PrintSettings chart={chart} options={options} set={set} place={place} isSample={isSample} openPicker={openPicker} advanced={advanced} targetMissing={chart === 'finder' && !found} />
 
           <section className="card print-preview" aria-labelledby="print-preview-title">
             <h2 id="print-preview-title">What you’ll print</h2>

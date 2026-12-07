@@ -33,7 +33,7 @@ function stormRows() {
 test('hours read the way people say them', () => {
   expect(hourWord(new Date('2026-12-02T03:00:00Z'), KC.timeZone)).toBe('9pm')
   expect(hourWord(new Date('2026-12-02T04:30:00Z'), KC.timeZone)).toBe('10:30pm')
-  expect(hourWord(new Date('2026-12-02T06:00:00Z'), KC.timeZone)).toBe('12am')
+  expect(hourWord(new Date('2026-12-02T06:00:00Z'), KC.timeZone)).toBe('midnight')
 })
 
 
@@ -44,7 +44,7 @@ test('the strip keeps only dark hours, grouped by night', () => {
   const blocks = makeBlocks(stormRows(), new Date('2026-12-01T20:00:00Z'), 2, KC)
 
   expect(blocks[0]).toMatchObject({ id: 'now', time: 'Now', isNow: true })
-  expect(blocks.slice(1, 5).map(block => block.time)).toEqual(['6pm', '9pm', '12am', '3am'])
+  expect(blocks.slice(1, 5).map(block => block.time)).toEqual(['6pm', '9pm', 'midnight', '3am'])
   expect(blocks[1].night).toBe('Tonight')
   expect(blocks.find(block => block.night !== 'Tonight')).toMatchObject({ night: 'Wednesday night', time: '6pm' })
 })

@@ -46,7 +46,7 @@ function SunPicture({ src, ratio, kept, label, onStatus }) {
     return (
       <div className="sun-today-missing" role="img" aria-label="NASA’s picture didn’t load.">
         <SunScene />
-        <p>NASA’s picture didn’t load. Try again in a few minutes.</p>
+        <p>Couldn’t get NASA’s picture right now. Try again in a few minutes.</p>
       </div>
     )
   }

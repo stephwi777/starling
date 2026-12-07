@@ -384,6 +384,10 @@ button {
   border-radius: 8px;
 }
 
+h1[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 
 
 /* SWITCHING LIGHT */

@@ -1,7 +1,8 @@
 import * as Astronomy from 'astronomy-engine'
 import { Link } from 'react-router'
 import { bounds } from '../../sky/almanac/days.js'
-import { fmt, time } from '../../sky/almanac/words.js'
+import { fmt } from '../../sky/almanac/words.js'
+import { clock } from '../../sky/words.js'
 
 
 
@@ -56,7 +57,7 @@ function ComingCard({ place, d }) {
         {comingEvents(place, d).map(event => (
           <div key={event.name}>
             <dt><span>{event.name}</span></dt>
-            <dd>{fmt(event.date, tz, { month: 'short', day: 'numeric' })}, {time(event.date, tz)}</dd>
+            <dd>{fmt(event.date, tz, { month: 'short', day: 'numeric' })}, {clock(event.date, tz)}</dd>
           </div>
         ))}
       </dl>

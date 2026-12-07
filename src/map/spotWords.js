@@ -54,7 +54,7 @@ export function spotAnnouncement({ spot, step, home }) {
   const facts = step ? skyFacts(step) : null
 
   if (step === undefined) return where
-  if (!facts) return `${where} Light pollution unavailable right now.`
+  if (!facts) return `${where} Couldn’t get light pollution right now.`
 
   return `${where} Light pollution: ${facts.word}, ${step} of 9.`
 }

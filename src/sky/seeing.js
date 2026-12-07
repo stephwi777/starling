@@ -18,7 +18,7 @@ const JET = [10, 20, 30, 40]
 const LAYERS = [10, 18]
 const GUSTS = [7, 11]
 
-const UNKNOWN = { score: 0, value: 'No forecast', line: 'It isn’t available right now.', best: null }
+const UNKNOWN = { score: 0, value: 'No forecast', line: 'Couldn’t get it right now.', best: null }
 
 
 

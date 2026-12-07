@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { readyLayers } from '../../map/layers.js'
 import useExit from '../ui/useExit.js'
+import RedLightSwitch from '../RedLightSwitch.jsx'
+import MotionToggle from '../MotionToggle.jsx'
 import LightScale from './LightScale.jsx'
 import { ICON_KEY } from './placeIcons.js'
 import { kindWord, nearRule } from '../../map/placeWords.js'
@@ -145,6 +147,12 @@ function LayersMenu({ layers, lightsView, light, home, cloudReach, onChange, onL
         <div id="map-layers" className={leaving ? 'map-layers-card leaving' : 'map-layers-card'}>
           <h2>Show on the map</h2>
           <LayerSwitches layers={layers} lightsView={lightsView} light={light} home={home} cloudReach={cloudReach} onChange={onChange} onLightsView={onLightsView} onCloudReach={onCloudReach} />
+
+          <h3>Screen</h3>
+          <div className="map-screen">
+            <RedLightSwitch />
+            <MotionToggle />
+          </div>
         </div>
       )}
     </div>

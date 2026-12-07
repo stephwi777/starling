@@ -29,7 +29,7 @@ test('tonight’s clouds at a spot use the spot’s own time zone and Tonight’
 test('if the forecast fails, the spot says so plainly', async () => {
   const fetcher = async () => ({ ok: false, status: 500 })
 
-  await expect(spotClouds({ latitude: 38.63, longitude: -90.2 }, NOW, { fetcher })).resolves.toBe('Clouds unavailable right now.')
+  await expect(spotClouds({ latitude: 38.63, longitude: -90.2 }, NOW, { fetcher })).resolves.toBe('Couldn’t get clouds right now.')
 })
 
 test('a spot that was left behind stops quietly instead of saying the forecast failed', async () => {
@@ -55,5 +55,5 @@ test('a place’s weather also says which time zone the place is in', async () =
 test('when the forecast fails, the time zone is unknown rather than guessed', async () => {
   const fetcher = async () => ({ ok: false, status: 500 })
 
-  await expect(placeWeather({ latitude: 37.83, longitude: -90.2 }, NOW, { fetcher })).resolves.toEqual({ clouds: 'Clouds unavailable right now.', timeZone: null })
+  await expect(placeWeather({ latitude: 37.83, longitude: -90.2 }, NOW, { fetcher })).resolves.toEqual({ clouds: 'Couldn’t get clouds right now.', timeZone: null })
 })

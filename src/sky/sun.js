@@ -245,7 +245,7 @@ export function sunSummary(groups, flares, now, { flaresFailed = false, mood: wi
 
   const mood = !top || top[0] === 'C' ? 'A calm day on the Sun.' : top[0] === 'M' ? 'A busy day on the Sun!' : 'A very busy day on the Sun!'
 
-  if (flaresFailed) return `${spots} NOAA’s flare list didn’t load.`
+  if (flaresFailed) return `${spots} Couldn’t get NOAA’s flare list right now.`
 
   return withMood ? `${spots} ${flareLine} ${mood}` : `${spots} ${flareLine}`
 }
@@ -294,7 +294,7 @@ export function auroraWords({ storm, stormFailed = false, flares, now }) {
     }
   }
 
-  if (stormFailed) return { likely: false, text: 'NOAA’s storm forecast didn’t load, so we can’t say right now.' }
+  if (stormFailed) return { likely: false, text: 'Couldn’t get NOAA’s storm forecast right now, so we can’t say.' }
 
   return { likely: false, text: 'Not likely right now. NOAA doesn’t expect any geomagnetic storms in the next three days.' }
 }

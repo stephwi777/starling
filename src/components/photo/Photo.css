@@ -1,8 +1,6 @@
 /* PAGE */
 
 .ph-page {
-  max-width: 1120px;
-  margin: 0 auto;
   padding: calc(var(--header-height, 92px) + 28px) var(--gutter) 100px;
 }
 
@@ -194,8 +192,10 @@
   transition: transform 120ms;
 }
 
-.ph-sample:hover {
-  transform: translateY(-3px);
+@media (hover: hover) {
+  .ph-sample:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .ph-sample img {
@@ -641,8 +641,10 @@
   transition: background-color 120ms;
 }
 
-.ph-chip:hover {
-  background: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+@media (hover: hover) {
+  .ph-chip:hover {
+    background: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+  }
 }
 
 .ph-chip.con {
@@ -708,6 +710,20 @@
   margin-top: 18px;
   color: var(--mist);
   font-size: 0.88rem;
+}
+
+
+
+/* RED LIGHT */
+
+.ph-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+:root[data-light="red"] .ph-page img {
+  filter: url(#ph-red);
 }
 
 

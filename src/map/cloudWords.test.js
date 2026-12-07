@@ -56,7 +56,7 @@ test('never fully dark', () => {
 })
 
 test('no forecast', () => {
-  expect(homeAnswer({ night: fakeNight(), clouds: null, timeZone: TZ }).text).toBe('We couldn’t get the cloud forecast just now.')
+  expect(homeAnswer({ night: fakeNight(), clouds: null, timeZone: TZ }).text).toBe('Couldn’t get the cloud forecast right now.')
 })
 
 

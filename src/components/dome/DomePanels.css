@@ -64,7 +64,7 @@
   gap: 14px;
 }
 
-.dome-panel-head h1 {
+.dome-panel-head h2 {
   font: 600 1.45rem var(--font-display);
   font-variation-settings: 'SOFT' 100;
 }
@@ -101,7 +101,7 @@
   gap: 10px;
 }
 
-.dome-panel[data-scrolled] .dome-panel-head h1 {
+.dome-panel[data-scrolled] .dome-panel-head h2 {
   font-size: 1.1rem;
 }
 
@@ -121,8 +121,6 @@
 }
 
 .dome-panel[data-scrolled] .dome-close {
-  width: 38px;
-  height: 38px;
   font-size: 0.95rem;
 }
 
@@ -177,7 +175,7 @@
     transition: none;
   }
 
-  :root:not(.still) .dome-panel-head h1,
+  :root:not(.still) .dome-panel-head h2,
   :root:not(.still) .dome-panel-head .dome-well,
   :root:not(.still) .dome-close {
     transition: font-size 0.2s ease, width 0.2s ease, height 0.2s ease;
@@ -338,8 +336,10 @@
   cursor: pointer;
 }
 
-.dome-list button:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .dome-list button:hover {
+    background: var(--raised);
+  }
 }
 
 .dome-list .dome-well {

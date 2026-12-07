@@ -475,6 +475,21 @@ function SkyMap() {
     setChosen(null)
   }
 
+  useEffect(() => {
+    if (!spot && !chosen) return
+
+    function escape(event) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+      if (event.target.closest?.('input, textarea') && event.target.value) return
+
+      if (spot) closeSpot()
+      else closePlace()
+    }
+
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  })
+
   function setLayer(id, on) {
     setLayers({ ...layers, [id]: on })
 

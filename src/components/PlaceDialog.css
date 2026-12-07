@@ -43,8 +43,8 @@
   position: absolute;
   top: 18px;
   right: 18px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 50%;
   background: transparent;
@@ -53,8 +53,10 @@
   line-height: 1;
 }
 
-.place-close:hover {
-  color: var(--frost);
+@media (hover: hover) {
+  .place-close:hover {
+    color: var(--frost);
+  }
 }
 
 
@@ -143,9 +145,14 @@
   text-align: left;
 }
 
-.place-dialog ul button:hover,
 .place-dialog ul button:focus-visible {
   background: var(--far-hills);
+}
+
+@media (hover: hover) {
+  .place-dialog ul button:hover {
+    background: var(--far-hills);
+  }
 }
 
 .place-dialog ul button:focus-visible {

@@ -110,19 +110,27 @@
   height: 24px;
 }
 
-button.dome-pill:hover,
-.dome-round:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  button.dome-pill:hover,
+  .dome-round:hover {
+    background: var(--raised);
+  }
 }
 
 
 
 /* FOLLOWING */
 
-.dome-follow[aria-pressed="true"],
-.dome-follow[aria-pressed="true"]:hover {
+.dome-follow[aria-pressed="true"] {
   background: var(--teal);
   color: var(--ink);
+}
+
+@media (hover: hover) {
+  .dome-follow[aria-pressed="true"]:hover {
+    background: var(--teal);
+    color: var(--ink);
+  }
 }
 
 .dome-follow[aria-pressed="true"] svg rect {

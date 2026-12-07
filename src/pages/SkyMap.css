@@ -163,9 +163,14 @@
   stroke: var(--beak);
 }
 
-.place-icon:hover,
 .place-icon:focus-visible {
   z-index: 2;
+}
+
+@media (hover: hover) {
+  .place-icon:hover {
+    z-index: 2;
+  }
 }
 
 .place-icon[data-hover] {
@@ -285,8 +290,10 @@
   font-weight: 800;
 }
 
-.map-buttons button:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .map-buttons button:hover {
+    background: var(--raised);
+  }
 }
 
 .map-buttons button:focus-visible {
@@ -426,7 +433,7 @@
 
 .cloud-ruler input {
   width: 100%;
-  min-height: 32px;
+  min-height: 44px;
   accent-color: var(--beak);
 }
 
@@ -531,6 +538,12 @@
 .map-stage .maplibregl-ctrl-attrib-button,
 .map-stage .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button {
   background-color: var(--frost);
+}
+
+.map-stage .maplibregl-ctrl-attrib-button::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
 }
 
 .map-stage .maplibregl-ctrl-attrib-button:focus {

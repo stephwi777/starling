@@ -27,43 +27,12 @@ section {
 
 
 
-/* ACTIONS */
-
-.action {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: var(--far-hills);
-  color: var(--frost);
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.2s;
-}
-
-.action:hover {
-  transform: translateY(-2px);
-}
-
-
-
 /* REVEAL */
 
 @keyframes page-rise {
   from {
     opacity: 0;
     translate: 0 16px;
-  }
-}
-
-
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  .action {
-    transition: none;
   }
 }
 

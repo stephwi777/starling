@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import DetailSwitch from './DetailSwitch.jsx'
 import MotionToggle from './MotionToggle.jsx'
 import RedLightSwitch from './RedLightSwitch.jsx'
 import './Footer.css'
@@ -60,6 +61,7 @@ function Footer() {
           <p>© 2026 Stephanie Wilson. All rights reserved.</p>
 
           <div className="footer-switches">
+            <DetailSwitch />
             <MotionToggle />
             <RedLightSwitch />
           </div>

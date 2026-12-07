@@ -8,12 +8,12 @@
 .about-intro .inner {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
-  align-items: center;
+  align-items: start;
   gap: 40px;
 }
 
 .about-intro h1 {
-  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   color: var(--moon);
 }
 
@@ -60,8 +60,10 @@
   text-underline-offset: 4px;
 }
 
-.about-body a:hover {
-  color: var(--beak);
+@media (hover: hover) {
+  .about-body a:hover {
+    color: var(--beak);
+  }
 }
 
 .features {

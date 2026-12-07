@@ -140,13 +140,11 @@
   gap: 16px 24px;
 }
 
-.form-actions .action {
-  border: 0;
-  font: inherit;
-  font-weight: 700;
+.form-actions .press {
+  cursor: pointer;
 }
 
-.form-actions .action:disabled {
+.form-actions .press:disabled {
   opacity: 0.7;
   cursor: progress;
   transform: none;

@@ -137,7 +137,7 @@
 
 .almanac .views button {
   min-width: 74px;
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -149,45 +149,6 @@
 .almanac .views button[aria-pressed='true'] {
   background: var(--raised);
   color: var(--frost);
-}
-
-.almanac .detail-switch {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  border: 0;
-  background: none;
-  color: var(--frost);
-  font: 800 1rem var(--font-body);
-  cursor: pointer;
-}
-
-.almanac .switch-track {
-  display: flex;
-  width: 46px;
-  height: 28px;
-  padding: 4px;
-  border-radius: 14px;
-  background: var(--raised);
-  transition: background-color 0.2s;
-}
-
-.almanac .switch-track i {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--mist);
-  transition: transform 0.2s;
-}
-
-.almanac .detail-switch[aria-checked='true'] .switch-track {
-  background: var(--teal);
-}
-
-.almanac .detail-switch[aria-checked='true'] .switch-track i {
-  background: var(--frost);
-  transform: translateX(18px);
 }
 
 .almanac .zone {
@@ -576,7 +537,7 @@
 }
 
 .almanac .date-link {
-  min-height: 32px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;

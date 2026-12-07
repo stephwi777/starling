@@ -45,7 +45,7 @@ function FollowStart({ place, isSample, waiting = false, onPlace, onStart, onDra
     <div className="follow-start">
       <div className="follow-start-card">
         <HoldUpArt />
-        <h1>Hold up your phone and see what you’re looking at!</h1>
+        <h2>Hold up your phone and see what you’re looking at!</h2>
         <p>Starling uses your phone’s motion to know where it’s pointing. It all stays on your phone.</p>
         {isSample ? (
           <button className="follow-place-pill" type="button" onClick={onPlace}><Pin /> Set your location first</button>

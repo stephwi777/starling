@@ -133,7 +133,7 @@ export function hopSteps(hop, target, { mirror = false, advanced = false, startH
     if (node === target || i === rest.length - 1) {
       steps.push(hop.direct
         ? `Aim ${way} from ${starName(from)}, about ${far}, and sweep slowly: ${objectName(target.name)} is there.`
-        : `Look ${way} about ${far}: there's ${objectName(target.name)}!`)
+        : `Look ${way} about ${far}: there’s ${objectName(target.name)}!`)
     } else {
       steps.push(`Hop ${way} about ${far} to ${starName(node)}.`)
     }

@@ -17,5 +17,5 @@ test('hour labels sit at the real time on a 25-hour day', () => {
 
   expect(html).toMatch(/style="left:28(\.0+\d*)?%">6am<\/span>/)
   expect(html).toContain('style="left:52%">noon</span>')
-  expect(html).toContain('style="left:100%">12am</span>')
+  expect(html).toContain('style="left:100%">midnight</span>')
 })

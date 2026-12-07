@@ -28,7 +28,7 @@ function Doors({ now, place }) {
       to: '/learn',
       icon: constellation ? <SkyIcon object={constellation} /> : <SparkleIcon />,
       title: constellation ? `Find ${starName(constellation.name)}` : 'Find a constellation',
-      note: shape ? "This month's star pattern" : "This month's constellation",
+      note: shape ? 'This month’s star pattern' : 'This month’s constellation',
     },
     { to: '/tools', icon: <TelescopeIcon />, title: 'Sky tools', note: 'Space station, aurora and more' },
   ]

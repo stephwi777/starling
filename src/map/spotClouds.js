@@ -6,7 +6,7 @@ import { bestWindow, shortVerdict } from '../sky/best.js'
 
 // SETTINGS
 
-const UNAVAILABLE = 'Clouds unavailable right now.'
+const UNAVAILABLE = 'Couldn’t get clouds right now.'
 
 
 

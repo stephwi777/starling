@@ -84,7 +84,7 @@ test('while the forecast loads', () => {
 })
 
 test('when the forecast is missing', () => {
-  const missing = { value: 'No forecast', line: 'It isn’t available right now.' }
+  const missing = { value: 'No forecast', line: 'Couldn’t get it right now.' }
 
   expect(words(null, { status: 'failed' })).toEqual(missing)
   expect(words(hours(() => null))).toEqual(missing)

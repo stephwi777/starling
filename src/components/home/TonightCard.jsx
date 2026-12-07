@@ -21,7 +21,7 @@ function TonightCard({ sky, place, isSample, status }) {
       </div>
 
       <p className="card-verdict">{sky.summary}</p>
-      {status === 'failed' && <p className="card-note">The forecast is unavailable right now, so clouds aren't included.</p>}
+      {status === 'failed' && <p className="card-note">Couldn’t get the forecast right now, so clouds aren’t shown.</p>}
 
       <dl className="facts">
         <div><dt>Moon</dt><dd>{Math.round(night.moonLit * 100)}% lit</dd></div>

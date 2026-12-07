@@ -315,8 +315,10 @@
   font-variation-settings: 'SOFT' 100;
 }
 
-.learn-shelf-feature:has(a:hover) {
-  background: color-mix(in srgb, var(--high) 85%, var(--raised));
+@media (hover: hover) {
+  .learn-shelf-feature:has(a:hover) {
+    background: color-mix(in srgb, var(--high) 85%, var(--raised));
+  }
 }
 
 .learn-shelf-feature:has(a:focus-visible) {
@@ -353,8 +355,24 @@
   font-weight: 800;
 }
 
-.learn-shelf-list a:hover {
-  background: color-mix(in srgb, var(--high) 85%, var(--raised));
+@media (hover: hover) {
+  .learn-shelf-list a:hover {
+    background: color-mix(in srgb, var(--high) 85%, var(--raised));
+  }
+}
+
+
+
+/* RED LIGHT */
+
+.learn-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+:root[data-light="red"] :is(.learn-apod-photo, .learn-con-photo) img {
+  filter: url(#learn-red);
 }
 
 
@@ -385,33 +403,76 @@
     transform-origin: left center;
   }
 
-  :root:not(.still) .learn-shelf-feature:has(a:hover, a:focus-visible) .shelf-pod {
+  :root:not(.still) .learn-shelf-feature:has(a:focus-visible) .shelf-pod {
     translate: 0 -22px;
   }
 
-  :root:not(.still) .learn-shelf-feature:has(a:hover, a:focus-visible) .shelf-speed {
+  @media (hover: hover) {
+    :root:not(.still) .learn-shelf-feature:has(a:hover) .shelf-pod {
+      translate: 0 -22px;
+    }
+  }
+
+  :root:not(.still) .learn-shelf-feature:has(a:focus-visible) .shelf-speed {
     opacity: 0.8;
     translate: 0 -10px;
   }
 
-  :root:not(.still) .learn-shelf-feature:has(a:hover, a:focus-visible) .shelf-probe {
+  @media (hover: hover) {
+    :root:not(.still) .learn-shelf-feature:has(a:hover) .shelf-speed {
+      opacity: 0.8;
+      translate: 0 -10px;
+    }
+  }
+
+  :root:not(.still) .learn-shelf-feature:has(a:focus-visible) .shelf-probe {
     translate: 18px -10px;
   }
 
-  :root:not(.still) .learn-shelf-feature:has(a:hover, a:focus-visible) .shelf-lens {
+  @media (hover: hover) {
+    :root:not(.still) .learn-shelf-feature:has(a:hover) .shelf-probe {
+      translate: 18px -10px;
+    }
+  }
+
+  :root:not(.still) .learn-shelf-feature:has(a:focus-visible) .shelf-lens {
     translate: -26px -8px;
   }
 
-  :root:not(.still) .learn-shelf-feature:has(a:hover, a:focus-visible) .shelf-earth {
+  @media (hover: hover) {
+    :root:not(.still) .learn-shelf-feature:has(a:hover) .shelf-lens {
+      translate: -26px -8px;
+    }
+  }
+
+  :root:not(.still) .learn-shelf-feature:has(a:focus-visible) .shelf-earth {
     rotate: 40deg;
   }
 
-  :root:not(.still) .learn-shelf-feature:has(a:hover, a:focus-visible) .shelf-progress {
+  @media (hover: hover) {
+    :root:not(.still) .learn-shelf-feature:has(a:hover) .shelf-earth {
+      rotate: 40deg;
+    }
+  }
+
+  :root:not(.still) .learn-shelf-feature:has(a:focus-visible) .shelf-progress {
     scale: 2 1;
   }
 
-  :root:not(.still) .learn-shelf-feature:has(a:hover, a:focus-visible) .shelf-scrub {
+  @media (hover: hover) {
+    :root:not(.still) .learn-shelf-feature:has(a:hover) .shelf-progress {
+      scale: 2 1;
+    }
+  }
+
+  :root:not(.still) .learn-shelf-feature:has(a:focus-visible) .shelf-scrub {
     translate: 28px 0;
+  }
+
+  @media (hover: hover) {
+    :root:not(.still) .learn-shelf-feature:has(a:hover) .shelf-scrub {
+      translate: 28px 0;
+    }
   }
 
   @supports (animation-timeline: view()) {

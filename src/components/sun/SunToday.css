@@ -119,6 +119,7 @@
 
   .sun-today-ruler-box {
     grid-area: ruler;
+    align-self: start;
   }
 
   .sun-today-groups {
@@ -168,8 +169,10 @@
   text-align: left;
 }
 
-.sun-today-views button:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .sun-today-views button:hover {
+    background: var(--raised);
+  }
 }
 
 .sun-today-views button span {
@@ -350,6 +353,16 @@
   opacity: 0.45;
 }
 
+@media (min-width: 900px) {
+  .sun-today-stage-box {
+    padding-block: 20px;
+  }
+
+  .sun-today-stage {
+    max-width: clamp(280px, calc(100svh - 520px), 620px);
+  }
+}
+
 @media (max-width: 599px) {
   .sun-today-zoom {
     position: static;
@@ -484,8 +497,10 @@
   text-align: left;
 }
 
-.sun-today-groups button:hover {
-  background: var(--horizon);
+@media (hover: hover) {
+  .sun-today-groups button:hover {
+    background: var(--horizon);
+  }
 }
 
 .sun-today-groups strong {

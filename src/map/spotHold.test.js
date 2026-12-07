@@ -24,7 +24,7 @@ test('moving to a new spot keeps the last facts until the new ones are in', () =
 
 test('the new spot shows in one go once its light pollution and clouds are in, even if they failed', () => {
   const ready = { spot: { id: 2 }, step: 3, clouds: 'Cloudy all night.' }
-  const failed = { spot: { id: 2 }, step: null, clouds: 'Clouds unavailable right now.' }
+  const failed = { spot: { id: 2 }, step: null, clouds: 'Couldn’t get clouds right now.' }
 
   expect(spotOnShow({ latest: ready, held: before, waited: false })).toBe(ready)
   expect(spotOnShow({ latest: failed, held: before, waited: false })).toBe(failed)
