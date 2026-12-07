@@ -55,6 +55,16 @@ test('the key gives the reach in kilometers for a kilometer home, and asks for a
   expect(draw(startLayers([]), 'night', null)).toContain('Set your location to see parks, campgrounds, viewpoints and observatories near you.')
 })
 
+test('a home in the UK or Australia calls campgrounds campsites in the key and its note', () => {
+  const keswick = { name: 'Keswick', country: 'GB', latitude: 54.6, longitude: -3.13 }
+  const html = draw(startLayers(['places']), 'night', keswick)
+
+  expect(html).toContain('Campsite</p>')
+  expect(html).not.toContain('Campground')
+  expect(html).toContain('Parks, campsites, viewpoints and observatories show within 300 miles of your location.')
+  expect(draw(startLayers(['places']))).toContain('Campground</p>')
+})
+
 test('with observatories off, the key leaves out the observatory', () => {
   const html = draw({ ...startLayers([]), observatories: false })
 

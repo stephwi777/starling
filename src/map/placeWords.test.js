@@ -166,6 +166,8 @@ test('the near rule says how far parks and observatories reach, or asks for a lo
   expect(nearRule({ country: 'US', latitude: 38.63, longitude: -90.2 })).toBe('Parks, campgrounds, viewpoints and observatories show within 300 miles of your location.')
   expect(nearRule({ country: 'CA', latitude: 43.65, longitude: -79.38 })).toBe('Parks, campgrounds, viewpoints and observatories show within 500 kilometers of your location.')
   expect(nearRule(null)).toBe('Set your location to see parks, campgrounds, viewpoints and observatories near you.')
+  expect(nearRule({ country: 'GB', latitude: 54.6, longitude: -3.13 })).toBe('Parks, campsites, viewpoints and observatories show within 300 miles of your location.')
+  expect(nearRule({ country: 'AU', latitude: -33.87, longitude: 151.21 })).toBe('Parks, campsites, viewpoints and observatories show within 500 kilometers of your location.')
 })
 
 

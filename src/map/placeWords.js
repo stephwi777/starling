@@ -101,8 +101,9 @@ export function nearRule(home) {
   if (!home) return 'Set your location to see parks, campgrounds, viewpoints and observatories near you.'
 
   const unit = awayFrom(home, home).unit
+  const camps = `${kindWord('campground', home).toLowerCase()}s`
 
-  return `Parks, campgrounds, viewpoints and observatories show within ${NEAR[unit]} ${UNIT_WORDS[unit][1]} of your location.`
+  return `Parks, ${camps}, viewpoints and observatories show within ${NEAR[unit]} ${UNIT_WORDS[unit][1]} of your location.`
 }
 
 export function noneNear(home) {

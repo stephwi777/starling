@@ -109,6 +109,12 @@ test('searching a kind of place lists the nearest of that kind', async () => {
   expect(ids(await searchMap('viewpoint', { places: nearby, home: stLouis, findTowns: noTowns }))).toEqual(['lookout'])
 })
 
+test('searching campground or campsite finds every campground', async () => {
+  for (const word of ['campground', 'Campgrounds', 'campsite', 'campsites']) {
+    expect(ids(await searchMap(word, { places: nearby, home: stLouis, findTowns: noTowns }))).toEqual(['darker-camp'])
+  }
+})
+
 test('without a location, kind words are searched as names', async () => {
   const camp = { ...spot('camping-world', 'campground', 6, 38), name: 'Camping World' }
 

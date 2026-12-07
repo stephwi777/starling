@@ -3,7 +3,7 @@ import { readyLayers } from '../../map/layers.js'
 import useExit from '../ui/useExit.js'
 import LightScale from './LightScale.jsx'
 import { ICON_KEY } from './placeIcons.js'
-import { nearRule } from '../../map/placeWords.js'
+import { kindWord, nearRule } from '../../map/placeWords.js'
 import { reachWords } from '../../map/cloudWords.js'
 
 
@@ -79,7 +79,7 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', home = nul
       {ICON_KEY.filter(({ layer }) => layers[layer]).map(({ group, name, icon }) => (
         <p key={group} className="map-key">
           <span className="place-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
-          {name}
+          {group === 'camp' ? kindWord('campground', home) : name}
         </p>
       ))}
 
