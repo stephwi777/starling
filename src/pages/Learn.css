@@ -116,13 +116,21 @@
   line-height: 1.55;
 }
 
+.learn-apod-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.learn-apod a {
+  color: var(--teal);
+}
+
 .learn-apod-credit {
   color: var(--mist);
   font-size: 0.9rem;
-}
-
-.learn-apod-credit a {
-  color: var(--teal);
 }
 
 
