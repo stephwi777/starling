@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import BackArrow from '../tools/BackArrow.jsx'
 import Chevron from '../ui/Chevron.jsx'
+import CloseButton from '../ui/CloseButton.jsx'
 import { dragOffset, settleSheet } from '../../map/sheetDrag.js'
 import './MapPanel.css'
 
@@ -133,9 +134,7 @@ function MapPanel({ panelRef, sheet, open, expanded, onClose, onExpand, onSettle
               <Chevron className="map-handle-chevron" />
             </button>
           ) : (
-            <button ref={closeRef} type="button" className="map-close" aria-label="Close the panel" aria-expanded={open} aria-controls="map-panel" onClick={onClose}>
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
-            </button>
+            <CloseButton ref={closeRef} label="Close the panel" aria-expanded={open} aria-controls="map-panel" onClick={onClose} />
           )}
         </div>
 

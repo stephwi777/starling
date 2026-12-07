@@ -75,18 +75,7 @@
 }
 
 .dome-close {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
   margin-left: auto;
-  border: 0;
-  border-radius: 50%;
-  background: var(--raised);
-  color: var(--frost);
-  font: 900 1.1rem var(--font-body);
-  cursor: pointer;
 }
 
 
@@ -118,10 +107,6 @@
 .dome-panel[data-scrolled] .dome-panel-head .dome-well svg {
   width: 24px;
   height: 24px;
-}
-
-.dome-panel[data-scrolled] .dome-close {
-  font-size: 0.95rem;
 }
 
 
@@ -176,8 +161,7 @@
   }
 
   :root:not(.still) .dome-panel-head h2,
-  :root:not(.still) .dome-panel-head .dome-well,
-  :root:not(.still) .dome-close {
+  :root:not(.still) .dome-panel-head .dome-well {
     transition: font-size 0.2s ease, width 0.2s ease, height 0.2s ease;
   }
 }

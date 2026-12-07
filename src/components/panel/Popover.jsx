@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { popoverPlace } from './popoverPlace.js'
+import CloseButton from '../ui/CloseButton.jsx'
 import './Popover.css'
 
 
@@ -119,9 +120,7 @@ function Popover({ title, titleId, link, registerClose, children }) {
       <div className="popover-scroll" ref={scroller}>
         <div className="popover-head">
           <h2 id={titleId}>{title}</h2>
-          <button ref={closeButton} type="button" className="popover-close" aria-label="Close" onClick={close}>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-          </button>
+          <CloseButton ref={closeButton} onClick={close} />
         </div>
 
         {children}

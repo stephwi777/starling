@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { searchPlaces } from '../../place/placeApi.js'
+import CloseButton from '../ui/CloseButton.jsx'
 import '../PlaceDialog.css'
 
 
@@ -96,7 +97,7 @@ function PlacePicker({ open, onPick, onClose }) {
   return (
     <dialog ref={dialogRef} className="place-dialog" aria-labelledby="almanac-place-title" onClose={closed} onClick={event => event.target === dialogRef.current && dialogRef.current.close()}>
       <div>
-        <button className="place-close" type="button" aria-label="Close" onClick={() => dialogRef.current.close()}>×</button>
+        <CloseButton className="place-close" onClick={() => dialogRef.current.close()} />
 
         <h2 id="almanac-place-title">Show another place</h2>
         <p>Only the Almanac changes. Your own place stays the same.</p>

@@ -402,25 +402,6 @@
   font-variation-settings: 'SOFT' 100;
 }
 
-.print-viewer-close {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--raised);
-  color: var(--frost);
-  font-size: 1.6rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .print-viewer-close:hover {
-    background: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
-  }
-}
-
 .print-viewer-page svg {
   display: block;
   width: 100%;

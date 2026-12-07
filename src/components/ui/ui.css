@@ -151,6 +151,29 @@
 
 
 
+/* CLOSE BUTTON */
+
+.close-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--raised);
+  color: var(--mist);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .close-button:hover {
+    color: var(--frost);
+  }
+}
+
+
+
 /* SWITCH TRACK */
 
 .switch-track {

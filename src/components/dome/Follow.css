@@ -294,11 +294,6 @@
   top: 78px;
 }
 
-.follow-guide .dome-close,
-.follow-lineup-plate .dome-close {
-  flex: none;
-}
-
 .follow-guide.found {
   background: var(--teal);
   color: var(--ink);

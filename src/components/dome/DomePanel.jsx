@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import CloseButton from '../ui/CloseButton.jsx'
 import './DomePanels.css'
 
 
@@ -145,7 +146,7 @@ function DomePanel({ open, title, subtitle, icon, side = 'top-right', onClose, c
             <h2 id={titleId}>{title}</h2>
             {subtitle && <p>{subtitle}</p>}
           </div>
-          <button className="dome-close" type="button" aria-label={`Close ${title}`} onClick={onClose}>✕</button>
+          <CloseButton className="dome-close" label={`Close ${title}`} onClick={onClose} />
         </div>
       </div>
       <div className="dome-panel-body" onScroll={event => setScrolled(event.currentTarget.scrollTop > SCROLLED)}>

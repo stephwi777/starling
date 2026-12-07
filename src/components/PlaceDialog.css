@@ -20,7 +20,7 @@
 }
 
 .place-dialog h2 {
-  padding-right: 40px;
+  padding-right: 44px;
   font-size: 1.6rem;
   color: var(--moon);
 }
@@ -41,22 +41,8 @@
 
 .place-close {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--mist);
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
-@media (hover: hover) {
-  .place-close:hover {
-    color: var(--frost);
-  }
+  top: 16px;
+  right: 16px;
 }
 
 
