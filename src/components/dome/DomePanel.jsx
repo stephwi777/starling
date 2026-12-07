@@ -142,7 +142,7 @@ function DomePanel({ open, title, subtitle, icon, side = 'top-right', onClose, c
         <div className="dome-panel-head">
           {icon}
           <div>
-            <h1 id={titleId}>{title}</h1>
+            <h2 id={titleId}>{title}</h2>
             {subtitle && <p>{subtitle}</p>}
           </div>
           <button className="dome-close" type="button" aria-label={`Close ${title}`} onClick={onClose}>✕</button>
