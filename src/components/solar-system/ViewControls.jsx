@@ -1,3 +1,7 @@
+import SwitchTrack from '../ui/SwitchTrack.jsx'
+
+
+
 // GLYPHS
 
 const GLYPHS = {
@@ -43,7 +47,7 @@ function ViewControls({ onView, onReset, real, onReal }) {
         </button>
 
         <button type="button" role="switch" aria-checked={real} className="solar-switch" onClick={() => onReal(!real)}>
-          <span className="track"><span className="thumb" /></span>
+          <SwitchTrack />
           Real distances
         </button>
       </div>

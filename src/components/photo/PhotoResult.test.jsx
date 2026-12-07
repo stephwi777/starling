@@ -72,7 +72,7 @@ test('the featured constellation shows its own figure, drawn in teal', () => {
 })
 
 test('the Lines switch starts on', () => {
-  expect(result(orion)).toMatch(/<button[^>]*class="ph-switch"[^>]*aria-pressed="true"/)
+  expect(result(orion)).toMatch(/<button[^>]*class="ph-switch"[^>]*aria-checked="true"/)
 })
 
 test('the photo’s alt text is written from what is in it', () => {

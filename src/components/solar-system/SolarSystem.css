@@ -232,43 +232,6 @@
   cursor: pointer;
 }
 
-.solar-switch .track {
-  display: flex;
-  align-items: center;
-  width: 48px;
-  height: 28px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--zenith);
-}
-
-.solar-switch .thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--mist);
-  transition: translate 0.2s;
-}
-
-.solar-switch[aria-checked='true'] .track {
-  background: var(--teal);
-}
-
-.solar-switch[aria-checked='true'] .thumb {
-  background: var(--frost);
-  translate: 20px 0;
-}
-
-.still .solar-switch .thumb {
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .solar-switch .thumb {
-    transition: none;
-  }
-}
-
 @container solar-wrap (width < 520px) {
   .solar-model {
     height: clamp(260px, calc(100svh - 530px), 540px);

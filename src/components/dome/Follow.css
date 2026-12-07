@@ -182,19 +182,19 @@
   margin-top: 14px;
 }
 
-.follow-switches label {
+.follow-switches button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   min-height: 48px;
   padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--frost);
+  font: inherit;
   font-weight: 800;
-}
-
-.follow-switches input {
-  width: 44px;
-  height: 44px;
-  accent-color: var(--teal);
+  cursor: pointer;
 }
 
 .follow-group h2 {

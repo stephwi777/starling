@@ -49,7 +49,7 @@ test('the compass sheet has the tips, Line it up and both switches', () => {
 
 test('the switches read from props', () => {
   const html = renderToStaticMarkup(<CompassSheet open following={false} light="red" onLineUp={none} onFollow={none} onLight={none} onClose={none} />)
-  expect(html.match(/checked=""/g)).toHaveLength(2)
+  expect(html.match(/aria-checked="true"/g)).toHaveLength(2)
 })
 
 test('In view now shows its groups as headings', () => {

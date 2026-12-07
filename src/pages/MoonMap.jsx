@@ -12,6 +12,7 @@ import MoonRuler from '../components/moon/MoonRuler.jsx'
 import GearGlyph from '../components/sky-icons/GearGlyph.jsx'
 import ToolTitle from '../components/tools/ToolTitle.jsx'
 import { PhaseMoon } from '../components/ui/icons.jsx'
+import SwitchTrack from '../components/ui/SwitchTrack.jsx'
 import MoonCanvas from '../components/moon-map/MoonCanvas.jsx'
 import MoonLabels from '../components/moon-map/MoonLabels.jsx'
 import FeatureCard from '../components/moon-map/FeatureCard.jsx'
@@ -447,8 +448,8 @@ function MoonMap() {
             )}
 
             <div className="moon-map-switches">
-              <button type="button" aria-pressed={lightAll} onClick={() => setLightAll(on => !on)}><span className="moon-map-knob" aria-hidden="true" />Light the whole Moon</button>
-              <button type="button" aria-pressed={showAll} onClick={() => setShowAll(on => !on)}><span className="moon-map-knob" aria-hidden="true" />Show all names</button>
+              <button type="button" role="switch" aria-checked={lightAll} onClick={() => setLightAll(on => !on)}><SwitchTrack />Light the whole Moon</button>
+              <button type="button" role="switch" aria-checked={showAll} onClick={() => setShowAll(on => !on)}><SwitchTrack />Show all names</button>
             </div>
           </div>
         </div>
