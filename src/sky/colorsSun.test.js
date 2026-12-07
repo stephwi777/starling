@@ -74,3 +74,16 @@ test('the opposite direction wraps around north', () => {
   expect(opposite(225)).toBe(45)
   expect(opposite(90)).toBe(270)
 })
+
+
+
+// AFTER-MIDNIGHT SUNSETS
+
+test('a sunset just after midnight belongs to the evening before it', () => {
+  const reykjavik = { latitude: 64.15, longitude: -21.94, timeZone: 'Atlantic/Reykjavik' }
+  const [june22] = dayStarts(reykjavik, new Date('2026-06-22T12:00:00Z'), 1)
+  const { sunrise, sunset } = sunEvents(reykjavik, june22)
+
+  expect(localParts(sunrise.time, reykjavik.timeZone)).toMatchObject({ day: 22, hour: 2 })
+  expect(localParts(sunset.time, reykjavik.timeZone)).toMatchObject({ day: 23, hour: 0 })
+})

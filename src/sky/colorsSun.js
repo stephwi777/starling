@@ -45,15 +45,16 @@ function position(body, date, observer) {
 
 export function sunEvents(place, dayStart) {
   const observer = observerFor(place)
-  const find = direction => {
-    const found = Astronomy.SearchRiseSet('Sun', observer, direction, dayStart, 1)
+  const noon = Astronomy.SearchHourAngle('Sun', observer, 0, dayStart, 1).time.date
+  const find = (direction, from, reach) => {
+    const found = Astronomy.SearchRiseSet('Sun', observer, direction, from, 1)
 
-    if (!found || found.date.getTime() - dayStart.getTime() > 25 * HOUR) return null
+    if (!found || found.date.getTime() - from.getTime() > reach) return null
 
     return { time: found.date, az: position('Sun', found.date, observer).azimuth }
   }
 
-  return { sunrise: find(+1), sunset: find(-1) }
+  return { sunrise: find(+1, dayStart, 25 * HOUR), sunset: find(-1, noon, 24 * HOUR) }
 }
 
 

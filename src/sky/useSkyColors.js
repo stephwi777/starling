@@ -10,7 +10,9 @@ import { moments } from './weather.js'
 
 // SETTINGS
 
-const HAZE_REACH = 2 * 60 * 60 * 1000
+const MINUTE = 60 * 1000
+const HAZE_REACH = 2 * 60 * MINUTE
+const LONG_SLEEP = 60 * MINUTE
 const remembered = new Map()
 
 
@@ -47,10 +49,67 @@ export function startState(previous, key) {
   return previous.key === key && previous.weather ? previous : { key, weather: null, status: 'loading', updated: null }
 }
 
+export function stillFresh(saved, refresh, day, now) {
+  return Boolean(saved) && saved.refresh === refresh && saved.day === day && now - saved.at < LONG_SLEEP
+}
+
+export function sleptLong(hiddenFor) {
+  return hiddenFor > LONG_SLEEP
+}
+
 function spotsToday(place) {
   const { sunrise, sunset } = sunEvents(place, dayStarts(place, new Date(), 1)[0])
 
   return spotsFor(place, sunrise?.az ?? 90, sunset?.az ?? 270)
+}
+
+
+
+// WAKE
+
+function useWakeRound() {
+  const [round, setRound] = useState(0)
+
+  useEffect(() => {
+    let hiddenAt = document.hidden ? Date.now() : null
+    let last = Date.now()
+
+    const check = hiddenFor => {
+      if (sleptLong(hiddenFor)) setRound(count => count + 1)
+    }
+
+    const tick = () => {
+      const now = Date.now()
+      const gap = now - last
+
+      last = now
+      if (!document.hidden) check(gap)
+    }
+
+    const wake = () => {
+      if (document.hidden) {
+        hiddenAt = Date.now()
+        return
+      }
+
+      const hiddenFor = hiddenAt === null ? 0 : Date.now() - hiddenAt
+
+      hiddenAt = null
+      last = Date.now()
+      check(hiddenFor)
+    }
+
+    const timer = setInterval(tick, MINUTE)
+
+    document.addEventListener('visibilitychange', wake)
+
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', wake)
+    }
+  }, [])
+
+  return round
 }
 
 
@@ -60,13 +119,15 @@ function spotsToday(place) {
 export function useSkyColors(place, refresh = 0) {
   const key = `${place.latitude} ${place.longitude}`
   const now = useNow()
+  const round = useWakeRound()
+  const day = dayStarts(place, now, 1)[0].getTime()
   const air = useAir(place)
   const [state, setState] = useState({ key: '', weather: null, status: 'loading', updated: null })
 
   useEffect(() => {
     const saved = remembered.get(key)
 
-    if (saved?.refresh === refresh) {
+    if (stillFresh(saved, refresh, day, Date.now())) {
       setState(saved.state)
       return
     }
@@ -78,7 +139,7 @@ export function useSkyColors(place, refresh = 0) {
       .then(weather => {
         const next = colorsState({}, key, { weather })
 
-        remembered.set(key, { refresh, state: next })
+        remembered.set(key, { refresh, day, at: Date.now(), state: next })
         setState(next)
       })
       .catch(() => {
@@ -86,7 +147,7 @@ export function useSkyColors(place, refresh = 0) {
       })
 
     return () => controller.abort()
-  }, [place, key, refresh])
+  }, [place, key, refresh, day, round])
 
   const shown = state.key === key ? state : { key, weather: null, status: 'loading', updated: null }
   const days = useMemo(() => buildDays(place, now, shown.weather, date => hazeAt(air.raw, date)), [place, now, shown.weather, air.raw])

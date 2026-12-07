@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { colorsState, hazeAt, startState } from './useSkyColors.js'
+import { colorsState, hazeAt, sleptLong, startState, stillFresh } from './useSkyColors.js'
 
 
 
@@ -48,4 +48,26 @@ test('trying again shows loading, unless there is weather to keep showing', () =
 
   expect(startState(failed, KEY)).toMatchObject({ key: KEY, weather: null, status: 'loading' })
   expect(startState(shown, KEY)).toBe(shown)
+})
+
+
+
+// FRESHNESS
+
+const DAY = Date.parse('2026-11-26T06:00:00Z')
+const MINUTE = 60 * 1000
+
+test('a remembered forecast is reused only on the same day, for the same retry, while it is fresh', () => {
+  const saved = { refresh: 0, day: DAY, at: 0 }
+
+  expect(stillFresh(saved, 0, DAY, 30 * MINUTE)).toBe(true)
+  expect(stillFresh(saved, 1, DAY, 30 * MINUTE)).toBe(false)
+  expect(stillFresh(saved, 0, DAY + 24 * 60 * MINUTE, 30 * MINUTE)).toBe(false)
+  expect(stillFresh(saved, 0, DAY, 90 * MINUTE)).toBe(false)
+  expect(stillFresh(undefined, 0, DAY, 0)).toBe(false)
+})
+
+test('only a long sleep asks for a new forecast', () => {
+  expect(sleptLong(5 * MINUTE)).toBe(false)
+  expect(sleptLong(2 * 60 * MINUTE)).toBe(true)
 })

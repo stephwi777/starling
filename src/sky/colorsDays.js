@@ -30,8 +30,14 @@ export function levelWord(kind, level) {
   return level === 3 ? 'Good chance' : 'Maybe'
 }
 
-function bare(time) {
-  return time.replace(/am|pm/, '')
+export function bestWords(start, end, timeZone) {
+  const from = clock(start, timeZone)
+  const to = clock(end, timeZone)
+  const half = text => text.match(/(am|pm)$/)?.[1]
+
+  if (half(from) && half(from) === half(to)) return `best from ${from.replace(/(am|pm)$/, '')} to ${to.replace(/(am|pm)$/, '')}`
+
+  return `best from ${from} to ${to}`
 }
 
 function windowText(start, end, timeZone) {
@@ -75,7 +81,7 @@ function sunShow(kind, event, weather, haze, timeZone) {
     kind,
     name: kind === 'sunset' ? 'Sunset' : 'Sunrise',
     when: clock(event.time, timeZone),
-    face: `Face ${compass(event.az)} · best from ${bare(clock(start, timeZone))} to ${bare(clock(end, timeZone))}`,
+    face: `Face ${compass(event.az)} · ${bestWords(start, end, timeZone)}`,
     level,
     word: levelWord(kind, level),
     reason: result?.reason ?? null,
@@ -85,10 +91,12 @@ function sunShow(kind, event, weather, haze, timeZone) {
   }
 }
 
-function polarNote(events, sunUp) {
-  if (!events.sunrise && !events.sunset) return sunUp ? 'The Sun doesn’t set here today.' : 'The Sun doesn’t rise here today.'
-  if (!events.sunset) return 'The Sun doesn’t set here today.'
-  if (!events.sunrise) return 'The Sun doesn’t rise here today.'
+function polarNote(events, sunUp, index, weekday) {
+  const when = ['today', 'tomorrow'][index] ?? `on ${weekday}`
+
+  if (!events.sunrise && !events.sunset) return sunUp ? `The Sun doesn’t set here ${when}.` : `The Sun doesn’t rise here ${when}.`
+  if (!events.sunset) return `The Sun doesn’t set here ${when}.`
+  if (!events.sunrise) return `The Sun doesn’t rise here ${when}.`
 
   return null
 }
@@ -124,13 +132,13 @@ function hourlyRuns(place, weather, from, to, sky) {
   return runs
 }
 
-function hourlyShow(run, index, labels, startsToday, timeZone) {
+function hourlyShow(run, index, labels, now, beforeDawn, timeZone) {
   const start = new Date(run.start)
   const end = new Date(run.end)
   const night = NIGHT.includes(run.kind)
   const window = windowText(start, end, timeZone)
-  const prefix = index === 0 ? 'Tonight' : `${labels.weekday} night`
-  const when = run.start < startsToday ? `Now until ${clock(end, timeZone)}` : night ? `${prefix}, ${window}` : window
+  const prefix = beforeDawn ? 'Before dawn' : index === 0 ? 'Tonight' : `${labels.weekday} night`
+  const when = run.start <= now ? `Now until ${clock(end, timeZone)}` : night ? `${prefix}, ${window}` : window
 
   return {
     kind: run.kind,
@@ -141,6 +149,7 @@ function hourlyShow(run, index, labels, startsToday, timeZone) {
     word: levelWord(run.kind, run.result.level),
     reason: run.result.reason,
     numbers: run.result.numbers,
+    beforeDawn,
     start,
     end,
   }
@@ -158,8 +167,9 @@ export function buildDays(place, now, weather, haze = () => null, sky = skyAt) {
     const shows = ['sunrise', 'sunset'].filter(kind => events[kind]).map(kind => sunShow(kind, events[kind], weather, haze, timeZone))
 
     const sunUp = skyAt(place, new Date(start.getTime() + 12 * HOUR)).sunAlt > 0
+    const labels = dayLabels(start, index, timeZone)
 
-    return { key: start.toISOString(), ...dayLabels(start, index, timeZone), shows, note: polarNote(events, sunUp) }
+    return { key: start.toISOString(), ...labels, shows, note: polarNote(events, sunUp, index, labels.weekday) }
   })
 
   if (weather) {
@@ -168,11 +178,12 @@ export function buildDays(place, now, weather, haze = () => null, sky = skyAt) {
 
     for (const run of hourlyRuns(place, weather, from, to, sky)) {
       const anchor = NIGHT.includes(run.kind) ? run.start - 12 * HOUR : run.start
-      const index = anchor < starts[0].getTime() ? 0 : starts.findLastIndex(start => start.getTime() <= anchor)
+      const early = anchor < starts[0].getTime()
+      const index = early ? 0 : starts.findLastIndex(start => start.getTime() <= anchor)
 
       if (index > 2 || run.end <= now.getTime()) continue
 
-      days[index].shows.push(hourlyShow(run, index, days[index], starts[0].getTime(), timeZone))
+      days[index].shows.push(hourlyShow(run, index, days[index], now.getTime(), early && run.start >= starts[0].getTime(), timeZone))
     }
   }
 
@@ -199,9 +210,10 @@ export function pickHighlight(days) {
     ?? null
 }
 
-function whenWords(kind, title) {
+function whenWords(kind, title, beforeDawn) {
   const night = NIGHT.includes(kind)
 
+  if (beforeDawn) return 'before dawn'
   if (title === 'Today') return night ? 'tonight' : 'today'
   if (title === 'Tomorrow') return night ? 'tomorrow night' : 'tomorrow'
 
@@ -211,7 +223,7 @@ function whenWords(kind, title) {
 export function highlightText({ show, day }) {
   const line = `${show.when} · ${show.face[0].toLowerCase()}${show.face.slice(1)}`
   const good = show.level === 3
-  const words = whenWords(show.kind, day.title)
+  const words = whenWords(show.kind, day.title, show.beforeDawn)
 
   if (show.kind === 'sunrise' || show.kind === 'sunset') {
     const whose = day.title === 'Today' ? (show.kind === 'sunrise' ? 'This morning’s' : 'Tonight’s') : `${day.title}’s`

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { SAMPLE_PLACE } from '../place/placeStorage.js'
-import { buildDays, highlightText, levelWord, pickHighlight } from './colorsDays.js'
+import { bestWords, buildDays, highlightText, levelWord, pickHighlight } from './colorsDays.js'
 
 
 
@@ -108,6 +108,35 @@ test('a midnight-sun day says the Sun doesn’t set, not that it stays dark', ()
   const days = buildDays(tromso, new Date('2026-06-21T08:00:00Z'), null, () => null, quietSky)
 
   expect(days[0].note).toBe('The Sun doesn’t set here today.')
+})
+
+test('later cards name their own day when the Sun doesn’t set', () => {
+  const tromso = { name: 'Tromsø', latitude: 69.65, longitude: 18.96, timeZone: 'Europe/Oslo' }
+  const days = buildDays(tromso, new Date('2026-06-21T08:00:00Z'), null, () => null, quietSky)
+
+  expect(days[1].note).toBe('The Sun doesn’t set here tomorrow.')
+  expect(days[2].note).toBe('The Sun doesn’t set here on Tuesday.')
+})
+
+test('just after midnight, one card never calls two different nights tonight', () => {
+  const early = date => date >= Date.parse('2026-11-27T08:00:00Z') && date < Date.parse('2026-11-27T09:00:00Z')
+  const late = date => date >= Date.parse('2026-11-28T04:00:00Z') && date < Date.parse('2026-11-28T05:00:00Z')
+  const night = date => early(date) || late(date)
+  const sky = (place, date) => (night(date.getTime()) ? { sunAlt: -40, sunAz: 0, moonAlt: 40, moonAz: 120, moonLit: 0.8 } : quietSky(place, date))
+  const veil = weather((id, time) => (id === 'here' && night(time) ? { cloud_cover_high: 55, cloud_cover_mid: 15, cloud_cover_low: 10 } : {}))
+  const days = buildDays(SAMPLE_PLACE, new Date('2026-11-27T06:30:00Z'), veil, () => null, sky)
+  const halos = days[0].shows.filter(show => show.kind === 'moonhalo')
+
+  expect(halos.map(show => show.when)).toEqual(['Before dawn, 2am', 'Tonight, 10pm'])
+  expect(highlightText({ show: halos[0], day: days[0] }).title).toMatch(/before dawn!$/)
+})
+
+test('the best-light window keeps am and pm when it crosses noon or midnight', () => {
+  const zone = 'America/Chicago'
+
+  expect(bestWords(new Date('2026-11-26T22:31:00Z'), new Date('2026-11-26T23:01:00Z'), zone)).toBe('best from 4:31 to 5:01')
+  expect(bestWords(new Date('2026-11-26T17:50:00Z'), new Date('2026-11-26T18:20:00Z'), zone)).toBe('best from 11:50am to 12:20pm')
+  expect(bestWords(new Date('2026-11-27T05:50:00Z'), new Date('2026-11-27T06:20:00Z'), zone)).toBe('best from 11:50pm to 12:20am')
 })
 
 test('without weather, an empty Today makes no claim that there is nothing to see', () => {
