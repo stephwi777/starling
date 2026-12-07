@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { notePath, previousPath, scrollTarget } from './ScrollToTop.jsx'
+import { focusHeading, notePath, previousPath, scrollTarget } from './ScrollToTop.jsx'
 
 
 
@@ -25,4 +25,22 @@ test('the page before this one is remembered', () => {
   notePath('/tools/sun')
 
   expect(previousPath()).toBe('/tools')
+})
+
+test('after moving to a new page, focus goes to its title without scrolling', () => {
+  const calls = []
+  const heading = {
+    attributes: {},
+    hasAttribute: name => name in heading.attributes,
+    setAttribute: (name, value) => { heading.attributes[name] = value },
+    focus: options => calls.push(options),
+  }
+
+  expect(focusHeading({ querySelector: () => heading })).toBe(true)
+  expect(heading.attributes.tabindex).toBe('-1')
+  expect(calls).toEqual([{ preventScroll: true }])
+})
+
+test('focus waits when the new page has not drawn its title yet', () => {
+  expect(focusHeading({ querySelector: () => null })).toBe(false)
 })
