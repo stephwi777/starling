@@ -23,7 +23,7 @@ const stacy = {
   step: 8,
 }
 const view = props => renderToStaticMarkup(
-  <PlaceView place={stacy} home={stLouis} clouds="Checking…" tonight={{ moon: 'Sets at 5:54pm', dark: '6:15pm' }} advanced={false} onBack={none} {...props} />,
+  <PlaceView place={stacy} home={stLouis} clouds="Loading…" tonight={{ moon: 'Sets at 5:54pm', dark: '6:15pm' }} advanced={false} onBack={none} {...props} />,
 )
 
 
@@ -94,8 +94,8 @@ test('a place with star nights shows its line and a link to the club', () => {
   expect(html).toContain('Visit the club’s site')
 })
 
-test('while a park’s time zone is still coming, its Moon and dark times say Checking', () => {
-  const html = view({ place: hawnOsm, tonight: { moon: 'Checking…', dark: 'Checking…' } })
+test('while a park’s time zone is still coming, its Moon and dark times say Loading', () => {
+  const html = view({ place: hawnOsm, tonight: { moon: 'Loading…', dark: 'Loading…' } })
 
-  expect(html.match(/Checking…/g).length).toBeGreaterThanOrEqual(3)
+  expect(html.match(/Loading…/g).length).toBeGreaterThanOrEqual(3)
 })

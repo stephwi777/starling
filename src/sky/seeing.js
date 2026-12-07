@@ -64,7 +64,7 @@ export function seeingWords({ night, air, status, timeZone }) {
   const hours = wholeHours(night)
 
   if (!hours.length) return { score: 0, value: 'No night', line: 'The Sun doesn’t set tonight.', best: null }
-  if (!air) return status === 'loading' ? { score: 0, value: 'Loading', line: 'Getting the seeing forecast.', best: null } : UNKNOWN
+  if (!air) return status === 'loading' ? { score: 0, value: 'Loading…', line: 'Getting the seeing forecast…', best: null } : UNKNOWN
 
   const pool = hours.some(hour => hour.dark) ? hours.filter(hour => hour.dark) : hours
   const known = pool

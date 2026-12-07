@@ -53,7 +53,7 @@ test('an entry with no picture at all keeps the placeholder', () => {
 })
 
 test('loading shows a quiet placeholder, not broken markup', () => {
-  expect(renderToStaticMarkup(<ApodCard apod={null} status="loading" />)).toContain('Loading today’s picture')
+  expect(renderToStaticMarkup(<ApodCard apod={null} status="loading" />)).toContain('Getting today’s picture')
 })
 
 test('a failed request gets a friendly message, not an error', () => {

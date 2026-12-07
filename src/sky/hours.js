@@ -161,7 +161,7 @@ export function hourCells({ night, moon, clouds, falls, temps, timeZone, now }) 
 // SUMMARY
 
 function cloudSentence({ night, clouds, status, timeZone, now }) {
-  if (!clouds) return status === 'loading' ? 'Checking the forecast…' : UNAVAILABLE
+  if (!clouds) return status === 'loading' ? 'Getting the forecast…' : UNAVAILABLE
 
   const hours = hoursAhead(night, now)
   const pool = hours.some(hour => hour.dark) ? hours.filter(hour => hour.dark) : hours

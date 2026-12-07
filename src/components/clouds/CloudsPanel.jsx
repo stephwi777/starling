@@ -34,7 +34,7 @@ const MIDNIGHT = 12 * 60 * 60 * 1000
 
 function missing(status) {
   return status === 'loading'
-    ? { kind: 'Loading', line: 'Getting the cloud forecast.' }
+    ? { kind: 'Loading…', line: 'Getting the cloud forecast…' }
     : { kind: 'No forecast', line: 'It isn’t available for this night.' }
 }
 

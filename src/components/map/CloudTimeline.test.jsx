@@ -81,7 +81,7 @@ test('Worldwide notes the hourly pictures', () => {
 })
 
 test('before the photos arrive it says they’re loading', () => {
-  expect(draw({ frames: [], failed: false })).toContain('Loading the satellite photos…')
+  expect(draw({ frames: [], failed: false })).toContain('Getting the satellite photos…')
 })
 
 test('no frames says the photos didn’t load', () => {

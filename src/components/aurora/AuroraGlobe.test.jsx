@@ -52,12 +52,12 @@ test('the time strip sits right under the globe, before the readout', () => {
 // WAITING
 
 test('while NOAA answers, the globe shows the land and the visitor’s place, with the message in words', () => {
-  const html = renderToStaticMarkup(<WaitingGlobe place={KC} land={LAND}>Asking NOAA where the aurora is…</WaitingGlobe>)
+  const html = renderToStaticMarkup(<WaitingGlobe place={KC} land={LAND}>Getting NOAA’s aurora forecast…</WaitingGlobe>)
 
   expect(html).toContain('fill="var(--globe-land)"')
   expect(html).toContain('>You<')
   expect(html).toContain('aria-label="Globe with Kansas City marked. The aurora appears here when NOAA answers."')
-  expect(html).toMatch(/role="status"[^>]*>Asking NOAA where the aurora is…</)
+  expect(html).toMatch(/role="status"[^>]*>Getting NOAA’s aurora forecast…</)
   expect(html).not.toContain('--aurora-')
   expect(html).not.toContain('--frost')
 })

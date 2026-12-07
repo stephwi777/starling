@@ -36,7 +36,7 @@ function seeingHours(night, raw) {
 
 function missing(status) {
   return status === 'loading'
-    ? { value: 'Loading', line: 'Getting the seeing forecast.' }
+    ? { value: 'Loading…', line: 'Getting the seeing forecast…' }
     : { value: 'No forecast', line: 'It isn’t available for this hour.' }
 }
 

@@ -512,7 +512,7 @@ function SunToday() {
       ) : (
         <div className="inner">
           <ToolTitle>The Sun today</ToolTitle>
-          <p className="sun-today-line">Asking NASA and NOAA for today’s Sun…</p>
+          <p className="sun-today-line">Getting today’s Sun from NASA and NOAA…</p>
         </div>
       )}
     </main>

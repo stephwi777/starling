@@ -17,7 +17,7 @@ function CloudAnswer({ answer }) {
     <>
       <h3>{CLOUD_HEADING}</h3>
       <p className="map-answer" aria-live="polite">
-        {answer ? answer.text : 'Checking the clouds…'}
+        {answer ? answer.text : 'Getting the cloud forecast…'}
         {answer?.link && <>{' '}<Link to={answer.link.to}>{answer.link.text}</Link></>}
       </p>
       {answer?.note && <small>{answer.note}</small>}

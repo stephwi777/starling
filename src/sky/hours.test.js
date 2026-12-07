@@ -262,7 +262,7 @@ test('a night without full darkness uses every hour', () => {
 })
 
 test('while the forecast loads', () => {
-  expect(summary({ clouds: null, status: 'loading' })).toBe('Checking the forecast…')
+  expect(summary({ clouds: null, status: 'loading' })).toBe('Getting the forecast…')
 })
 
 test('when the forecast fails', () => {

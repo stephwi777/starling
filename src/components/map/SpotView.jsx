@@ -7,7 +7,7 @@ import { coordinates, fromHome } from '../../map/spotWords.js'
 
 function SpotView({ spot, step, clouds, home, advanced, onBack, backRef }) {
   const facts = step ? skyFacts(step) : null
-  const sky = step === undefined ? 'Checking…' : facts ? `${facts.word} · ${step} of 9` : 'Couldn’t get light pollution right now.'
+  const sky = step === undefined ? 'Loading…' : facts ? `${facts.word} · ${step} of 9` : 'Couldn’t get light pollution right now.'
 
   return (
     <section className="map-spot" aria-labelledby="spot-title">

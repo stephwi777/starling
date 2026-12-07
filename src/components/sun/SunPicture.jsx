@@ -53,7 +53,7 @@ function SunPicture({ src, ratio, kept, label, onStatus }) {
 
   return (
     <div className="sun-today-photo" role="img" aria-label={label}>
-      {!shown && <p className="sun-today-wait">Loading NASA’s picture…</p>}
+      {!shown && <p className="sun-today-wait">Getting NASA’s picture…</p>}
       {shown && <img src={shown.src} alt="" draggable={false} style={{ width: `${(DISK / shown.ratio) * 100}%` }} />}
     </div>
   )

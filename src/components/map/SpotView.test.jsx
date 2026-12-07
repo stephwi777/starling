@@ -9,7 +9,7 @@ import SpotView from './SpotView.jsx'
 const none = () => {}
 const HOME = { name: 'St. Louis', country: 'US', latitude: 38.63, longitude: -90.2 }
 const SPOT = { latitude: 37.83, longitude: -90.2 }
-const view = props => renderToStaticMarkup(<SpotView spot={SPOT} home={HOME} clouds="Checking…" advanced={false} onBack={none} {...props} />)
+const view = props => renderToStaticMarkup(<SpotView spot={SPOT} home={HOME} clouds="Loading…" advanced={false} onBack={none} {...props} />)
 
 
 
@@ -34,7 +34,7 @@ test('the spot says how far it is from home', () => {
 })
 
 test('while the step loads or fails, This spot says so instead of guessing', () => {
-  expect(view({ step: undefined })).toContain('Checking…')
+  expect(view({ step: undefined })).toContain('Loading…')
   expect(view({ step: null })).toContain('Couldn’t get light pollution right now.')
 })
 

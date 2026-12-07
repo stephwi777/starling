@@ -27,7 +27,7 @@ function Words({ pick, status, days, onRetry }) {
   if (status === 'loading') {
     return (
       <>
-        <h2 id="highlight-title">Checking the clouds…</h2>
+        <h2 id="highlight-title">Getting the weather…</h2>
         {sunset && <p className="highlight-when">{sunset}.</p>}
       </>
     )

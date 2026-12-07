@@ -116,7 +116,7 @@ function AuroraTool() {
         {error ? (
           <p className="aurora-line" role="status">Couldn’t get NOAA’s aurora forecast right now. Try again in a few minutes.</p>
         ) : (
-          <WaitingGlobe place={place} land={LAND}>Asking NOAA where the aurora is…</WaitingGlobe>
+          <WaitingGlobe place={place} land={LAND}>Getting NOAA’s aurora forecast…</WaitingGlobe>
         )}
       </div>
     </main>

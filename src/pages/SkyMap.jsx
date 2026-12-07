@@ -14,7 +14,7 @@ import { placeWeather, spotClouds } from '../map/spotClouds.js'
 import { cellOfId, cellsNear, makeCellLoader } from '../map/osmCells.js'
 import { starNightsFor } from '../map/starNights.js'
 import { spotClicks } from '../map/spotClicks.js'
-import { CHECKING, HOLD, spotOnShow } from '../map/spotHold.js'
+import { LOADING, HOLD, spotOnShow } from '../map/spotHold.js'
 import { findPlace, kindWord } from '../map/placeWords.js'
 import { spotAnnouncement } from '../map/spotWords.js'
 import { placeTonight } from '../map/placeSky.js'
@@ -112,7 +112,7 @@ function SkyMap() {
   const toggled = useRef(false)
   const moved = useRef(false)
   const [spot, setSpot] = useState(null)
-  const [spotSky, setSpotSky] = useState({ id: null, step: undefined, clouds: CHECKING })
+  const [spotSky, setSpotSky] = useState({ id: null, step: undefined, clouds: LOADING })
   const [held, setHeld] = useState(null)
   const [waited, setWaited] = useState(null)
   const shown = spot ? spotOnShow({ latest: { spot, step: spotSky.step, clouds: spotSky.clouds }, held, waited: waited === spot.id }) : null
@@ -126,13 +126,13 @@ function SkyMap() {
   const weatherFresh = useFreshTime(spot ? `spot ${spot.id}` : chosen?.id ?? null)
   const weatherRound = weatherFresh.round
   const spotRound = useRef(weatherRound)
-  const [placeSky, setPlaceSky] = useState({ id: null, clouds: CHECKING, timeZone: undefined })
+  const [placeSky, setPlaceSky] = useState({ id: null, clouds: LOADING, timeZone: undefined })
   const zone = chosen?.timeZone ?? (placeSky.id === chosen?.id ? placeSky.timeZone : undefined)
   const tonight = useMemo(() => {
     if (!chosen) return null
     if (zone && weatherFresh.at) return placeTonight({ ...chosen, timeZone: zone }, weatherFresh.at)
 
-    return zone === null ? { moon: UNAVAILABLE, dark: UNAVAILABLE } : { moon: CHECKING, dark: CHECKING }
+    return zone === null ? { moon: UNAVAILABLE, dark: UNAVAILABLE } : { moon: LOADING, dark: LOADING }
   }, [chosen, zone, weatherFresh.at])
   const cells = useMemo(() => makeCellLoader({ base: OSM_BASE }), [])
   const [osmPlaces, setOsmPlaces] = useState(() => new Map())
@@ -376,7 +376,7 @@ function SkyMap() {
     setHeld(chosen ? null : shown)
     setChosen(null)
     setSpot(next)
-    setSpotSky({ id, step: undefined, clouds: CHECKING })
+    setSpotSky({ id, step: undefined, clouds: LOADING })
     setExpanded(true)
     setOpen(true)
     if (map) showSpot(map, next)
@@ -593,7 +593,7 @@ function SkyMap() {
           {shown ? (
             <SpotView spot={shown.spot} step={shown.step} clouds={shown.clouds} home={home} advanced={mode === 'advanced'} onBack={closeSpot} backRef={spotBack} />
           ) : chosen ? (
-            <PlaceView place={chosen} home={home} clouds={placeSky.id === chosen.id ? placeSky.clouds : CHECKING} tonight={tonight} nights={starNightsFor(chosen, new Date())} advanced={mode === 'advanced'} onBack={closePlace} backRef={placeBack} />
+            <PlaceView place={chosen} home={home} clouds={placeSky.id === chosen.id ? placeSky.clouds : LOADING} tonight={tonight} nights={starNightsFor(chosen, new Date())} advanced={mode === 'advanced'} onBack={closePlace} backRef={placeBack} />
           ) : (
             <ListView isSample={isSample} placeName={place.name} home={home} homeStep={homeStep} places={places} searchPlaces={searchPlaces} answerReady={answerReady} aurora={aurora.key === placeKey ? aurora.line : null} clouds={layers.clouds && home ? answer : undefined} onSearchStart={startSearch} light={light} onSetPlace={openPicker} onTown={showTown} onPlace={result => choosePlace(result)} onChoose={(picked, element) => choosePlace(picked, element)} onHover={found => placeMarks.current?.hover(found)} />
           )}

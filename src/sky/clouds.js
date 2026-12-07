@@ -59,7 +59,7 @@ function skyWords({ night, clouds, status, timeZone, now }) {
   const hours = hoursAhead(night, now)
 
   if (!hours.length) return { value: 'No night', line: 'The Sun doesn’t set tonight.' }
-  if (!clouds) return status === 'loading' ? { value: 'Loading', line: 'Getting the cloud forecast.' } : UNKNOWN
+  if (!clouds) return status === 'loading' ? { value: 'Loading…', line: 'Getting the cloud forecast…' } : UNKNOWN
 
   const pool = hours.some(hour => hour.dark) ? hours.filter(hour => hour.dark) : hours
   const known = pool

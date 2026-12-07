@@ -55,7 +55,7 @@ test('no hour-by-hour section when there are no dark hours', () => {
 })
 
 test('while checking it says so politely', () => {
-  expect(draw(null)).toContain('aria-live="polite">Checking the clouds…')
+  expect(draw(null)).toContain('aria-live="polite">Getting the cloud forecast…')
 })
 
 test('the hour table has a hidden header row and a row per hour', () => {

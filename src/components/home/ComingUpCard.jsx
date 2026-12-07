@@ -49,7 +49,7 @@ function ComingUpCard({ place, now }) {
         <Link className="card-link" to="/calendar">Calendar</Link>
       </div>
 
-      {events === null && <p className="card-note">Checking the sky calendar…</p>}
+      {events === null && <p className="card-note">Working out what’s coming up…</p>}
 
       {events?.length === 0 && <p className="card-note">Nothing big in the next month. Clear skies are still worth a look!</p>}
 

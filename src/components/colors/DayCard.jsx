@@ -17,7 +17,7 @@ function ShowRow({ show, advanced, status }) {
         </div>
         <p className="face">{show.face}</p>
         {show.reason && <p className="reason">{show.reason}</p>}
-        {show.level === null && status === 'loading' && <p className="pending">Checking the clouds…</p>}
+        {show.level === null && status === 'loading' && <p className="pending">Getting the weather…</p>}
         {advanced && show.numbers && <p className="numbers">{show.numbers}</p>}
       </div>
 

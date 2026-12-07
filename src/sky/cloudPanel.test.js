@@ -166,6 +166,6 @@ test('haze words follow the optical depth and the request', () => {
   expect(hazeWords(0.3, 'ready')).toBe('Noticeable')
   expect(hazeWords(0.5, 'ready')).toBe('Heavy')
   expect(hazeWords(null, 'ready')).toBe('Not forecast yet')
-  expect(hazeWords(null, 'loading')).toBe('Loading')
+  expect(hazeWords(null, 'loading')).toBe('Loading…')
   expect(hazeWords(null, 'failed')).toBe('Not available')
 })
