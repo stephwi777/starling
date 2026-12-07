@@ -745,3 +745,19 @@
   color: var(--mist);
   font-size: 0.85rem;
 }
+
+
+
+/* MOTION */
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  :root:not(.still) .moon-map-card {
+    animation: moon-map-rise 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+
+@keyframes moon-map-rise {
+  from {
+    translate: 0 100%;
+  }
+}

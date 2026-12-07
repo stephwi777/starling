@@ -851,3 +851,19 @@ p.sun-today-panel {
   color: var(--mist);
   font-size: 0.85rem;
 }
+
+
+
+/* MOTION */
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  :root:not(.still) .sun-today-card {
+    animation: sun-today-rise 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+
+@keyframes sun-today-rise {
+  from {
+    translate: 0 100%;
+  }
+}
