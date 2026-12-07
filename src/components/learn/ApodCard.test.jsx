@@ -2,21 +2,23 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import ApodCard from './ApodCard.jsx'
 
-const IMAGE = { date: '2026-12-05', title: 'Rho Ophiuchi', explanation: 'A nearby star-forming cloud.', url: 'https://apod.nasa.gov/img.jpg', media_type: 'image', copyright: 'J. Doe' }
-const VIDEO = { date: '2026-12-05', title: 'A Night-Sky Timelapse', explanation: 'Stars wheel overhead.', url: 'https://www.youtube.com/embed/xyz', media_type: 'video' }
+const IMAGE = { date: '2026-12-05', title: 'Rho Ophiuchi', explanation: 'A nearby star-forming cloud.', media_type: 'image', image: 'https://assets.science.nasa.gov/rho.jpg', alt: 'Colorful dust clouds around bright stars.', credit: 'J. Doe', page: 'https://science.nasa.gov/image-article/apod-rho/' }
+const VIDEO = { date: '2026-12-05', title: 'A Night-Sky Timelapse', explanation: 'Stars wheel overhead.', media_type: 'video', image: 'https://assets.science.nasa.gov/first_frame.jpg', alt: '', credit: '', page: 'https://science.nasa.gov/image-article/apod-timelapse/' }
 
 test('shows the picture, title, explanation, date and credit', () => {
   const html = renderToStaticMarkup(<ApodCard apod={IMAGE} status="ready" />)
   expect(html).toContain('Rho Ophiuchi')
   expect(html).toContain('A nearby star-forming cloud.')
-  expect(html).toContain('src="https://apod.nasa.gov/img.jpg"')
+  expect(html).toContain('src="https://assets.science.nasa.gov/rho.jpg"')
+  expect(html).toContain('alt="Colorful dust clouds around bright stars."')
   expect(html).toContain('Dec 5, 2026')
-  expect(html).toContain('J. Doe')
+  expect(html).toContain('Image credit: J. Doe')
 })
 
 test('the APOD credit link is always present and marked as leaving Starling, even with no copyright holder', () => {
   const html = renderToStaticMarkup(<ApodCard apod={VIDEO} status="ready" />)
-  expect(html).toContain('href="https://apod.nasa.gov/apod/ap261205.html"')
+  expect(html).toContain('href="https://science.nasa.gov/image-article/apod-timelapse/"')
+  expect(html).not.toContain('Image credit')
   expect(html).toContain('target="_blank"')
   expect(html).toContain('rel="noopener noreferrer"')
   expect(html).toContain('↗')

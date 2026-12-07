@@ -5,7 +5,7 @@ import { LearnView } from './Learn.jsx'
 import { SKY_SHAPES } from '../sky/catalog/sky.js'
 
 const ORION = SKY_SHAPES.find(shape => shape.name === 'Orion')
-const APOD = { date: '2026-12-05', title: 'Rho Ophiuchi', explanation: 'x', url: 'https://apod.nasa.gov/img.jpg', media_type: 'image' }
+const APOD = { date: '2026-12-05', title: 'Rho Ophiuchi', explanation: 'x', media_type: 'image', image: 'https://assets.science.nasa.gov/rho.jpg', alt: '', credit: '', page: 'https://science.nasa.gov/image-article/apod-rho/' }
 
 function page(props = {}) {
   return renderToStaticMarkup(<MemoryRouter><LearnView apod={APOD} status="ready" constellation={ORION} {...props} /></MemoryRouter>)

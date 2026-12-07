@@ -4,7 +4,7 @@ import { fetchApod } from './apod.js'
 
 // SETTINGS
 
-const KEY = 'starling.apod'
+const KEY = 'starling.apod.v2'
 
 
 

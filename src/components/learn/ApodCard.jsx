@@ -1,10 +1,6 @@
 import ApodPlaceholder from './ApodPlaceholder.jsx'
 
-// APOD LINKS
-
-function apodPageUrl(date) {
-  return `https://apod.nasa.gov/apod/ap${date.replace(/-/g, '').slice(2)}.html`
-}
+// APOD DATE
 
 function apodDateLine(date) {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
@@ -22,7 +18,7 @@ function ApodCard({ apod, status }) {
       <div className="learn-apod-media">
         <div className="learn-apod-photo">
           {status === 'ready' && apod.media_type === 'image'
-            ? <img src={apod.url} alt={apod.title} />
+            ? <img src={apod.image} alt={apod.alt} />
             : <ApodPlaceholder />}
         </div>
       </div>
@@ -36,8 +32,8 @@ function ApodCard({ apod, status }) {
           <h3>{apod.title}</h3>
           <p>{apod.explanation}</p>
           <p className="learn-apod-credit">
-            {apod.copyright && `Image credit: ${apod.copyright} · `}
-            <a href={apodPageUrl(apod.date)} target="_blank" rel="noopener noreferrer">
+            {apod.credit && `Image credit: ${apod.credit} · `}
+            <a href={apod.page} target="_blank" rel="noopener noreferrer">
               via APOD<span aria-hidden="true"> ↗</span>
             </a>
             <span className="visually-hidden"> (opens in a new tab)</span>
