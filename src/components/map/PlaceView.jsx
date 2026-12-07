@@ -29,7 +29,7 @@ function PlaceView({ place, home, clouds, tonight, nights = null, advanced, onBa
       <dl className="map-spot-facts">
         <div>
           <dt>Light pollution</dt>
-          <dd>{facts ? `${facts.word} · ${place.step} of 9` : 'Light pollution unavailable right now.'}</dd>
+          <dd>{facts ? `${facts.word} · ${place.step} of 9` : 'Couldn’t get light pollution right now.'}</dd>
         </div>
         {facts && (
           <>

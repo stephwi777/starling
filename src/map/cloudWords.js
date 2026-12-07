@@ -9,7 +9,7 @@ import { awayFrom, usesMiles } from './spotWords.js'
 // SETTINGS
 
 export const CLOUD_HEADING = 'Clouds tonight'
-export const FAILED = 'We couldn’t get the cloud forecast just now.'
+export const FAILED = 'Couldn’t get the cloud forecast right now.'
 
 const CERTIFIED = ['reserve', 'park', 'sanctuary', 'community', 'urban']
 const PARKS = ['national-park', 'state-park', 'provincial-park', 'forest']

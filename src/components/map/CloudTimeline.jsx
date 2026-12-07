@@ -73,7 +73,7 @@ export default function CloudTimeline({ frames, index, shown = index, shownTime,
   if (!count) {
     return (
       <section className="cloud-timeline" aria-label="Satellite photos of clouds">
-        <p>{failed ? 'The satellite photos didn’t load. Try again later.' : 'Loading the satellite photos…'}</p>
+        <p>{failed ? 'Couldn’t get the satellite photos right now. Try again in a few minutes.' : 'Loading the satellite photos…'}</p>
       </section>
     )
   }

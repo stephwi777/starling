@@ -37,7 +37,7 @@ function Words({ pick, status, days, onRetry }) {
     return (
       <>
         <h2 id="highlight-title">The weather didn’t load</h2>
-        <p className="highlight-why">We couldn’t load the weather, so there are no color guesses right now. Sunrise and sunset times are still below.</p>
+        <p className="highlight-why">Couldn’t get the weather right now, so there are no color guesses. Sunrise and sunset times are still below.</p>
         <div className="highlight-retry"><PressButton onClick={onRetry}>Try again</PressButton></div>
       </>
     )

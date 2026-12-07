@@ -31,7 +31,7 @@ function PassEmpty({ kind, place, quiet, onRetry }) {
 
         {kind === 'failed' ? (
           <>
-            <h2 id="next-pass">Couldn’t reach the orbit data right now.</h2>
+            <h2 id="next-pass">Couldn’t get the orbit data right now.</h2>
             <p className="next-body">Starling needs each station’s latest orbit to work out when it passes over. Check your connection, then try again.</p>
             <div className="next-actions"><PressButton onClick={onRetry}>Try again</PressButton></div>
           </>

@@ -55,7 +55,7 @@ const CHANGES = {
   'cloudy patchy': 'Clouds start to break',
 }
 
-const UNAVAILABLE = 'The forecast isn’t available right now, so clouds aren’t shown.'
+const UNAVAILABLE = 'Couldn’t get the forecast right now, so clouds aren’t shown.'
 
 
 

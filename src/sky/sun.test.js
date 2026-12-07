@@ -105,7 +105,7 @@ test('summary of a spotless, calm day', () => {
 })
 
 test('the summary doesn’t call the day calm when the flare list didn’t load', () => {
-  expect(sunSummary([], [], NOW, { flaresFailed: true })).toBe('No sunspots today. A spotless Sun! NOAA’s flare list didn’t load.')
+  expect(sunSummary([], [], NOW, { flaresFailed: true })).toBe('No sunspots today. A spotless Sun! Couldn’t get NOAA’s flare list right now.')
 })
 
 test('the summary can leave out the mood when the page shows it elsewhere', () => {
@@ -142,7 +142,7 @@ test('the aurora note says when a storm is already under way', () => {
 })
 
 test('the aurora note doesn’t speak for NOAA when the forecast didn’t load', () => {
-  expect(auroraWords({ storm: null, stormFailed: true, flares: [], now: NOW }).text).toBe('NOAA’s storm forecast didn’t load, so we can’t say right now.')
+  expect(auroraWords({ storm: null, stormFailed: true, flares: [], now: NOW }).text).toBe('Couldn’t get NOAA’s storm forecast right now, so we can’t say.')
 })
 
 test('the aurora note mentions a stronger storm later in the forecast', () => {

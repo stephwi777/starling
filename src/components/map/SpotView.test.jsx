@@ -35,7 +35,7 @@ test('the spot says how far it is from home', () => {
 
 test('while the step loads or fails, This spot says so instead of guessing', () => {
   expect(view({ step: undefined })).toContain('Checking…')
-  expect(view({ step: null })).toContain('Light pollution unavailable right now.')
+  expect(view({ step: null })).toContain('Couldn’t get light pollution right now.')
 })
 
 test('Advanced mode adds the brightness range; no home means no distance', () => {

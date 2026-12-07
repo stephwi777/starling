@@ -85,7 +85,7 @@ test('before the photos arrive it says they’re loading', () => {
 })
 
 test('no frames says the photos didn’t load', () => {
-  expect(draw({ frames: [], failed: true })).toContain('The satellite photos didn’t load. Try again later.')
+  expect(draw({ frames: [], failed: true })).toContain('Couldn’t get the satellite photos right now. Try again in a few minutes.')
 })
 
 test('while playing the readout stays quiet and the button says Pause', () => {

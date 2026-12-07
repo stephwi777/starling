@@ -15,7 +15,7 @@ const PLACE = { name: 'Kansas City', latitude: 39.1, longitude: -94.58, timeZone
 test('when the orbit data can’t be reached, there is a way to try again', () => {
   const html = renderToStaticMarkup(<PassEmpty kind="failed" place={PLACE} onRetry={() => {}} />)
 
-  expect(html).toContain('Couldn’t reach the orbit data right now.')
+  expect(html).toContain('Couldn’t get the orbit data right now.')
   expect(html).toContain('Try again')
 })
 
