@@ -177,6 +177,19 @@ test('comet events join a month once the store has comets', () => {
   expect(monthEvents(KC, 2026, 12).some(event => event.group === 'comet')).toBe(false)
 })
 
+test('comet events keep a short name for phone calendars too', () => {
+  const long = SAMPLE_COMETS.map(comet => ({ ...comet, id: `${comet.id}L`, name: 'Honda-Mrkos-Pajdusakova' }))
+
+  setCometState({ comets: [...SAMPLE_COMETS, ...long], status: 'ready', now: new Date('2026-12-01T12:00:00Z') })
+
+  const comets = monthsFrom(2026, 12, 12).flatMap(({ year, month }) => monthEvents(KC, year, month)).filter(event => event.group === 'comet')
+
+  setCometState({ comets: [], status: 'loading' })
+
+  expect(comets.some(event => event.short.includes('Honda'))).toBe(true)
+  expect(comets.filter(event => !event.tiny || event.tiny.length > 20)).toEqual([])
+}, 60000)
+
 test('a deep-linked comet id is stable across refreshes', () => {
   const now = new Date('2026-12-01T12:00:00Z')
   const first = cometSeason(SAMPLE_COMETS, KC, now).map(event => event.id)

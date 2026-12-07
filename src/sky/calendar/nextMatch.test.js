@@ -12,7 +12,7 @@ const NONE = { comets: [], version: 'test', now: new Date('2026-11-23T12:00:00Z'
 const filters = query => ({ kinds: ALL, world: false, query })
 
 function run(search) {
-  const steps = [...search]
+  const steps = [...search].filter(step => !step.working)
 
   return { steps, last: steps.at(-1) }
 }
@@ -60,6 +60,13 @@ test('two searches never share their place', () => {
   expect(run(first).last.match.name).toBe('Perseids peak')
 })
 
+test('search stops for breath inside a month, not only between months', () => {
+  const steps = [...matchSearch(KC, { year: 2031, month: 2 }, filters('zzzz'), NONE, 1)]
+
+  expect(steps.filter(step => step.working).length).toBeGreaterThan(10)
+  expect(steps.at(-1)).toEqual({ match: null, done: true })
+}, 30000)
+
 test('search from an earlier month never offers a day that has passed', () => {
   const start = searchStart({ year: 2026, month: 9 }, { year: 2026, month: 11 })
   const { last } = run(matchSearch(KC, start, filters('New Moon'), NONE, 36, '2026-11-23'))
@@ -97,6 +104,39 @@ test('a cancelled search never reports back', () => {
   cancel()
   vi.runAllTimers()
   expect(seen).toEqual(['looking'])
+  vi.useRealTimers()
+})
+
+test('steps inside a month run on quietly without reporting each one', () => {
+  vi.useFakeTimers()
+  const seen = []
+  const working = { match: null, working: true }
+
+  runSearch(fake([working, working, { match: null }, working, { match: { name: 'Perseids peak' } }]), result => seen.push(result.status))
+  vi.runAllTimers()
+  expect(seen).toEqual(['looking', 'found'])
+  vi.useRealTimers()
+})
+
+test('a long stretch of work inside a month still lets the page breathe', () => {
+  vi.useFakeTimers()
+  const seen = []
+  let calls = 0
+  const slow = {
+    next() {
+      calls += 1
+      vi.setSystemTime(Date.now() + 20)
+
+      return calls < 5 ? { value: { match: null, working: true }, done: false } : { value: { match: { name: 'Perseids peak' } }, done: false }
+    },
+  }
+
+  runSearch(slow, result => seen.push(result.status), 0)
+  vi.advanceTimersToNextTimer()
+  expect(calls).toBe(1)
+  vi.runAllTimers()
+  expect(seen).toEqual(['found'])
+  expect(calls).toBe(5)
   vi.useRealTimers()
 })
 

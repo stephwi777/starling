@@ -105,10 +105,22 @@ function noteFor(label, hint, cluster, minutes, sight) {
 
 const UNSEEN = { low: 'Moon too low to see', bright: 'Sky too bright' }
 
+function timeRows(cover, sight, cluster, place) {
+  const when = (date, state) => UNSEEN[state] ?? clock(date, place.timeZone)
+  const from = when(cover.from, sight.from)
+  const to = when(cover.to, sight.to)
+
+  if (!cluster && from === to) return [['Moon grazes', from]]
+
+  return [
+    [cluster ? 'Moon arrives' : 'Disappears', from],
+    [cluster ? 'Moon leaves' : 'Reappears', to],
+  ]
+}
+
 export function occultationEvent({ id, short, label, hint, cluster = false, planet = false, cover, sight, place, observer }) {
   const minutes = Math.max(1, Math.round((cover.to - cover.from) / MINUTE))
   const seenAt = SEEN.includes(sight.from) ? cover.from : cover.to
-  const when = (date, state) => UNSEEN[state] ?? clock(date, place.timeZone)
 
   return {
     id: `occultation-${cover.from.getTime()}-${id}`,
@@ -128,8 +140,7 @@ export function occultationEvent({ id, short, label, hint, cluster = false, plan
     name: `Moon covers ${label}`,
     note: noteFor(label, hint, cluster, minutes, sight),
     rows: [
-      [cluster ? 'Moon arrives' : 'Disappears', when(cover.from, sight.from)],
-      [cluster ? 'Moon leaves' : 'Reappears', when(cover.to, sight.to)],
+      ...timeRows(cover, sight, cluster, place),
       ['Look', look(horizon('Moon', seenAt, observer))],
       ['Moon', moonLit(cover.middle)],
     ],

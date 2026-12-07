@@ -49,7 +49,8 @@ function backToCalendar() {
 function YearList({ place, start, filters, south, onPick }) {
   const [open, setOpen] = useState(false)
   const [months, setMonths] = useState([])
-  const loaded = useRef('')
+  const [built, setBuilt] = useState('')
+  const onScreen = useRef('')
   const { version } = useComets()
   const [stuck, setStuck] = useState(false)
   const cap = useRef(null)
@@ -76,10 +77,11 @@ function YearList({ place, start, filters, south, onPick }) {
     }
   }, [])
 
-  useEffect(() => {
-    const key = `${place.latitude},${place.longitude},${place.timeZone}|${start.year}-${start.month}|c${version}`
+  const span = `${place.latitude},${place.longitude},${place.timeZone}|${start.year}-${start.month}`
+  const key = `${span}|c${version}`
 
-    if (!open || loaded.current === key) return
+  useEffect(() => {
+    if (!open || built === key) return
 
     const list = monthsFrom(start.year, start.month, MONTHS)
     const done = []
@@ -87,20 +89,22 @@ function YearList({ place, start, filters, south, onPick }) {
 
     const step = () => {
       const next = list[done.length]
+      const keep = onScreen.current === span
 
       done.push({ ...next, events: monthEvents(place, next.year, next.month) })
-      setMonths([...done])
+      onScreen.current = span
+      setMonths(old => [...done, ...(keep ? old.slice(done.length) : [])])
 
       if (done.length < list.length) timer = setTimeout(step, 0)
-      else loaded.current = key
+      else setBuilt(key)
     }
 
     timer = setTimeout(step, 0)
 
     return () => clearTimeout(timer)
-  }, [open, place, start.year, start.month, version])
+  }, [open, built, key, span, place, start.year, start.month])
 
-  const working = open && months.length < MONTHS
+  const working = open && built !== key
   const everything = months.flatMap(({ events }) => shownEvents(events, filters))
 
   function addAll() {
@@ -147,7 +151,7 @@ function YearList({ place, start, filters, south, onPick }) {
         )
       })}
 
-      {working && <p className="calendar-note" role="status">Working out the rest of the year…</p>}
+      {working && months.length < MONTHS && <p className="calendar-note" role="status">Working out the rest of the year…</p>}
     </details>
   )
 }

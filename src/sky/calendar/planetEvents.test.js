@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { observerFor } from '../night.js'
-import { planetEvents } from './planetEvents.js'
+import { closeness, planetEvents } from './planetEvents.js'
 import { monthBounds } from './skyTools.js'
 
 
@@ -34,6 +34,12 @@ test('the 2020 Great Conjunction of Jupiter and Saturn shows as a close pair', (
 
   expect(pair).toMatchObject({ day: '2020-12-21', time: 'Evening', name: 'Jupiter and Saturn together', here: true })
   expect(pair.note).toBe('Only 0.1° apart, so close they may look like one bright star.')
+})
+
+test('two pairs both shown as 0.5° apart get the same words', () => {
+  expect(closeness(0.46)).toBe(closeness(0.54))
+  expect(closeness(0.46)).toBe('so they fit together in binoculars.')
+  expect(closeness(0.44)).toBe('so close they may look like one bright star.')
 })
 
 test('a pre-dawn pairing sits on its morning date', () => {

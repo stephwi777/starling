@@ -129,6 +129,27 @@ test('a response with no comets and no old copy is a failure', async () => {
   expect(await loadComets({ fetcher: fetcher('').fetch, storage: memory(), now: NOW })).toEqual({ comets: [], status: 'failed' })
 })
 
+test('a request that never answers gives up and fails', async () => {
+  const signals = []
+  const hanging = (url, { signal }) => {
+    signals.push(signal)
+
+    return new Promise(() => {})
+  }
+  const result = await loadComets({ fetcher: hanging, storage: memory(), now: NOW, timeout: 20 })
+
+  expect(result).toEqual({ comets: [], status: 'failed' })
+  expect(signals[0].aborted).toBe(true)
+})
+
+test('a request that never answers still falls back to an old copy', async () => {
+  const storage = memory({ text: LEMMON, fetchedAt: NOW.getTime() - 72 * HOUR })
+  const result = await loadComets({ fetcher: () => new Promise(() => {}), storage, now: NOW, timeout: 20 })
+
+  expect(result.status).toBe('ready')
+  expect(result.comets).toHaveLength(1)
+})
+
 
 
 // STORE

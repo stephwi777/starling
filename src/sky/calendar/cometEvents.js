@@ -16,6 +16,7 @@ const LOW = 10
 const STEP = 30 * MINUTE
 const SAMPLES_NEEDED = 2
 const SUN_CLEAR = 20
+const TINY = 20
 
 const saved = new WeakMap()
 
@@ -90,13 +91,42 @@ function nightOf(comet, samples, observer) {
     if (when.sun < TELESCOPE_SUN) telescope.push(seen)
   })
 
-  const sum = spots => (spots.length >= SAMPLES_NEEDED ? {
-    window: { from: spots[0].date, to: spots.at(-1).date },
-    best: spots.reduce((top, spot) => (spot.alt > top.alt ? spot : top)),
-    mag: Math.min(...spots.map(spot => spot.mag)),
-  } : null)
+  return { binoculars: sightings(binoculars), telescope: sightings(telescope) }
+}
 
-  return { binoculars: sum(binoculars), telescope: sum(telescope) }
+function stretches(spots) {
+  return spots.reduce((list, spot) => {
+    const last = list.at(-1)
+
+    if (last && spot.date - last.at(-1).date <= STEP) last.push(spot)
+    else list.push([spot])
+
+    return list
+  }, [])
+}
+
+function highest(spots) {
+  return spots.reduce((top, spot) => (spot.alt > top.alt ? spot : top))
+}
+
+function better(top, next) {
+  if (next.length !== top.length) return next.length > top.length ? next : top
+
+  return highest(next).alt > highest(top).alt ? next : top
+}
+
+export function sightings(spots) {
+  const long = stretches(spots).filter(stretch => stretch.length >= SAMPLES_NEEDED)
+
+  if (!long.length) return null
+
+  const chosen = long.reduce(better)
+
+  return {
+    window: { from: chosen[0].date, to: chosen.at(-1).date },
+    best: highest(chosen),
+    mag: Math.min(...chosen.map(spot => spot.mag)),
+  }
 }
 
 function spanOf(place, now) {
@@ -156,6 +186,12 @@ function chip(phase, name) {
   return `${name} at its best`
 }
 
+function tinyName(name) {
+  const short = name.length <= TINY ? name : name.split(/[-\s]/)[0]
+
+  return short.length <= TINY ? short : `${short.slice(0, TINY - 1)}…`
+}
+
 function hemisphere(place, dec) {
   if (place.latitude >= 0 && dec < 0) return 'Best seen from the Southern Hemisphere.'
   if (place.latitude < 0 && dec > 0) return 'Best seen from the Northern Hemisphere.'
@@ -181,7 +217,7 @@ function cometEvent(comet, label, phase, kind, peak, night, place, range) {
     icon: 'comet',
     subjects: [{ key: `comet:${comet.id}`, label: `Comet ${label}` }],
     short: chip(phase, label),
-    tiny: comet.name,
+    tiny: tinyName(comet.name),
     name: title(phase, label),
     tags,
     note: `${lead(phase, label)}, ${looks(mag)} (magnitude ${mag.toFixed(1).replace('-', '−')}). Comet forecasts are often off, so it could be brighter or fainter.`,

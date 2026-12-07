@@ -266,10 +266,8 @@ function milkyWayEvents(start, end, place, observer) {
 
 // STAR EVENTS
 
+export const STAR_PARTS = [moonStarEvents, planetStarEvents, milkyWayEvents]
+
 export function starEvents(start, end, place, observer) {
-  return [
-    ...moonStarEvents(start, end, place, observer),
-    ...planetStarEvents(start, end, place, observer),
-    ...milkyWayEvents(start, end, place, observer),
-  ]
+  return STAR_PARTS.flatMap(part => part(start, end, place, observer))
 }

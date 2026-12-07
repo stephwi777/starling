@@ -109,6 +109,19 @@ test('a graze under a minute says so plainly', () => {
   expect(quick({ from: 'dark', to: 'dark', light: 'dark' }).note).toMatch(/for about a minute\./)
 })
 
+test('a graze that starts and ends in the same minute shows one time, not two', () => {
+  const rows = quick({ from: 'dark', to: 'dark', light: 'dark' }, { cover: { from: at, to: new Date(at.getTime() + 20000), middle: at } }).rows
+
+  expect(rows[0]).toEqual(['Moon grazes', '10pm'])
+  expect(rows.map(([label]) => label)).toEqual(['Moon grazes', 'Look', 'Moon'])
+})
+
+test('a graze that can’t be seen at one end still shows both rows', () => {
+  const rows = quick({ from: 'dark', to: 'low', light: 'dark' }).rows
+
+  expect(rows.map(([label]) => label).slice(0, 2)).toEqual(['Disappears', 'Reappears'])
+})
+
 test('only a planet occultation is Rare, since stars repeat for years at a time', () => {
   const dark = { from: 'dark', to: 'dark', light: 'dark' }
 

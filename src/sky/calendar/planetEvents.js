@@ -204,9 +204,11 @@ function marsEvents(start, end, place, observer) {
 
 // CLOSE PAIRS
 
-function closeness(apart) {
-  if (apart < 0.5) return 'so close they may look like one bright star.'
-  if (apart < 1) return 'so they fit together in binoculars.'
+export function closeness(apart) {
+  const shown = Number(apart.toFixed(1))
+
+  if (shown < 0.5) return 'so close they may look like one bright star.'
+  if (shown < 1) return 'so they fit together in binoculars.'
 
   return 'closer than a finger held at arm’s length.'
 }
@@ -448,17 +450,19 @@ function apsisEvents(start, end, place) {
 
 // PLANET EVENTS
 
+export const PLANET_PARTS = [
+  oppositionEvents,
+  elongationEvents,
+  venusEvents,
+  marsEvents,
+  pairEvents,
+  moonPlanetEvents,
+  paradeEvents,
+  stationEvents,
+  conjunctionEvents,
+  apsisEvents,
+]
+
 export function planetEvents(start, end, place, observer) {
-  return [
-    ...oppositionEvents(start, end, place, observer),
-    ...elongationEvents(start, end, place, observer),
-    ...venusEvents(start, end, place, observer),
-    ...marsEvents(start, end, place, observer),
-    ...pairEvents(start, end, place, observer),
-    ...moonPlanetEvents(start, end, place, observer),
-    ...paradeEvents(start, end, place, observer),
-    ...stationEvents(start, end, place),
-    ...conjunctionEvents(start, end, place),
-    ...apsisEvents(start, end, place),
-  ]
+  return PLANET_PARTS.flatMap(part => part(start, end, place, observer))
 }

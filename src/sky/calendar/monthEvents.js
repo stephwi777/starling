@@ -4,10 +4,10 @@ import { cometState } from './cometStore.js'
 import { eclipseEvents } from './eclipseEvents.js'
 import { isFavorite } from './favorites.js'
 import { moonEvents } from './moonEvents.js'
-import { planetEvents } from './planetEvents.js'
+import { PLANET_PARTS } from './planetEvents.js'
 import { sunEvents } from './seasonEvents.js'
 import { showerEvents } from './showerEvents.js'
-import { starEvents } from './starEvents.js'
+import { STAR_PARTS } from './starEvents.js'
 import { DAY, dayKey, monthBounds, monthKey } from './skyTools.js'
 
 
@@ -25,35 +25,59 @@ function cometEvents(place, { comets, now }) {
   return comets.length ? cometSeason(comets, place, now) : []
 }
 
-function compute(place, year, month, comets) {
+function sources(place, year, month, comets) {
   const { start, end } = monthBounds(year, month, place.timeZone)
   const from = new Date(start.getTime() - DAY)
   const to = new Date(end.getTime() + DAY)
   const observer = observerFor(place)
-  const key = monthKey(year, month)
 
   return [
-    ...moonEvents(from, to, place, observer),
-    ...eclipseEvents(from, to, place, observer),
-    ...planetEvents(from, to, place, observer),
-    ...showerEvents(from, to, place, observer),
-    ...starEvents(from, to, place, observer),
-    ...sunEvents(from, to, place),
-    ...cometEvents(place, comets),
+    () => moonEvents(from, to, place, observer),
+    () => eclipseEvents(from, to, place, observer),
+    ...PLANET_PARTS.map(part => () => part(from, to, place, observer)),
+    () => showerEvents(from, to, place, observer),
+    ...STAR_PARTS.map(part => () => part(from, to, place, observer)),
+    () => sunEvents(from, to, place),
+    () => cometEvents(place, comets),
   ]
+}
+
+function* compute(place, year, month, comets) {
+  const key = monthKey(year, month)
+  const found = []
+
+  for (const source of sources(place, year, month, comets)) {
+    found.push(...source())
+    yield
+  }
+
+  return found
     .filter(event => event.day.startsWith(key))
     .sort((a, b) => a.day.localeCompare(b.day) || a.date - b.date)
 }
 
-export function monthEvents(place, year, month, comets = cometState()) {
+export function* monthSteps(place, year, month, comets = cometState()) {
   const key = `${place.latitude},${place.longitude},${place.timeZone},${place.country}|${year}-${month}|c${comets.version}`
 
   if (!saved.has(key)) {
-    if (saved.size >= LIMIT) saved.delete(saved.keys().next().value)
-    saved.set(key, compute(place, year, month, comets))
+    const events = yield* compute(place, year, month, comets)
+
+    if (!saved.has(key)) {
+      if (saved.size >= LIMIT) saved.delete(saved.keys().next().value)
+      saved.set(key, events)
+    }
   }
 
   return saved.get(key)
+}
+
+export function monthEvents(place, year, month, comets = cometState()) {
+  const steps = monthSteps(place, year, month, comets)
+  let step = steps.next()
+
+  while (!step.done) step = steps.next()
+
+  return step.value
 }
 
 

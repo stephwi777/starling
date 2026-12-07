@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { parseComets } from './cometOrbit.js'
-import { cometNotes, cometSeason } from './cometEvents.js'
+import { cometNotes, cometSeason, sightings } from './cometEvents.js'
 import { SAMPLE_COMETS } from './cometSample.js'
 import { HARTLEY, LEMMON } from './__fixtures__/cometLines.js'
 
@@ -30,6 +30,22 @@ test('Comet Lemmon in autumn 2025 arrives, peaks as naked eye and fades', () => 
   expect(best.rows.some(([label]) => label === 'Brightness')).toBe(false)
 })
 
+test('a long comet name gets a short label for phone day boxes', () => {
+  const [lemmon] = parseComets(LEMMON)
+  const events = cometSeason([{ ...lemmon, name: 'Honda-Mrkos-Pajdusakova' }], KC, new Date('2025-09-15T12:00:00Z'))
+
+  expect(events.map(event => event.tiny)).toEqual(['Honda', 'Honda', 'Honda'])
+  expect(events[1].name).toBe('Comet Honda-Mrkos-Pajdusakova at its best')
+})
+
+test('a long name keeps its first word, or is cut short with an ellipsis', () => {
+  const [lemmon] = parseComets(LEMMON)
+  const tiny = name => cometSeason([{ ...lemmon, name }], KC, new Date('2025-09-15T12:00:00Z'))[0].tiny
+
+  expect(tiny('Schwassmann Wachmann Long')).toBe('Schwassmann')
+  expect(tiny('Abcdefghijklmnopqrstuvwxyz')).toBe('Abcdefghijklmnopqrs…')
+})
+
 test('a faint comet is a telescope comet', () => {
   const events = cometSeason(parseComets(HARTLEY), KC, new Date('2026-11-23T12:00:00Z'))
 
@@ -40,6 +56,31 @@ test('a faint comet is a telescope comet', () => {
 
 test('nothing before the current month or past 12 months', () => {
   expect(cometSeason(parseComets(LEMMON), KC, new Date('2026-11-23T12:00:00Z'))).toEqual([])
+})
+
+
+
+// EVENING OR MORNING
+
+const at = (time, alt) => ({ date: new Date(`2026-12-0${time}:00Z`), alt, mag: 7 })
+
+test('a comet seen at dusk and again before dawn gets the longer of the two windows', () => {
+  const night = sightings([at('1T20:00', 15), at('1T20:30', 12), at('1T21:00', 11), at('2T04:30', 30), at('2T05:00', 35)])
+
+  expect(night.window).toEqual({ from: new Date('2026-12-01T20:00:00Z'), to: new Date('2026-12-01T21:00:00Z') })
+  expect(night.best.alt).toBe(15)
+})
+
+test('when both windows are as long, the higher one wins', () => {
+  const night = sightings([at('1T20:00', 15), at('1T20:30', 12), at('2T04:30', 30), at('2T05:00', 35)])
+
+  expect(night.window).toEqual({ from: new Date('2026-12-02T04:30:00Z'), to: new Date('2026-12-02T05:00:00Z') })
+  expect(night.best.alt).toBe(35)
+})
+
+test('a single glimpse is not a window', () => {
+  expect(sightings([at('1T20:00', 15), at('2T04:30', 30)])).toBe(null)
+  expect(sightings([at('1T20:00', 15), at('1T20:30', 15), at('1T21:00', 15)]).window.to).toEqual(new Date('2026-12-01T21:00:00Z'))
 })
 
 
