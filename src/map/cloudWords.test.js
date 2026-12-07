@@ -26,6 +26,10 @@ test('clear all night', () => {
   expect(homeAnswer({ night: fakeNight(), clouds: cover(10), timeZone: TZ })).toEqual({ kind: 'all-night', text: 'Clear skies here all night!' })
 })
 
+test('a clear spell that began in the middle of the night never says all night', () => {
+  expect(homeAnswer({ night: fakeNight(), clouds: [90, 90, 90, 90, 10, 10, 10, 10, 10, 10, 10, 10], timeZone: TZ, now: at('05:00') }).text).toBe('Clear skies here for the rest of the night!')
+})
+
 test('a clear spell that runs to dawn and is already under way is clear for the rest of the night', () => {
   expect(homeAnswer({ night: fakeNight(), clouds: cover(10), timeZone: TZ, now: at('04:00') })).toEqual({ kind: 'all-night', text: 'Clear skies here for the rest of the night!' })
   expect(homeAnswer({ night: fakeNight(), clouds: cover(10), timeZone: TZ, now: at('00:30') }).text).toBe('Clear skies here all night!')

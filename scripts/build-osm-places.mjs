@@ -1,7 +1,7 @@
 import { createReadStream } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { createInterface } from 'node:readline'
-import { applyFixes, keepPlace, osmPlace, withoutDoubles } from './places/osm.mjs'
+import { applyFixes, keepPlace, osmPlace, withParkNames, withoutDoubles } from './places/osm.mjs'
 import { withoutDeadLinks } from './places/links.mjs'
 import { CACHE, REGION_NAMES, cutDown, download, exportPlaces, fetchList, files, missingPlaces } from './places/osmium.mjs'
 import { atlasPath, openAtlas } from './light/atlas.mjs'
@@ -174,7 +174,7 @@ for (const region of regions) for (const place of await readPlaces(region)) byId
 
 const fixes = await readJson(FIXES)
 const starNightIds = new Set(Object.keys(await readJson(STAR_NIGHTS)))
-const stepped = addSteps(applyFixes([...byId.values()], fixes))
+const stepped = addSteps(withParkNames(applyFixes([...byId.values()], fixes)))
 const dark = stepped.filter(place => place.added || keepPlace(place, starNightIds))
 const places = withoutDeadLinks(withoutDoubles(dark, await readJson(CERTIFIED)), new Set(await readJson(DEAD_LINKS)))
 

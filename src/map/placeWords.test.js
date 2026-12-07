@@ -93,6 +93,22 @@ test('park kinds read as plain words', () => {
   expect(['national-park', 'state-park', 'provincial-park', 'local-park', 'reserve-area', 'forest', 'campground', 'viewpoint', 'observatory', 'planetarium'].map(kindWord)).toEqual(['National park', 'State park', 'Provincial park', 'Park', 'Nature reserve', 'Forest', 'Campground', 'Viewpoint', 'Observatory', 'Planetarium'])
 })
 
+test('campgrounds are called campsites outside the US and Canada', () => {
+  const camp = (latitude, longitude, more = {}) => ({ id: 'camp', name: 'Lakeside', kind: 'campground', source: 'osm', latitude, longitude, ...more })
+
+  expect(kindWord('campground', camp(44.4, -110.6))).toBe('Campground')
+  expect(kindWord('campground', camp(49.3, -123.1))).toBe('Campground')
+  expect(kindWord('campground', camp(52.9, 173.2))).toBe('Campground')
+  expect(kindWord('campground', camp(54.6, -3.1))).toBe('Campsite')
+  expect(kindWord('campground', camp(53.3, -9.1))).toBe('Campsite')
+  expect(kindWord('campground', camp(-42.9, 147.3))).toBe('Campsite')
+  expect(kindWord('campground', camp(-45, 168.7))).toBe('Campsite')
+  expect(kindWord('campground', camp(0, 0, { country: 'US' }))).toBe('Campground')
+  expect(kindWord('viewpoint', camp(54.6, -3.1))).toBe('Viewpoint')
+  expect(placeLine(camp(54.6, -3.1), { country: 'GB', latitude: 54.6, longitude: -3.2 })).toMatch(/^Campsite · /)
+  expect(markerName(camp(-42.9, 147.3), null)).toBe('Lakeside, campsite')
+})
+
 test('protected landscapes like areas of outstanding natural beauty read as plain words', () => {
   expect(kindWord('landscape')).toBe('Protected landscape')
 })

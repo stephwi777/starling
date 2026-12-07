@@ -1,5 +1,6 @@
 import { NIGHT_LIGHTS, STEPS_MAX_ZOOM, TILE, ancestorSquare, borderedSquare, paintSteps, smoothSteps, stepAt, stepTileUrl, stepsFromGray, tilePoint } from './lightSteps.js'
-import { PROTOCOL, readTileUrl } from './lightUrls.js'
+import { LIGHT_SOURCES, PROTOCOL, readTileUrl } from './lightUrls.js'
+import { fetchWithin } from './fetchWithin.js'
 
 
 
@@ -8,9 +9,13 @@ import { PROTOCOL, readTileUrl } from './lightUrls.js'
 const SPOT_ZOOM = STEPS_MAX_ZOOM
 const KEEP = 256
 const TINT = { normal: 'rgb(36 31 94 / 0.55)', red: 'rgb(70 12 10 / 0.55)' }
+export const RETRY_WAIT = 2000
 
 const images = new Map()
 const steps = new Map()
+const failures = new Map()
+const watchers = new Set()
+let failureChanges = 0
 let registered = false
 
 
@@ -18,15 +23,37 @@ let registered = false
 // HELPERS
 
 function remember(cache, key, made) {
-  cache.set(key, made.then(found => {
+  const kept = made.then(found => {
     if (!found) cache.delete(key)
     return found
-  }))
+  }, error => {
+    if (cache.get(key) === kept) cache.delete(key)
+    throw error
+  })
 
+  cache.set(key, kept)
   if (cache.size > KEEP) cache.delete(cache.keys().next().value)
 
-  return cache.get(key)
+  return kept
 }
+
+function download(url, read) {
+  return fetchWithin(url, response => {
+    if (response.status === 404) return null
+    if (!response.ok) throw new Error(`Download failed with ${response.status}`)
+
+    return read(response)
+  })
+}
+
+const wait = (ms, signal) => new Promise((resolve, reject) => {
+  const timer = setTimeout(resolve, ms)
+
+  signal?.addEventListener('abort', () => {
+    clearTimeout(timer)
+    reject(signal.reason)
+  }, { once: true })
+})
 
 async function encode(canvas) {
   const blob = await canvas.convertToBlob({ type: 'image/png' })
@@ -48,10 +75,7 @@ function nightLights(z, x, y) {
 
   if (images.has(key)) return images.get(key)
 
-  const made = fetch(`${NIGHT_LIGHTS}/${z}/${y}/${wrapped}.png`)
-    .then(response => (response.ok ? response.blob() : null))
-    .then(blob => (blob ? createImageBitmap(blob) : null))
-    .catch(() => null)
+  const made = download(`${NIGHT_LIGHTS}/${z}/${y}/${wrapped}.png`, async response => createImageBitmap(await response.blob()))
 
   return remember(images, key, made)
 }
@@ -65,11 +89,7 @@ async function readSteps(z, x, y) {
 
   if (!url) return null
 
-  try {
-    const response = await fetch(url)
-
-    if (!response.ok) return null
-
+  return download(url, async response => {
     const image = await createImageBitmap(await response.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
 
     try {
@@ -82,10 +102,10 @@ async function readSteps(z, x, y) {
     } finally {
       image.close()
     }
-  } catch {
-    return null
-  }
+  })
 }
+
+
 
 function buildSteps(z, x, y) {
   const key = `${z}/${x}/${y}`
@@ -158,16 +178,94 @@ async function stepsTile(z, x, y, light) {
 
 
 
+// GAPS
+
+function changed() {
+  failureChanges += 1
+  watchers.forEach(heard => heard())
+}
+
+function noteFailure(key, tile, failed) {
+  if (!failed) {
+    if (failures.delete(key)) changed()
+    return
+  }
+
+  if (!failures.has(key)) {
+    failures.set(key, { ...tile, asked: false })
+    changed()
+  }
+}
+
+export function hasLightGaps(kind) {
+  return [...failures.values()].some(tile => tile.kind === kind)
+}
+
+export function lightGapsVersion() {
+  return failureChanges
+}
+
+export function watchLightGaps(heard) {
+  watchers.add(heard)
+
+  return () => watchers.delete(heard)
+}
+
+export function retryLightTiles(map) {
+  const before = failures.size
+
+  for (const [key, tile] of failures) {
+    if (tile.asked) {
+      failures.delete(key)
+      continue
+    }
+
+    tile.asked = true
+
+    const source = LIGHT_SOURCES[tile.kind]
+
+    if (map.getSource(source)) map.refreshTiles(source, [{ z: tile.z, x: tile.x, y: tile.y }])
+  }
+
+  if (failures.size !== before) changed()
+}
+
+
+
 // PROTOCOL
+
+async function paintTile({ kind, z, x, y, light }, signal) {
+  const paint = kind === 'steps' ? stepsTile : nightTile
+
+  try {
+    return await paint(z, x, y, light)
+  } catch {
+    await wait(RETRY_WAIT, signal)
+
+    return paint(z, x, y, light)
+  }
+}
 
 export function registerLightTiles(maplibregl) {
   if (registered) return
 
   registered = true
-  maplibregl.addProtocol(PROTOCOL, async ({ url }) => {
-    const { kind, z, x, y, light } = readTileUrl(url)
-    const paint = kind === 'steps' ? stepsTile : nightTile
+  maplibregl.addProtocol(PROTOCOL, async ({ url }, stop) => {
+    const tile = readTileUrl(url)
+    const key = `${tile.kind}/${tile.z}/${tile.x}/${tile.y}`
+    const known = failures.get(key)
 
-    return { data: await paint(z, x, y, light) }
+    if (known) known.asked = false
+
+    try {
+      const data = await paintTile(tile, stop?.signal)
+
+      noteFailure(key, tile, false)
+
+      return { data }
+    } catch (error) {
+      if (!stop?.signal.aborted) noteFailure(key, tile, true)
+      throw error
+    }
   })
 }

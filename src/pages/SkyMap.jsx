@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { usePlace } from '../place/usePlace.js'
 import { useSettings } from '../settings/useSettings.js'
@@ -6,16 +6,17 @@ import source from '../map/openfreemap-dark.json'
 import { starlingStyle } from '../map/baseStyle.js'
 import { startLayers } from '../map/layers.js'
 import { readMapAddress, writeMapAddress } from '../map/mapAddress.js'
-import { SHEET_GAP, TOWN_ZOOM, fitInside, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from '../map/view.js'
+import { SHEET_GAP, TOWN_ZOOM, fitInside, goesHome, mapPadding, motionOff, moveMap, nudgeIntoView, onScreen, openingView, placeTarget, startView } from '../map/view.js'
 import { areaView } from '../map/areaView.js'
 import { holdStill } from '../map/stillMap.js'
-import { skyStepAt } from '../map/lightTiles.js'
+import { hasLightGaps, lightGapsVersion, retryLightTiles, skyStepAt, watchLightGaps } from '../map/lightTiles.js'
 import { placeWeather, spotClouds } from '../map/spotClouds.js'
 import { cellOfId, cellsNear, makeCellLoader } from '../map/osmCells.js'
 import { starNightsFor } from '../map/starNights.js'
 import { spotClicks } from '../map/spotClicks.js'
 import { CHECKING, HOLD, spotOnShow } from '../map/spotHold.js'
 import { findPlace, kindWord } from '../map/placeWords.js'
+import { spotAnnouncement } from '../map/spotWords.js'
 import { placeTonight } from '../map/placeSky.js'
 import certified from '../map/places/certified.json'
 import { ringBounds } from '../map/cloudStyle.js'
@@ -23,7 +24,7 @@ import { cloudinessAt } from '../map/cloudTiles.js'
 import { loadAuroraLine } from '../map/auroraLine.js'
 import { cloudLookup, ringInView, ringPadding } from '../map/cloudScene.js'
 import { useClouds } from '../map/useClouds.js'
-import { useFreshRound } from '../map/useWake.js'
+import { useFreshRound, useWake } from '../map/useWake.js'
 import useMedia from '../hooks/useMedia.js'
 import MapCanvas from '../components/map/MapCanvas.jsx'
 import MapButtons from '../components/map/MapButtons.jsx'
@@ -44,10 +45,11 @@ import './SkyMap.css'
 // SETTINGS
 
 const PHONE = '(width < 700px)'
-const PLACES = certified.map(place => ({ ...place, kindName: kindWord(place.kind) }))
+const PLACES = certified.map(place => ({ ...place, kindName: kindWord(place.kind, place) }))
 const OSM_BASE = `${import.meta.env.BASE_URL}places/osm/`
 const HOME_REACH_KM = 500
 const UNAVAILABLE = 'Unavailable right now.'
+const LIGHT_GAPS = 'Part of the light pollution layer didn’t load. Empty squares there don’t mean dark sky. Trying again soon.'
 
 
 
@@ -94,6 +96,7 @@ function SkyMap() {
   const home = isSample ? null : place
   const placeKey = `${place.latitude},${place.longitude},${isSample}`
   const [aurora, setAurora] = useState({ key: null, line: null })
+  const auroraRound = useFreshRound(isSample ? null : placeKey)
   const still = useStill()
   const shownKey = useRef(placeKey)
   const [homeSky, setHomeSky] = useState({ key: null, step: null })
@@ -151,6 +154,14 @@ function SkyMap() {
   const cloudFrame = scene ? scene.shownFrame : null
   const style = useMemo(() => starlingStyle(source, { roads: layers.roads, light, lights, clouds: scene }), [layers.roads, light, lights, scene])
 
+  useSyncExternalStore(watchLightGaps, lightGapsVersion, lightGapsVersion)
+
+  const lightGaps = layers.lights && hasLightGaps(lightsView)
+
+  useWake(map && layers.lights ? lightsView : null, ({ hidden }) => {
+    if (!hidden) retryLightTiles(map)
+  })
+
   if (sheet && expanded && playing) setPlaying(false)
 
   useEffect(() => {
@@ -189,7 +200,7 @@ function SkyMap() {
     }, () => {})
 
     return () => ask.abort()
-  }, [placeKey])
+  }, [placeKey, auroraRound])
 
   useEffect(() => {
     if (!map || placeKey === shownKey.current) return
@@ -367,12 +378,22 @@ function SkyMap() {
     setSpotSky({ id, step: undefined, clouds: CHECKING })
     setExpanded(true)
     setOpen(true)
+    if (map) showSpot(map, next)
 
     skyStepAt(lng, lat).then(step => fill({ step }), () => fill({ step: null }))
     spotClouds(next, new Date(), { signal: ask.signal }).then(clouds => fill({ clouds }), () => {})
   }
 
   spotOpener.current = openSpot
+
+  function showSpot(target, found) {
+    const there = nearCenter(found, target.getCenter().lng)
+    const canvas = target.getCanvas()
+    const size = { width: canvas.clientWidth, height: canvas.clientHeight }
+    const nudge = nudgeIntoView(target.project([there.longitude, there.latitude]), size, fitInside(tallRoom(target), size))
+
+    if (nudge) target.panBy(nudge, { animate: !motionOff() })
+  }
 
   function closeSpot() {
     spotAsk.current?.abort()
@@ -398,7 +419,7 @@ function SkyMap() {
     parksAsked.current = true
     fetch(`${OSM_BASE}parks.json`)
       .then(response => (response.ok ? response.json() : []))
-      .then(found => setParks(found.map(park => ({ ...park, kindName: kindWord(park.kind) }))))
+      .then(found => setParks(found.map(park => ({ ...park, kindName: kindWord(park.kind, park) }))))
       .catch(() => {
         parksAsked.current = false
       })
@@ -562,7 +583,7 @@ function SkyMap() {
           )}
         </MapPanel>
 
-        <p className="visually-hidden" aria-live="polite">{spot ? 'Showing this spot' : chosen ? `Showing ${chosen.name}` : ''}</p>
+        <p className="visually-hidden" aria-live="polite">{shown ? spotAnnouncement({ spot: shown.spot, step: shown.step, home }) : chosen ? `Showing ${chosen.name}` : ''}</p>
 
 
 
@@ -593,6 +614,7 @@ function SkyMap() {
 
         <div ref={bottomBar} className="map-bottom-bar">
           {layers.lights && lightsView === 'steps' && <LightScale view={lightsView} light={light} />}
+          {lightGaps && <p className="map-light-note">{LIGHT_GAPS}</p>}
           {layers.clouds && (
             <CloudTimeline
               frames={frames.list}

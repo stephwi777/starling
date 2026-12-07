@@ -144,12 +144,14 @@
 }
 
 .map-answer a,
-.map-answer-box > a {
+.map-answer-box > a,
+.map-aurora a {
   color: var(--beak);
   font-weight: 800;
 }
 
-.map-answer-box > a {
+.map-answer-box > a,
+.map-aurora a {
   display: inline-flex;
   justify-self: start;
   align-items: center;
@@ -157,9 +159,24 @@
   padding-inline: 4px;
 }
 
-.map-answer-box > small {
+.map-answer-box > small,
+.map-aurora small {
   color: var(--mist);
   font-size: 0.85rem;
+}
+
+.map-aurora {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.map-aurora > div {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  margin: -8px;
+  padding: 8px;
+  overflow: hidden;
 }
 
 .map-answer-box .map-how.cloud-hours {
@@ -1038,6 +1055,17 @@
 
   :root:not(.still) .map-how summary::after {
     transition: rotate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  :root:not(.still) .map-aurora[data-arriving] {
+    transition: grid-template-rows 0.6s ease-out, opacity 0.6s ease-out;
+  }
+
+  @starting-style {
+    :root:not(.still) .map-aurora[data-arriving] {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
   }
 }
 

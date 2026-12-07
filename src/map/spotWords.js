@@ -1,4 +1,5 @@
 import { wideCompass } from '../sky/words.js'
+import { skyFacts } from './darkScale.js'
 
 
 
@@ -42,4 +43,18 @@ export function fromHome(home, spot) {
   const { distance, unit, direction } = awayFrom(home, spot)
 
   return distance < 1 ? 'At home' : `${distance} ${unit} ${direction} of home`
+}
+
+
+
+// ANNOUNCING
+
+export function spotAnnouncement({ spot, step, home }) {
+  const where = `Showing this spot: ${home ? fromHome(home, spot) : coordinates(spot.latitude, spot.longitude)}.`
+  const facts = step ? skyFacts(step) : null
+
+  if (step === undefined) return where
+  if (!facts) return `${where} Light pollution unavailable right now.`
+
+  return `${where} Light pollution: ${facts.word}, ${step} of 9.`
 }

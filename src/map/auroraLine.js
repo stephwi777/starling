@@ -1,7 +1,7 @@
 import { estimateGrid } from '../sky/auroraGrid.js'
 import { viewLines } from '../sky/auroraLines.js'
 import { cloudAt } from '../sky/auroraPlaces.js'
-import { firstBlock, hourWord, makeBlocks, sunAltitude } from '../sky/auroraTimes.js'
+import { firstBlock, makeBlocks, sunAltitude } from '../sky/auroraTimes.js'
 import { judge } from '../sky/auroraWords.js'
 import { buildData, SOURCES } from '../sky/useAuroraData.js'
 
@@ -53,7 +53,7 @@ export function auroraLine(data, home) {
   const camera = judge(home.latitude, lines.cameraAt(home.longitude), alt, null)
   const cloud = cloudAt(data.weather?.[0] ?? null, block.mid)
   const gaps = judge(home.latitude, lines.eyesAt(home.longitude), alt, cloud).reason === 'gaps'
-  const when = block.isNow ? 'right now' : `around ${hourWord(block.mid, home.timeZone)}`
+  const when = block.isNow ? 'right now' : `around ${block.time}`
   const text = words(eyes, camera, gaps, when, hemisphere)
 
   if (!text) return null

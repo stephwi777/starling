@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { applyFixes, areaHectares, keepPlace, labelPoint, osmKind, osmPlace, withoutDoubles } from './osm.mjs'
+import { applyFixes, areaHectares, keepPlace, labelPoint, osmKind, osmPlace, withParkNames, withoutDoubles } from './osm.mjs'
 import { cellId } from '../../src/map/osmCells.js'
 
 
@@ -137,6 +137,47 @@ test('names that only say a place has no name are left out', () => {
     expect(osmPlace(feature({ leisure: 'nature_reserve', name }))).toBeNull()
   }
   expect(osmPlace(feature({ leisure: 'nature_reserve', name: 'Knowsley State Forest' }))).not.toBeNull()
+})
+
+test('real names that start with Unknown stay, while names starting with Unnamed are still left out', () => {
+  for (const name of ['Unknown Lake Campground', 'Unknown Pond Campsite']) {
+    expect(osmPlace(feature({ tourism: 'camp_site', name })).name).toBe(name)
+  }
+  for (const name of ['Unnamed Park', 'Unnamed Reserve R 31780', 'Unnamed WA30393 Other']) {
+    expect(osmPlace(feature({ leisure: 'nature_reserve', name }))).toBeNull()
+  }
+})
+
+test('a bare generic name is only kept on campgrounds and viewpoints, for naming after their park later', () => {
+  for (const name of ['Campground', 'Viewpoint', 'Lookout', 'Car park', 'Scenic Overlook', 'Designated Campsite', 'Belvédère']) {
+    expect(osmPlace(feature({ tourism: 'viewpoint', name })).name).toBe(name)
+  }
+  for (const [tags, name] of [[{ leisure: 'park' }, 'Park'], [{ leisure: 'nature_reserve' }, 'Nature Reserve'], [{ man_made: 'observatory' }, 'Observatory']]) {
+    expect(osmPlace(feature({ ...tags, name }, square(1000)))).toBeNull()
+  }
+  expect(osmPlace(feature({ tourism: 'viewpoint', name: 'Inspiration Point' })).name).toBe('Inspiration Point')
+})
+
+test('a campground or viewpoint with a bare generic name takes the name of the park it sits in, or is left out', () => {
+  const park = { id: 'kielder', name: 'Kielder Forest Park', kind: 'forest', latitude: 55.2, longitude: -2.5, area: 5000 }
+  const wide = { id: 'northumberland', name: 'Northumberland National Park', kind: 'national-park', latitude: 55.2, longitude: -2.5, area: 100000 }
+  const point = (id, name, kind, latitude, longitude) => ({ id, name, kind, latitude, longitude, area: 0 })
+  const camp = point('camp', 'Campground', 'campground', 55.201, -2.5)
+  const view = point('view', 'Lookout', 'viewpoint', 55.2, -2.501)
+  const lost = point('lost', 'Viewpoint', 'viewpoint', 50, -4)
+  const yank = point('yank', 'Campground', 'campground', 44.42, -110.59)
+  const yellowstone = { id: 'yellowstone', name: 'Yellowstone National Park', kind: 'national-park', latitude: 44.42, longitude: -110.59, area: 900000 }
+  const named = point('named', 'Kielder Campsite', 'campground', 55.2, -2.5)
+
+  expect(withParkNames([wide, park, camp, view, lost, yellowstone, yank, named])).toEqual([
+    wide,
+    park,
+    { ...camp, name: 'Kielder Forest Park campsite' },
+    { ...view, name: 'Kielder Forest Park viewpoint' },
+    yellowstone,
+    { ...yank, name: 'Yellowstone National Park campground' },
+    named,
+  ])
 })
 
 test('names with no letters at all, like a dot, a number sign or a position, are left out', () => {

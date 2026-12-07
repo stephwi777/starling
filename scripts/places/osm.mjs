@@ -1,5 +1,6 @@
 import { cellId } from '../../src/map/osmCells.js'
 import { DARK } from '../../src/map/darkScale.js'
+import { kindWord } from '../../src/map/placeWords.js'
 import { nameKey, placeId } from './certified.mjs'
 
 
@@ -39,9 +40,13 @@ const PLACEHOLDERS = [
   /^[a-z]{0,2}-?\d+[a-z]?$/i,
   /^(camp ?site|site|loop|pad|spot|pitch|lot)\s*#?\s*[\w-]{1,4}$/i,
   /^(blm|usfs|wma|state trust( land)?)$/i,
-  /^(unnamed|unknown)\b|\(unnamed\)/i,
+  /\(unnamed\)/i,
   /^[^\p{L}]*$/u,
 ]
+
+const FILLER = new Set(['park', 'reserve', 'nature', 'conservation', 'national', 'state', 'forest', 'campground', 'campsite', 'camp', 'site', 'camping', 'viewpoint', 'lookout', 'overlook', 'area', 'heritage', 'agreement'])
+const GENERIC = /^(the )?((scenic|designated|dispersed|primitive|group|family|tent|free|wild|walk-in|hike-in|rustic|overflow|public|backcountry|horse|equestrian) )*(camp|camping|camp ?grounds?|camp ?sites?|caravan park|view ?point|view|vista( point)?|lookout( point)?|overlook|belv[eé]d[eè]re|observation (deck|platform|point|tower)|viewing (platform|area|point)|bench|pull ?out|car ?park|parking( area| lot)?|picnic (area|site)|rest area|observatory|planetarium|park|reserve|nature reserve|forest)$/i
+const RENAMED_KINDS = new Set(['campground', 'viewpoint'])
 
 const PRIVATE_NAMES = /easement|open space con?venant|heritage agreement|private nature reserve/i
 const AT_SEA = /\bmarine\b|\bpark zone\b/
@@ -187,10 +192,23 @@ function website(tags) {
   return link && /^https?:\/\/[^\s]+\.[a-z]{2,}/i.test(link.trim()) ? link.trim() : undefined
 }
 
+function saysNoName(name) {
+  const [first, ...rest] = name.toLowerCase().split(/\s+/)
+
+  if (first === 'unnamed') return true
+
+  return first === 'unknown' && rest.every(word => /\d/.test(word) || FILLER.has(word.replace(/[^\p{L}]/gu, '')))
+}
+
+export function isGeneric(name) {
+  return GENERIC.test(name.trim())
+}
+
 function counts(tags, kind, area) {
   const name = tags.name?.trim()
 
-  if (!name || PLACEHOLDERS.some(pattern => pattern.test(name))) return false
+  if (!name || PLACEHOLDERS.some(pattern => pattern.test(name)) || saysNoName(name)) return false
+  if (isGeneric(name) && !RENAMED_KINDS.has(kind)) return false
   if (tags.access === 'private' || tags.access === 'no' || tags.ownership === 'private') return false
   if (PRIVATE_NAMES.test(`${name} ${title(tags)}`)) return false
   if (AT_SEA.test(title(tags)) && !SHORE_PARKS.test(title(tags))) return false
@@ -319,6 +337,22 @@ export function withoutDoubles(places, certified) {
   }
 
   return withoutCampsites(places.filter(place => keep.has(place)))
+}
+
+
+
+// PARK NAMES
+
+export function withParkNames(places) {
+  const areas = places.filter(place => AREA_KINDS.has(place.kind) && place.area && !isGeneric(place.name))
+
+  return places.flatMap(place => {
+    if (place.added || !RENAMED_KINDS.has(place.kind) || !isGeneric(place.name)) return [place]
+
+    const park = areas.filter(area => Math.abs(area.latitude - place.latitude) * 111 <= reach(area) && km(area, place) <= reach(area)).sort((a, b) => a.area - b.area)[0]
+
+    return park ? [{ ...place, name: `${park.name} ${kindWord(place.kind, place).toLowerCase()}` }] : []
+  })
 }
 
 

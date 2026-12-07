@@ -1,5 +1,6 @@
 import { BLOCK_MARGIN, BLOCK_PIXELS, NO_DATA, TILE, blockBox, blockKeys, cloudiness, drawnCloud, latOf, lonOf, lookupCloud, ringFade, sharpCover, storedPixel, tileBox, tileInsideRing, tileSpot, tileTouchesRing, worldAt } from './cloudMath.js'
 import { PROTOCOL, SHARP_LAYER, WORLD_LAYER, mapUrl, readCloudUrl } from './cloudUrls.js'
+import { fetchWithin } from './fetchWithin.js'
 
 
 
@@ -62,16 +63,16 @@ function snowColor() {
   return [n >> 16, (n >> 8) & 255, n & 255]
 }
 
-async function photoPixels(url, width, height, signal) {
-  const answer = await fetch(url, { signal })
+function photoPixels(url, width, height, signal) {
+  return fetchWithin(url, async answer => {
+    if (!answer.ok) return null
 
-  if (!answer.ok) return null
+    const context = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true })
 
-  const context = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true })
+    context.drawImage(await createImageBitmap(await answer.blob()), 0, 0)
 
-  context.drawImage(await createImageBitmap(await answer.blob()), 0, 0)
-
-  return context.getImageData(0, 0, width, height).data
+    return context.getImageData(0, 0, width, height).data
+  }, { signal })
 }
 
 

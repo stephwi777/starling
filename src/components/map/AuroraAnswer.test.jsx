@@ -34,6 +34,12 @@ test('the Your sky box shows the aurora above the clouds', () => {
   expect(html.indexOf('Aurora tonight')).toBeLessThan(html.indexOf('Clouds tonight'))
 })
 
+test('the line eases in only when it arrives after the box is showing, not each time the list comes back', () => {
+  expect(draw({ text: 'Aurora likely right now.' })).not.toContain('data-arriving')
+  expect(renderToStaticMarkup(<MemoryRouter><AuroraAnswer line={{ text: 'Aurora likely right now.' }} arriving /></MemoryRouter>)).toContain('data-arriving="true"')
+  expect(drawList({ aurora: { text: 'Aurora likely right now.' } })).not.toContain('data-arriving')
+})
+
 test('no aurora line, no aurora heading', () => {
   expect(drawList({ aurora: null })).not.toContain('Aurora tonight')
 })

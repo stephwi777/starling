@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { awayFrom, coordinates, fromHome, usesMiles } from './spotWords.js'
+import { awayFrom, coordinates, fromHome, spotAnnouncement, usesMiles } from './spotWords.js'
 
 
 
@@ -32,4 +32,17 @@ test('distance takes the short way round the 180° line', () => {
   const auckland = { country: 'NZ', latitude: -36.85, longitude: 174.76 }
 
   expect(awayFrom(auckland, { latitude: -19.05, longitude: -169.87 })).toEqual({ distance: 2482, unit: 'km', direction: 'northeast' })
+})
+
+
+
+// ANNOUNCING
+
+test('opening a spot says where it is, then its darkness once known, so each new spot sounds different', () => {
+  const stLouis = { country: 'US', latitude: 38.63, longitude: -90.2 }
+  const spot = { latitude: 37.83, longitude: -90.2 }
+
+  expect(spotAnnouncement({ spot, step: undefined, home: stLouis })).toBe('Showing this spot: 55 mi south of home.')
+  expect(spotAnnouncement({ spot, step: 3, home: stLouis })).toBe('Showing this spot: 55 mi south of home. Light pollution: Dark, 3 of 9.')
+  expect(spotAnnouncement({ spot, step: null, home: null })).toBe('Showing this spot: 37.83° N, 90.20° W. Light pollution unavailable right now.')
 })

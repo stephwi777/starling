@@ -499,6 +499,23 @@
 
 
 
+/* LIGHT NOTE */
+
+.map-light-note {
+  justify-self: start;
+  max-width: 420px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--zenith);
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.4);
+  color: var(--frost);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+
+
 /* CREDITS */
 
 .map-stage .maplibregl-ctrl-attrib {

@@ -69,6 +69,14 @@ export function onScreen(point, { width, height }, padding) {
   return point.x > padding.left + ROOM && point.x < width - padding.right - ROOM && point.y > padding.top + ROOM && point.y < height - padding.bottom - ROOM
 }
 
+export function nudgeIntoView(point, { width, height }, padding) {
+  const shift = (at, low, high) => (at < low ? at - low : at > high ? at - high : 0)
+  const x = shift(point.x, padding.left + ROOM, width - padding.right - ROOM)
+  const y = shift(point.y, padding.top + ROOM, height - padding.bottom - ROOM)
+
+  return x || y ? [x, y] : null
+}
+
 export function placeTarget({ center, zoom, seen }) {
   if (seen && zoom >= HOME_ZOOM) return { center }
 

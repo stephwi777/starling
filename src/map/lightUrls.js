@@ -1,6 +1,7 @@
 // SETTINGS
 
 export const PROTOCOL = 'starling-lights'
+export const LIGHT_SOURCES = { night: 'night-lights', steps: 'darkness-steps' }
 
 
 

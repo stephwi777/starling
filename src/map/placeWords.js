@@ -27,12 +27,22 @@ const KINDS = {
 }
 
 const UNIT_WORDS = { mi: ['mile', 'miles'], km: ['kilometer', 'kilometers'] }
+const CAMPGROUND_COUNTRIES = ['US', 'CA']
 
 
 
 // WORDS
 
-export function kindWord(kind) {
+function saysCampground(place) {
+  if (place.country) return CAMPGROUND_COUNTRIES.includes(place.country)
+  if (!Number.isFinite(place.latitude) || !Number.isFinite(place.longitude)) return true
+
+  return place.latitude > 0 && (place.longitude < -50 || place.longitude > 170)
+}
+
+export function kindWord(kind, place = null) {
+  if (kind === 'campground' && place && !saysCampground(place)) return 'Campsite'
+
   return KINDS[kind] ?? 'Stargazing place'
 }
 
@@ -41,14 +51,14 @@ export function shortAway({ distance, unit, direction }) {
 }
 
 export function placeLine(place, home) {
-  const kind = kindWord(place.kind)
+  const kind = kindWord(place.kind, place)
 
   return home ? `${kind} · ${shortAway(place.away ?? awayFrom(home, place))}` : kind
 }
 
 export function markerName(place, home, cloudy = null) {
   const facts = skyFacts(place.step)
-  const parts = [place.name, kindWord(place.kind).toLowerCase()]
+  const parts = [place.name, kindWord(place.kind, place).toLowerCase()]
 
   if (facts) parts.push(facts.word.toLowerCase())
   if (home) parts.push(shortAway(awayFrom(home, place)))

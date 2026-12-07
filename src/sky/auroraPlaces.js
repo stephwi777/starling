@@ -55,10 +55,12 @@ export function nearestArea(lon, lat) {
 // CLOUDS
 
 export function cloudAt(series, date) {
-  if (!series?.hourly?.time) return null
-  const times = series.hourly.time.map(time => new Date(`${time}:00Z`).getTime())
+  const hourly = series?.hourly
+
+  if (!Array.isArray(hourly?.time) || !Array.isArray(hourly.cloud_cover) || !hourly.time.length) return null
+  const times = hourly.time.map(time => new Date(`${time}:00Z`).getTime())
   const best = times.reduce((found, time, i) => (Math.abs(time - date) < Math.abs(times[found] - date) ? i : found), 0)
-  return series.hourly.cloud_cover?.[best] ?? null
+  return Number.isFinite(hourly.cloud_cover[best]) ? hourly.cloud_cover[best] : null
 }
 
 

@@ -1,8 +1,9 @@
-import { beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import * as math from './cloudMath.js'
 import { cloudinessAt, gapsVersion, photoHasGaps, registerCloudTiles, watchGaps } from './cloudTiles.js'
 import { cloudTileUrl } from './cloudUrls.js'
 import { ST_LOUIS } from './cloudFixtures.js'
+import { WAIT_MS } from './fetchWithin.js'
 
 vi.mock('./cloudMath.js', async original => {
   const real = await original()
@@ -96,6 +97,10 @@ beforeEach(() => {
   registerCloudTiles({ addProtocol: (name, load) => (handler ??= load) })
 })
 
+afterEach(() => {
+  vi.useRealTimers()
+})
+
 
 
 // FAILED PHOTOS
@@ -127,6 +132,21 @@ test('a next world photo that fails to load also paints nothing in between photo
 
   expect(painted.at(-1).data[CENTER]).toBe(0)
   expect(cloudinessAt(frame, ST_LOUIS.longitude, ST_LOUIS.latitude)).toBe(null)
+})
+
+test('a world photo that never answers gives up after the time limit and paints nothing, as unknown', async () => {
+  const frame = frameAt(Date.UTC(2026, 11, 6, 11))
+
+  vi.useFakeTimers()
+  heldFetch()
+
+  const tile = handler({ url: tileUrl(frame, 6, 15, 24) }, new AbortController())
+
+  await vi.advanceTimersByTimeAsync(WAIT_MS)
+  await tile
+
+  expect(painted.at(-1).data[CENTER]).toBe(0)
+  expect(photoHasGaps(frame)).toBe(true)
 })
 
 test('a failed world photo is asked for again next time instead of being kept as failed', async () => {

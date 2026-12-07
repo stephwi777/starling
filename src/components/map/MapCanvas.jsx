@@ -7,7 +7,7 @@ import { keepCreditsClosed } from '../../map/mapCredits.js'
 
 // SETTINGS
 
-const TITLE = 'Map. Arrow keys move it, plus and minus zoom.'
+const TITLE = 'Map. Arrow keys move it, plus and minus zoom, and Enter shows the sky at the spot in the middle.'
 
 
 

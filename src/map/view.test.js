@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { HOME_ZOOM, TOWN_ZOOM, WORLD, fitInside, goesHome, mapPadding, motionOff, moveMap, onScreen, openingView, placeTarget, startView } from './view.js'
+import { HOME_ZOOM, TOWN_ZOOM, WORLD, fitInside, goesHome, mapPadding, motionOff, moveMap, nudgeIntoView, onScreen, openingView, placeTarget, startView } from './view.js'
 
 
 
@@ -130,6 +130,14 @@ test('a point counts as on screen only outside the panel and away from the edges
   expect(onScreen({ x: 300, y: 300 }, size, padding)).toBe(false)
   expect(onScreen({ x: 990, y: 300 }, size, padding)).toBe(false)
   expect(onScreen({ x: 700, y: 595 }, size, padding)).toBe(false)
+})
+
+test('a spot under the panel or sheet nudges the map just far enough to show it, and a seen spot stays put', () => {
+  const size = { width: 1000, height: 600 }
+
+  expect(nudgeIntoView({ x: 300, y: 300 }, size, { top: 0, right: 0, bottom: 0, left: 386 })).toEqual([-126, 0])
+  expect(nudgeIntoView({ x: 200, y: 500 }, size, { top: 0, right: 0, bottom: 400, left: 0 })).toEqual([0, 340])
+  expect(nudgeIntoView({ x: 700, y: 300 }, size, { top: 0, right: 0, bottom: 0, left: 386 })).toBe(null)
 })
 
 

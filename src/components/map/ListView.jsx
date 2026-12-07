@@ -103,6 +103,7 @@ export function PlaceList({ title, places, home, light, pill = true, first, show
 
 function HomeSky({ placeName, step, light, aurora, clouds }) {
   const facts = skyFacts(step)
+  const [startedWith] = useState(Boolean(aurora))
 
   return (
     <section className="map-answer-box" aria-labelledby="home-sky-title">
@@ -115,7 +116,7 @@ function HomeSky({ placeName, step, light, aurora, clouds }) {
         </p>
       )}
 
-      {aurora && <AuroraAnswer line={aurora} />}
+      {aurora && <AuroraAnswer line={aurora} arriving={!startedWith} />}
 
       {clouds !== undefined && <CloudAnswer answer={clouds} />}
 

@@ -78,7 +78,7 @@ export function makeCellLoader({ fetcher = fetch, base }) {
           return []
         }
 
-        return found.places.map(place => ({ ...place, kindName: kindWord(place.kind), source: 'osm' }))
+        return found.places.map(place => ({ ...place, kindName: kindWord(place.kind, place), source: 'osm' }))
       }))
     }
 
