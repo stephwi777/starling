@@ -57,10 +57,10 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', home = nul
       <ul>
         {readyLayers().map(layer => (
           <li key={layer.id}>
-            <button type="button" className="map-switch" role="switch" aria-checked={layers[layer.id]} onClick={() => onChange(layer.id, !layers[layer.id])}>
+            <button type="button" className="map-switch" role="switch" aria-checked={layers[layer.id]} aria-label={layer.name} aria-describedby={`layer-note-${layer.id}`} onClick={() => onChange(layer.id, !layers[layer.id])}>
               <span>
                 {layer.name}
-                <small>{layer.note}</small>
+                <small id={`layer-note-${layer.id}`}>{layer.note}</small>
               </span>
               <i aria-hidden="true" />
             </button>

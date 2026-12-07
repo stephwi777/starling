@@ -43,7 +43,7 @@ function ViewControls({ onView, onReset, real, onReal }) {
         </button>
 
         <button type="button" role="switch" aria-checked={real} className="solar-switch" onClick={() => onReal(!real)}>
-          <span className="track"><span className="thumb" /></span>
+          <span className="track" aria-hidden="true"><span className="thumb" /></span>
           Real distances
         </button>
       </div>

@@ -580,11 +580,11 @@
   transition: translate 150ms;
 }
 
-.ph-switch[aria-pressed="true"] .ph-track {
+.ph-switch[aria-checked="true"] .ph-track {
   background: var(--teal);
 }
 
-.ph-switch[aria-pressed="true"] .ph-track::after {
+.ph-switch[aria-checked="true"] .ph-track::after {
   background: var(--frost);
   translate: 18px 0;
 }
