@@ -78,6 +78,6 @@ test('phase times are not repeated in the rows', () => {
 test('a supermoon says so on phones and drops Full from its chip', () => {
   const superFull = year2027.find(event => event.kinds.includes('supermoon') && !event.kinds.includes('blue-moon'))
 
-  expect(superFull.tiny).toBe('Supermoon')
+  expect(superFull.tiny).toBe('Super\u00admoon')
   expect(superFull.short).toBe(superFull.name.replace('Full ', ''))
 })

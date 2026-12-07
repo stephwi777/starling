@@ -105,7 +105,7 @@ function fullEvent(date, previous, place, observer) {
     subjects: kinds.map(kind => ({ key: kind, label: FULL_LABELS[kind] })),
     icon: 'full-moon',
     short: name ? `${name} Moon` : 'Full Moon',
-    tiny: blue ? 'Blue Moon' : km < SUPER_KM ? 'Supermoon' : 'Full Moon',
+    tiny: blue ? 'Blue Moon' : km < SUPER_KM ? 'Super\u00admoon' : 'Full Moon',
     name: title,
     tags,
     note: notes.join(' '),
