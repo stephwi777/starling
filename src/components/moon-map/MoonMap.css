@@ -147,6 +147,7 @@
 
 .moon-map-zoom {
   position: absolute;
+  z-index: 1;
   right: 16px;
   bottom: 16px;
   display: grid;
@@ -171,7 +172,13 @@
 }
 
 @media (max-width: 599px) {
+  .moon-map-stage-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .moon-map-zoom {
+    grid-row: 2;
     position: static;
     display: flex;
     justify-content: center;

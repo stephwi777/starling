@@ -6,7 +6,7 @@ import { moonAt, nightName, phaseName, riseAndSet } from '../sky/moonFacts.js'
 import { chosenIndex, notchesFor, rulerNights, sameTimeIndex, tonightIndex } from '../sky/moonNights.js'
 import { FEATURES, GROUPS } from '../sky/moonFeatures.js'
 import { dot, moonView, spot } from '../sky/moonMap.js'
-import { featureState, kindWords, moonFact, moonLine, nextBest, openingIndex, tiltMoment, tonightPicks } from '../sky/moonTonight.js'
+import { crescentBack, featureState, kindWords, moonFact, moonLine, nextBest, openingIndex, tiltMoment, tonightPicks } from '../sky/moonTonight.js'
 import { clock } from '../sky/words.js'
 import MoonRuler from '../components/moon/MoonRuler.jsx'
 import GearGlyph from '../components/sky-icons/GearGlyph.jsx'
@@ -136,7 +136,8 @@ function MoonMap() {
   const phase = phaseName(moon.angle)
   const title = nightName(night.noon, place.timeZone)
   const shortTitle = new Intl.DateTimeFormat('en-US', { timeZone: place.timeZone, weekday: 'short', month: 'short', day: 'numeric' }).format(night.noon)
-  const line = moonLine(lit, states, when)
+  const back = useMemo(() => (lit < 3 ? crescentBack(sky.nights, notch.night, sky.tonight, place) : null), [lit, sky, notch.night, place])
+  const line = moonLine(lit, states, when, back)
   const times = useMemo(() => riseAndSet(place, night.noon), [place, night])
   const chosen = FEATURES.find(feature => feature.id === selected)
   const sideLit = dot(view.sun, view.right) > 0 ? 'right' : 'left'
@@ -344,10 +345,16 @@ function MoonMap() {
 
         <div className="moon-map-main" ref={main}>
           <div className="moon-map-stage-box" ref={stageBox}>
+            <div className="moon-map-zoom">
+              <button type="button" aria-label="Zoom in" disabled={zoom >= 2} onClick={() => zoomTo(zoomIn(zoom))}>+</button>
+              <button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => zoomTo(zoomOut(zoom))}>−</button>
+            </div>
+
             <div
               ref={stage}
               className={`moon-map-stage${zoom > 1 ? ' zoomed' : ''}`}
               tabIndex={0}
+              role="group"
               aria-label="Moon map. Use plus and minus to zoom, and the arrow keys to move around when zoomed."
               onPointerDown={pointerDown}
               onPointerMove={pointerMove}
@@ -363,11 +370,6 @@ function MoonMap() {
                   <MoonLabels view={view} states={states} picks={picks} selected={selected} showAll={showAll} lightAll={lightAll} zoom={zoom} pan={pan} size={size} onPick={id => pick(id, 'dot')} />
                 </>
               )}
-            </div>
-
-            <div className="moon-map-zoom">
-              <button type="button" aria-label="Zoom in" disabled={zoom >= 2} onClick={() => zoomTo(zoomIn(zoom))}>+</button>
-              <button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => zoomTo(zoomOut(zoom))}>−</button>
             </div>
           </div>
 

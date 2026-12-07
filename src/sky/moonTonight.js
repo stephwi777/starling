@@ -1,5 +1,6 @@
 import * as Astronomy from 'astronomy-engine'
 import { FEATURES } from './moonFeatures.js'
+import { moonAt } from './moonFacts.js'
 import { dot, spot, sunHeight, sunOnMoon } from './moonMap.js'
 import { nearestNotch } from './moonNights.js'
 import { observerFor } from './night.js'
@@ -119,6 +120,17 @@ export function openingIndex(notches, night, place, now) {
   return midnight !== -1 ? midnight : nearestNotch(notches, new Date(first.time.getTime() + 12 * HOUR))
 }
 
+function crescentEvening(night, place) {
+  const sunset = Astronomy.SearchRiseSet('Sun', observerFor(place), -1, night.noon, 0.75)
+
+  if (!sunset) return false
+
+  const time = new Date(sunset.date.getTime() + HOUR / 2)
+  const moon = moonAt(time)
+
+  return Math.round(moon.lit * 100) >= 3 && moon.angle < 180 && altitudeOf('Moon', time, place) > 0
+}
+
 export function tiltMoment(notches, index, place) {
   const night = notches[index].night
   const start = notches.find(notch => notch.night === night).time
@@ -149,10 +161,23 @@ const LINES = {
   earlier: { close: 'The Moon was too close to the Sun to see.', full: 'Almost no shadows that night, so the bright rays shone.', crossing: name => `The shadow line was crossing ${name}.` },
 }
 
-export function moonLine(lit, states, when) {
+export function crescentBack(nights, fromNight, tonight, place) {
+  const found = nights.findIndex((night, i) => i > fromNight && i <= fromNight + 7 && crescentEvening(night, place))
+
+  if (found === -1) return null
+  if (found === tonight) return 'Look for a thin crescent low in the west after sunset tonight.'
+
+  const far = Math.abs(found - tonight) > 6
+  const day = new Intl.DateTimeFormat('en-US', { timeZone: place.timeZone, weekday: 'long', ...(far && { month: 'long', day: 'numeric' }) }).format(nights[found].noon)
+
+  if (found < tonight) return `It came back as a thin crescent low in the west after sunset on ${day}.`
+  return `Look for a thin crescent low in the west after sunset on ${day}.`
+}
+
+export function moonLine(lit, states, when, back = null) {
   const lines = LINES[when]
 
-  if (lit < 3) return `${lines.close} Light the whole Moon to explore!`
+  if (lit < 3) return `${lines.close}${back ? ` ${back}` : ''} Light the whole Moon to explore!`
   if (lit > 97) return lines.full
 
   const crossing = FEATURES

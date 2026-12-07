@@ -3,7 +3,7 @@ import { FEATURES } from './moonFeatures.js'
 import { moonView, sunOnMoon, sunHeight } from './moonMap.js'
 import { moonAt } from './moonFacts.js'
 import { notchesFor, rulerNights, tonightIndex } from './moonNights.js'
-import { MOON_FACTS, featureState, moonFact, moonLine, openingIndex, sizeWords, tiltMoment, tonightPicks } from './moonTonight.js'
+import { MOON_FACTS, crescentBack, featureState, moonFact, moonLine, openingIndex, sizeWords, tiltMoment, tonightPicks } from './moonTonight.js'
 
 
 
@@ -67,6 +67,35 @@ test('mountain ranges get “the” in the line, single mountains don’t', () =
 test('near New Moon nothing is picked and the line says why', () => {
   expect(picksAt('2026-12-08T18:00:00Z')).toEqual([])
   expect(lineAt('2026-12-08T18:00:00Z')).toContain('The Moon is too close to the Sun to see tonight. Light the whole Moon to explore!')
+})
+
+test('near New Moon the line says when the thin crescent is back', () => {
+  const now = new Date('2026-12-08T18:00:00Z')
+  const nights = rulerNights(KC, now)
+  const tonight = tonightIndex(nights, KC, now)
+  const back = crescentBack(nights, tonight, tonight, KC)
+
+  expect(back).toBe('Look for a thin crescent low in the west after sunset on Thursday.')
+  expect(moonLine(1, statesAt('2026-12-08T18:00:00Z'), 'tonight', back)).toBe('The Moon is too close to the Sun to see tonight. Look for a thin crescent low in the west after sunset on Thursday. Light the whole Moon to explore!')
+})
+
+test('the crescent’s return follows the chosen night’s tense', () => {
+  const now = new Date('2026-12-08T18:00:00Z')
+  const nights = rulerNights(KC, now)
+  const tonight = tonightIndex(nights, KC, now)
+
+  expect(crescentBack(nights, tonight, tonight + 2, KC)).toBe('Look for a thin crescent low in the west after sunset tonight.')
+  expect(crescentBack(nights, tonight, tonight + 5, KC)).toBe('It came back as a thin crescent low in the west after sunset on Thursday.')
+  expect(crescentBack(nights, tonight, tonight - 7, KC)).toBe('Look for a thin crescent low in the west after sunset on Thursday, December 10.')
+})
+
+test('where the Sun doesn’t set, no return evening is promised', () => {
+  const now = new Date('2026-12-08T18:00:00Z')
+  const nights = rulerNights(TROMSO, now)
+  const tonight = tonightIndex(nights, TROMSO, now)
+
+  expect(crescentBack(nights, tonight, tonight, TROMSO)).toBeNull()
+  expect(moonLine(1, statesAt('2026-12-08T18:00:00Z'), 'tonight', null)).toBe('The Moon is too close to the Sun to see tonight. Light the whole Moon to explore!')
 })
 
 test('the list stays empty whenever the line says the Moon is too close to the Sun', () => {
