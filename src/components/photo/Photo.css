@@ -676,7 +676,7 @@
 
 .ph-when input {
   min-height: 44px;
-  padding: 6px 12px;
+  padding: 0 16px;
   border: 0;
   border-radius: 14px;
   background: var(--zenith);

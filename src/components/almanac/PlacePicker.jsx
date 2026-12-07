@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { searchPlaces } from '../../place/placeApi.js'
+import SearchGlyph from '../ui/SearchGlyph.jsx'
 import '../PlaceDialog.css'
 
 
@@ -104,6 +105,7 @@ function PlacePicker({ open, onPick, onClose }) {
         <form role="search" onSubmit={submit}>
           <label htmlFor="almanac-place-search">Search for a place</label>
           <input ref={searchRef} id="almanac-place-search" type="search" autoComplete="off" value={query} onChange={change} />
+          <SearchGlyph />
         </form>
 
         <p aria-live="polite">{status}</p>

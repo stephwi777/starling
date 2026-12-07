@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import DomePanel from './DomePanel.jsx'
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
+import SearchGlyph from '../ui/SearchGlyph.jsx'
 import './DomeLists.css'
 import { SUN_ICON } from '../../sky/dome/facts.js'
 
@@ -66,7 +67,10 @@ function FindPanel({ open, entries, recents, favorites, search, onPick, onClose 
 
   return (
     <DomePanel open={open} side="top" title="Find" subtitle="Planets, stars, shapes and more" onClose={onClose}>
-      <input className="dome-search" type="search" placeholder="Try Saturn, Orion or M31" aria-label="Search the sky" ref={input} autoFocus value={query} onChange={event => setQuery(event.target.value)} />
+      <label className="dome-search">
+        <SearchGlyph />
+        <input type="search" placeholder="Try Saturn, Orion or M31" aria-label="Search the sky" ref={input} autoFocus value={query} onChange={event => setQuery(event.target.value)} />
+      </label>
 
       {query.trim() ? (
         <SearchResults found={search(query, entries)} onPick={onPick} />

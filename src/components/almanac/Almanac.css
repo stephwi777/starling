@@ -119,13 +119,13 @@
 
 .almanac .date-pick input {
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 0;
   border-radius: 14px;
   background: var(--raised);
   color: var(--frost);
   color-scheme: dark;
-  font: 800 0.95rem var(--font-body);
+  font: 700 1rem var(--font-body);
 }
 
 .almanac .views {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePlace } from '../place/usePlace.js'
 import { LocationError, canUseDeviceLocation, findDevicePlace, searchPlaces } from '../place/placeApi.js'
 import { foundMessage, searchFailed } from '../place/searchWords.js'
+import SearchGlyph from './ui/SearchGlyph.jsx'
 import './PlaceDialog.css'
 
 
@@ -173,6 +174,7 @@ function PlaceDialog() {
             value={query}
             onChange={handleQueryChange}
           />
+          <SearchGlyph />
         </form>
 
         <p aria-live="polite">{status}</p>
