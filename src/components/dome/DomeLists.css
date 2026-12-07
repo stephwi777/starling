@@ -86,7 +86,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--zenith) 45%, var(--high));
   color: var(--mist);
-  transition: background-color 120ms ease-out;
+  transition: background-color 90ms ease-out;
 }
 
 @media (hover: hover) {

@@ -48,7 +48,7 @@
 .home-cards {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  gap: 18px;
+  gap: 20px;
 }
 
 .home-cards > * {
@@ -203,11 +203,11 @@
   background: var(--high);
   color: var(--frost);
   text-decoration: none;
-  transition: translate 0.2s, background 0.2s;
+  transition: translate 0.2s, background-color 90ms ease-out;
 }
 
 .home-door .well {
-  transition: background 0.2s;
+  transition: background-color 90ms ease-out;
 }
 
 .home-door::after {

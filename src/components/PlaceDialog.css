@@ -115,7 +115,7 @@
   font: inherit;
   font-size: max(1rem, 1em);
   font-weight: 700;
-  transition: background-color 120ms ease-out;
+  transition: background-color 90ms ease-out;
 }
 
 @media (hover: hover) {

@@ -418,12 +418,12 @@
 }
 
 .almanac .rows > div + div {
-  border-top: 2px solid var(--zenith);
+  border-top: 2px solid var(--raised);
 }
 
 .almanac .rows + .rows {
   margin-top: 8px;
-  border-top: 2px solid var(--zenith);
+  border-top: 2px solid var(--raised);
 }
 
 .almanac .rows dt {
@@ -508,6 +508,8 @@
 
 .almanac .table-scroll {
   overflow-x: auto;
+  scrollbar-color: var(--far-hills) transparent;
+  scrollbar-width: thin;
 }
 
 .almanac .month-table caption {

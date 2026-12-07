@@ -529,6 +529,8 @@
     max-height: 72vh;
     padding: 16px 24px 32px;
     overflow-y: auto;
+    scrollbar-color: var(--far-hills) transparent;
+    scrollbar-width: thin;
     border-radius: var(--radius-card) var(--radius-card) 0 0;
     background: var(--high);
     box-shadow: 0 -12px 40px rgb(0 0 0 / 0.45);
