@@ -17,8 +17,10 @@
   transition: rotate 0.4s ease-out;
 }
 
-.door-link:hover svg {
-  rotate: 90deg;
+@media (hover: hover) {
+  .door-link:hover svg {
+    rotate: 90deg;
+  }
 }
 
 
@@ -37,12 +39,16 @@
   border-radius: inherit;
 }
 
-.door:hover {
-  translate: 0 -3px;
+@media (hover: hover) {
+  .door:hover {
+    translate: 0 -3px;
+  }
 }
 
-.door:hover .door-link svg {
-  rotate: 90deg;
+@media (hover: hover) {
+  .door:hover .door-link svg {
+    rotate: 90deg;
+  }
 }
 
 .door .door-link:focus-visible {

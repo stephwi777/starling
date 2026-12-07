@@ -192,8 +192,10 @@
   transition: transform 120ms;
 }
 
-.ph-sample:hover {
-  transform: translateY(-3px);
+@media (hover: hover) {
+  .ph-sample:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .ph-sample img {
@@ -639,8 +641,10 @@
   transition: background-color 120ms;
 }
 
-.ph-chip:hover {
-  background: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+@media (hover: hover) {
+  .ph-chip:hover {
+    background: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+  }
 }
 
 .ph-chip.con {

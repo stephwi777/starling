@@ -29,8 +29,10 @@
   text-underline-offset: 5px;
 }
 
-.card-link:hover {
-  color: var(--frost);
+@media (hover: hover) {
+  .card-link:hover {
+    color: var(--frost);
+  }
 }
 
 
@@ -114,8 +116,10 @@
   transition: background-color 90ms ease-out;
 }
 
-.soft-button:hover {
-  --soft-face: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+@media (hover: hover) {
+  .soft-button:hover {
+    --soft-face: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+  }
 }
 
 .soft-button:active {

@@ -50,9 +50,14 @@
   transform-origin: center;
 }
 
-.logo:hover .logo-star,
 .logo:focus-visible .logo-star {
   animation: logo-twinkle 0.7s ease-out;
+}
+
+@media (hover: hover) {
+  .logo:hover .logo-star {
+    animation: logo-twinkle 0.7s ease-out;
+  }
 }
 
 @keyframes logo-twinkle {
@@ -84,8 +89,10 @@
   text-decoration: none;
 }
 
-.header nav a:hover {
-  color: var(--frost);
+@media (hover: hover) {
+  .header nav a:hover {
+    color: var(--frost);
+  }
 }
 
 .header nav a.active {
@@ -117,8 +124,10 @@
   transition: background 0.2s;
 }
 
-.location:hover {
-  background: var(--far-hills);
+@media (hover: hover) {
+  .location:hover {
+    background: var(--far-hills);
+  }
 }
 
 .location svg {

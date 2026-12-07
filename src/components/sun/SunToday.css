@@ -169,8 +169,10 @@
   text-align: left;
 }
 
-.sun-today-views button:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .sun-today-views button:hover {
+    background: var(--raised);
+  }
 }
 
 .sun-today-views button span {
@@ -495,8 +497,10 @@
   text-align: left;
 }
 
-.sun-today-groups button:hover {
-  background: var(--horizon);
+@media (hover: hover) {
+  .sun-today-groups button:hover {
+    background: var(--horizon);
+  }
 }
 
 .sun-today-groups strong {

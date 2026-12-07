@@ -17,8 +17,10 @@
   color: var(--teal);
 }
 
-.tool-back:hover {
-  color: var(--frost);
+@media (hover: hover) {
+  .tool-back:hover {
+    color: var(--frost);
+  }
 }
 
 .tool-back:focus-visible {

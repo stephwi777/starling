@@ -262,12 +262,16 @@
   color: var(--ink);
 }
 
-.moon-map-label:hover .moon-map-name {
-  color: var(--moon);
+@media (hover: hover) {
+  .moon-map-label:hover .moon-map-name {
+    color: var(--moon);
+  }
 }
 
-.moon-map-label.chosen:hover .moon-map-name {
-  color: var(--ink);
+@media (hover: hover) {
+  .moon-map-label.chosen:hover .moon-map-name {
+    color: var(--ink);
+  }
 }
 
 
@@ -311,8 +315,10 @@
   text-align: left;
 }
 
-.moon-map-picks button:hover {
-  background: var(--horizon);
+@media (hover: hover) {
+  .moon-map-picks button:hover {
+    background: var(--horizon);
+  }
 }
 
 .moon-map-picks strong {
@@ -703,8 +709,10 @@
   border-radius: 999px;
 }
 
-.moon-map-group button:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .moon-map-group button:hover {
+    background: var(--raised);
+  }
 }
 
 .moon-map-group button[data-state="best"]::before {

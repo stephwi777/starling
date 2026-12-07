@@ -47,8 +47,10 @@
   transition: background-color 120ms;
 }
 
-.chart-choice:hover {
-  background: color-mix(in srgb, var(--high) 80%, var(--raised));
+@media (hover: hover) {
+  .chart-choice:hover {
+    background: color-mix(in srgb, var(--high) 80%, var(--raised));
+  }
 }
 
 .chart-choice[data-chosen='true'] {
@@ -202,8 +204,10 @@
   cursor: pointer;
 }
 
-.print-choice:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .print-choice:hover {
+    background: var(--raised);
+  }
 }
 
 .print-choice input {
@@ -410,8 +414,10 @@
   cursor: pointer;
 }
 
-.print-viewer-close:hover {
-  background: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+@media (hover: hover) {
+  .print-viewer-close:hover {
+    background: color-mix(in srgb, var(--raised) 85%, var(--snow-shade));
+  }
 }
 
 .print-viewer-page svg {

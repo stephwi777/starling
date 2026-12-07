@@ -141,8 +141,10 @@
   transition: background-color 90ms ease-out;
 }
 
-.coming-row:hover {
-  background: color-mix(in srgb, var(--raised) 60%, transparent);
+@media (hover: hover) {
+  .coming-row:hover {
+    background: color-mix(in srgb, var(--raised) 60%, transparent);
+  }
 }
 
 .coming-row.fav {
@@ -215,17 +217,23 @@
   height: 0;
 }
 
-.home-door:hover {
-  background: var(--raised);
-  translate: 0 -3px;
+@media (hover: hover) {
+  .home-door:hover {
+    background: var(--raised);
+    translate: 0 -3px;
+  }
 }
 
-.home-door:hover::after {
-  height: 3px;
+@media (hover: hover) {
+  .home-door:hover::after {
+    height: 3px;
+  }
 }
 
-.home-door:hover .well {
-  background: var(--far-hills);
+@media (hover: hover) {
+  .home-door:hover .well {
+    background: var(--far-hills);
+  }
 }
 
 .home-door strong {
@@ -238,8 +246,10 @@
   color: var(--mist);
 }
 
-.still .home-door:hover {
-  translate: none;
+@media (hover: hover) {
+  .still .home-door:hover {
+    translate: none;
+  }
 }
 
 
@@ -282,8 +292,10 @@
     transition: none;
   }
 
-  .home-door:hover {
-    translate: none;
+  @media (hover: hover) {
+    .home-door:hover {
+      translate: none;
+    }
   }
 }
 

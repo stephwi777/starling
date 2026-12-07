@@ -45,8 +45,10 @@
   color: var(--teal);
 }
 
-.moon-home:hover {
-  color: var(--frost);
+@media (hover: hover) {
+  .moon-home:hover {
+    color: var(--frost);
+  }
 }
 
 .moon-home.away {

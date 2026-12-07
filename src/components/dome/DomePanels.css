@@ -336,8 +336,10 @@
   cursor: pointer;
 }
 
-.dome-list button:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .dome-list button:hover {
+    background: var(--raised);
+  }
 }
 
 .dome-list .dome-well {

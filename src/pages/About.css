@@ -60,8 +60,10 @@
   text-underline-offset: 4px;
 }
 
-.about-body a:hover {
-  color: var(--beak);
+@media (hover: hover) {
+  .about-body a:hover {
+    color: var(--beak);
+  }
 }
 
 .features {
