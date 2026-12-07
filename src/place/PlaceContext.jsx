@@ -53,7 +53,7 @@ export function PlaceProvider({ children }) {
   return (
     <PlaceContext value={value}>
       {children}
-      <PlaceDialog />
+      <PlaceDialog open={pickerOpen} onPick={setPlace} onClose={() => setPickerOpen(false)} />
     </PlaceContext>
   )
 }

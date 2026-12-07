@@ -104,3 +104,16 @@ test('clock-change days say so in the zone line', () => {
 test('the Almanac leaves the Show details switch to the site footer', () => {
   expect(page('?date=2026-11-26')).not.toContain('Show details')
 })
+
+
+
+// ANOTHER PLACE
+
+test('“Change place” opens the site’s own place box, worded for the Almanac', () => {
+  const html = page('')
+
+  expect(html).toContain('class="place-dialog"')
+  expect(html).toContain('Show another place')
+  expect(html).toContain('Only the Almanac changes. Your own place stays the same.')
+  expect(html).not.toContain('Use my current location')
+})

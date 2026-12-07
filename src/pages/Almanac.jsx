@@ -5,11 +5,11 @@ import { useSettings } from '../settings/useSettings.js'
 import { useNow } from '../sky/useNow.js'
 import { fromKey, keyOf, stepDate, todayOf } from '../sky/almanac/days.js'
 import { readAddress, writeAddress } from '../sky/almanac/share.js'
+import PlaceDialog from '../components/PlaceDialog.jsx'
 import ToolTitle from '../components/tools/ToolTitle.jsx'
 import AlmanacControls from '../components/almanac/AlmanacControls.jsx'
 import DayView from '../components/almanac/DayView.jsx'
 import MonthView from '../components/almanac/MonthView.jsx'
-import PlacePicker from '../components/almanac/PlacePicker.jsx'
 import YearView from '../components/almanac/YearView.jsx'
 import '../components/almanac/Almanac.css'
 
@@ -81,7 +81,7 @@ function Almanac() {
         {view === 'year' && <YearView place={place} d={d} details={details} onPick={date => go({ date })} onOpenDay={openDay} />}
       </div>
 
-      <PlacePicker open={picking} onPick={picked => go({ place: picked })} onClose={() => setPicking(false)} />
+      <PlaceDialog open={picking} onPick={picked => go({ place: picked })} onClose={() => setPicking(false)} title="Show another place" lede="Only the Almanac changes. Your own place stays the same." withDevice={false} />
     </main>
   )
 }

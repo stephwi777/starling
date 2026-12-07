@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { usePlace } from '../place/usePlace.js'
+import { useEffect, useId, useRef, useState } from 'react'
 import { LocationError, canUseDeviceLocation, findDevicePlace, searchPlaces } from '../place/placeApi.js'
 import { foundMessage, searchFailed } from '../place/searchWords.js'
 import './PlaceDialog.css'
@@ -17,8 +16,8 @@ const deviceMessages = {
 
 // PLACE DIALOG
 
-function PlaceDialog() {
-  const { setPlace, pickerOpen, closePicker } = usePlace()
+function PlaceDialog({ open, onPick, onClose, title = 'Where are you stargazing?', lede = 'We’ll tailor the sky to your spot.', withDevice = true }) {
+  const id = useId()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState([])
   const [status, setStatus] = useState('')
@@ -29,18 +28,18 @@ function PlaceDialog() {
   const searchRef = useRef(null)
   const controllerRef = useRef(null)
   const visitRef = useRef(0)
-  const deviceAvailable = canUseDeviceLocation()
+  const deviceAvailable = withDevice && canUseDeviceLocation()
 
   useEffect(() => {
     const dialog = dialogRef.current
 
-    if (pickerOpen && !dialog.open) {
+    if (open && !dialog.open) {
       dialog.showModal()
       ;(deviceRef.current ?? searchRef.current).focus()
     }
 
-    if (!pickerOpen && dialog.open) dialog.close()
-  }, [pickerOpen])
+    if (!open && dialog.open) dialog.close()
+  }, [open])
 
   async function runSearch(text) {
     controllerRef.current?.abort()
@@ -105,7 +104,7 @@ function PlaceDialog() {
   }
 
   function choose(place) {
-    setPlace(place)
+    onPick(place)
     dialogRef.current.close()
   }
 
@@ -117,7 +116,7 @@ function PlaceDialog() {
     setStatus('')
     setFinding(false)
     setDeviceMessage('')
-    closePicker()
+    onClose()
   }
 
   function handleBackdropClick(event) {
@@ -128,7 +127,7 @@ function PlaceDialog() {
     <dialog
       ref={dialogRef}
       className="place-dialog"
-      aria-labelledby="place-dialog-title"
+      aria-labelledby={`${id}-title`}
       onClose={handleClose}
       onClick={handleBackdropClick}
     >
@@ -137,8 +136,8 @@ function PlaceDialog() {
           ×
         </button>
 
-        <h2 id="place-dialog-title">Where are you stargazing?</h2>
-        <p>We’ll tailor the sky to your spot.</p>
+        <h2 id={`${id}-title`}>{title}</h2>
+        <p>{lede}</p>
 
 
 
@@ -164,10 +163,10 @@ function PlaceDialog() {
         {/* SEARCH */}
 
         <form role="search" onSubmit={handleSubmit}>
-          <label htmlFor="place-search">Search for a place</label>
+          <label htmlFor={`${id}-search`}>Search for a place</label>
           <input
             ref={searchRef}
-            id="place-search"
+            id={`${id}-search`}
             type="search"
             autoComplete="off"
             value={query}
