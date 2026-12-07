@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest'
 import * as math from './cloudMath.js'
-import { cloudinessAt, registerCloudTiles } from './cloudTiles.js'
+import { cloudinessAt, gapsVersion, photoHasGaps, registerCloudTiles, watchGaps } from './cloudTiles.js'
 import { cloudTileUrl } from './cloudUrls.js'
 import { ST_LOUIS } from './cloudFixtures.js'
 
@@ -139,6 +139,45 @@ test('a failed world photo is asked for again next time instead of being kept as
 
   expect(painted.at(-1).data[CENTER]).toBeGreaterThan(200)
   expect(cloudinessAt(frame, ST_LOUIS.longitude, ST_LOUIS.latitude)).toBe(1)
+})
+
+
+
+// GAPS
+
+test('a world photo that fails to load marks its photo as having a gap, and tells whoever is watching', async () => {
+  const frame = frameAt(Date.UTC(2026, 11, 6, 7))
+  const heard = vi.fn()
+  const stop = watchGaps(heard)
+  const before = gapsVersion()
+
+  failing.add(frame.world)
+  await handler({ url: tileUrl(frame, 6, 15, 24) }, new AbortController())
+  stop()
+
+  expect(photoHasGaps(frame)).toBe(true)
+  expect(photoHasGaps(frameAt(Date.UTC(2026, 11, 6, 8)))).toBe(false)
+  expect(heard).toHaveBeenCalled()
+  expect(gapsVersion()).not.toBe(before)
+})
+
+test('the gap clears once that tile loads whole', async () => {
+  const frame = frameAt(Date.UTC(2026, 11, 6, 9))
+
+  failing.add(frame.world)
+  await handler({ url: tileUrl(frame, 6, 15, 24) }, new AbortController())
+  failing.clear()
+  await handler({ url: tileUrl(frame, 6, 15, 24) }, new AbortController())
+
+  expect(photoHasGaps(frame)).toBe(false)
+})
+
+test('a photo that loads whole has no gap', async () => {
+  const frame = frameAt(Date.UTC(2026, 11, 6, 10))
+
+  await handler({ url: tileUrl(frame, 6, 15, 24) }, new AbortController())
+
+  expect(photoHasGaps(frame)).toBe(false)
 })
 
 

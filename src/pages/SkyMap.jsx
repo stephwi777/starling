@@ -23,6 +23,7 @@ import { cloudinessAt } from '../map/cloudTiles.js'
 import { loadAuroraLine } from '../map/auroraLine.js'
 import { cloudLookup, ringInView, ringPadding } from '../map/cloudScene.js'
 import { useClouds } from '../map/useClouds.js'
+import { useFreshRound } from '../map/useWake.js'
 import useMedia from '../hooks/useMedia.js'
 import MapCanvas from '../components/map/MapCanvas.jsx'
 import MapButtons from '../components/map/MapButtons.jsx'
@@ -119,6 +120,8 @@ function SkyMap() {
   const spotBack = useRef(null)
   const clicks = useRef(null)
   const [chosen, setChosen] = useState(linked)
+  const weatherRound = useFreshRound(spot ? `spot ${spot.id}` : chosen?.id ?? null)
+  const spotRound = useRef(weatherRound)
   const [placeSky, setPlaceSky] = useState({ id: null, clouds: CHECKING, timeZone: undefined })
   const zone = chosen?.timeZone ?? (placeSky.id === chosen?.id ? placeSky.timeZone : undefined)
   const tonight = useMemo(() => {
@@ -144,7 +147,7 @@ function SkyMap() {
   const placeChooser = useRef(null)
   const placeMarks = useRef(null)
   const chosenNow = useRef(linked)
-  const { reach, cloudReach, setCloudReach, frames, wanted, scene, playing, setPlaying, answer, now: cloudNow, restart: restartClouds, pickPhoto, playPhotos, pausePhotos } = useClouds({ on: layers.clouds, home, placeKey, light, map, places, answerReady })
+  const { reach, cloudReach, setCloudReach, frames, wanted, scene, gaps, playing, setPlaying, answer, now: cloudNow, restart: restartClouds, pickPhoto, playPhotos, pausePhotos } = useClouds({ on: layers.clouds, home, placeKey, light, map, places, answerReady })
   const cloudFrame = scene ? scene.shownFrame : null
   const style = useMemo(() => starlingStyle(source, { roads: layers.roads, light, lights, clouds: scene }), [layers.roads, light, lights, scene])
 
@@ -286,7 +289,18 @@ function SkyMap() {
     placeWeather(chosen, new Date(), { signal: ask.signal }).then(found => setPlaceSky({ id: chosen.id, ...found }), () => {})
 
     return () => ask.abort()
-  }, [chosen])
+  }, [chosen, weatherRound])
+
+  useEffect(() => {
+    if (!spot || weatherRound === spotRound.current) return
+
+    const ask = new AbortController()
+
+    spotRound.current = weatherRound
+    spotAsk.current?.abort()
+    spotAsk.current = ask
+    spotClouds(spot, new Date(), { signal: ask.signal }).then(clouds => setSpotSky(sky => (sky.id === spot.id ? { ...sky, clouds } : sky)), () => {})
+  }, [spot, weatherRound])
 
   useEffect(() => {
     if (!placeFocus.current) return
@@ -344,6 +358,7 @@ function SkyMap() {
 
     spotAsk.current?.abort()
     spotAsk.current = ask
+    spotRound.current = weatherRound
     clearTimeout(holdTimer.current)
     holdTimer.current = setTimeout(() => setWaited(id), HOLD)
     setHeld(chosen ? null : shown)
@@ -590,6 +605,7 @@ function SkyMap() {
               timeZone={home?.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone}
               worldwide={reach === 'world'}
               failed={frames.failed}
+              gaps={gaps}
               onIndex={pickPhoto}
               onPlay={playPhotos}
               onPause={pausePhotos}

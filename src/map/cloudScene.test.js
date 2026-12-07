@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { lookupCloud } from './cloudMath.js'
 import { ringBounds } from './cloudStyle.js'
-import { FRAME_WAIT_MS, FRESH_MS, cloudLookup, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, playStep, ringInView, ringPadding, shouldRefresh, shownAfterLoad } from './cloudScene.js'
+import { FRAME_WAIT_MS, FRESH_MS, RETRY_MS, SLEEP_GAP_MS, afterLoad, cloudLookup, cloudScene, keptPhoto, photosDue, photosFailed, photosFor, photosFresh, playStep, ringInView, ringPadding, shouldRefresh, shownAfterLoad, sleptFor } from './cloudScene.js'
 
 
 
@@ -230,4 +230,46 @@ test('a refresh keeps the photo on screen until the new one loads; a first load 
   expect(shownAfterLoad({ before: FRAMES, shown: FRAMES[12], wanted: list[12] })).toBe(FRAMES[12])
   expect(shownAfterLoad({ before: [], shown: FRAMES[12], wanted: list[12] })).toBe(list[12])
   expect(shownAfterLoad({ before: FRAMES, shown: null, wanted: list[12] })).toBe(list[12])
+})
+
+test('after a refresh only the wanted and shown photos reload, unless Play is running', () => {
+  const list = FRAMES.map(frame => ({ ...frame, time: frame.time + 900_000 }))
+  const stopped = afterLoad({ before: FRAMES, index: 12, shown: FRAMES[12], list, playing: false })
+  const played = afterLoad({ before: FRAMES, index: 5, shown: FRAMES[5], list, playing: true })
+
+  expect(stopped).toEqual({ wanted: 12, shown: FRAMES[12], preload: false })
+  expect(played).toEqual({ wanted: 4, shown: FRAMES[5], preload: true })
+  expect(cloudScene({ ...BASE, frames: list, wanted: stopped.wanted, shown: stopped.shown, preload: stopped.preload }).loading).toEqual([12])
+})
+
+
+
+// WAKING
+
+test('a tick that comes more than 2 minutes late means the computer slept, for that long', () => {
+  expect(SLEEP_GAP_MS).toBe(2 * 60 * 1000)
+  expect(sleptFor(60_000)).toBe(0)
+  expect(sleptFor(SLEEP_GAP_MS)).toBe(0)
+  expect(sleptFor(SLEEP_GAP_MS + 1)).toBe(SLEEP_GAP_MS + 1)
+  expect(sleptFor(3 * 60 * 60 * 1000)).toBe(3 * 60 * 60 * 1000)
+})
+
+test('photos are due again when the newest is stale, but not until ten minutes after the last ask', () => {
+  const now = 10_000_000
+  const stale = now - FRESH_MS - 1
+
+  expect(photosDue({ newest: stale, askedAt: now - FRESH_MS, failed: false, now, hiddenFor: 0 })).toBe(true)
+  expect(photosDue({ newest: stale, askedAt: now - 60_000, failed: false, now, hiddenFor: 0 })).toBe(false)
+  expect(photosDue({ newest: now - 60_000, askedAt: now - FRESH_MS, failed: false, now, hiddenFor: 0 })).toBe(false)
+  expect(photosDue({ newest: now - 60_000, askedAt: now - 60_000, failed: false, now, hiddenFor: FRESH_MS + 1 })).toBe(true)
+})
+
+test('a first load that failed is tried again after a short wait while the page stays open', () => {
+  const now = 10_000_000
+
+  expect(RETRY_MS).toBeGreaterThanOrEqual(2 * 60 * 1000)
+  expect(photosDue({ newest: null, askedAt: now - RETRY_MS, failed: true, now, hiddenFor: 0 })).toBe(true)
+  expect(photosDue({ newest: null, askedAt: now - RETRY_MS + 1, failed: true, now, hiddenFor: 0 })).toBe(false)
+  expect(photosDue({ newest: null, askedAt: now - RETRY_MS, failed: false, now, hiddenFor: 0 })).toBe(false)
+  expect(photosDue({ newest: null, askedAt: now, failed: false, now, hiddenFor: FRESH_MS + 1 })).toBe(true)
 })

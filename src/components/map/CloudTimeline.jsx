@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { playStep } from '../../map/cloudScene.js'
+import { FRESH_MS, playStep } from '../../map/cloudScene.js'
 import { photoWords } from '../../map/cloudWords.js'
 
 
@@ -30,7 +30,7 @@ function Icon({ d, filled }) {
 
 // CLOUD TIMELINE
 
-export default function CloudTimeline({ frames, index, shown = index, shownTime, playing, still, now, timeZone, worldwide, failed, onIndex, onPlay, onPause }) {
+export default function CloudTimeline({ frames, index, shown = index, shownTime, playing, still, now, timeZone, worldwide, failed, gaps = false, onIndex, onPlay, onPause }) {
   const count = frames.length
 
   const indexRef = useRef(index)
@@ -81,7 +81,8 @@ export default function CloudTimeline({ frames, index, shown = index, shownTime,
   const at = Math.min(index, count - 1)
   const seenTime = shownTime ?? frames[Math.min(shown, count - 1)].time
   const newest = at === count - 1
-  const { title, taken, when, age } = photoWords({ time: seenTime, latest: seenTime === frames[count - 1].time, now, timeZone })
+  const stuck = failed && now - frames[count - 1].time > FRESH_MS
+  const { title, taken, when, age } = photoWords({ time: seenTime, latest: !stuck && seenTime === frames[count - 1].time, now, timeZone })
   const { spoken } = photoWords({ time: frames[at].time, latest: newest, now, timeZone })
 
   function seek(next) {
@@ -117,6 +118,8 @@ export default function CloudTimeline({ frames, index, shown = index, shownTime,
         </div>
       </div>
       <p className="cloud-short" aria-hidden="true"><b>{when}</b>{age}</p>
+      {stuck && <p className="cloud-note">Couldn’t get newer photos.</p>}
+      {gaps && <p className="cloud-note">Part of this photo didn’t load, so some areas show no clouds.</p>}
       {worldwide && <p className="cloud-parts">Outside the US and Mexico, photos update hourly.</p>}
     </section>
   )

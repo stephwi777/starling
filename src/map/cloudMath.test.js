@@ -95,7 +95,7 @@ test('mixPixel fades the world picture out near its polar edge', () => {
   expect(mixPixel({ close: null, now: 1, later: 1, blend: 0, lat: 72, lon: 10, allSharp: false })).toBeLessThan(0.2)
 })
 
-test('a pixel with no photo data at all is stored as unknown and drawn as clear', () => {
+test('a pixel with no photo data at all is stored as unknown and paints no cloud', () => {
   expect(storedPixel({ close: null, now: null, later: null, blend: 0, lat: 78, lon: 15, allSharp: false })).toBe(NO_DATA)
   expect(drawnCloud(NO_DATA)).toBe(0)
 })

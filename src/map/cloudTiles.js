@@ -7,6 +7,7 @@ import { PROTOCOL, SHARP_LAYER, WORLD_LAYER, mapUrl, readCloudUrl } from './clou
 
 const KEEP_TILES = 600
 const KEEP_BLOCKS = 80
+const KEEP_GAPS = 40
 const SPOT_ZOOM = 8
 const OPACITY = 0.9
 const SNOW = '#b9ade4'
@@ -14,6 +15,9 @@ const SNOW = '#b9ade4'
 const tiles = new Map()
 const ready = new Map()
 const blocks = new Map()
+const gaps = new Map()
+const watchers = new Set()
+let gapChanges = 0
 let registered = false
 
 
@@ -41,7 +45,9 @@ function forget(cache, key, made) {
   if (cache.get(key) === made) cache.delete(key)
 }
 
-const tileKey = (frame, z, x, y) => `${frame.time}|${frame.world}|${frame.worldNext}|${frame.sharp ? 1 : 0}|${z}|${x}|${y}`
+const photoKey = frame => `${frame.time}|${frame.world}|${frame.worldNext}|${frame.sharp ? 1 : 0}`
+
+const tileKey = (frame, z, x, y) => `${photoKey(frame)}|${z}|${x}|${y}`
 
 async function encode(canvas) {
   const blob = await canvas.convertToBlob({ type: 'image/png' })
@@ -66,6 +72,40 @@ async function photoPixels(url, width, height, signal) {
   context.drawImage(await createImageBitmap(await answer.blob()), 0, 0)
 
   return context.getImageData(0, 0, width, height).data
+}
+
+
+
+// GAPS
+
+function noteGap(frame, tile, gap) {
+  const key = photoKey(frame)
+  const known = gaps.get(key) ?? new Set()
+
+  if (gap === known.has(tile)) return
+
+  if (gap) known.add(tile)
+  else known.delete(tile)
+
+  gaps.delete(key)
+  if (known.size) keep(gaps, key, known, KEEP_GAPS)
+
+  gapChanges += 1
+  watchers.forEach(heard => heard())
+}
+
+export function photoHasGaps(frame) {
+  return gaps.has(photoKey(frame))
+}
+
+export function gapsVersion() {
+  return gapChanges
+}
+
+export function watchGaps(heard) {
+  watchers.add(heard)
+
+  return () => watchers.delete(heard)
 }
 
 
@@ -185,6 +225,7 @@ async function readTile(z, x, y, frame, signal) {
 
   const allSharp = cover === 'all' && sharp !== null
   const clouds = new Uint8Array(TILE * TILE)
+  let gap = false
 
   for (let py = 0; py < TILE; py++) {
     const my = box[3] - ((py + 0.5) / TILE) * (box[3] - box[1])
@@ -199,10 +240,11 @@ async function readTile(z, x, y, frame, signal) {
       const lost = (!world.whole && now === null) || (!worldNext.whole && next === null && frame.blend > 0)
 
       clouds[i] = storedPixel({ close, now, later: next ?? now, blend: frame.blend, lat, lon: lonOf(mx), allSharp, lost })
+      gap ||= lost && clouds[i] === NO_DATA
     }
   }
 
-  return { clouds, whole: (cover === 'none' || sharp !== null) && world.whole && worldNext.whole }
+  return { clouds, gap, whole: (cover === 'none' || sharp !== null) && world.whole && worldNext.whole }
 }
 
 function cloudTile(z, x, y, frame, signal) {
@@ -212,8 +254,9 @@ function cloudTile(z, x, y, frame, signal) {
   if (done) return Promise.resolve(done)
 
   return shared(tiles, key, { limit: KEEP_TILES, signal, worth: () => false }, async stop => {
-    const { clouds, whole } = await readTile(z, x, y, frame, stop)
+    const { clouds, gap, whole } = await readTile(z, x, y, frame, stop)
 
+    noteGap(frame, `${z}/${x}/${y}`, gap)
     if (whole) keep(ready, key, clouds, KEEP_TILES)
 
     return clouds

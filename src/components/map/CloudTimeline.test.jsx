@@ -102,3 +102,24 @@ test('while stopped the readout is polite', () => {
 test('an index past the end shows the newest photo', () => {
   expect(draw({ index: 40 })).toContain('<strong>Latest satellite photo of clouds</strong>')
 })
+
+test('when newer photos failed to load and the newest is over ten minutes old, it drops Latest and says so, keeping the age', () => {
+  const html = draw({ failed: true, now: NEWEST + 25 * 60 * 1000 })
+
+  expect(html).toContain('<strong>Satellite photo of clouds</strong>')
+  expect(html).toContain('Taken at 4:58pm · 25 minutes ago')
+  expect(html).toContain('<p class="cloud-note">Couldn’t get newer photos.</p>')
+})
+
+test('a failed reload while the newest photo is still fresh keeps Latest and adds no note', () => {
+  const html = draw({ failed: true })
+
+  expect(html).toContain('<strong>Latest satellite photo of clouds</strong>')
+  expect(html).not.toContain('Couldn’t get newer photos.')
+  expect(draw({ failed: false, now: NEWEST + 25 * 60 * 1000 })).not.toContain('Couldn’t get newer photos.')
+})
+
+test('a photo with parts that didn’t load says so in one plain line everyone can see and hear', () => {
+  expect(draw({ gaps: true })).toContain('<p class="cloud-note">Part of this photo didn’t load, so some areas show no clouds.</p>')
+  expect(draw({ gaps: false })).not.toContain('didn’t load, so some areas')
+})

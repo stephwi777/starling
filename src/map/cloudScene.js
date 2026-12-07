@@ -7,6 +7,8 @@ import { nextFrame } from './cloudTimes.js'
 // SETTINGS
 
 export const FRESH_MS = 10 * 60 * 1000
+export const RETRY_MS = 2 * 60 * 1000
+export const SLEEP_GAP_MS = 2 * 60 * 1000
 export const FRAME_WAIT_MS = 4000
 export const TIMELINE_ROOM = { phone: 70, wide: 120 }
 
@@ -53,6 +55,18 @@ export function shouldRefresh({ newest, now, hiddenFor }) {
   return hiddenFor > FRESH_MS || (newest !== null && now - newest > FRESH_MS)
 }
 
+export function sleptFor(gap) {
+  return gap > SLEEP_GAP_MS ? gap : 0
+}
+
+export function photosDue({ newest, askedAt, failed, now, hiddenFor }) {
+  const waited = now - askedAt
+
+  if (failed && newest === null && waited >= RETRY_MS) return true
+
+  return shouldRefresh({ newest: waited >= FRESH_MS ? newest : null, now, hiddenFor })
+}
+
 export function shownAfterLoad({ before, shown, wanted }) {
   return before.length && shown ? shown : wanted
 }
@@ -65,6 +79,12 @@ export function keptPhoto({ before, index, list }) {
   const same = list.findIndex(frame => frame.time === before[index].time)
 
   return same === -1 ? newest : same
+}
+
+export function afterLoad({ before, index, shown, list, playing }) {
+  const wanted = keptPhoto({ before, index, list })
+
+  return { wanted, shown: shownAfterLoad({ before, shown, wanted: list[wanted] }), preload: playing }
 }
 
 

@@ -1,15 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { loadFrames } from './cloudTimes.js'
 import { cloudId } from './cloudStyle.js'
+import { gapsVersion, photoHasGaps, watchGaps } from './cloudTiles.js'
 import { cloudAnswer } from './cloudAnswer.js'
 import { FAILED } from './cloudWords.js'
-import { FRESH_MS, cloudScene, keptPhoto, photosFailed, photosFor, photosFresh, shouldRefresh, shownAfterLoad } from './cloudScene.js'
-
-
-
-// SETTINGS
-
-const MINUTE = 60 * 1000
+import { afterLoad, cloudScene, photosDue, photosFailed, photosFor, photosFresh } from './cloudScene.js'
+import { useWake } from './useWake.js'
 
 
 
@@ -35,12 +31,15 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   const askedAt = useRef(0)
   const wantedNow = useRef(wanted)
   const shownNow = useRef(null)
+  const playingNow = useRef(playing)
 
   if (playedFor !== cloudKey) {
     setPlayedFor(cloudKey)
     setPreload(false)
     setPlaying(false)
   }
+
+  useSyncExternalStore(watchGaps, gapsVersion, gapsVersion)
 
   const scene = useMemo(() => cloudScene({ on, frames: frames.list, wanted, shown: cloudShown, preload, home, reach, light }), [on, frames.list, wanted, cloudShown, preload, home, reach, light])
 
@@ -61,6 +60,10 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
   }, [scene])
 
   useEffect(() => {
+    playingNow.current = playing
+  }, [playing])
+
+  useEffect(() => {
     const forced = round !== roundSeen.current
 
     if (!on || (!forced && photosFresh(framesNow.current, placeKey, Date.now()))) return
@@ -77,12 +80,12 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
         return
       }
 
-      const before = photosFor(framesNow.current, placeKey).list
-      const index = keptPhoto({ before, index: wantedNow.current, list })
+      const next = afterLoad({ before: photosFor(framesNow.current, placeKey).list, index: wantedNow.current, shown: shownNow.current, list, playing: playingNow.current })
 
       setLoaded({ list, loadedAt: Date.now(), key: placeKey, failed: false })
-      setWanted(index)
-      setCloudShown(shownAfterLoad({ before, shown: shownNow.current, wanted: list[index] }))
+      setWanted(next.wanted)
+      setCloudShown(next.shown)
+      setPreload(next.preload)
       setCloudNow(Date.now())
     }, error => {
       if (ask.signal.aborted || error.name === 'AbortError') return
@@ -92,46 +95,12 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
     return () => ask.abort()
   }, [on, placeKey, home, round])
 
-  useEffect(() => {
-    if (!on) return
+  useWake(on ? placeKey : null, ({ now, hidden, hiddenFor }) => {
+    const known = photosFor(framesNow.current, placeKey)
 
-    let hiddenAt = document.hidden ? Date.now() : null
-
-    const check = hiddenFor => {
-      const now = Date.now()
-      const newest = photosFor(framesNow.current, placeKey).list.at(-1)?.time ?? null
-      const waited = now - askedAt.current >= FRESH_MS
-
-      setCloudNow(now)
-      if (shouldRefresh({ newest: waited ? newest : null, now, hiddenFor })) setRound(count => count + 1)
-    }
-
-    const tick = () => {
-      if (document.hidden) setCloudNow(Date.now())
-      else check(0)
-    }
-
-    const wake = () => {
-      if (document.hidden) {
-        hiddenAt = Date.now()
-        return
-      }
-
-      const hiddenFor = hiddenAt === null ? 0 : Date.now() - hiddenAt
-
-      hiddenAt = null
-      check(hiddenFor)
-    }
-
-    const timer = setInterval(tick, MINUTE)
-
-    document.addEventListener('visibilitychange', wake)
-
-    return () => {
-      clearInterval(timer)
-      document.removeEventListener('visibilitychange', wake)
-    }
-  }, [on, placeKey])
+    setCloudNow(now)
+    if (!hidden && photosDue({ newest: known.list.at(-1)?.time ?? null, askedAt: askedAt.current, failed: known.failed, now, hiddenFor })) setRound(count => count + 1)
+  })
 
   useEffect(() => {
     if (!on || !home || !answerReady) return
@@ -196,6 +165,7 @@ export function useClouds({ on, home, placeKey, light, map, places, answerReady 
     scene,
     playing,
     setPlaying,
+    gaps: scene ? photoHasGaps(scene.shownFrame) : false,
     answer: answer.key === placeKey ? answer.found : null,
     now: cloudNow,
     restart,
