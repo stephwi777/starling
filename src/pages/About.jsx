@@ -12,6 +12,7 @@ const features = [
   { to: '/calendar', name: 'Calendar', text: 'meteor showers, eclipses and other sky events coming up.' },
   { to: '/map', name: 'Map', text: 'dark-sky parks, observatories and planetariums near you.' },
   { to: '/learn', name: 'Learn', text: 'the picture of the day, constellations and friendly guides.' },
+  { to: '/tools', name: 'Tools', text: 'a star dome, space station passes, aurora forecasts and more.' },
 ]
 
 
