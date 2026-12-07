@@ -1,6 +1,6 @@
 import { UNITS, clampTime, longDate, stepTime } from '../../sky/solarWords.js'
 import DayRuler from './DayRuler.jsx'
-import { Glyph } from './ViewControls.jsx'
+import Chevron from '../ui/Chevron.jsx'
 
 
 
@@ -54,7 +54,7 @@ function TimeControls({ time, onTime, unit, onUnit, playing, onPlaying, still, a
 
         <div className="steps">
           <button type="button" className="soft-button icon" aria-label={`Back one ${one}`} title={`Back one ${one}`} onClick={() => step(-1)}>
-            <Glyph d="M15 6l-6 6 6 6" />
+            <Chevron left />
           </button>
 
           {!still && (
@@ -64,7 +64,7 @@ function TimeControls({ time, onTime, unit, onUnit, playing, onPlaying, still, a
           )}
 
           <button type="button" className="soft-button icon" aria-label={`Forward one ${one}`} title={`Forward one ${one}`} onClick={() => step(1)}>
-            <Glyph d="M9 6l6 6-6 6" />
+            <Chevron />
           </button>
         </div>
       </div>

@@ -15,6 +15,7 @@ import GroupCard from '../components/sun/GroupCard.jsx'
 import useSunData from '../components/sun/useSunData.js'
 import { AuroraGlyph, FlareGlyph, GlassesGlyph, PinholeGlyph, SolarScopeGlyph, SpotGlyph, SunGlyph } from '../components/sun/sunGlyphs.jsx'
 import GearGlyph from '../components/sky-icons/GearGlyph.jsx'
+import CircleArrow from '../components/ui/CircleArrow.jsx'
 import '../components/moon/MoonPanel.css'
 import '../components/sun/SunToday.css'
 
@@ -26,7 +27,6 @@ const ZOOMS = [1, 1.5, 2]
 const PAN_STEP = 0.06
 const TAP = 6
 const REFRESH = 15 * 60 * 1000
-const AHEAD = 'M10 15 H20 M15.5 10.5 L20 15 L15.5 19.5'
 
 
 
@@ -80,10 +80,7 @@ function pictureFor(view, time, newest, now, zoom) {
 function HomeArrow({ shown, onClick }) {
   return (
     <button type="button" className={`moon-home${shown ? '' : ' away'}`} aria-label="Back to the newest picture" tabIndex={shown ? 0 : -1} onClick={onClick}>
-      <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true">
-        <circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" strokeWidth="2.2" />
-        <path d={AHEAD} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <CircleArrow ahead size={30} />
     </button>
   )
 }

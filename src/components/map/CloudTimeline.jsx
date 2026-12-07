@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { FRESH_MS, playStep } from '../../map/cloudScene.js'
 import { photoWords } from '../../map/cloudWords.js'
+import Chevron from '../ui/Chevron.jsx'
 
 
 
@@ -8,8 +9,6 @@ import { photoWords } from '../../map/cloudWords.js'
 
 const STEP_MS = 500
 const ARROWS = {
-  earlier: 'M15 6l-6 6 6 6',
-  later: 'M9 6l6 6-6 6',
   pause: 'M9 6.5v11M15 6.5v11',
   play: 'M9 6.8v10.4l8.2-5.2z',
 }
@@ -102,13 +101,13 @@ export default function CloudTimeline({ frames, index, shown = index, shownTime,
         <span>{taken}</span>
       </p>
       <div className="cloud-controls">
-        <button type="button" aria-label="Earlier photo" title="Earlier photo" disabled={at === 0} onClick={() => seek(at - 1)}><Icon d={ARROWS.earlier} /></button>
+        <button type="button" aria-label="Earlier photo" title="Earlier photo" disabled={at === 0} onClick={() => seek(at - 1)}><Chevron left /></button>
         {!still && (
           playing
             ? <button type="button" aria-label="Pause" title="Pause" onClick={onPause}><Icon d={ARROWS.pause} /></button>
             : <button type="button" aria-label="Play the last 3 hours" title="Play the last 3 hours" onClick={play}><Icon d={ARROWS.play} filled /></button>
         )}
-        <button type="button" aria-label="Later photo" title="Later photo" disabled={newest} onClick={() => seek(at + 1)}><Icon d={ARROWS.later} /></button>
+        <button type="button" aria-label="Later photo" title="Later photo" disabled={newest} onClick={() => seek(at + 1)}><Chevron /></button>
       </div>
       <div className="cloud-ruler">
         <input type="range" min="0" max={count - 1} step="1" value={at} aria-label="Photo time" aria-valuetext={spoken} onChange={event => seek(Number(event.target.value))} />

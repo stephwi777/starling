@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Chevron from '../ui/Chevron.jsx'
 import { MAX, MIN, fromKey, keyOf, noonOf } from '../../sky/almanac/days.js'
 import { clockWords, fmt, zoneWords } from '../../sky/almanac/words.js'
 
@@ -18,14 +19,6 @@ const SHORT = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric
 
 
 // PARTS
-
-function Arrow({ flip }) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : null}>
-      <path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
 
 function Title({ d, view, timeZone }) {
   const noon = noonOf(d, timeZone)
@@ -104,8 +97,8 @@ function AlmanacControls({ place, isHome, isSample, d, view, onDate, onStep, onT
       <div className="control-row">
         <div className="stepper">
           <button type="button" className="soft-button small-button" onClick={onToday}>Today</button>
-          <button type="button" className="round soft-button" aria-label={`Previous ${unit}`} onClick={() => onStep(-1)}><Arrow flip /></button>
-          <button type="button" className="round soft-button" aria-label={`Next ${unit}`} onClick={() => onStep(1)}><Arrow /></button>
+          <button type="button" className="round soft-button" aria-label={`Previous ${unit}`} onClick={() => onStep(-1)}><Chevron left /></button>
+          <button type="button" className="round soft-button" aria-label={`Next ${unit}`} onClick={() => onStep(1)}><Chevron /></button>
           <h2 aria-live="polite"><Title d={d} view={view} timeZone={timeZone} /></h2>
         </div>
 

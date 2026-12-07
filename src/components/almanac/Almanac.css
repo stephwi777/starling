@@ -105,11 +105,6 @@
   border-radius: 50%;
 }
 
-.almanac .round svg {
-  width: 18px;
-  height: 18px;
-}
-
 .almanac .picks {
   display: flex;
   flex-wrap: wrap;

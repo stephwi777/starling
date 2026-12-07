@@ -13,6 +13,7 @@ import GearGlyph from '../components/sky-icons/GearGlyph.jsx'
 import ToolTitle from '../components/tools/ToolTitle.jsx'
 import { PhaseMoon } from '../components/ui/icons.jsx'
 import SwitchTrack from '../components/ui/SwitchTrack.jsx'
+import CircleArrow from '../components/ui/CircleArrow.jsx'
 import MoonCanvas from '../components/moon-map/MoonCanvas.jsx'
 import MoonLabels from '../components/moon-map/MoonLabels.jsx'
 import FeatureCard from '../components/moon-map/FeatureCard.jsx'
@@ -28,8 +29,6 @@ const ZOOMS = [1, 1.5, 2]
 const PAN_STEP = 0.12
 const TAP = 6
 const WIDE = '(min-width: 900px)'
-const BACK = 'M20 15 H10 M14.5 10.5 L10 15 L14.5 19.5'
-const AHEAD = 'M10 15 H20 M15.5 10.5 L20 15 L15.5 19.5'
 
 
 
@@ -71,13 +70,10 @@ function useWidth(ref) {
 
 // ARROWS
 
-function HomeArrow({ path, shown, onClick }) {
+function HomeArrow({ ahead = false, shown, onClick }) {
   return (
     <button type="button" className={`moon-home${shown ? '' : ' away'}`} aria-label="Back to tonight" tabIndex={shown ? 0 : -1} onClick={onClick}>
-      <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true">
-        <circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" strokeWidth="2.2" />
-        <path d={path} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <CircleArrow ahead={ahead} size={30} />
     </button>
   )
 }
@@ -380,7 +376,7 @@ function MoonMap() {
 
           <div className="moon-map-ruler-box">
             <div className="moon-title">
-              <HomeArrow path={BACK} shown={index > opening} onClick={homeFromArrow} />
+              <HomeArrow shown={index > opening} onClick={homeFromArrow} />
               <div>
                 <p className="moon-phase">{phase}</p>
                 <p className={`moon-night${notch.night === sky.tonight ? ' tonight' : ''}`}>
@@ -388,7 +384,7 @@ function MoonMap() {
                   <span className="moon-map-short">{shortTitle} at{'\u00a0'}{clock(notch.time, place.timeZone)}</span>
                 </p>
               </div>
-              <HomeArrow path={AHEAD} shown={index < opening} onClick={homeFromArrow} />
+              <HomeArrow ahead shown={index < opening} onClick={homeFromArrow} />
             </div>
 
             <MoonRuler

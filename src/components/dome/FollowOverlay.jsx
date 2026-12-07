@@ -1,5 +1,6 @@
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
 import CloseButton from '../ui/CloseButton.jsx'
+import Chevron from '../ui/Chevron.jsx'
 import './DomePanels.css'
 import './Follow.css'
 
@@ -47,7 +48,7 @@ function FollowOverlay({ hero, target, found, guide, arrow, lineUp, onHero, onSt
       {hero && !target && (
         <button className="follow-plate follow-hero" type="button" onClick={onHero} style={{ top: `calc(50% + ${RING + 14}px)` }}>
           <Words words={hero} title={hero.title} line={hero.line} />
-          <span className="follow-chevron" aria-hidden="true">›</span>
+          <Chevron className="follow-chevron" />
         </button>
       )}
 

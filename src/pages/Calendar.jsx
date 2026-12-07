@@ -11,6 +11,7 @@ import useCalendarSettings from '../components/calendar/useCalendarSettings.js'
 import useFavorites from '../components/calendar/useFavorites.js'
 import useNextMatch from '../components/calendar/useNextMatch.js'
 import useExit from '../components/ui/useExit.js'
+import Chevron from '../components/ui/Chevron.jsx'
 import useComets from '../sky/calendar/useComets.js'
 import { cometNotes, cometSeason } from '../sky/calendar/cometEvents.js'
 import KindList from '../components/calendar/KindList.jsx'
@@ -141,7 +142,7 @@ function Calendar() {
       {lead}
       {next.status === 'looking' && ' Looking further ahead…'}
       {next.status === 'found' && (
-        <> <button type="button" className="next-match" onClick={goToMatch}>{count ? 'Next after this month' : 'Next'}: {next.match.name} · {shortDate(next.match, today)} <span aria-hidden="true">→</span></button></>
+        <> <button type="button" className="next-match" onClick={goToMatch}>{count ? 'Next after this month' : 'Next'}: {next.match.name} · {shortDate(next.match, today)} <Chevron /></button></>
       )}
     </p>
   ) : null
