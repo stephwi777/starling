@@ -45,27 +45,6 @@
   transition: height 0.35s ease;
 }
 
-.logo-star {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.logo:hover .logo-star,
-.logo:focus-visible .logo-star {
-  animation: logo-twinkle 0.7s ease-out;
-}
-
-@keyframes logo-twinkle {
-  40% {
-    transform: scale(1.4) rotate(60deg);
-  }
-  100% {
-    transform: rotate(90deg);
-  }
-}
-
-
-
 /* NAV */
 
 .header nav {
@@ -239,10 +218,6 @@
   .logo svg,
   .location {
     transition: none;
-  }
-
-  .logo-star {
-    animation: none !important;
   }
 }
 
