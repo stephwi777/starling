@@ -25,52 +25,9 @@
 
 
 
-/* DOOR */
-
-.door {
-  position: relative;
-  transition: translate 0.25s ease-out;
-}
-
-.door .door-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-@media (hover: hover) {
-  .door:hover {
-    translate: 0 -3px;
-  }
-}
-
-@media (hover: hover) {
-  .door:hover .door-link svg {
-    rotate: 90deg;
-  }
-}
-
-.door .door-link:focus-visible {
-  outline: none;
-}
-
-.door .door-link:focus-visible::after {
-  outline: 3px solid var(--beak);
-  outline-offset: 6px;
-  border-radius: 24px;
-}
-
-.snowfield .door .door-link:focus-visible::after {
-  outline-color: var(--ink);
-}
-
-
-
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .door,
   .door-link svg {
     transition: none;
   }
