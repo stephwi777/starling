@@ -30,6 +30,7 @@ function Home() {
 
   return (
     <main className="home">
+      <title>Starling | Stargazing guide for tonight’s sky</title>
 
 
 
