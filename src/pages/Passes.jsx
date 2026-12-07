@@ -41,7 +41,7 @@ function Hero({ status, passes, shown, next, now, place, advanced, onRetry, onBa
   if (status === 'failed') return <PassEmpty kind="failed" place={place} onRetry={onRetry} />
   if (!passes.length) return <PassEmpty kind={tooFar(place) ? 'never' : 'daylight'} place={place} quiet={quietLine(place.latitude, place.name)} onRetry={onRetry} />
 
-  return <NextPass pass={shown} passes={passes} now={now} timeZone={place.timeZone} advanced={advanced} picked={shown.id !== next.id} onBack={onBack} onStep={onStep} />
+  return <NextPass pass={shown} passes={passes} now={now} timeZone={place.timeZone} country={place.country} advanced={advanced} picked={shown.id !== next.id} onBack={onBack} onStep={onStep} />
 }
 
 
@@ -110,7 +110,7 @@ export function PassesView({ place, isSample, now, status, passes, advanced, onR
 
           <div className="passes-side">
             <HowToSpot />
-            <MeetStations />
+            <MeetStations country={place.country} />
           </div>
         </div>
 

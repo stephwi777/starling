@@ -145,7 +145,7 @@ test('the “within 300 miles” note is its own quiet line, not a key row', () 
 test('turning clouds on shows Near you and Worldwide under a hidden legend', () => {
   const html = draw({ ...startLayers([]), clouds: true })
 
-  expect(html).toContain('<legend class="visually-hidden">Show clouds near you (150 miles) or worldwide</legend>')
+  expect(html).toContain('<legend class="visually-hidden">Show clouds near you (150 mi) or worldwide</legend>')
   expect(html).toMatch(/Near you[\s\S]*Worldwide/)
 })
 

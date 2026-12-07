@@ -49,7 +49,7 @@ const KICKERS = { next: 'Next pass', soon: 'Head outside now!', happening: 'Look
 
 // NEXT PASS
 
-function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onStep }) {
+function NextPass({ pass, passes, now, timeZone, country, advanced, picked, onBack, onStep }) {
   const state = stateOf(pass, now)
   const urgent = state === 'soon' || state === 'happening'
   const index = passes.findIndex(each => each.id === pass.id)
@@ -107,7 +107,7 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
         </ul>
 
         <ol className={advanced ? 'next-steps exact' : 'next-steps'}>
-          {steps(pass, timeZone, advanced).map(each => (
+          {steps(pass, timeZone, advanced, country).map(each => (
             <li key={each.kind}>
               <StepDot kind={each.kind} />
               <strong>{each.time}</strong>

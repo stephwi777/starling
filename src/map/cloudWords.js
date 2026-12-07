@@ -2,7 +2,8 @@ import { allNight, bestWindow, clearWindows, nightSpan, windowEdges } from '../s
 import { clock, hourLabel } from '../sky/words.js'
 import { milesBetween, REACH_MILES } from './cloudMath.js'
 import { shortAway } from './placeWords.js'
-import { awayFrom, usesMiles } from './spotWords.js'
+import { awayFrom } from './spotWords.js'
+import { KM_PER_MILE, usesMiles } from '../place/units.js'
 
 
 
@@ -80,7 +81,7 @@ export function clearRun(night, clouds, now) {
 // PLACES
 
 export function reachWords(home) {
-  return usesMiles(home.country) ? `${REACH_MILES} miles` : `${Math.round((REACH_MILES * 1.609344) / 10) * 10} km`
+  return usesMiles(home.country) ? `${REACH_MILES} mi` : `${Math.round((REACH_MILES * KM_PER_MILE) / 10) * 10} km`
 }
 
 function rank(place) {

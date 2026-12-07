@@ -83,13 +83,15 @@ test('three steps in compass words and fists', () => {
 
 test('a pass coming out of Earth’s shadow appears partway up', () => {
   expect(steps(pass({ a: { az: 200, alt: 31 } }), TZ, false)[0].text).toBe('Appears about 3 fists up in the south-southwest')
+  expect(steps(pass(), TZ, true, 'US')[1].text).toMatch(/, 348\u00a0mi away$/)
+  expect(steps(pass(), TZ, true, 'FR')[1].text).toMatch(/, 560\u00a0km away$/)
 })
 
 test('Advanced steps have degrees, km and seconds', () => {
   const [appear, peak, end] = steps(pass(), TZ, true)
 
   expect(appear).toEqual({ kind: 'appear', time: '6:12:10pm', text: 'Appears 10° up at 292° (WNW)' })
-  expect(peak.text).toBe('Highest: 48° up at 215° (SW), 560 km away')
+  expect(peak.text).toBe('Highest: 48° up at 215° (SW), 560\u00a0km away')
   expect(end.text).toBe('Enters Earth’s shadow at 22°, 125° (SE)')
 })
 

@@ -1,6 +1,7 @@
 import { compass, shortCompass } from '../words.js'
 import { brightWords } from './brightness.js'
 import { STATIONS } from './orbitStore.js'
+import { distance } from '../../place/units.js'
 
 
 
@@ -111,14 +112,14 @@ function upWords(alt, az) {
 
 // STEPS
 
-export function steps(pass, timeZone, advanced) {
+export function steps(pass, timeZone, advanced, country) {
   const { a, p, e } = pass
   const round = Math.round
 
   if (advanced) {
     return [
       { kind: 'appear', time: passTime(pass.start, timeZone, true), text: `Appears ${round(a.alt)}° up at ${round(a.az)}° (${shortCompass(a.az)})` },
-      { kind: 'peak', time: passTime(pass.peak, timeZone, true), text: `Highest: ${round(p.alt)}° up at ${round(p.az)}° (${shortCompass(p.az)}), ${round(p.range)} km away` },
+      { kind: 'peak', time: passTime(pass.peak, timeZone, true), text: `Highest: ${round(p.alt)}° up at ${round(p.az)}° (${shortCompass(p.az)}), ${distance(p.range, country)} away` },
       { kind: pass.ends, time: passTime(pass.end, timeZone, true), text: `${pass.ends === 'fades' ? 'Enters Earth’s shadow' : 'Drops below 10°'} at ${round(e.alt)}°, ${round(e.az)}° (${shortCompass(e.az)})` },
     ]
   }

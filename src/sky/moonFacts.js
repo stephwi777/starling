@@ -1,5 +1,6 @@
 import * as Astronomy from 'astronomy-engine'
 import { observerFor } from './night.js'
+import { distance } from '../place/units.js'
 
 
 
@@ -7,7 +8,6 @@ import { observerFor } from './night.js'
 
 const DAY = 24 * 60 * 60 * 1000
 const AU_KM = 149597870.7
-const MILE_KM = 1.609344
 
 const PHASES = [
   [7, 'New Moon'],
@@ -76,9 +76,7 @@ export function fullMoonWords(noon, timeZone) {
 }
 
 export function distanceWords(km, country) {
-  const miles = country === 'US'
-
-  return `${Math.round(miles ? km / MILE_KM : km).toLocaleString('en-US')} ${miles ? 'mi' : 'km'}`
+  return distance(km, country)
 }
 
 export function nightName(noon, timeZone) {

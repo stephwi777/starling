@@ -6,13 +6,13 @@ import './Aurora.css'
 
 // ROW
 
-function AnswerRow({ label, kind, result, hemisphere, cloud, way }) {
+function AnswerRow({ label, kind, result, hemisphere, cloud, way, country }) {
   return (
     <div>
       <dt>{label}</dt>
       <dd>
         <strong className={`level-${result.level}`}>{LEVELS[result.level]}</strong>
-        <span>{answerDetail(kind, result, hemisphere, cloud, way)}</span>
+        <span>{answerDetail(kind, result, hemisphere, cloud, way, country)}</span>
       </dd>
     </div>
   )
@@ -30,8 +30,8 @@ function AnswerCard({ block, place, isSample, eyes, camera, hemisphere, cloud, w
       <h2 id="aurora-answer">{heading}{isSample && <span className="aurora-sample"> (sample)</span>}{!block.isNow && <span className="globe-chip answer-chip">Estimate</span>}</h2>
 
       <dl className="answer-rows">
-        <AnswerRow label="With your eyes" kind="eyes" result={eyes} hemisphere={hemisphere} cloud={cloud} way={way} />
-        <AnswerRow label="With a phone camera" kind="camera" result={camera} hemisphere={hemisphere} cloud={cloud} way={way} />
+        <AnswerRow label="With your eyes" kind="eyes" result={eyes} hemisphere={hemisphere} cloud={cloud} way={way} country={place.country} />
+        <AnswerRow label="With a phone camera" kind="camera" result={camera} hemisphere={hemisphere} cloud={cloud} way={way} country={place.country} />
       </dl>
 
       {block.isNow && overhead >= 3 && <p className="answer-noaa">NOAA: about {Math.round(overhead)}% chance of aurora overhead right now.</p>}

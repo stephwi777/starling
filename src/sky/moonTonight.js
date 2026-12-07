@@ -4,6 +4,7 @@ import { moonAt } from './moonFacts.js'
 import { dot, spot, sunHeight, sunOnMoon } from './moonMap.js'
 import { nearestNotch } from './moonNights.js'
 import { observerFor } from './night.js'
+import { distance } from '../place/units.js'
 
 
 
@@ -145,10 +146,7 @@ export function tiltMoment(notches, index, place) {
 export function sizeWords(feature, country) {
   if (!feature.km) return null
 
-  const value = country === 'US' ? Math.round(feature.km / 1.609344) : feature.km
-  const unit = country === 'US' ? 'miles' : 'km'
-
-  return `${value.toLocaleString('en-US')} ${unit} ${feature.long ? 'long' : 'across'}`
+  return `${distance(feature.km, country)} ${feature.long ? 'long' : 'across'}`
 }
 
 export function kindWords(feature) {

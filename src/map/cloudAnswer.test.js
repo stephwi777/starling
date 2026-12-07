@@ -143,7 +143,7 @@ test('a failed grid late in the night says cloudy here for the rest of the night
 test('no clear place late in the night says for the rest of the night', async () => {
   const { fetcher } = fakeOpenMeteo({ home: cover(95), grid: clearEverywhere, places: {} })
 
-  expect((await ask(fetcher, LATE)).text).toBe('Cloudy here and within 150 miles for the rest of the night.')
+  expect((await ask(fetcher, LATE)).text).toBe('Cloudy here and within 150 mi for the rest of the night.')
 })
 
 

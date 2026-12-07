@@ -17,8 +17,9 @@ test('the answer rules', () => {
 })
 
 test('answer copy, both hemispheres', () => {
-  expect(answerDetail('eyes', { level: 0, reason: 'far', km: 1300 }, 1, 10)).toBe('The aurora would need to reach about 1,300 km farther south.')
-  expect(answerDetail('eyes', { level: 0, reason: 'far', km: 400 }, -1, 10)).toBe('The aurora would need to reach about 400 km farther north.')
+  expect(answerDetail('eyes', { level: 0, reason: 'far', km: 1300 }, 1, 10)).toBe('The aurora would need to reach about 1,300\u00a0km farther south.')
+  expect(answerDetail('eyes', { level: 0, reason: 'far', km: 400 }, -1, 10)).toBe('The aurora would need to reach about 400\u00a0km farther north.')
+  expect(answerDetail('eyes', { level: 0, reason: 'far', km: 1300 }, 1, 10, 'north', 'US')).toBe('The aurora would need to reach about 800\u00a0mi farther south.')
   expect(answerDetail('eyes', { level: 0, reason: 'light' }, 1, 10)).toBe('It isn’t dark enough here yet.')
   expect(answerDetail('eyes', { level: 0, reason: 'clouds' }, 1, 90)).toBe('Clouds are likely in the way (90% cover).')
   expect(answerDetail('eyes', { level: 1, reason: 'gaps' }, 1, 50)).toBe('Look north through gaps in the clouds.')

@@ -1,14 +1,5 @@
 import { expect, test } from 'vitest'
-import { awayFrom, coordinates, fromHome, spotAnnouncement, usesMiles } from './spotWords.js'
-
-
-
-// UNITS
-
-test('miles in the US, UK, Liberia and Myanmar; kilometers elsewhere', () => {
-  expect(['US', 'GB', 'LR', 'MM'].every(usesMiles)).toBe(true)
-  expect(usesMiles('FR')).toBe(false)
-})
+import { awayFrom, coordinates, fromHome, spotAnnouncement } from './spotWords.js'
 
 
 

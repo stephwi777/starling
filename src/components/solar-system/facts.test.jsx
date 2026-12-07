@@ -55,6 +55,6 @@ test('every list row has one short line: how far from the Sun, with no "You are 
   const html = list({ real: true })
 
   expect(html).not.toContain('You are here')
-  expect(html).toMatch(/Earth<\/strong><small>1[45]\d million km from the Sun<\/small>/)
-  expect(html).toMatch(/Jupiter<\/strong><small>[\d.]+ million km from the Sun<\/small>/)
+  expect(html).toMatch(/Earth<\/strong><small>1[45]\d million\u00a0km from the Sun<\/small>/)
+  expect(html).toMatch(/Jupiter<\/strong><small>[\d.]+ million\u00a0km from the Sun<\/small>/)
 })

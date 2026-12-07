@@ -2,13 +2,13 @@ import { Link } from 'react-router'
 import { PlanetIcon } from '../sky-icons/planets.jsx'
 import { BODIES } from '../../sky/solarBodies.js'
 import { helio, length } from '../../sky/solarSystem.js'
-import { kmWords, sunWords } from '../../sky/solarWords.js'
+import { farWords, sunWords } from '../../sky/solarWords.js'
 
 
 
 // FACTS CARD
 
-function PlanetFacts({ name, time }) {
+function PlanetFacts({ name, time, country }) {
   const body = BODIES.find(b => b.name === name)
   const spot = helio(name, time)
   const earth = helio('Earth', time)
@@ -29,7 +29,7 @@ function PlanetFacts({ name, time }) {
         <dl>
           <div>
             <dt>Home!</dt>
-            <dd>We’re about {kmWords(fromSun)} from the Sun on this date.<small>{fromSun.toFixed(3)} AU</small></dd>
+            <dd>We’re about {farWords(fromSun, country)} from the Sun on this date.<small>{fromSun.toFixed(3)} AU</small></dd>
           </div>
           <div>
             <dt>A year here</dt>
@@ -40,11 +40,11 @@ function PlanetFacts({ name, time }) {
         <dl>
           <div>
             <dt>From the Sun</dt>
-            <dd>{sunWords(fromSun)}<small>{fromSun.toFixed(2)} AU, {kmWords(fromSun)}</small></dd>
+            <dd>{sunWords(fromSun)}<small>{fromSun.toFixed(2)} AU, {farWords(fromSun, country)}</small></dd>
           </div>
           <div>
             <dt>From us</dt>
-            <dd>About {kmWords(fromEarth)} away<small>{fromEarth.toFixed(2)} AU</small></dd>
+            <dd>About {farWords(fromEarth, country)} away<small>{fromEarth.toFixed(2)} AU</small></dd>
           </div>
           <div>
             <dt>A year here</dt>

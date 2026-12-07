@@ -86,7 +86,7 @@ function AuroraView({ data }) {
 
         <div className="aurora-more">
           <BestBets bets={bets} block={chosen} />
-          <DrivingCard sentence={stormSentence(data.kpRows, data.now, place.timeZone)} advanced={advanced} data={data} sunReady={sunReady} />
+          <DrivingCard sentence={stormSentence(data.kpRows, data.now, place.timeZone)} advanced={advanced} data={data} country={place.country} sunReady={sunReady} />
           <HowToLook hemisphere={hemisphere} />
         </div>
 

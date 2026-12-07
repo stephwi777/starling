@@ -1,4 +1,5 @@
 import * as Astronomy from 'astronomy-engine'
+import { usesMiles } from '../../place/units.js'
 import { clock } from '../words.js'
 import { dayKey } from './skyTools.js'
 
@@ -21,7 +22,7 @@ const SEASONS = [
 ]
 
 function distance(au, country) {
-  const miles = country === 'US'
+  const miles = usesMiles(country)
 
   return `${((au * (miles ? MILES_PER_AU : KM_PER_AU)) / 1e6).toFixed(1)} million ${miles ? 'mi' : 'km'}`
 }

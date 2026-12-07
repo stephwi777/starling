@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { SQUEEZE, easeInOut, helio, length } from '../sky/solarSystem.js'
 import { MAX_TIME, UNITS, longDate, pickWords } from '../sky/solarWords.js'
+import { usePlace } from '../place/usePlace.js'
 import ToolTitle from '../components/tools/ToolTitle.jsx'
 import SolarModel from '../components/solar-system/SolarModel.jsx'
 import ViewControls from '../components/solar-system/ViewControls.jsx'
@@ -42,6 +43,7 @@ function useStill() {
 
 function SolarSystem() {
   const still = useStill()
+  const { country } = usePlace().place
   const [time, setTime] = useState(() => Date.now())
   const [view, setView] = useState({ turn: 0, tilt: 28, zoom: 1 })
   const [real, setReal] = useState(false)
@@ -67,7 +69,7 @@ function SolarSystem() {
   function choose(name) {
     setPick(name)
     setFly(current => nextFlight(current, name))
-    setSpoken(pickWords(name, length(helio(name, time))))
+    setSpoken(pickWords(name, length(helio(name, time)), country))
   }
 
   function reset() {
@@ -200,10 +202,10 @@ function SolarSystem() {
             <TimeControls time={time} onTime={setTime} unit={unit} onUnit={setUnit} playing={playing} onPlaying={setPlaying} still={still} announce={setSpoken} />
           </div>
 
-          <PlanetFacts name={pick} time={time} />
+          <PlanetFacts name={pick} time={time} country={country} />
         </div>
 
-        <PlanetList time={time} real={real} pick={pick} onPick={choose} />
+        <PlanetList time={time} real={real} pick={pick} country={country} onPick={choose} />
 
         <p className="visually-hidden" aria-live="polite">{spoken}</p>
       </div>

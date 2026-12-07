@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import GearGlyph from '../sky-icons/GearGlyph.jsx'
 import { SEA_NAMED } from '../../sky/moonFeatures.js'
 import { kindWords, sizeWords } from '../../sky/moonTonight.js'
+import { unitText } from '../../place/units.js'
 
 
 
@@ -41,7 +42,7 @@ function FeatureCard({ feature, state, next, country, backLabel, onBack }) {
       <p className={`moon-map-tonight ${state.key}`}><span aria-hidden="true" />{state.words}</p>
 
       <dl className="moon-map-rows">
-        <div><dt>Look for</dt><dd>{feature.look}</dd></div>
+        <div><dt>Look for</dt><dd>{unitText(feature.look, country)}</dd></div>
         <div><dt>Gear</dt><dd className="moon-map-gear"><GearGlyph gear={feature.gear} />{GEAR_WORDS[feature.gear]}</dd></div>
         <div><dt>Best nights</dt><dd>{next ? `Next best: ${next}` : 'Not again this month'}</dd></div>
         <div><dt>Named after</dt><dd>{feature.named ?? SEA_NAMED}</dd></div>

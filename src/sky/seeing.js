@@ -1,5 +1,6 @@
 import { wholeHours } from './hours.js'
 import { clock } from './words.js'
+import { usesMiles } from '../place/units.js'
 
 
 
@@ -95,7 +96,7 @@ const LAYER_NOTES = ['moving together', 'some sliding past each other', 'tumblin
 const GROUND_WORDS = ['Steady', 'Gusty', 'Very gusty']
 
 function speedWords(country) {
-  return country === 'US'
+  return usesMiles(country)
     ? { speed: metres => `${Math.round(metres * 2.237)} mph`, height: '34,000 ft up' }
     : { speed: metres => `${Math.round(metres * 3.6)} km/h`, height: '10 km up' }
 }
