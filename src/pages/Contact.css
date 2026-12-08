@@ -18,6 +18,8 @@
 .contact-hills {
   display: block;
   width: 100%;
+  position: relative;
+  z-index: 1;
   height: clamp(60px, 9vw, 120px);
   margin-bottom: -1px;
   overflow: visible;

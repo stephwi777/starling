@@ -688,4 +688,27 @@
     align-self: start;
     justify-self: center;
   }
+
+  .hours {
+    gap: 2px;
+  }
+
+  .hours li {
+    gap: 4px;
+    min-width: 50px;
+    padding: 8px 4px;
+  }
+
+  .hours svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hour-time {
+    font-size: 0.85rem;
+  }
+
+  .hour-word {
+    font-size: 0.75rem;
+  }
 }

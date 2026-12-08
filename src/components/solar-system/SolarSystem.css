@@ -47,7 +47,7 @@
   position: relative;
   height: clamp(320px, calc(100svh - 460px), 610px);
   background: var(--sky-night);
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .solar-model svg {
@@ -284,15 +284,21 @@
 }
 
 .solar-time-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
 }
 
 .solar-time h2 {
   font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+}
+
+@media (max-width: 600px) {
+  .solar-time h2 {
+    min-height: 2lh;
+    align-content: center;
+  }
 }
 
 .solar-time .soft-button {

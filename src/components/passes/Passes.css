@@ -449,22 +449,33 @@
 
 @media (max-width: 700px) {
   .week-row {
-    grid-template-columns: 4.6rem 1fr auto;
-    row-gap: 4px;
+    grid-template-columns: 4.6rem auto 1fr;
+    gap: 2px 8px;
     padding: 10px 14px;
   }
 
+  .week-station {
+    grid-column: 2 / -1;
+  }
+
+  .week-bright,
   .week-high {
-    text-align: right;
+    color: var(--mist);
+    font-size: 0.92rem;
+    white-space: nowrap;
   }
 
   .week-bright {
     grid-column: 2;
-    color: var(--mist);
+  }
+
+  .week-high::before {
+    content: '· ';
   }
 
   .week-notes {
     grid-column: 2 / -1;
+    margin-top: 4px;
   }
 
   .week-notes:empty {
