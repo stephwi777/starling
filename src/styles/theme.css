@@ -346,7 +346,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
   -webkit-tap-highlight-color: transparent;
+}
+
+html:has(.map-page, .dome-page) {
+  scrollbar-gutter: auto;
 }
 
 body {

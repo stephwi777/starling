@@ -10,6 +10,8 @@ import useNotchWheel from './useNotchWheel.js'
 const GAP = 10
 const NOTCH_GLIDE = 140
 const NIGHT_GLIDE = 250
+const COAST_MS = 120
+const COAST_MAX = 4
 
 
 
@@ -52,6 +54,7 @@ function MoonRuler({ ref, notches, nights, tonightNight, index, glide, timeZone,
   const shown = useRef(index)
   const [position, setPosition] = useState(index)
   const [drag, setDrag] = useState(null)
+  const trail = useRef([])
   const ring = useTabRing()
   const last = notches.length - 1
   const ticks = useMemo(() => <Ticks notches={notches} nights={nights} tonightNight={tonightNight} timeZone={timeZone} nowWord={nowWord} />, [notches, nights, tonightNight, timeZone, nowWord])
@@ -112,12 +115,15 @@ function MoonRuler({ ref, notches, nights, tonightNight, index, glide, timeZone,
   function pointerDown(event) {
     ruler.current.setPointerCapture(event.pointerId)
     setDrag({ x: event.clientX, from: shown.current })
+    trail.current = [{ x: event.clientX, t: event.timeStamp }]
   }
 
   function pointerMove(event) {
     if (!drag) return
 
     const next = Math.max(0, Math.min(last, drag.from - (event.clientX - drag.x) / GAP))
+
+    trail.current = [...trail.current, { x: event.clientX, t: event.timeStamp }].filter(point => event.timeStamp - point.t < 100)
 
     shown.current = next
     setPosition(next)
@@ -128,8 +134,13 @@ function MoonRuler({ ref, notches, nights, tonightNight, index, glide, timeZone,
   function pointerUp() {
     if (!drag) return
 
+    const first = trail.current[0]
+    const end = trail.current.at(-1)
+    const speed = first && end.t > first.t ? -(end.x - first.x) / GAP / (end.t - first.t) : 0
+    const coast = motionOff() ? 0 : Math.max(-COAST_MAX, Math.min(COAST_MAX, speed * COAST_MS))
+
     setDrag(null)
-    onMove(Math.round(shown.current), true)
+    onMove(Math.round(Math.max(0, Math.min(last, shown.current + coast))), true)
   }
 
   return (
