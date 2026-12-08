@@ -1,0 +1,1 @@
+import{t as e}from"./BackArrow-WLKDiZMw.js";import{t}from"./jsx-runtime-DyZJNswf.js";var n=t();function r({children:t}){return(0,n.jsxs)(`div`,{className:`tool-title`,children:[(0,n.jsx)(e,{}),(0,n.jsx)(`h1`,{children:t})]})}export{r as t};

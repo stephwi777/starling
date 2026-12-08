@@ -1,0 +1,1 @@
+/* empty css           */import{t as e}from"./jsx-runtime-DyZJNswf.js";var t=e();function n(){return(0,t.jsx)(`span`,{className:`switch-track`,"aria-hidden":`true`})}export{n as t};

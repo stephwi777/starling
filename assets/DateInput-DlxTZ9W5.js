@@ -1,0 +1,1 @@
+import{n as e}from"./icons-CWkdpLvo.js";/* empty css           */import{t}from"./jsx-runtime-DyZJNswf.js";var n=t();function r(t){return(0,n.jsxs)(`span`,{className:`date-input`,children:[(0,n.jsx)(`input`,{type:`date`,...t}),(0,n.jsx)(e,{})]})}export{r as t};
