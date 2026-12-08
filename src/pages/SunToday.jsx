@@ -123,7 +123,7 @@ function SunTodayView({ data, now, place }) {
   if (selected !== null && !chosen) setSelected(null)
 
   const weekday = dayWords(notch.time, timeZone, { weekday: 'long' })
-  const timeLine = `${dayWords(notch.time, timeZone, { weekday: 'long', month: 'short', day: 'numeric' })} at ${clock(notch.time, timeZone)}`
+  const timeLine = `${dayWords(notch.time, timeZone, { weekday: 'short', month: 'short', day: 'numeric' })} at ${clock(notch.time, timeZone)}`
   const listTitle = newest ? 'Sunspots today' : `Sunspots on ${weekday}`
   const aurora = auroraWords({ storm: data.storm, stormFailed: data.failed.storm, flares: data.flares, now })
   const auroraReady = TOOLS.find(tool => tool.id === 'aurora')?.ready
