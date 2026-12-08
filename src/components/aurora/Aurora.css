@@ -100,7 +100,7 @@
 
 .globe-turn:focus-visible .globe {
   outline: 3px solid var(--beak);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 
 .globe {
@@ -519,8 +519,7 @@
 }
 
 .aurora-strip-block[aria-pressed='true'] {
-  outline: 2px solid var(--beak);
-  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--frost);
 }
 
 .aurora-strip-block:focus-visible {

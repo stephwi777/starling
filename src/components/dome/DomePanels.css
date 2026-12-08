@@ -77,18 +77,7 @@
 }
 
 .dome-close {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
   margin-left: auto;
-  border: 0;
-  border-radius: 50%;
-  background: var(--raised);
-  color: var(--frost);
-  font: 900 1.1rem var(--font-body);
-  cursor: pointer;
 }
 
 
@@ -120,10 +109,6 @@
 .dome-panel[data-scrolled] .dome-panel-head .dome-well svg {
   width: 24px;
   height: 24px;
-}
-
-.dome-panel[data-scrolled] .dome-close {
-  font-size: 0.95rem;
 }
 
 
@@ -178,8 +163,7 @@
   }
 
   :root:not(.still) .dome-panel-head h2,
-  :root:not(.still) .dome-panel-head .dome-well,
-  :root:not(.still) .dome-close {
+  :root:not(.still) .dome-panel-head .dome-well {
     transition: font-size 0.2s ease, width 0.2s ease, height 0.2s ease;
   }
 }
@@ -256,18 +240,6 @@
   color: var(--frost);
   font: 800 0.98rem var(--font-body);
   cursor: pointer;
-}
-
-.dome-yellow {
-  background: var(--beak);
-  color: var(--ink);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--beak) 72%, var(--ink));
-}
-
-.dome-yellow:disabled {
-  opacity: 0.5;
-  box-shadow: none;
-  cursor: not-allowed;
 }
 
 

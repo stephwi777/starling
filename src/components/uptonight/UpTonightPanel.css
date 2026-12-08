@@ -63,9 +63,8 @@
 }
 
 .up-gear button[aria-checked="true"] {
-  background: var(--high);
-  color: var(--frost);
-  box-shadow: inset 0 0 0 2px var(--beak);
+  background: var(--teal);
+  color: var(--ink);
 }
 
 .gear-glyph {

@@ -1,4 +1,6 @@
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
+import CloseButton from '../ui/CloseButton.jsx'
+import Chevron from '../ui/Chevron.jsx'
 import './DomePanels.css'
 import './Follow.css'
 
@@ -46,14 +48,14 @@ function FollowOverlay({ hero, target, found, guide, arrow, lineUp, onHero, onSt
       {hero && !target && (
         <button className="follow-plate follow-hero" type="button" onClick={onHero} style={{ top: `calc(50% + ${RING + 14}px)` }}>
           <Words words={hero} title={hero.title} line={hero.line} />
-          <span className="follow-chevron" aria-hidden="true">›</span>
+          <Chevron className="follow-chevron" />
         </button>
       )}
 
       {target && (
         <div className={`follow-plate follow-guide ${found ? 'found' : ''}`.trim()}>
           <Words words={target} title={found ? `There it is! ${target.title}` : `Finding ${target.title}`} line={found ? target.line : guide} />
-          <button className="dome-close" type="button" aria-label="Stop finding" onClick={onStopFinding}>✕</button>
+          <CloseButton label="Stop finding" onClick={onStopFinding} />
         </div>
       )}
 
@@ -67,8 +69,8 @@ function FollowOverlay({ hero, target, found, guide, arrow, lineUp, onHero, onSt
       {lineUp && (
         <div className="follow-plate follow-lineup-plate">
           <p>{lineUpWords(lineUp)}</p>
-          <button className="dome-close" type="button" aria-label="Stop lining up" onClick={onStopLineUp}>✕</button>
-          {lineUp.step !== 'tap' && <button className="dome-soft dome-yellow" type="button" onClick={onLinedUp}>Lined up</button>}
+          <CloseButton label="Stop lining up" onClick={onStopLineUp} />
+          {lineUp.step !== 'tap' && <button className="press" type="button" onClick={onLinedUp}>Lined up</button>}
         </div>
       )}
     </>

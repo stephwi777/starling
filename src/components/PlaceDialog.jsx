@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { LocationError, canUseDeviceLocation, findDevicePlace, searchPlaces } from '../place/placeApi.js'
 import { foundMessage, searchFailed } from '../place/searchWords.js'
+import CloseButton from './ui/CloseButton.jsx'
 import './PlaceDialog.css'
 
 
@@ -132,9 +133,7 @@ function PlaceDialog({ open, onPick, onClose, title = 'Where are you stargazing?
       onClick={handleBackdropClick}
     >
       <div>
-        <button className="place-close" type="button" aria-label="Close" onClick={() => dialogRef.current.close()}>
-          ×
-        </button>
+        <CloseButton className="place-close" onClick={() => dialogRef.current.close()} />
 
         <h2 id={`${id}-title`}>{title}</h2>
         <p>{lede}</p>

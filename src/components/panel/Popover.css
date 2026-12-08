@@ -87,17 +87,6 @@
   text-align: center;
 }
 
-.popover-close {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: var(--radius-button);
-  background: var(--raised);
-  color: var(--mist);
-}
-
 
 
 /* CHART */
@@ -265,12 +254,6 @@
 
 .popover button {
   transition: scale 0.15s ease-out, background-color 0.15s ease-out, color 0.15s ease-out;
-}
-
-@media (hover: hover) {
-  .popover-close:hover {
-    color: var(--frost);
-  }
 }
 
 

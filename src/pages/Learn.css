@@ -254,7 +254,7 @@
 
 .learn-shelf a:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .learn-shelf-line {
@@ -323,7 +323,7 @@
 
 .learn-shelf-feature:has(a:focus-visible) {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .learn-shelf-feature a:focus-visible {

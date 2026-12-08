@@ -77,8 +77,8 @@ test('the date box shows the night’s evening date after midnight', () => {
 })
 
 test('the play button changes its label while playing', () => {
-  expect(ruler()).toContain('▶ Play')
-  expect(ruler({ playing: true })).toContain('❚❚ Pause')
+  expect(ruler()).toContain('</svg>Play</button>')
+  expect(ruler({ playing: true })).toContain('</svg>Pause</button>')
 })
 
 

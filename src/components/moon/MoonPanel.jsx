@@ -5,6 +5,7 @@ import { distanceWords, fullMoonWords, moonAt, nightName, phaseName, riseAndSet 
 import { chosenIndex, nearestNotch, notchesFor, rulerNights, sameTimeIndex, tonightIndex } from '../../sky/moonNights.js'
 import { clock } from '../../sky/words.js'
 import { PhaseMoon } from '../ui/icons.jsx'
+import CircleArrow from '../ui/CircleArrow.jsx'
 import MoonRuler from './MoonRuler.jsx'
 import useNotchWheel from './useNotchWheel.js'
 import MoonCalendar from './MoonCalendar.jsx'
@@ -15,16 +16,10 @@ import './MoonPanel.css'
 
 // ARROWS
 
-const BACK = 'M20 15 H10 M14.5 10.5 L10 15 L14.5 19.5'
-const AHEAD = 'M10 15 H20 M15.5 10.5 L20 15 L15.5 19.5'
-
-function HomeArrow({ path, shown, onClick }) {
+function HomeArrow({ ahead = false, shown, onClick }) {
   return (
     <button type="button" className={`moon-home${shown ? '' : ' away'}`} aria-label="Back to tonight" tabIndex={shown ? 0 : -1} onClick={onClick}>
-      <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true">
-        <circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" strokeWidth="2.2" />
-        <path d={path} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <CircleArrow ahead={ahead} size={30} />
     </button>
   )
 }
@@ -116,12 +111,12 @@ function MoonPanel() {
       </div>
 
       <div className="moon-title">
-        <HomeArrow path={BACK} shown={index > sky.home} onClick={homeFromArrow} />
+        <HomeArrow shown={index > sky.home} onClick={homeFromArrow} />
         <div>
           <p className="moon-phase">{phase}</p>
           <p className={`moon-night${notch.night === sky.tonight ? ' tonight' : ''}`}>{title.replace(/ (\d+)$/, '\u00a0$1')} at{'\u00a0'}{clock(notch.time, place.timeZone)}</p>
         </div>
-        <HomeArrow path={AHEAD} shown={index < sky.home} onClick={homeFromArrow} />
+        <HomeArrow ahead shown={index < sky.home} onClick={homeFromArrow} />
       </div>
 
 

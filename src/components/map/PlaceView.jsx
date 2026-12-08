@@ -1,3 +1,4 @@
+import CircleArrow from '../ui/CircleArrow.jsx'
 import Chevron from '../ui/Chevron.jsx'
 import { advancedLine, skyFacts } from '../../map/darkScale.js'
 import { checkLine, directionsUrl, placeLine, websiteLink } from '../../map/placeWords.js'
@@ -16,10 +17,7 @@ function PlaceView({ place, home, clouds, tonight, nights = null, advanced, onBa
     <section className="map-spot" aria-labelledby="place-title">
       <div className="map-spot-title">
         <button ref={backRef} type="button" className="map-spot-back" aria-label="Back to all places" onClick={onBack}>
-          <svg viewBox="0 0 30 30" width="34" height="34" aria-hidden="true">
-            <circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" strokeWidth="2.2" />
-            <path d="M20 15 H10 M14.5 10.5 L10 15 L14.5 19.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <CircleArrow />
         </button>
         <h2 id="place-title">{place.name}</h2>
       </div>

@@ -4,6 +4,7 @@ import { calendarFile, fileName } from '../../sky/calendar/ics.js'
 import { favoriteNote } from '../../sky/calendar/favorites.js'
 import { dayRange } from '../../sky/calendar/skyTools.js'
 import { popoverPlace } from '../panel/popoverPlace.js'
+import CloseButton from '../ui/CloseButton.jsx'
 import { shortDate } from './dates.js'
 import { download, eventLink } from './download.js'
 import EventIcon from './EventIcon.jsx'
@@ -189,9 +190,7 @@ function EventCard({ event, anchor, place, today, south, onClose, favorites = []
               </button>
             )}
             <CardMenu items={options} />
-            <button ref={closeButton} type="button" className="popover-close" aria-label="Close" onClick={close}>
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-            </button>
+            <CloseButton ref={closeButton} onClick={close} />
           </div>
         </div>
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import CloseButton from '../ui/CloseButton.jsx'
 
 
 
@@ -24,7 +25,7 @@ function PageViewer({ page, onClose }) {
         <div className="print-viewer-inner">
           <div className="print-viewer-head">
             <h2 id="print-viewer-title">{page.title}</h2>
-            <button className="print-viewer-close" type="button" aria-label="Close" onClick={() => dialog.current.close()}>×</button>
+            <CloseButton onClick={() => dialog.current.close()} />
           </div>
           <div className="print-viewer-page">{page.sheet}</div>
         </div>

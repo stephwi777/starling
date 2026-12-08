@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import SwitchTrack from '../ui/SwitchTrack.jsx'
 
 
 
@@ -38,7 +39,7 @@ function PhotoDrawing({ photoUrl, wcs, contents, kept, alt, lines, picked, onLin
       ))}
       {spot && <span className="ph-ring" style={{ left: `${(spot.x / wcs.width) * 100}%`, top: `${(spot.y / wcs.height) * 100}%` }} />}
       <button type="button" className="ph-switch" role="switch" aria-checked={lines} onClick={() => onLines(!lines)}>
-        Lines <span className="ph-track" aria-hidden="true" />
+        Lines <SwitchTrack />
       </button>
     </div>
   )

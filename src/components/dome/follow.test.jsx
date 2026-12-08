@@ -28,7 +28,7 @@ test('Start asks for motion kindly and offers dragging', () => {
 
 test('after Start it waits calmly for the phone’s motion, without dropping focus', () => {
   const html = renderToStaticMarkup(<FollowStart place={{ name: 'St. Louis' }} isSample={false} waiting onPlace={none} onStart={none} onDrag={none} />)
-  expect(html).toMatch(/<button class="follow-start-button" type="button" aria-disabled="true">Starting…<\/button>/)
+  expect(html).toMatch(/<button class="press follow-start-button" type="button" aria-disabled="true">Starting…<\/button>/)
   expect(html).not.toMatch(/<button[^>]*disabled=""[^>]*>Start/)
 })
 
@@ -50,7 +50,7 @@ test('the compass sheet has the tips, Line it up and both switches', () => {
 
 test('the switches read from props', () => {
   const html = renderToStaticMarkup(<CompassSheet open following={false} light="red" onLineUp={none} onFollow={none} onLight={none} onClose={none} />)
-  expect(html.match(/checked=""/g)).toHaveLength(2)
+  expect(html.match(/aria-checked="true"/g)).toHaveLength(2)
 })
 
 test('In view now shows its groups as headings', () => {

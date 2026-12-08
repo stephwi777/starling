@@ -406,7 +406,7 @@
 }
 
 .week-row.picked {
-  box-shadow: inset 5px 0 0 var(--teal);
+  box-shadow: inset 0 0 0 2px var(--frost);
   font-weight: 900;
 }
 

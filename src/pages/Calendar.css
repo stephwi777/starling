@@ -190,7 +190,7 @@
   inset: 4px auto 4px 4px;
   width: calc(50% - 4px);
   border-radius: 10px;
-  background: var(--raised);
+  background: var(--teal);
 }
 
 .world-switch.world::before {
@@ -227,13 +227,13 @@
 }
 
 .world-switch button[aria-pressed="true"] {
-  color: var(--frost);
+  color: var(--ink);
   cursor: default;
 }
 
 .world-switch button:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .calendar-chooser {
@@ -793,7 +793,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
 .picker-year .soft-button[aria-disabled="true"] {
@@ -824,8 +824,9 @@
 }
 
 .picker-month[aria-pressed="true"] {
-  background: var(--frost);
-  color: var(--ink);
+  background: var(--raised);
+  color: var(--frost);
+  box-shadow: inset 0 0 0 2px var(--frost);
 }
 
 .picker-month:focus-visible,
@@ -855,7 +856,7 @@
 .kind-reset:focus-visible,
 .calendar-choose:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .month-weekdays {

@@ -102,12 +102,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-}
-
-.almanac .round svg {
-  width: 18px;
-  height: 18px;
+  border-radius: 14px;
 }
 
 .almanac .picks {
@@ -147,8 +142,8 @@
 }
 
 .almanac .views button[aria-pressed='true'] {
-  background: var(--raised);
-  color: var(--frost);
+  background: var(--teal);
+  color: var(--ink);
 }
 
 .almanac .zone {
@@ -596,7 +591,7 @@
 
 .almanac .year-picture svg:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .almanac .year-chosen {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import DomePanel from './DomePanel.jsx'
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
+import Chevron from '../ui/Chevron.jsx'
 import './DomeLists.css'
 import { SUN_ICON } from '../../sky/dome/facts.js'
 
@@ -72,7 +73,7 @@ function FindPanel({ open, entries, recents, favorites, search, onPick, onClose 
         <SearchResults found={search(query, entries)} onPick={onPick} />
       ) : chosen ? (
         <>
-          <button className="dome-soft dome-back" type="button" onClick={() => setGroup(null)}>‹ Back</button>
+          <button className="dome-soft dome-back" type="button" onClick={() => setGroup(null)}><Chevron left />Back</button>
           <p className="dome-list-title">{chosen.name}</p>
           <EntryList entries={entries.filter(entry => chosen.has(entry.item))} onPick={onPick} />
         </>
@@ -94,7 +95,7 @@ function FindPanel({ open, entries, recents, favorites, search, onPick, onClose 
           <ul className="dome-list">
             {GROUPS.map(one => (
               <li key={one.name}>
-                <button type="button" onClick={() => setGroup(one.name)}>{one.name}<span className="dome-more">›</span></button>
+                <button type="button" onClick={() => setGroup(one.name)}>{one.name}<Chevron className="dome-more" /></button>
               </li>
             ))}
           </ul>

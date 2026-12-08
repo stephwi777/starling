@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { readyLayers } from '../../map/layers.js'
 import useExit from '../ui/useExit.js'
 import { LayersIcon } from '../ui/icons.jsx'
+import SwitchTrack from '../ui/SwitchTrack.jsx'
 import RedLightSwitch from '../RedLightSwitch.jsx'
 import MotionToggle from '../MotionToggle.jsx'
 import LightScale from './LightScale.jsx'
@@ -63,7 +64,7 @@ export function LayerSwitches({ layers, lightsView, light = 'normal', home = nul
                 {layer.name}
                 <small id={`layer-note-${layer.id}`}>{layer.note}</small>
               </span>
-              <i aria-hidden="true" />
+              <SwitchTrack />
             </button>
 
             {layer.id === 'lights' && layers.lights && <ViewChoice lightsView={lightsView} onLightsView={onLightsView} />}
