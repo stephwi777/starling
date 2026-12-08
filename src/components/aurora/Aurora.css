@@ -100,7 +100,7 @@
 
 .globe-turn:focus-visible .globe {
   outline: 3px solid var(--beak);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 
 .globe {

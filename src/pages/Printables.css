@@ -65,7 +65,7 @@
 
 .chart-choice:has(input:focus-visible) {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .chart-well {
@@ -294,7 +294,7 @@
 
 .print-zoom:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .print-page svg {

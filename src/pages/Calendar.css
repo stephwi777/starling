@@ -225,7 +225,7 @@
 
 .world-switch button:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .calendar-chooser {
@@ -816,7 +816,7 @@
 .kind-reset:focus-visible,
 .calendar-choose:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .month-weekdays {

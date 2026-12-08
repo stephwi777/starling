@@ -582,7 +582,7 @@
 
 .almanac .year-picture svg:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .almanac .year-chosen {

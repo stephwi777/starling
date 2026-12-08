@@ -23,7 +23,7 @@
 
 .ph-page h2:focus-visible {
   outline: 3px solid var(--beak);
-  outline-offset: 4px;
+  outline-offset: 2px;
   margin-bottom: 8px;
   border-radius: 6px;
 }
@@ -119,7 +119,7 @@
 
 .ph-file:focus-visible + .press {
   outline: 3px solid var(--frost);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 
 .ph-drop .press {

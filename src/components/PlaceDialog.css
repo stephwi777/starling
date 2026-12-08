@@ -95,7 +95,7 @@
 .place-dialog input:focus-visible {
   border-radius: 14px;
   outline: 3px solid var(--beak);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .place-dialog form + p {
