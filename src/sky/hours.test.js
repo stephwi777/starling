@@ -49,7 +49,7 @@ function summary(options) {
 }
 
 function leonids(highest, peak = 660) {
-  return { name: 'Leonids', zhr: 15, daysFromPeak: 1, track: STEPS.map(m => ({ alt: highest - Math.abs(m - peak) / 10 })) }
+  return { name: 'Leonids', zhr: 15, zhrNow: 12.6, track: STEPS.map(m => ({ alt: highest - Math.abs(m - peak) / 10 })) }
 }
 
 
@@ -287,7 +287,7 @@ test('an evening shower is best in the evening, even before the Moon sets', () =
 })
 
 test('a weak shower is not mentioned', () => {
-  const taurids = { name: 'Northern Taurids', zhr: 5, daysFromPeak: 6, track: STEPS.map(() => ({ alt: 60 })) }
+  const taurids = { name: 'Northern Taurids', zhr: 5, zhrNow: 1.66, track: STEPS.map(() => ({ alt: 60 })) }
   expect(summary({ moon: SETS, showers: [taurids] })).toBe('Clear all night. The Moon sets at 12:40am, leaving darker skies.')
 })
 

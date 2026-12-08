@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import DomePanel from './DomePanel.jsx'
+import DateInput from '../ui/DateInput.jsx'
 import { clock, hourLabel } from '../../sky/words.js'
 import { localParts } from '../../sky/night.js'
 import './DomeLists.css'
@@ -130,7 +131,7 @@ function NightRuler({ open, time: shown, onTime, range: bounds, marks: given, ti
       <div className="dome-ruler-buttons">
         <label className="dome-soft dome-date">
           Pick a date
-          <input type="date" value={dateValue(range.start, timeZone)} onChange={event => event.target.value && onDate(event.target.value)} />
+          <DateInput value={dateValue(range.start, timeZone)} onChange={event => event.target.value && onDate(event.target.value)} />
         </label>
         <button className="dome-soft" type="button" aria-pressed={Boolean(playing)} onClick={onPlay}>{playing ? '❚❚ Pause' : '▶ Play'}</button>
         <button className="dome-soft dome-yellow" type="button" onClick={onNow}>Now</button>

@@ -151,6 +151,39 @@
 
 
 
+/* DATE INPUT */
+
+.date-input {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+}
+
+.date-input > svg {
+  position: absolute;
+  right: var(--date-icon-right, 12px);
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.date-input > input::-webkit-calendar-picker-indicator {
+  width: 22px;
+  height: 22px;
+  margin: 0 0 0 8px;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@supports not selector(::-webkit-calendar-picker-indicator) {
+  .date-input > svg {
+    display: none;
+  }
+}
+
+
+
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,5 @@
 import ToolTitle from '../tools/ToolTitle.jsx'
+import { LayersIcon } from '../ui/icons.jsx'
 import { wideCompass } from '../../sky/words.js'
 
 
@@ -22,7 +23,6 @@ export function nextTurn(az) {
 
 const ICONS = {
   search: <><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M15.5 15.5 L20.5 20.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></>,
-  layers: <><path d="M12 4 L21 9 L12 14 L3 9 Z" fill="var(--teal)" /><path d="M5.5 13 L3 14.5 L12 19.5 L21 14.5 L18.5 13" fill="none" stroke="var(--lilac)" strokeWidth="2.4" strokeLinejoin="round" /></>,
   list: <><circle cx="5" cy="7" r="2" fill="var(--beak)" /><circle cx="5" cy="12" r="2" fill="var(--teal)" /><circle cx="5" cy="17" r="2" fill="var(--lilac)" /><path d="M10 7 H20 M10 12 H20 M10 17 H17" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></>,
   phone: <><rect x="7" y="3" width="10" height="18" rx="3" fill="var(--teal)" /><circle cx="12" cy="10" r="2.4" fill="var(--ink)" /></>,
   check: <><circle cx="12" cy="12" r="10" fill="var(--teal)" /><path d="M7 12.5 L10.5 16 L17 8.5" fill="none" stroke="var(--ink)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></>,
@@ -113,7 +113,7 @@ function DomeControls({ layout, view, time, timeLine, narrow, canFollow, followi
 
       {full && (
         <div className="dome-float dome-bottom-left">
-          <button className="dome-round" type="button" aria-label="Layers" onClick={onLayers}><Icon name="layers" /></button>
+          <button className="dome-round" type="button" aria-label="Layers" onClick={onLayers}><LayersIcon /></button>
           <button className="dome-round" type="button" aria-label="What’s up list" onClick={onList}><Icon name="list" /></button>
         </div>
       )}

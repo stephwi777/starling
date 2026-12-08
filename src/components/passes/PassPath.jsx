@@ -103,6 +103,7 @@ export function ShadowNote({ end, toward, left, width }) {
 function Drawing({ pass, timeZone, measured }) {
   const motion = useMotion()
   const clip = useId()
+  const sky = useId()
   const shape = frame(pass, measured)
   const { width, height, ground, left, drawn, shadow, rise, letters, top, x, y } = shape
   const peak = drawn.reduce((best, point) => (point.y < best.y ? point : best), drawn[0])
@@ -114,10 +115,13 @@ function Drawing({ pass, timeZone, measured }) {
   return (
     <svg className="path-view" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
       <clipPath id={clip}><rect width={width} height={height} rx="22" /></clipPath>
+      <linearGradient id={sky} x1="0" y1="0" x2="0" y2={ground} gradientUnits="userSpaceOnUse">
+        <stop offset="0.2" stopColor="var(--zenith)" />
+        <stop offset="0.6" stopColor="var(--high)" />
+        <stop offset="1" stopColor="var(--horizon)" />
+      </linearGradient>
       <g clipPath={`url(#${clip})`}>
-        <rect width={width} height={height} fill="var(--zenith)" />
-        <rect y={ground * 0.45} width={width} height={height} fill="var(--high)" />
-        <rect y={ground * 0.75} width={width} height={height} fill="var(--horizon)" />
+        <rect width={width} height={height} fill={`url(#${sky})`} />
         {STARS.map(([sx, sy, r]) => <circle key={`${sx}-${sy}`} cx={sx * width} cy={sy * ground * 0.8} r={r} fill="var(--frost)" opacity="0.5" />)}
       </g>
       {fists.map(alt => (

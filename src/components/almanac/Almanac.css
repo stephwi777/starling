@@ -163,6 +163,7 @@
 
 .almanac .strip {
   position: relative;
+  container-type: inline-size;
   display: grid;
   grid-template-columns: 112px 1fr;
   row-gap: 6px;
@@ -254,6 +255,12 @@
 
 .almanac .strip-ticks span:last-child {
   transform: translateX(-100%);
+}
+
+@container (max-width: 700px) {
+  .almanac .strip-ticks span:nth-child(even) {
+    display: none;
+  }
 }
 
 .almanac .band-key {
@@ -508,6 +515,8 @@
 
 .almanac .table-scroll {
   overflow-x: auto;
+  scrollbar-color: var(--raised) transparent;
+  scrollbar-width: thin;
 }
 
 .almanac .month-table caption {

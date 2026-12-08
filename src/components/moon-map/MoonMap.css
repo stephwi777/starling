@@ -109,6 +109,8 @@
   border-radius: 50%;
   outline-offset: 8px;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .moon-map-stage.zoomed {
@@ -529,6 +531,8 @@
     max-height: 72vh;
     padding: 16px 24px 32px;
     overflow-y: auto;
+    scrollbar-color: var(--raised) transparent;
+    scrollbar-width: thin;
     border-radius: 28px 28px 0 0;
     background: var(--panel);
     box-shadow: 0 -12px 40px rgb(0 0 0 / 0.45);

@@ -26,6 +26,8 @@
   background: var(--zenith);
   touch-action: none;
   cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .dome-ruler:focus-visible {
@@ -66,11 +68,16 @@
   gap: 10px;
 }
 
+.dome-date .date-input {
+  --date-icon-right: 0px;
+}
+
 .dome-date input {
   min-height: 44px;
   border: 0;
   background: transparent;
   color: var(--frost);
+  color-scheme: dark;
   font: 800 0.98rem var(--font-body);
 }
 

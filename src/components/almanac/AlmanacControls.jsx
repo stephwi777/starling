@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { MAX, MIN, fromKey, keyOf, noonOf } from '../../sky/almanac/days.js'
 import { clockWords, fmt, zoneWords } from '../../sky/almanac/words.js'
+import DateInput from '../ui/DateInput.jsx'
 
 
 
@@ -56,7 +57,7 @@ function DatePick({ d, onDate }) {
   return (
     <label className="date-pick">
       <span className="visually-hidden">Pick a date</span>
-      <input type="date" min={MIN} max={MAX} value={value} onChange={change} />
+      <DateInput min={MIN} max={MAX} value={value} onChange={change} />
     </label>
   )
 }

@@ -44,3 +44,14 @@ export function markerSides(items, size, spare = SPARE) {
 
   return sides
 }
+
+
+
+// TOUCHING RINGS
+
+export function touchingRings(items, size) {
+  const centers = items.map(item => ({ region: item.region, x: item.left * size, y: item.top * size }))
+  const touching = centers.filter(one => centers.some(other => other !== one && Math.hypot(one.x - other.x, one.y - other.y) < RING * 2 + 2))
+
+  return new Set(touching.map(one => one.region))
+}

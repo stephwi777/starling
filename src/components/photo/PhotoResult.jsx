@@ -7,6 +7,7 @@ import { fieldOf } from '../../sky/photo/wcs.js'
 import { altText, fieldWords, hours, summary } from '../../sky/photo/words.js'
 import Card from '../ui/Card.jsx'
 import PressButton from '../ui/PressButton.jsx'
+import DateInput from '../ui/DateInput.jsx'
 import PhotoDrawing from './PhotoDrawing.jsx'
 import InPhoto from './InPhoto.jsx'
 import { savePicture } from './savePicture.js'
@@ -53,7 +54,7 @@ function WhenField({ timeZone, onWhen }) {
   return (
     <div className="ph-when">
       <label htmlFor="ph-date"><strong>When did you take it?</strong> Add the date to see planets and the Moon.</label>
-      <input id="ph-date" type="datetime-local" onChange={(event) => onWhen(dateOf(event.target.value, timeZone))} />
+      <DateInput id="ph-date" type="datetime-local" onChange={(event) => onWhen(dateOf(event.target.value, timeZone))} />
     </div>
   )
 }

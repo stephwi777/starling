@@ -115,8 +115,8 @@ test('the arrow points with a stroked ink path, and the guide is not a live regi
 
 test('the Start card scrolls instead of clipping, and drops its picture when short', () => {
   const css = readFileSync(new URL('./Follow.css', import.meta.url), 'utf8')
-  expect(css).toMatch(/\.follow-start \{[^}]*max-height: 100dvh;[^}]*overflow-y: auto;/)
-  expect(css).toMatch(/@media \(max-height: 500px\) \{\s*\.follow-art \{\s*display: none;/)
+  expect(css).toMatch(/\.follow-start \{[^}]*max-height: calc\(100dvh - 76px\);[^}]*overflow-y: auto;/)
+  expect(css).toMatch(/@media \(max-height: 640px\) \{\s*\.follow-art \{\s*display: none;/)
 })
 
 test('the keyboard aim ring hides while following', () => {

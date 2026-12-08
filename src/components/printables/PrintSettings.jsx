@@ -1,4 +1,5 @@
 import { FINDER_TARGETS } from '../../sky/print/finder.js'
+import DateInput from '../ui/DateInput.jsx'
 
 
 
@@ -94,7 +95,7 @@ function PrintSettings({ chart, options, set, place, isSample, openPicker, advan
         <div className="print-setting print-when">
           <label>
             <span className="print-label">Night of</span>
-            <input className="print-search" type="date" value={options.skyDate} onChange={event => event.target.value && set({ skyDate: event.target.value })} />
+            <DateInput className="print-search" value={options.skyDate} onChange={event => event.target.value && set({ skyDate: event.target.value })} />
           </label>
           <label>
             <span className="print-label">Time</span>

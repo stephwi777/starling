@@ -38,7 +38,7 @@ describe('sample photos', () => {
   it('credits each photo on the Credits page', () => {
     const credits = readFileSync(new URL('../../pages/Credits.jsx', import.meta.url), 'utf8')
 
-    for (const { credit } of samples) expect(credits).toContain(`href: '${credit.page}'`)
+    for (const { credit } of samples) expect(credits).toContain(`'${credit.page}'`)
   })
 
   it('stores the Pleiades scale', () => {

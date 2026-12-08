@@ -66,6 +66,15 @@ export function CalendarIcon() {
   )
 }
 
+export function LayersIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4 L21 9 L12 14 L3 9 Z" fill="var(--teal)" />
+      <path d="M5.5 13 L3 14.5 L12 19.5 L21 14.5 L18.5 13" fill="none" stroke="var(--lilac)" strokeWidth="2.4" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function PineIcon() {
   return (
     <Icon>
@@ -368,9 +377,9 @@ export function SeasonIcon() {
   )
 }
 
-const COMET_HEAD = [-6, 6]
+export const COMET_HEAD = [-6, 6]
 
-function cometTail(width, length, bend) {
+export function cometTail(width, length, bend) {
   const [x, y] = COMET_HEAD
   const along = Math.SQRT1_2
   const f = value => value.toFixed(2)

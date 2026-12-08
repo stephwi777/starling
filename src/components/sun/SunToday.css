@@ -440,6 +440,14 @@
   white-space: nowrap;
 }
 
+.sun-today-marker[data-touching] .sun-today-ring {
+  border-color: color-mix(in srgb, var(--frost) 55%, transparent);
+}
+
+.sun-today-marker[data-touching] .sun-today-number {
+  background: color-mix(in srgb, var(--zenith) 60%, transparent);
+}
+
 .sun-today-marker[aria-pressed="true"] .sun-today-ring {
   border-color: var(--beak);
 }
@@ -636,6 +644,8 @@
     max-height: 72vh;
     padding: 16px 24px 32px;
     overflow-y: auto;
+    scrollbar-color: var(--raised) transparent;
+    scrollbar-width: thin;
     border-radius: 28px 28px 0 0;
     background: var(--panel);
     box-shadow: 0 -12px 40px rgb(0 0 0 / 0.45);

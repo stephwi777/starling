@@ -6,8 +6,10 @@
   inset: auto 0 0 0;
   display: grid;
   justify-items: center;
-  max-height: 100dvh;
+  max-height: calc(100dvh - 76px);
   overflow-y: auto;
+  scrollbar-color: var(--raised) transparent;
+  scrollbar-width: thin;
   padding: 0 14px 18px;
 }
 
@@ -28,9 +30,41 @@
   height: 136px;
 }
 
-@media (max-height: 500px) {
+@media (max-height: 640px) {
   .follow-art {
     display: none;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 600px) {
+  .follow-start-card {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6px 28px;
+    width: min(720px, 100%);
+    padding: 18px 24px;
+  }
+
+  .follow-start-card h2 {
+    grid-area: 1 / 1;
+    font-size: 1.4rem;
+  }
+
+  .follow-start-card > p:not(.follow-place-line) {
+    grid-area: 2 / 1 / 4;
+    align-self: start;
+  }
+
+  .follow-start-card > :is(.follow-place-line, .follow-place-pill) {
+    grid-area: 1 / 2;
+  }
+
+  .follow-start-button {
+    grid-area: 2 / 2;
+  }
+
+  .follow-drag {
+    grid-area: 3 / 2;
   }
 }
 

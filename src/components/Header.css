@@ -25,6 +25,7 @@
 /* LOGO */
 
 .logo {
+  position: relative;
   display: flex;
   align-items: center;
   flex: none;
@@ -35,6 +36,12 @@
   color: var(--snow);
   text-decoration: none;
   transition: font-size 0.35s ease;
+}
+
+.logo::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
 }
 
 .logo svg {

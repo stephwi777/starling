@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { markerSides } from './markerSides.js'
+import { markerSides, touchingRings } from './markerSides.js'
 
 
 
@@ -47,4 +47,23 @@ test('when neither side has room, the label goes under its ring', () => {
   ]
 
   expect(markerSides(items, 343, 16)).toEqual({ 4583: 'right', 4585: 'below' })
+})
+
+
+
+// TOUCHING RINGS
+
+test('rings far apart are not touching', () => {
+  expect(touchingRings([
+    { region: 4584, left: 0.3, top: 0.5 },
+    { region: 4585, left: 0.7, top: 0.5 },
+  ], 300)).toEqual(new Set())
+})
+
+test('two rings that touch are both marked, and a third far away is not', () => {
+  expect(touchingRings([
+    { region: 4584, left: 0.9, top: 0.5 },
+    { region: 4589, left: 0.88, top: 0.55 },
+    { region: 4590, left: 0.3, top: 0.3 },
+  ], 300)).toEqual(new Set([4584, 4589]))
 })

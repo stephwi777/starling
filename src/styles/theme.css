@@ -2,6 +2,8 @@
 
 :root {
   --zenith: #0d0f28;
+  --night-deep: #05061a;
+  --rock-blue: #5b86f5;
   --high: #171a40;
   --raised: #1f2350;
   --horizon: #241f53;
@@ -178,6 +180,8 @@
 
 :root[data-light="red"] {
   --zenith: #070101;
+  --night-deep: #020000;
+  --rock-blue: #c4392a;
   --high: #2d0704;
   --raised: #430a07;
 

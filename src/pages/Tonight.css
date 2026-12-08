@@ -525,6 +525,18 @@
   }
 }
 
+@container (max-width: 300px) {
+  .nights li,
+  .nights-scale {
+    grid-template-columns: 62px 58px 1fr;
+    column-gap: 8px;
+  }
+
+  .night-moon {
+    gap: 4px;
+  }
+}
+
 .card-note {
   margin-top: 8px;
   color: var(--mist);

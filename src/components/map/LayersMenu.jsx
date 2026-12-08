@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { readyLayers } from '../../map/layers.js'
 import useExit from '../ui/useExit.js'
+import { LayersIcon } from '../ui/icons.jsx'
 import RedLightSwitch from '../RedLightSwitch.jsx'
 import MotionToggle from '../MotionToggle.jsx'
 import LightScale from './LightScale.jsx'
@@ -137,9 +138,7 @@ function LayersMenu({ layers, lightsView, light, home, cloudReach, onChange, onL
   return (
     <div ref={box} className="map-layers" onKeyDown={keyDown}>
       <button ref={button} type="button" className="map-layers-button" aria-expanded={open} aria-controls="map-layers" onClick={() => setOpen(!open)}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M12 3 2 8l10 5 10-5Z M2 13l10 5 10-5 M2 17.5l10 5 10-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
-        </svg>
+        <LayersIcon />
         Layers
       </button>
 

@@ -206,6 +206,54 @@
 
 
 
+/* RED LIGHT */
+
+:root[data-light="red"] .snowfield {
+  background: var(--horizon);
+  color: var(--mist);
+}
+
+:root[data-light="red"] .snowfield :focus-visible {
+  outline-color: var(--beak);
+}
+
+:root[data-light="red"] .contact-hills path:last-child {
+  fill: var(--horizon);
+}
+
+:root[data-light="red"] .contact-body h2 {
+  color: var(--moon);
+}
+
+:root[data-light="red"] .field :is(input, select, textarea) {
+  border-color: var(--lilac);
+  background-color: var(--high);
+  color: var(--moon);
+}
+
+:root[data-light="red"] .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23ff8a6d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+:root[data-light="red"] .field :user-invalid {
+  border-color: var(--beak);
+}
+
+:root[data-light="red"] .error {
+  color: var(--beak);
+}
+
+:root[data-light="red"] .error-icon {
+  background: var(--beak);
+  color: var(--horizon);
+}
+
+:root[data-light="red"] .contact-details .privacy {
+  border-top-color: var(--wing);
+}
+
+
+
 /* SMALL SCREENS */
 
 @media (max-width: 860px) {

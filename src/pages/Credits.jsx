@@ -79,84 +79,58 @@ const sources = [
   {
     planet: 'ringed',
     tone: 'dark',
-    size: '390px',
-    name: 'Astronomy Engine',
-    use: 'Finds where the Sun, Moon, planets and stars are in your sky.',
-    credits: [
-      { text: 'MIT License, by Don Cross', href: 'https://github.com/cosinekitty/astronomy' },
-      { text: 'Star lists: d3-celestial, BSD', href: 'https://github.com/ofrohn/d3-celestial' },
-      { text: 'Milky Way picture: ESA/Gaia/DPAC, CC BY-SA 3.0 IGO, with thanks to A. Moitinho', href: 'https://sci.esa.int/web/gaia/-/the-colour-of-the-sky-from-gaia-s-early-data-release-3-equirectangular-projection' },
-      { text: 'Space station orbits: CelesTrak', href: 'https://celestrak.org' },
-      { text: 'Orbit math: satellite.js, MIT', href: 'https://github.com/shashwatak/satellite-js' },
+    size: '330px',
+    name: 'Stars and planets',
+    rows: [
+      { label: 'Positions', links: [['Astronomy Engine', 'https://github.com/cosinekitty/astronomy'], ['d3-celestial', 'https://github.com/ofrohn/d3-celestial']] },
+      { label: 'Milky Way', links: [['ESA/Gaia/DPAC', 'https://sci.esa.int/web/gaia/-/the-colour-of-the-sky-from-gaia-s-early-data-release-3-equirectangular-projection']], note: 'A. Moitinho, CC BY-SA 3.0 IGO' },
+      { label: 'Space stations', links: [['CelesTrak', 'https://celestrak.org'], ['satellite.js', 'https://github.com/shashwatak/satellite-js']] },
     ],
   },
   {
     planet: 'cloudy',
     tone: 'dark',
-    size: '310px',
-    name: 'Open-Meteo',
-    use: 'Cloud forecasts for Tonight, Sky colors, Passes, Aurora and the Sky map, plus the place search for setting your location.',
-    credits: [
-      { text: 'Weather data by Open-Meteo.com, CC BY 4.0', href: 'https://open-meteo.com' },
-      { text: 'Place names from GeoNames, CC BY 4.0', href: 'https://www.geonames.org' },
+    size: '300px',
+    name: 'Weather and places',
+    rows: [
+      { label: 'Clouds', links: [['Open-Meteo.com', 'https://open-meteo.com']], note: 'CC BY 4.0' },
+      { label: 'Place names', links: [['GeoNames', 'https://www.geonames.org']], note: 'CC BY 4.0' },
     ],
   },
   {
     planet: 'aurora',
     tone: 'light',
-    size: '380px',
-    name: 'NOAA Space Weather Prediction Center',
-    use: 'The Kp index and live aurora forecast for the Aurora tool, plus today’s sunspots and flares, and magnetic north for the Star dome.',
-    credits: [
-      { text: 'Public domain, U.S. government work', href: 'https://www.swpc.noaa.gov' },
-      { text: 'Coastlines: Natural Earth, public domain', href: 'https://www.naturalearthdata.com' },
-      { text: 'Globe drawing: d3-geo, d3-contour, ISC', href: 'https://d3js.org' },
-      { text: 'World Magnetic Model 2025: NOAA NCEI, public domain', href: 'https://www.ncei.noaa.gov/products/world-magnetic-model' },
+    size: '360px',
+    name: 'The Sun and aurora',
+    rows: [
+      { label: 'Aurora and sunspots', links: [['NOAA SWPC', 'https://www.swpc.noaa.gov']] },
+      { label: 'The Sun', links: [['NASA/SDO', 'https://sdo.gsfc.nasa.gov']], note: 'AIA, EVE and HMI teams' },
+      { label: 'Magnetic north', links: [['NOAA NCEI', 'https://www.ncei.noaa.gov/products/world-magnetic-model']] },
+      { label: 'Globe', links: [['Natural Earth', 'https://www.naturalearthdata.com'], ['d3', 'https://d3js.org']] },
     ],
   },
   {
     planet: 'moon',
     tone: 'dark',
-    size: '370px',
-    name: 'NASA pictures and Moon maps',
-    use: 'A new space picture every day, the real Moon on the Moon map, and the real Sun in The Sun today.',
-    credits: [
-      { text: 'APOD: each picture’s credit appears with it', href: 'https://apod.nasa.gov' },
-      { text: 'CGI Moon Kit, NASA SVS, public domain', href: 'https://svs.gsfc.nasa.gov/4720' },
-      { text: 'Moon names: IAU Gazetteer', href: 'https://planetarynames.wr.usgs.gov' },
-      { text: 'The Sun: courtesy of NASA/SDO and the AIA, EVE, and HMI science teams', href: 'https://sdo.gsfc.nasa.gov' },
+    size: '350px',
+    name: 'Pictures',
+    rows: [
+      { label: 'Picture of the day', links: [['NASA APOD', 'https://apod.nasa.gov']] },
+      { label: 'The Moon', links: [['NASA SVS', 'https://svs.gsfc.nasa.gov/4720'], ['IAU names', 'https://planetarynames.wr.usgs.gov']] },
+      { label: 'Photo star finder', links: [['astrometry.net', 'https://nova.astrometry.net']] },
+      { label: 'Sample photos', links: [['Great Sand Dunes', 'https://commons.wikimedia.org/wiki/File:The_Constellation_Orion_over_a_Dune_Ridge_(52547949146).jpg'], ['Joshua Tree', 'https://commons.wikimedia.org/wiki/File:Milky_Way,_Jupiter,_and_night_sky_over_Queen_Valley_(50836084491).jpg'], ['Stephen Rahn', 'https://commons.wikimedia.org/wiki/File:The_Pleiades_Star_Cluster_(48824393137).jpg']] },
     ],
   },
   {
     planet: 'night',
     tone: 'light',
-    size: '540px',
-    name: 'MapLibre, OpenFreeMap and OpenStreetMap',
-    use: 'The Sky map: how bright the night sky is, Earth’s city lights at night, and stargazing places: certified dark sky places, parks, campgrounds, viewpoints and observatories.',
-    credits: [
-      { text: 'MapLibre GL JS, BSD 3-Clause License', href: 'https://maplibre.org' },
-      { text: 'Map: OpenFreeMap © OpenMapTiles', href: 'https://openfreemap.org' },
-      { text: 'Black Marble, NASA Earth Observatory', href: 'https://earthobservatory.nasa.gov/features/NightLights' },
-      { text: 'Night lights imagery from NASA GIBS', href: 'https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api' },
-      { text: 'Light pollution: Falchi et al. 2016, The new world atlas of artificial night sky brightness, Science Advances, CC BY-NC 4.0', href: 'https://doi.org/10.1126/sciadv.1600377' },
-      { text: 'Atlas data: Falchi et al. 2016, GFZ Data Services', href: 'https://doi.org/10.5880/GFZ.1.4.2016.001' },
-      { text: '© OpenStreetMap contributors, ODbL', href: 'https://www.openstreetmap.org/copyright' },
-      { text: 'Certified place facts from DarkSky International', href: 'https://darksky.org/what-we-do/international-dark-sky-places/' },
-      { text: 'Place positions: Wikidata, CC0', href: 'https://www.wikidata.org' },
-      { text: 'Positions found with Nominatim, from OpenStreetMap data', href: 'https://nominatim.org' },
-    ],
-  },
-  {
-    planet: 'moon',
-    tone: 'dark',
     size: '380px',
-    name: 'astrometry.net',
-    use: 'Finds the stars in your photos for the Photo star finder.',
-    credits: [
-      { text: 'Run by the Canadian Astronomy Data Centre, NRC Canada', href: 'https://nova.astrometry.net' },
-      { text: 'Orion over a dune: Great Sand Dunes National Park and Preserve, public domain', href: 'https://commons.wikimedia.org/wiki/File:The_Constellation_Orion_over_a_Dune_Ridge_(52547949146).jpg' },
-      { text: 'Jupiter and the Milky Way: Joshua Tree National Park, public domain', href: 'https://commons.wikimedia.org/wiki/File:Milky_Way,_Jupiter,_and_night_sky_over_Queen_Valley_(50836084491).jpg' },
-      { text: 'The Pleiades: Stephen Rahn, CC0', href: 'https://commons.wikimedia.org/wiki/File:The_Pleiades_Star_Cluster_(48824393137).jpg' },
+    name: 'The Sky map',
+    rows: [
+      { label: 'Map', links: [['MapLibre', 'https://maplibre.org'], ['OpenFreeMap', 'https://openfreemap.org'], ['OpenStreetMap', 'https://www.openstreetmap.org/copyright']], note: 'ODbL' },
+      { label: 'City lights', links: [['NASA Black Marble', 'https://earthobservatory.nasa.gov/features/NightLights'], ['GIBS', 'https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api']] },
+      { label: 'Sky darkness', links: [['Falchi et al. 2016', 'https://doi.org/10.1126/sciadv.1600377'], ['GFZ', 'https://doi.org/10.5880/GFZ.1.4.2016.001']], note: 'CC BY-NC 4.0' },
+      { label: 'Places', links: [['DarkSky', 'https://darksky.org/what-we-do/international-dark-sky-places/'], ['Wikidata', 'https://www.wikidata.org'], ['Nominatim', 'https://nominatim.org']] },
     ],
   },
 ]
@@ -185,14 +159,22 @@ function Credits() {
               >
                 {planets[source.planet]}
                 <h2>{source.name}</h2>
-                <p>{source.use}</p>
-                <ul className="licenses">
-                  {source.credits.map(credit => (
-                    <li key={credit.href}>
-                      <a href={credit.href}>{credit.text}</a>
-                    </li>
+                <dl>
+                  {source.rows.map(row => (
+                    <div key={row.label}>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {row.links.map(([text, href], i) => (
+                          <span key={href}>
+                            <a href={href}>{text}</a>
+                            {i < row.links.length - 1 && <>{'\u00a0·'} </>}
+                          </span>
+                        ))}
+                        {row.note && <small>, {row.note}</small>}
+                      </dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               </li>
             ))}
           </ul>

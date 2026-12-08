@@ -73,30 +73,41 @@
   text-wrap: balance;
 }
 
-.sources p {
-  margin-top: 8px;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  text-wrap: balance;
-}
-
-.licenses {
+.sources dl {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 10px;
+  gap: 6px;
+  margin-top: 12px;
   font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.5;
   text-wrap: balance;
 }
 
-.licenses a {
+.sources dt {
+  display: inline;
+}
+
+.sources dt::after {
+  content: ": ";
+}
+
+.sources dd {
+  display: inline;
+  font-weight: 700;
+}
+
+.sources small {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.sources dd a {
+  white-space: nowrap;
   text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
-  .licenses a:hover {
+  .sources dd a:hover {
     text-decoration-thickness: 2px;
   }
 }
@@ -240,12 +251,12 @@
 
 @media (max-width: 639px) {
   .sources > li {
-    width: min(var(--size), 94vw);
-    padding: calc(min(var(--size), 94vw) * 0.1);
+    width: min(var(--size), 88vw);
+    padding: calc(min(var(--size), 88vw) * 0.1);
   }
 
   .sources > li.planet-aurora {
-    padding-top: calc(min(var(--size), 94vw) * 0.2);
+    padding-top: calc(min(var(--size), 88vw) * 0.2);
   }
 
   .sources > li:nth-child(odd) {
