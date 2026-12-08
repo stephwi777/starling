@@ -136,7 +136,7 @@ test('a place whose clear spell is under way is clear and dark now', () => {
 
 test('once the night has begun, a cloudy home says for the rest of the night', () => {
   expect(placeAnswer({ place: HAWN, home: ST_LOUIS, from: at('05:00'), started: true, begun: true, timeZone: TZ }).text).toBe('Cloudy here for the rest of the night. Clear and dark now at Hawn State Park, 55 mi south.')
-  expect(noPlaceAnswer(ST_LOUIS, true).text).toBe('Cloudy here and within 150 miles for the rest of the night.')
+  expect(noPlaceAnswer(ST_LOUIS, true).text).toBe('Cloudy here and within 150 mi for the rest of the night.')
 })
 
 test('a certified place gets no note', () => {
@@ -146,7 +146,7 @@ test('a certified place gets no note', () => {
 test('kilometer countries read 240 km', () => {
   expect(reachWords({ country: 'DE' })).toBe('240 km')
   expect(noPlaceAnswer({ country: 'DE' }).text).toBe('Cloudy here and within 240 km all night.')
-  expect(noPlaceAnswer(ST_LOUIS)).toEqual({ text: 'Cloudy here and within 150 miles all night.', link: { to: '/tonight', text: 'Maybe tomorrow?' } })
+  expect(noPlaceAnswer(ST_LOUIS)).toEqual({ text: 'Cloudy here and within 150 mi all night.', link: { to: '/tonight', text: 'Maybe tomorrow?' } })
 })
 
 

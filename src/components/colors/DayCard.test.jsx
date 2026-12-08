@@ -46,7 +46,7 @@ test('Advanced mode adds the numbers behind the guess', () => {
 test('a row without a guess yet says the clouds are being checked', () => {
   const html = card({ ...SUNSET, level: null, word: null, reason: null }, { status: 'loading' })
 
-  expect(html).toContain('Checking the clouds…')
+  expect(html).toContain('Getting the weather…')
   expect(html).not.toContain('class="chance')
 })
 

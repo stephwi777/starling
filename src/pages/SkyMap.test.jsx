@@ -76,8 +76,8 @@ test('a clouds link with a saved home starts checking the clouds and loading the
   const html = page('?layers=clouds', false)
 
   expect(html).toContain('Clouds tonight')
-  expect(html).toContain('Checking the clouds…')
-  expect(html).toContain('Loading the satellite photos…')
+  expect(html).toContain('Getting the cloud forecast…')
+  expect(html).toContain('Getting the satellite photos…')
 })
 
 test('any linked view, including a park link that loads later, keeps its place instead of fitting the clouds ring', () => {
@@ -103,15 +103,15 @@ test('without the clouds layer there is no clouds answer or timeline', () => {
   const html = page('', false)
 
   expect(html).not.toContain('Clouds tonight')
-  expect(html).not.toContain('Checking the clouds…')
-  expect(html).not.toContain('Loading the satellite photos…')
+  expect(html).not.toContain('Getting the cloud forecast…')
+  expect(html).not.toContain('Getting the satellite photos…')
 })
 
 test('a clouds link with no home shows the photos but no answer', () => {
   const html = page('?layers=clouds', true)
 
   expect(html).not.toContain('Clouds tonight')
-  expect(html).toContain('Loading the satellite photos…')
+  expect(html).toContain('Getting the satellite photos…')
 })
 
 

@@ -146,3 +146,14 @@ test('a short night keeps the block its dark spell falls in', () => {
   expect(tonight.map(block => block.time)).toEqual(['10pm', '1am'])
   tonight.forEach(block => expect(sunAltitude(block.mid, FAIRBANKS.latitude, FAIRBANKS.longitude)).toBeLessThan(-12))
 })
+
+
+
+// MOON NAMES
+
+test('a Moon 41% lit and growing is a waxing crescent, as on the rest of the site', () => {
+  const moon = moonTonight(KC, { begin: new Date('2026-12-16T07:00:00Z') }, new Date('2026-12-16T07:00:00Z'))
+
+  expect(moon.lit).toBe(41)
+  expect(moon.name).toBe('Waxing crescent')
+})

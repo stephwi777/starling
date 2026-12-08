@@ -10,7 +10,7 @@ import { NightsIcon, PhaseMoon, RainIcon, SnowIcon } from '../ui/icons.jsx'
 // NOTES
 
 const NOTES = {
-  loading: 'Checking the cloud forecast…',
+  loading: 'Getting the cloud forecast…',
   failed: 'The forecast isn’t available, so the bars show dark hours only.',
 }
 

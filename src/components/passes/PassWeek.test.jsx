@@ -48,8 +48,8 @@ test('each row is a button with a full sentence, and the picked one is marked', 
   const html = week()
 
   expect(html.match(/<button type="button" class="week-row/g)).toHaveLength(3)
-  expect(html).toContain('class="week-row picked" aria-pressed="true" aria-label="Tonight, 6:12pm, ISS, brighter than any star, 5 fists high, 6 minutes"')
-  expect(html).toContain('aria-pressed="false" aria-label="Tomorrow night, 5:24pm, ISS, brighter than any star, 5 fists high, 6 minutes, clouds likely"')
+  expect(html).toContain('class="week-row picked" aria-pressed="true" aria-label="Tonight, 6:12pm, ISS, brighter than any star, 5 fists up, 6 minutes"')
+  expect(html).toContain('aria-pressed="false" aria-label="Tomorrow night, 5:24pm, ISS, brighter than any star, 5 fists up, 6 minutes, clouds likely"')
   expect(html).toContain('<em>Harder to spot</em><em>Low</em>')
 })
 

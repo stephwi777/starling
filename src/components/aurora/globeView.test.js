@@ -34,7 +34,8 @@ test('reading a spot', () => {
 test('the globe’s label says where it’s strongest and how far away the eyes line is', () => {
   const label = globeLabel({ grid: ring, lines: viewLines(ring, 1), place: KC, hemisphere: 1, estimate: false })
 
-  expect(label).toMatch(/^The aurora: strongest (near|over) .+ \(bright\)\. The line where eyes might see it is about [\d,]+ km from Kansas City\.$/)
+  expect(label).toMatch(/^The aurora: strongest (near|over) .+ \(bright\)\. The line where eyes might see it is about [\d,]+\u00a0km from Kansas City\.$/)
+  expect(globeLabel({ grid: ring, lines: viewLines(ring, 1), place: { ...KC, country: 'US' }, hemisphere: 1, estimate: false })).toMatch(/about [\d,]+\u00a0mi from Kansas City\.$/)
   expect(globeLabel({ grid: ring, lines: viewLines(ring, 1), place: { ...KC, latitude: 55 }, hemisphere: 1, estimate: true })).toMatch(/^Estimated aurora: .+ Kansas City is inside the line where eyes might see it\.$/)
 })
 

@@ -22,6 +22,7 @@ test('Start asks for motion kindly and offers dragging', () => {
   expect(html).toContain('Hold up your phone and see what you’re looking at!')
   expect(html).toContain('It all stays on your phone.')
   expect(html).toContain('Near St. Louis')
+  expect(html).toContain('aria-label="Change location"')
   expect(html).toContain('Look around by dragging instead')
 })
 

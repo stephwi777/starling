@@ -123,7 +123,7 @@ export function dewWords({ temp, dew }, unit) {
 // HAZE
 
 export function hazeWords(aod, status) {
-  if (status === 'loading') return 'Loading'
+  if (status === 'loading') return 'Loading…'
   if (status === 'failed') return 'Not available'
   if (aod === null) return 'Not forecast yet'
   if (aod < 0.1) return 'Very little'

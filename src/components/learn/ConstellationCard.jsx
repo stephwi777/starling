@@ -22,7 +22,7 @@ function ConstellationCard({ constellation, failed = false }) {
         </div>
       </div>
 
-      {!constellation && <p>{failed ? 'Couldn’t load this month’s constellation right now.' : 'Loading this month’s constellation…'}</p>}
+      {!constellation && <p>{failed ? 'Couldn’t get this month’s constellation right now.' : 'Getting this month’s constellation…'}</p>}
 
       {constellation && (
         <>

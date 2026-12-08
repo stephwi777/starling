@@ -22,7 +22,7 @@ test('Comet Lemmon in autumn 2025 arrives, peaks as naked eye and fades', () => 
 
   expect(events.map(event => event.name)).toEqual(['Comet Lemmon arrives', 'Comet Lemmon at its best', 'Last look at Comet Lemmon'])
   expect(best.day >= '2025-10-15' && best.day <= '2025-11-10').toBe(true)
-  expect(best.tags).toContain('Naked eye')
+  expect(best.tags).toContain('Just your eyes')
   expect(best.kinds).toEqual(['comet'])
   expect(best.group).toBe('comet')
   expect(best.tiny).toBe('Lemmon')
@@ -103,8 +103,8 @@ test('a southern comet shows worldwide only from the north', () => {
 test('the sample comets cover every case', () => {
   const events = cometSeason(SAMPLE_COMETS, KC, new Date('2026-12-01T12:00:00Z'))
 
-  expect(events.some(event => event.tags.includes('Naked eye'))).toBe(true)
-  expect(events.some(event => event.kinds[0] === 'comet' && !event.tags.includes('Naked eye'))).toBe(true)
+  expect(events.some(event => event.tags.includes('Just your eyes'))).toBe(true)
+  expect(events.some(event => event.kinds[0] === 'comet' && !event.tags.includes('Just your eyes'))).toBe(true)
   expect(events.some(event => event.kinds[0] === 'telescope-comet')).toBe(true)
 })
 

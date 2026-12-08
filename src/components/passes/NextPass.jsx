@@ -49,7 +49,7 @@ const KICKERS = { next: 'Next pass', soon: 'Head outside now!', happening: 'Look
 
 // NEXT PASS
 
-function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onStep }) {
+function NextPass({ pass, passes, now, timeZone, country, advanced, picked, onBack, onStep }) {
   const state = stateOf(pass, now)
   const urgent = state === 'soon' || state === 'happening'
   const index = passes.findIndex(each => each.id === pass.id)
@@ -70,7 +70,7 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
       <div className="next-head">
         <div className="next-top">
           {picked
-            ? <button type="button" className="back-next" onClick={() => { onBack(); document.getElementById('next-pass')?.focus() }}>Back to next pass</button>
+            ? <button type="button" className="back-next" onClick={() => { onBack(); document.getElementById('next-pass')?.focus() }}>Back to the next pass</button>
             : <p className={urgent ? 'next-kicker soon' : 'next-kicker'}>{KICKERS[state]}</p>}
 
           <div className="next-step">
@@ -101,13 +101,13 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
       <div className="next-details">
         <ul className="next-facts">
           <li className="fact-bright"><Brightness size={bright.size} big /><span>{advanced ? `Magnitude ${pass.mag.toFixed(1)}` : bright.word}</span></li>
-          <li><Fist /><span>{advanced ? `${Math.round(pass.p.alt)}° high` : `${fistsUp(pass.p.alt)} high`}</span></li>
+          <li><Fist /><span>{advanced ? `${Math.round(pass.p.alt)}° up` : `${fistsUp(pass.p.alt)} up`}</span></li>
           <li><Clock /><span>{minutes(pass)}</span></li>
           <li><Cloud clear={cloudWords(pass) === 'Clear skies'} /><span>{cloudWords(pass)}</span></li>
         </ul>
 
         <ol className={advanced ? 'next-steps exact' : 'next-steps'}>
-          {steps(pass, timeZone, advanced).map(each => (
+          {steps(pass, timeZone, advanced, country).map(each => (
             <li key={each.kind}>
               <StepDot kind={each.kind} />
               <strong>{each.time}</strong>
@@ -119,7 +119,7 @@ function NextPass({ pass, passes, now, timeZone, advanced, picked, onBack, onSte
         <p className="next-tip">{tip(pass)}</p>
 
         <div className="next-actions">
-          <PressButton onClick={() => downloadPass(pass, timeZone)}>Add to my calendar</PressButton>
+          <PressButton onClick={() => downloadPass(pass, timeZone)}>Add to calendar</PressButton>
         </div>
       </div>
     </Card>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import Card from '../ui/Card.jsx'
+import { distance } from '../../place/units.js'
 import { darkWords, hourWord } from '../../sky/auroraTimes.js'
 import { cloudWord, stepIndex, strengthWord } from '../../sky/auroraWords.js'
 import { ClearIcon, CloudIcon, PatchyIcon, PhaseMoon, TwilightIcon } from '../ui/icons.jsx'
@@ -71,7 +72,7 @@ export function PlaceTonight({ place, span, moon, cloud, block }) {
 
 // DRIVING
 
-export function DrivingCard({ sentence, advanced, data, sunReady }) {
+export function DrivingCard({ sentence, advanced, data, country, sunReady }) {
   return (
     <Card labelledBy="aurora-driving">
       <h2 id="aurora-driving">What’s driving it</h2>
@@ -82,7 +83,7 @@ export function DrivingCard({ sentence, advanced, data, sunReady }) {
         <ul className="aurora-facts">
           <li><strong>Kp right now</strong><span>{data.kpNow.toFixed(2)}</span></li>
           {data.minuteKp !== null && <li><strong>Kp this minute</strong><span>{data.minuteKp.toFixed(2)}</span></li>}
-          {data.speed !== null && <li><strong>Solar wind</strong><span>{data.speed} km/s</span></li>}
+          {data.speed !== null && <li><strong>Solar wind</strong><span>{distance(data.speed, country)}/s</span></li>}
           {data.bz !== null && <li><strong>Bz</strong><span>{data.bz} nT{data.bz < 0 ? ' (south, helps auroras)' : ' (north)'}</span></li>}
         </ul>
       )}

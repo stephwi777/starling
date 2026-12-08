@@ -211,7 +211,7 @@ function dayOf(night, place) {
 }
 
 function cometEvent(comet, label, phase, kind, peak, night, place, range) {
-  const tags = [phase === 'best' && peak <= NAKED_EYE && 'Naked eye', kind === 'telescope-comet' && 'Telescope'].filter(Boolean)
+  const tags = [phase === 'best' && peak <= NAKED_EYE && 'Just your eyes', kind === 'telescope-comet' && 'Telescope'].filter(Boolean)
   const mag = night.mag
   const base = {
     id: `comet-${comet.id}-${phase}`,

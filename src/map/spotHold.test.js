@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest'
-import { CHECKING, spotOnShow } from './spotHold.js'
+import { LOADING, spotOnShow } from './spotHold.js'
 
 
 
 // HELPERS
 
 const before = { spot: { id: 1 }, step: 8, clouds: 'Clear all night.' }
-const checking = { spot: { id: 2 }, step: undefined, clouds: CHECKING }
+const checking = { spot: { id: 2 }, step: undefined, clouds: LOADING }
 
 
 

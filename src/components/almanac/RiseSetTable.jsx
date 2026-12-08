@@ -1,7 +1,7 @@
 import { noonOf } from '../../sky/almanac/days.js'
 import { BODIES, bodyDay, planetFacts, sunDay } from '../../sky/almanac/events.js'
 import { flipNote, fmt, missingWords, time } from '../../sky/almanac/words.js'
-import { moonAt, phaseName } from '../../sky/moonFacts.js'
+import { distanceWords, moonAt, phaseName } from '../../sky/moonFacts.js'
 import { shortCompass, where } from '../../sky/words.js'
 import BodyIcon from './BodyIcon.jsx'
 
@@ -30,7 +30,7 @@ function bodyRow(place, body, d, moon) {
 
   if (body === 'Moon') {
     row.note = `${phaseName(moon.angle)}, ${Math.round(moon.lit * 100)}% lit`
-    row.facts = [`${Math.round(moon.km).toLocaleString('en-US')} km away`, `${((moon.angle / 360) * SYNODIC).toFixed(1)} days old`]
+    row.facts = [`${distanceWords(moon.km, place.country)} away`, `${((moon.angle / 360) * SYNODIC).toFixed(1)} days old`]
   }
 
   if (isPlanet(body)) {

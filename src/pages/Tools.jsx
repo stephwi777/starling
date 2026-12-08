@@ -13,7 +13,7 @@ function Tools() {
 
       <div className="inner">
         <h1>Sky tools</h1>
-        <p>Handy tools for planning your night out!</p>
+        <p>Handy tools for planning your night out.</p>
 
 
 

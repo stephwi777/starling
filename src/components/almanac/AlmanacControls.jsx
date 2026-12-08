@@ -97,8 +97,8 @@ function AlmanacControls({ place, isHome, isSample, d, view, onDate, onStep, onT
       <div className="control-row">
         <p className="place">
           <strong>{where}{isSample && ' (sample)'}</strong>
-          <button type="button" className="soft-button small-button" onClick={onChangePlace}>Change place</button>
-          {!isHome && <button type="button" className="soft-button small-button" onClick={onHome}>Back to my place</button>}
+          <button type="button" className="soft-button small-button" onClick={onChangePlace}>Show another place</button>
+          {!isHome && <button type="button" className="soft-button small-button" onClick={onHome}>Back to my location</button>}
         </p>
       </div>
 

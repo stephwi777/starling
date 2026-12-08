@@ -1,4 +1,5 @@
 import * as Astronomy from 'astronomy-engine'
+import { phaseName } from './moonFacts.js'
 
 
 
@@ -36,11 +37,10 @@ export function moonTonight(place, span, now) {
   const at = span.begin ?? now
   const observer = new Astronomy.Observer(place.latitude, place.longitude, 0)
   const lit = Astronomy.Illumination('Moon', at).phase_fraction
-  const waxing = Astronomy.MoonPhase(at) < 180
   const rise = Astronomy.SearchRiseSet('Moon', observer, 1, new Date(at.getTime() - 12 * HOUR), 1)
   const set = Astronomy.SearchRiseSet('Moon', observer, -1, at, 1)
-  const name = lit < 0.05 ? 'New Moon' : lit < 0.4 ? `${waxing ? 'Waxing' : 'Waning'} crescent` : lit < 0.6 ? `${waxing ? 'First' : 'Last'} quarter` : lit < 0.95 ? `${waxing ? 'Waxing' : 'Waning'} gibbous` : 'Full Moon'
-  return { name, lit: Math.round(lit * 100), angle: Astronomy.MoonPhase(at), rise: rise?.date ?? null, set: set?.date ?? null, bright: lit > 0.6 }
+  const angle = Astronomy.MoonPhase(at)
+  return { name: phaseName(angle), lit: Math.round(lit * 100), angle, rise: rise?.date ?? null, set: set?.date ?? null, bright: lit > 0.6 }
 }
 
 

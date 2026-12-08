@@ -29,3 +29,11 @@ test('away from the equator there is no note', () => {
   expect(wheel(39)).not.toContain('print-note')
   expect(wheel(-34)).not.toContain('print-note')
 })
+
+
+
+// PLACE
+
+test('the short Change button tells screen readers it changes your location', () => {
+  expect(wheel(39)).toContain('aria-label="Change location"')
+})

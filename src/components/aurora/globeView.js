@@ -1,6 +1,7 @@
 import { strongest, valueAt } from '../../sky/auroraGrid.js'
 import { nearestArea } from '../../sky/auroraPlaces.js'
 import { strengthWord } from '../../sky/auroraWords.js'
+import { distance } from '../../place/units.js'
 
 
 
@@ -30,10 +31,11 @@ export function spotWords(grid, [lon, lat], { advanced }) {
 
 export function globeLabel({ grid, lines, place, hemisphere, estimate }) {
   const top = strongest(grid, hemisphere)
-  const gap = Math.round((lines.eyesAt(place.longitude) - Math.abs(place.latitude)) * 111 / 50) * 50
+  const km = (lines.eyesAt(place.longitude) - Math.abs(place.latitude)) * 111
+  const gap = Math.round(km / 50) * 50
   const start = `${estimate ? 'Estimated aurora' : 'The aurora'}: strongest ${nearestArea(top.lon, top.lat)} (${strengthWord(top.value).toLowerCase()}).`
-  const distance = gap > 0 ? `The line where eyes might see it is about ${gap.toLocaleString('en-US')} km from ${place.name}.` : `${place.name} is inside the line where eyes might see it.`
-  return `${start} ${distance}`
+  const eyesLine = gap > 0 ? `The line where eyes might see it is about ${distance(km, place.country, 50)} from ${place.name}.` : `${place.name} is inside the line where eyes might see it.`
+  return `${start} ${eyesLine}`
 }
 
 export function readout(grid, point, options) {

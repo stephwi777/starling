@@ -142,7 +142,7 @@ const sources = [
 function Credits() {
   return (
     <main className="sky">
-      <title>Sky data credits | Starling</title>
+      <title>Credits | Starling</title>
       <Stars />
 
       <section className="credits">

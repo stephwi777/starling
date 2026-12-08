@@ -80,7 +80,7 @@ test('missing hours are skipped', () => {
 })
 
 test('while the forecast loads', () => {
-  expect(words(null, { status: 'loading' })).toEqual({ value: 'Loading', line: 'Getting the cloud forecast.' })
+  expect(words(null, { status: 'loading' })).toEqual({ value: 'Loading…', line: 'Getting the cloud forecast…' })
 })
 
 test('when the forecast is missing', () => {

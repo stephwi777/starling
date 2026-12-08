@@ -1,5 +1,6 @@
 import { wholeHours } from './hours.js'
 import { clock } from './words.js'
+import { usesMiles } from '../place/units.js'
 
 
 
@@ -64,7 +65,7 @@ export function seeingWords({ night, air, status, timeZone }) {
   const hours = wholeHours(night)
 
   if (!hours.length) return { score: 0, value: 'No night', line: 'The Sun doesn’t set tonight.', best: null }
-  if (!air) return status === 'loading' ? { score: 0, value: 'Loading', line: 'Getting the seeing forecast.', best: null } : UNKNOWN
+  if (!air) return status === 'loading' ? { score: 0, value: 'Loading…', line: 'Getting the seeing forecast…', best: null } : UNKNOWN
 
   const pool = hours.some(hour => hour.dark) ? hours.filter(hour => hour.dark) : hours
   const known = pool
@@ -95,7 +96,7 @@ const LAYER_NOTES = ['moving together', 'some sliding past each other', 'tumblin
 const GROUND_WORDS = ['Steady', 'Gusty', 'Very gusty']
 
 function speedWords(country) {
-  return country === 'US'
+  return usesMiles(country)
     ? { speed: metres => `${Math.round(metres * 2.237)} mph`, height: '34,000 ft up' }
     : { speed: metres => `${Math.round(metres * 3.6)} km/h`, height: '10 km up' }
 }

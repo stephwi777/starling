@@ -26,7 +26,7 @@ test('the answer names the time and place and says both rows in words', () => {
   expect(html).toContain('Tonight at 9pm from Kansas City')
   expect(html).toContain('With your eyes')
   expect(html).toContain('Unlikely')
-  expect(html).toContain('The aurora would need to reach about 1,300 km farther south.')
+  expect(html).toContain('The aurora would need to reach about 1,300\u00a0km farther south.')
   expect(html).toContain('With a phone camera')
   expect(html).toContain('Possible')
 })

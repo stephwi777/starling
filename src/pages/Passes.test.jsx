@@ -39,7 +39,7 @@ test('the page has its title, line, place and date', () => {
   const html = page()
 
   expect(html).toContain('Space station passes')
-  expect(html).toContain('See when the station flies over you!')
+  expect(html).toContain('See when the station flies over you.')
   expect(html).toContain('Kansas City, Missouri · Thursday, December 3')
   expect(html).toContain('id="next-pass"')
   expect(html).toContain('This week')

@@ -154,9 +154,10 @@ test('a night whose clocks skip midnight still opens on a real notch', () => {
 // WORDS
 
 test('sizes follow the visitor’s country', () => {
-  expect(sizeWords(byId('tycho'), 'US')).toBe('53 miles across')
-  expect(sizeWords(byId('tycho'), 'GB')).toBe('85 km across')
-  expect(sizeWords(byId('apennines'), 'US')).toBe('373 miles long')
+  expect(sizeWords(byId('tycho'), 'US')).toBe('53\u00a0mi across')
+  expect(sizeWords(byId('tycho'), 'GB')).toBe('53\u00a0mi across')
+  expect(sizeWords(byId('tycho'), 'FR')).toBe('85\u00a0km across')
+  expect(sizeWords(byId('apennines'), 'US')).toBe('373\u00a0mi long')
   expect(sizeWords(byId('apollo11'), 'US')).toBeNull()
 })
 

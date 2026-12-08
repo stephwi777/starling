@@ -1,4 +1,5 @@
 import { STEPS } from './auroraGrid.js'
+import { distance } from '../place/units.js'
 
 
 
@@ -30,12 +31,12 @@ export function lookWay(placeLat, ring, hemisphere) {
   return 'overhead'
 }
 
-export function answerDetail(kind, result, hemisphere, cloud, way = hemisphere > 0 ? 'north' : 'south') {
+export function answerDetail(kind, result, hemisphere, cloud, way = hemisphere > 0 ? 'north' : 'south', country) {
   const toward = hemisphere > 0 ? 'south' : 'north'
   const up = way === 'overhead'
   const facing = up ? 'pointed straight up' : `facing ${way}`
 
-  if (result.reason === 'far') return `The aurora would need to reach about ${result.km.toLocaleString('en-US')} km farther ${toward}.`
+  if (result.reason === 'far') return `The aurora would need to reach about ${distance(result.km, country, 50)} farther ${toward}.`
   if (result.reason === 'light') return 'It isn’t dark enough here yet.'
   if (result.reason === 'never-dark') return 'The sky doesn’t get dark enough here this time of year.'
   if (result.reason === 'clouds') return `Clouds are likely in the way (${cloud}% cover).`

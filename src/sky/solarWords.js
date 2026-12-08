@@ -1,3 +1,7 @@
+import { inUnits } from '../place/units.js'
+
+
+
 // SETTINGS
 
 const DAY = 24 * 60 * 60 * 1000
@@ -75,13 +79,13 @@ export function sunWords(au) {
   return `About ${Math.round(au)} times as far out as Earth`
 }
 
-export function pickWords(name, au) {
-  return name === 'Earth' ? `Earth. About ${kmWords(au)} from the Sun.` : `${name}. ${sunWords(au)}.`
+export function pickWords(name, au, country) {
+  return name === 'Earth' ? `Earth. About ${farWords(au, country)} from the Sun.` : `${name}. ${sunWords(au)}.`
 }
 
-export function kmWords(au) {
-  const km = au * AU_KM
-  if (km >= 1e9) return `${(km / 1e9).toFixed(1)} billion km`
+export function farWords(au, country) {
+  const { value, unit } = inUnits(au * AU_KM, country)
+  if (value >= 1e9) return `${(value / 1e9).toFixed(1)} billion\u00a0${unit}`
 
-  return `${Math.round(km / 1e6)} million km`
+  return `${Math.round(value / 1e6)} million\u00a0${unit}`
 }

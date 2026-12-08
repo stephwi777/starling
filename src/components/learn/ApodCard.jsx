@@ -26,7 +26,7 @@ function ApodCard({ apod, status }) {
         </div>
       </div>
 
-      {status === 'loading' && <p>Loading today’s picture…</p>}
+      {status === 'loading' && <p>Getting today’s picture…</p>}
       {status === 'failed' && <p>Couldn’t get today’s picture right now. Try again in a few minutes.</p>}
 
       {ready && (

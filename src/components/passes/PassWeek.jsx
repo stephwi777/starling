@@ -34,7 +34,7 @@ function Row({ pass, now, timeZone, advanced, picked, onPick }) {
         <strong className="week-time">{passTime(pass.start, timeZone)}</strong>
         <span className="week-station"><Station id={pass.station} size={24} />{stationName(pass.station)}</span>
         <span className="week-bright"><Brightness size={bright.size} />{advanced ? pass.mag.toFixed(1) : bright.short}</span>
-        <span className="week-high">{advanced ? `${Math.round(pass.p.alt)}°` : `${fistsUp(pass.p.alt)} high`}</span>
+        <span className="week-high">{advanced ? `${Math.round(pass.p.alt)}°` : `${fistsUp(pass.p.alt)} up`}</span>
         <span className="week-notes">{notes(pass).map(note => <em key={note}>{note}</em>)}</span>
       </button>
     </li>

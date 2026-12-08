@@ -73,7 +73,7 @@ export default function CloudTimeline({ frames, index, shown = index, shownTime,
   if (!count) {
     return (
       <section className="cloud-timeline" aria-label="Satellite photos of clouds">
-        <p>{failed ? 'Couldn’t get the satellite photos right now. Try again in a few minutes.' : 'Loading the satellite photos…'}</p>
+        <p>{failed ? 'Couldn’t get the satellite photos right now. Try again in a few minutes.' : 'Getting the satellite photos…'}</p>
       </section>
     )
   }
@@ -118,7 +118,7 @@ export default function CloudTimeline({ frames, index, shown = index, shownTime,
         </div>
       </div>
       <p className="cloud-short" aria-hidden="true"><b>{when}</b>{age}</p>
-      {stuck && <p className="cloud-note">Couldn’t get newer photos.</p>}
+      {stuck && <p className="cloud-note">Couldn’t get newer photos right now.</p>}
       {gaps && <p className="cloud-note">Part of this photo didn’t load, so some areas show no clouds.</p>}
       {worldwide && <p className="cloud-parts">Outside the US and Mexico, photos update hourly.</p>}
     </section>

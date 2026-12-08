@@ -59,8 +59,8 @@ test('next full Moon counts nights', () => {
 })
 
 test('distance in miles for the US and kilometers elsewhere', () => {
-  expect(distanceWords(382381, 'US')).toBe('237,601 mi')
-  expect(distanceWords(382381, 'FR')).toBe('382,381 km')
+  expect(distanceWords(382381, 'US')).toBe('237,601\u00a0mi')
+  expect(distanceWords(382381, 'FR')).toBe('382,381\u00a0km')
 })
 
 test('night names', () => {

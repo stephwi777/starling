@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { MAX_TIME, MIN_TIME, clampTime, kmWords, longDate, pickWords, stepTime, sunWords } from './solarWords.js'
+import { MAX_TIME, MIN_TIME, clampTime, farWords, longDate, pickWords, stepTime, sunWords } from './solarWords.js'
 
 
 
@@ -67,8 +67,10 @@ test('distances in plain words', () => {
   expect(sunWords(1)).toBe('About as far out as Earth')
   expect(sunWords(1.52)).toBe('About 1.5 times as far out as Earth')
   expect(sunWords(5.2)).toBe('About 5 times as far out as Earth')
-  expect(kmWords(1)).toBe('150 million km')
-  expect(kmWords(30)).toBe('4.5 billion km')
+  expect(farWords(1)).toBe('150 million\u00a0km')
+  expect(farWords(30)).toBe('4.5 billion\u00a0km')
+  expect(farWords(1, 'US')).toBe('93 million\u00a0mi')
+  expect(farWords(30, 'GB')).toBe('2.8 billion\u00a0mi')
 })
 
 test('the date reads in full words', () => {
@@ -84,5 +86,6 @@ test('the date is the one at your place, not on your computer', () => {
 
 test('picking a planet says its name and how far out it is, once', () => {
   expect(pickWords('Jupiter', 5.2)).toBe('Jupiter. About 5 times as far out as Earth.')
-  expect(pickWords('Earth', 1)).toBe('Earth. About 150 million km from the Sun.')
+  expect(pickWords('Earth', 1)).toBe('Earth. About 150 million\u00a0km from the Sun.')
+  expect(pickWords('Earth', 1, 'US')).toBe('Earth. About 93 million\u00a0mi from the Sun.')
 })

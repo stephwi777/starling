@@ -6,6 +6,7 @@ import { STARS } from '../catalog/stars.js'
 import { ofDate } from '../fastSky.js'
 import { horizonVector } from './skyAt.js'
 import { altAzOf } from './view.js'
+import { distance } from '../../place/units.js'
 
 
 
@@ -228,7 +229,7 @@ export function cardFacts(item, sky, place, { mode } = {}) {
     if (Number.isFinite(item.mag)) rows.push({ label: 'Magnitude', lines: [item.mag.toFixed(2)] })
 
     if (detail.dist !== undefined) {
-      const far = item.object.kind === 'moon' ? `${Math.round(detail.dist * KM_PER_AU).toLocaleString('en-US')} km` : `${detail.dist.toFixed(2)} AU`
+      const far = item.object.kind === 'moon' ? distance(detail.dist * KM_PER_AU, place.country) : `${detail.dist.toFixed(2)} AU`
 
       rows.push({ label: 'Distance', lines: [far] })
     }

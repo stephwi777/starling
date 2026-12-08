@@ -1,4 +1,5 @@
 import * as Astronomy from 'astronomy-engine'
+import { usesMiles } from '../../place/units.js'
 import { localNoon, localParts } from '../night.js'
 import { clock } from '../words.js'
 import {
@@ -84,7 +85,7 @@ function farDistance(au, country) {
 }
 
 function distance(au, country) {
-  const miles = country === 'US'
+  const miles = usesMiles(country)
 
   return `${Number(((au * (miles ? MILES_PER_AU : Astronomy.KM_PER_AU)) / 1e6).toFixed(1))} million ${miles ? 'mi' : 'km'}`
 }

@@ -1,5 +1,6 @@
 import { fetchJson } from '../fetchWithin.js'
 import { shearOf } from './seeing.js'
+import { usesMiles } from '../place/units.js'
 
 
 
@@ -17,10 +18,8 @@ export function weatherUrl(place) {
     timezone: place.timeZone,
   })
 
-  if (place.country === 'US') {
-    params.set('temperature_unit', 'fahrenheit')
-    params.set('wind_speed_unit', 'mph')
-  }
+  if (place.country === 'US') params.set('temperature_unit', 'fahrenheit')
+  if (usesMiles(place.country)) params.set('wind_speed_unit', 'mph')
 
   return `https://api.open-meteo.com/v1/forecast?${params}`
 }
