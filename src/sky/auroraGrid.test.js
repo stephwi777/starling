@@ -101,3 +101,11 @@ test('the night side is opposite the Sun', () => {
   expect(geoContains(night, [180, 0])).toBe(true)
   expect(geoContains(night, [0, 0])).toBe(false)
 })
+
+test('aurora shapes stay on real longitudes and latitudes, so turning the globe to the seam never floods it', () => {
+  const coordinates = []
+  for (let lon = 0; lon < 360; lon++) for (let lat = -90; lat <= 90; lat++) coordinates.push([lon, lat, lat > 58 ? 30 : 0])
+  const points = auroraShapes(toGrid({ coordinates })).flatMap(shape => shape.coordinates.flat(2))
+
+  expect(points.every(([lon, lat]) => Math.abs(lon) <= 180 && Math.abs(lat) <= 90)).toBe(true)
+})

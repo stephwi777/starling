@@ -219,7 +219,7 @@ function Horizon({ arrow, children }) {
   )
 }
 
-function Cloud({ fill }) {
+export function Cloud({ fill }) {
   return (
     <g fill={fill}>
       <circle cx="-5.5" cy="2.5" r="4.5" />

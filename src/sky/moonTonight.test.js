@@ -66,7 +66,7 @@ test('mountain ranges get “the” in the line, single mountains don’t', () =
 
 test('near New Moon nothing is picked and the line says why', () => {
   expect(picksAt('2026-12-08T18:00:00Z')).toEqual([])
-  expect(lineAt('2026-12-08T18:00:00Z')).toContain('The Moon is too close to the Sun to see tonight. Light the whole Moon to explore!')
+  expect(lineAt('2026-12-08T18:00:00Z')).toContain('Too close to the Sun to see tonight.')
 })
 
 test('near New Moon the line says when the thin crescent is back', () => {
@@ -75,8 +75,8 @@ test('near New Moon the line says when the thin crescent is back', () => {
   const tonight = tonightIndex(nights, KC, now)
   const back = crescentBack(nights, tonight, tonight, KC)
 
-  expect(back).toBe('Look for a thin crescent low in the west after sunset on Thursday.')
-  expect(moonLine(1, statesAt('2026-12-08T18:00:00Z'), 'tonight', back)).toBe('The Moon is too close to the Sun to see tonight. Look for a thin crescent low in the west after sunset on Thursday. Light the whole Moon to explore!')
+  expect(back).toBe('Back in the west after sunset on Thursday.')
+  expect(moonLine(1, statesAt('2026-12-08T18:00:00Z'), 'tonight', back)).toBe('Too close to the Sun to see tonight. Back in the west after sunset on Thursday.')
 })
 
 test('the crescent’s return follows the chosen night’s tense', () => {
@@ -84,9 +84,9 @@ test('the crescent’s return follows the chosen night’s tense', () => {
   const nights = rulerNights(KC, now)
   const tonight = tonightIndex(nights, KC, now)
 
-  expect(crescentBack(nights, tonight, tonight + 2, KC)).toBe('Look for a thin crescent low in the west after sunset tonight.')
-  expect(crescentBack(nights, tonight, tonight + 5, KC)).toBe('It came back as a thin crescent low in the west after sunset on Thursday.')
-  expect(crescentBack(nights, tonight, tonight - 7, KC)).toBe('Look for a thin crescent low in the west after sunset on Thursday, December 10.')
+  expect(crescentBack(nights, tonight, tonight + 2, KC)).toBe('Look west after sunset for a thin crescent.')
+  expect(crescentBack(nights, tonight, tonight + 5, KC)).toBe('Came back in the west after sunset on Thursday.')
+  expect(crescentBack(nights, tonight, tonight - 7, KC)).toBe('Back in the west after sunset on Thursday, Dec 10.')
 })
 
 test('where the Sun doesn’t set, no return evening is promised', () => {
@@ -95,7 +95,7 @@ test('where the Sun doesn’t set, no return evening is promised', () => {
   const tonight = tonightIndex(nights, TROMSO, now)
 
   expect(crescentBack(nights, tonight, tonight, TROMSO)).toBeNull()
-  expect(moonLine(1, statesAt('2026-12-08T18:00:00Z'), 'tonight', null)).toBe('The Moon is too close to the Sun to see tonight. Light the whole Moon to explore!')
+  expect(moonLine(1, statesAt('2026-12-08T18:00:00Z'), 'tonight', null)).toBe('Too close to the Sun to see tonight.')
 })
 
 test('the list stays empty whenever the line says the Moon is too close to the Sun', () => {
@@ -182,7 +182,7 @@ test('the Moon keeps one tilt through a whole night', () => {
 test('other nights don’t say “tonight”', () => {
   expect(lineAt('2026-11-27T08:00:00Z', 'later')).toBe('The shadow line will be crossing the Sea of Fertility.')
   expect(lineAt('2026-11-27T08:00:00Z', 'earlier')).toBe('The shadow line was crossing the Sea of Fertility.')
-  expect(lineAt('2026-12-08T18:00:00Z', 'later')).toBe('The Moon will be too close to the Sun to see. Light the whole Moon to explore!')
+  expect(lineAt('2026-12-08T18:00:00Z', 'later')).toBe('Too close to the Sun to see that night.')
 })
 
 test('feature words follow the chosen night', () => {

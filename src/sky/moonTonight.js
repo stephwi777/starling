@@ -154,28 +154,28 @@ export function kindWords(feature) {
 }
 
 const LINES = {
-  tonight: { close: 'The Moon is too close to the Sun to see tonight.', full: 'Almost no shadows tonight, so the bright rays shine.', crossing: name => `The shadow line is crossing ${name} tonight.` },
-  later: { close: 'The Moon will be too close to the Sun to see.', full: 'Almost no shadows that night, so the bright rays will shine.', crossing: name => `The shadow line will be crossing ${name}.` },
-  earlier: { close: 'The Moon was too close to the Sun to see.', full: 'Almost no shadows that night, so the bright rays shone.', crossing: name => `The shadow line was crossing ${name}.` },
+  tonight: { close: 'Too close to the Sun to see tonight.', full: 'Almost no shadows tonight, so the bright rays shine.', crossing: name => `The shadow line is crossing ${name} tonight.` },
+  later: { close: 'Too close to the Sun to see that night.', full: 'Almost no shadows that night, so the bright rays will shine.', crossing: name => `The shadow line will be crossing ${name}.` },
+  earlier: { close: 'Too close to the Sun to see that night.', full: 'Almost no shadows that night, so the bright rays shone.', crossing: name => `The shadow line was crossing ${name}.` },
 }
 
 export function crescentBack(nights, fromNight, tonight, place) {
   const found = nights.findIndex((night, i) => i > fromNight && i <= fromNight + 7 && crescentEvening(night, place))
 
   if (found === -1) return null
-  if (found === tonight) return 'Look for a thin crescent low in the west after sunset tonight.'
+  if (found === tonight) return 'Look west after sunset for a thin crescent.'
 
   const far = Math.abs(found - tonight) > 6
-  const day = new Intl.DateTimeFormat('en-US', { timeZone: place.timeZone, weekday: 'long', ...(far && { month: 'long', day: 'numeric' }) }).format(nights[found].noon)
+  const day = new Intl.DateTimeFormat('en-US', { timeZone: place.timeZone, weekday: 'long', ...(far && { month: 'short', day: 'numeric' }) }).format(nights[found].noon)
 
-  if (found < tonight) return `It came back as a thin crescent low in the west after sunset on ${day}.`
-  return `Look for a thin crescent low in the west after sunset on ${day}.`
+  if (found < tonight) return `Came back in the west after sunset on ${day}.`
+  return `Back in the west after sunset on ${day}.`
 }
 
 export function moonLine(lit, states, when, back = null) {
   const lines = LINES[when]
 
-  if (lit < 3) return `${lines.close}${back ? ` ${back}` : ''} Light the whole Moon to explore!`
+  if (lit < 3) return `${lines.close}${back ? ` ${back}` : ''}`
   if (lit > 97) return lines.full
 
   const crossing = FEATURES

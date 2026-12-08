@@ -1131,6 +1131,19 @@
   font-weight: 700;
 }
 
+.year-hidden button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 800;
+}
+
+.year-hidden button:focus-visible {
+  outline: 3px solid var(--beak);
+  outline-offset: 2px;
+}
+
 .event-rows.quiet {
   opacity: 0.75;
 }

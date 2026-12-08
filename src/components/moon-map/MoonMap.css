@@ -42,7 +42,7 @@
 }
 
 .moon-map-line {
-  max-width: 62ch;
+  max-width: 100ch;
   min-height: 1.6em;
   margin: 6px 0 18px;
   color: var(--mist);

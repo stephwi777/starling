@@ -1,4 +1,5 @@
 import { Dot, Spark } from '../sky-icons/parts.jsx'
+import { Cloud as CloudShape } from '../ui/icons.jsx'
 
 
 
@@ -87,8 +88,8 @@ export function Cloud({ clear }) {
   }
 
   return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-      <path d="M6 17 H16.5 A3.5 3.5 0 0 0 16 10 A5 5 0 0 0 6.5 9.5 A3.8 3.8 0 0 0 6 17 Z" fill="var(--cloud-2)" />
+    <svg width="22" height="22" viewBox="-13 -13 26 26" aria-hidden="true">
+      <CloudShape fill="var(--frost)" />
     </svg>
   )
 }

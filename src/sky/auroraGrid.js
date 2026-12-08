@@ -107,7 +107,7 @@ export function blurWrapped(grid) {
 export function auroraShapes(grid) {
   return contours().size([grid.width, grid.height]).thresholds(STEPS)(blurWrapped(grid)).map(shape => {
     shape.coordinates = shape.coordinates.map(polygon => {
-      const rings = polygon.map(ring => ring.map(([x, y]) => [x - 180.5, y - 90.5]))
+      const rings = polygon.map(ring => ring.map(([x, y]) => [Math.max(-180, Math.min(180, x - 180.5)), Math.max(-90, Math.min(90, y - 90.5))]))
       return geoArea({ type: 'Polygon', coordinates: rings }) > 2 * Math.PI ? rings.map(ring => ring.reverse()) : rings
     })
     return shape
