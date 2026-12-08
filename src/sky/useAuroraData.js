@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import { fetchJson } from '../fetchWithin.js'
+import { forecastFor } from './forecastStore.js'
 import { toGrid } from './auroraGrid.js'
 import { TOWNS } from './auroraPlaces.js'
 import { kpNow, parseKp } from './auroraTimes.js'
@@ -18,6 +20,8 @@ export const SOURCES = {
   kp: `${NOAA}/products/noaa-planetary-k-index-forecast.json`,
 }
 
+const FEEDS = [...Object.keys(SOURCES), 'weather']
+
 const EVERY = [
   [5 * MINUTE, ['ovation', 'minutes', 'speed', 'field']],
   [30 * MINUTE, ['kp']],
@@ -28,11 +32,21 @@ export function dueFeeds(askedAt, now) {
   return EVERY.flatMap(([every, keys]) => keys.filter(key => now - (askedAt[key] ?? 0) >= every))
 }
 
-export function weatherUrl(place) {
-  const spots = [{ lat: place.latitude, lon: place.longitude }, ...TOWNS]
-  const lats = spots.map(spot => spot.lat.toFixed(2)).join(',')
-  const lons = spots.map(spot => spot.lon.toFixed(2)).join(',')
+export function townsUrl() {
+  const lats = TOWNS.map(spot => spot.lat.toFixed(2)).join(',')
+  const lons = TOWNS.map(spot => spot.lon.toFixed(2)).join(',')
   return `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=cloud_cover&forecast_days=4&timezone=GMT`
+}
+
+export async function loadWeather(place, { signal, fetcher } = {}) {
+  const [home, towns] = await Promise.all([
+    forecastFor(place, { signal, fetcher }).catch(() => null),
+    fetchJson(townsUrl(), { signal, fetcher }).catch(() => []),
+  ])
+
+  if (signal?.aborted) throw signal.reason
+
+  return [home, ...[towns].flat()]
 }
 
 
@@ -69,20 +83,20 @@ export function useAuroraData(place) {
 
   useEffect(() => {
     const controller = new AbortController()
-    const urls = { ...SOURCES, weather: weatherUrl(place) }
     const askedAt = {}
 
     function load(key) {
+      const asking = key === 'weather' ? loadWeather(place, { signal: controller.signal }) : fetchJson(SOURCES[key], { signal: controller.signal })
+
       askedAt[key] = Date.now()
-      fetch(urls[key], { signal: controller.signal })
-        .then(response => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+      asking
         .then(json => setParts(current => ({ ...current, [key]: json, now: new Date(), ...(key === 'weather' && { weatherFor: `${place.latitude},${place.longitude}` }) })))
         .catch(() => {
           if (!controller.signal.aborted && key === 'ovation') setFailed(true)
         })
     }
 
-    Object.keys(urls).forEach(load)
+    FEEDS.forEach(load)
 
     const check = () => {
       if (!document.hidden) dueFeeds(askedAt, Date.now()).forEach(load)

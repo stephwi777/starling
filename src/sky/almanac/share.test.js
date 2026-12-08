@@ -35,6 +35,19 @@ describe('almanac address', () => {
     expect(search).toBe('?date=2026-11-26&view=day')
   })
 
+  it('leaves today out of the link, so a page left open overnight moves on to the new day', () => {
+    const search = writeAddress({ date: { year: 2026, month: 12, day: 7 }, view: 'month', topic: 'sun', planet: 'Jupiter', place: null }, '2026-12-07')
+
+    expect(search).toBe('?view=month&topic=sun')
+    expect(readAddress(search, '2026-12-08').date).toEqual({ year: 2026, month: 12, day: 8 })
+  })
+
+  it('keeps a picked day that isn’t today in the link', () => {
+    const search = writeAddress({ date: { year: 2026, month: 12, day: 25 }, view: 'day', topic: 'sun', planet: 'Jupiter', place: null }, '2026-12-07')
+
+    expect(search).toBe('?date=2026-12-25&view=day')
+  })
+
   it('writes the month topic and a picked place', () => {
     const place = { name: 'Tromsø', region: '', country: 'NO', latitude: 69.65, longitude: 18.96, timeZone: 'Europe/Oslo' }
     const search = writeAddress({ date: { year: 2026, month: 6, day: 21 }, view: 'month', topic: 'planets', planet: 'Mars', place })

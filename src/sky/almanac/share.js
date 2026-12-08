@@ -54,8 +54,11 @@ export function readAddress(search, todayKey) {
   }
 }
 
-export function writeAddress({ date, view, topic, planet, place }) {
-  const params = new URLSearchParams({ date: keyOf(date), view })
+export function writeAddress({ date, view, topic, planet, place }, todayKey = null) {
+  const params = new URLSearchParams()
+
+  if (keyOf(date) !== todayKey) params.set('date', keyOf(date))
+  params.set('view', view)
 
   if (view === 'month') {
     params.set('topic', topic)

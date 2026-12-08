@@ -37,7 +37,7 @@ function PhotoDrawing({ photoUrl, wcs, contents, kept, alt, lines, picked, onLin
         </button>
       ))}
       {spot && <span className="ph-ring" style={{ left: `${(spot.x / wcs.width) * 100}%`, top: `${(spot.y / wcs.height) * 100}%` }} />}
-      <button type="button" className="ph-switch" aria-pressed={lines} onClick={() => onLines(!lines)}>
+      <button type="button" className="ph-switch" role="switch" aria-checked={lines} onClick={() => onLines(!lines)}>
         Lines <span className="ph-track" aria-hidden="true" />
       </button>
     </div>

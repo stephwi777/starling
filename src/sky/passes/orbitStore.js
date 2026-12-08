@@ -1,3 +1,7 @@
+import { fetchJson } from '../../fetchWithin.js'
+
+
+
 // STATIONS
 
 export const STATIONS = [
@@ -54,11 +58,7 @@ function result(saved, now) {
 }
 
 async function fetchOne(fetcher, station) {
-  const response = await fetcher(source(station))
-
-  if (!response.ok) throw new Error(`Orbit request failed with ${response.status}`)
-
-  const [orbit] = await response.json()
+  const [orbit] = await fetchJson(source(station), { fetcher })
 
   if (!orbit?.MEAN_MOTION) throw new Error('Orbit came back empty')
   return orbit

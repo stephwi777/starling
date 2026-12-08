@@ -71,8 +71,8 @@ test('the featured constellation shows its own figure, drawn in teal', () => {
   expect(featured).toContain('stroke="var(--teal)"')
 })
 
-test('the Lines switch starts on', () => {
-  expect(result(orion)).toMatch(/<button[^>]*class="ph-switch"[^>]*aria-pressed="true"/)
+test('the Lines switch starts on, and says so as a switch', () => {
+  expect(result(orion)).toMatch(/<button[^>]*class="ph-switch"[^>]*role="switch"[^>]*aria-checked="true"/)
 })
 
 test('the photo’s alt text is written from what is in it', () => {

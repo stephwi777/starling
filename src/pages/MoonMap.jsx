@@ -447,8 +447,8 @@ function MoonMap() {
             )}
 
             <div className="moon-map-switches">
-              <button type="button" aria-pressed={lightAll} onClick={() => setLightAll(on => !on)}><span className="moon-map-knob" aria-hidden="true" />Light the whole Moon</button>
-              <button type="button" aria-pressed={showAll} onClick={() => setShowAll(on => !on)}><span className="moon-map-knob" aria-hidden="true" />Show all names</button>
+              <button type="button" role="switch" aria-checked={lightAll} onClick={() => setLightAll(on => !on)}><span className="moon-map-knob" aria-hidden="true" />Light the whole Moon</button>
+              <button type="button" role="switch" aria-checked={showAll} onClick={() => setShowAll(on => !on)}><span className="moon-map-knob" aria-hidden="true" />Show all names</button>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { usePlace } from '../place/usePlace.js'
 import { SQUEEZE, easeInOut, helio, length } from '../sky/solarSystem.js'
 import { MAX_TIME, UNITS, longDate, pickWords } from '../sky/solarWords.js'
 import ToolTitle from '../components/tools/ToolTitle.jsx'
@@ -41,6 +42,7 @@ function useStill() {
 // SOLAR SYSTEM
 
 function SolarSystem() {
+  const { place } = usePlace()
   const still = useStill()
   const [time, setTime] = useState(() => Date.now())
   const [view, setView] = useState({ turn: 0, tilt: 28, zoom: 1 })
@@ -177,7 +179,7 @@ function SolarSystem() {
   }, [playing, unit, still])
 
 
-  const label = `Model of the solar system on ${longDate(time)}. ${real ? 'Real distances.' : 'Distances squeezed to fit.'}${fly.to ? ` Zoomed in on ${fly.to}.` : ''} Arrow keys turn and tilt it, plus and minus zoom.`
+  const label = `Model of the solar system on ${longDate(time, place.timeZone)}. ${real ? 'Real distances.' : 'Distances squeezed to fit.'}${fly.to ? ` Zoomed in on ${fly.to}.` : ''} Arrow keys turn and tilt it, plus and minus zoom.`
 
   return (
     <main className="solar-page">
@@ -197,7 +199,7 @@ function SolarSystem() {
               <ViewControls onView={moveView} onReset={reset} real={real} onReal={changeReal} />
             </div>
 
-            <TimeControls time={time} onTime={setTime} unit={unit} onUnit={setUnit} playing={playing} onPlaying={setPlaying} still={still} announce={setSpoken} />
+            <TimeControls time={time} onTime={setTime} unit={unit} onUnit={setUnit} playing={playing} onPlaying={setPlaying} still={still} announce={setSpoken} timeZone={place.timeZone} />
           </div>
 
           <PlanetFacts name={pick} time={time} />

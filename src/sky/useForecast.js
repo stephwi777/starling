@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react'
-import { fetchWeather } from './weather.js'
-
-
-
-// MEMORY
-
-const remembered = new Map()
+import { forecastFor, keptForecast } from './forecastStore.js'
+import { weatherUrl } from './weather.js'
 
 
 
@@ -20,7 +15,7 @@ export function afterFailure(previous, key) {
 // SHOWN
 
 export function shownForecast(forecast, saved, key) {
-  if (saved) return { key, raw: saved.raw, status: 'ready' }
+  if (saved) return { key, raw: saved, status: 'ready' }
 
   return forecast.key === key ? forecast : { raw: null, status: 'loading' }
 }
@@ -30,19 +25,14 @@ export function shownForecast(forecast, saved, key) {
 // HOOK
 
 export function useForecast(place, refresh = 0) {
-  const key = `${place.latitude} ${place.longitude}`
+  const key = weatherUrl(place)
   const [forecast, setForecast] = useState({ key: '', raw: null, status: 'loading' })
 
   useEffect(() => {
-    if (remembered.get(key)?.refresh === refresh) return
-
     const controller = new AbortController()
 
-    fetchWeather(place, controller.signal)
-      .then(raw => {
-        remembered.set(key, { raw, refresh })
-        setForecast({ key, raw, status: 'ready' })
-      })
+    forecastFor(place, { signal: controller.signal })
+      .then(raw => setForecast({ key, raw, status: 'ready' }))
       .catch(() => {
         if (!controller.signal.aborted) setForecast(previous => afterFailure(previous, key))
       })
@@ -50,5 +40,5 @@ export function useForecast(place, refresh = 0) {
     return () => controller.abort()
   }, [place, key, refresh])
 
-  return shownForecast(forecast, remembered.get(key), key)
+  return shownForecast(forecast, keptForecast(place), key)
 }

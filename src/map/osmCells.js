@@ -1,3 +1,4 @@
+import { fetchJson } from '../fetchWithin.js'
 import { kindWord } from './placeWords.js'
 
 
@@ -48,14 +49,13 @@ export function cellOfId(id) {
 
 // LOADING
 
-export function makeCellLoader({ fetcher = fetch, base }) {
+export function makeCellLoader({ fetcher, base }) {
   const squares = new Map()
   let list = null
 
   async function getJson(url) {
     try {
-      const response = await fetcher(url)
-      return response.ok ? await response.json() : null
+      return await fetchJson(url, { fetcher })
     } catch {
       return null
     }

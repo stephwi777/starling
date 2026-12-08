@@ -1,5 +1,6 @@
 import { FINDER_TARGETS } from '../../sky/print/finder.js'
 import DateInput from '../ui/DateInput.jsx'
+import { SKY_HOURS } from '../../sky/print/share.js'
 
 
 
@@ -22,8 +23,6 @@ function Check({ checked, onChange, hint, children }) {
     </label>
   )
 }
-
-const SKY_HOURS = [18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5]
 
 function hourWords(hour) {
   if (hour === 0) return 'Midnight'

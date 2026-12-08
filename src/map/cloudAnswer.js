@@ -13,7 +13,7 @@ const DOUBLE_CHECKED = 3
 
 // ANSWER
 
-export async function cloudAnswer({ home, places, now, signal, fetcher = fetch, storage = sessionStorage }) {
+export async function cloudAnswer({ home, places, now, signal, fetcher, storage = sessionStorage }) {
   const found = await placeNight(home, now, { signal, fetcher })
 
   if (!found) return { text: FAILED, rows: [] }

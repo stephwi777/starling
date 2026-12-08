@@ -420,11 +420,11 @@
   transition: translate 0.2s;
 }
 
-.moon-map-switches [aria-pressed="true"] .moon-map-knob {
+.moon-map-switches [aria-checked="true"] .moon-map-knob {
   background: var(--teal);
 }
 
-.moon-map-switches [aria-pressed="true"] .moon-map-knob::after {
+.moon-map-switches [aria-checked="true"] .moon-map-knob::after {
   background: var(--ink);
   translate: 18px 0;
 }

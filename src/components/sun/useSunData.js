@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { fetchJson } from '../../fetchWithin.js'
 import { archiveUrl, firstLoaded, parseChances, parseFlares, parseRegions, parseStorm, slotsBefore } from '../../sky/sunData.js'
 
 
@@ -8,6 +9,7 @@ import { archiveUrl, firstLoaded, parseChances, parseFlares, parseRegions, parse
 const NOAA = 'https://services.swpc.noaa.gov'
 const TRIES = 24
 const WAIT = 8000
+const EVERY = 15 * 60 * 1000
 
 
 
@@ -38,11 +40,7 @@ function newestPicture(now) {
 
 async function noaa(path, parse) {
   try {
-    const answer = await fetch(`${NOAA}${path}`)
-
-    if (!answer.ok) return { ok: false, value: null }
-
-    return { ok: true, value: parse(await answer.json()) }
+    return { ok: true, value: parse(await fetchJson(`${NOAA}${path}`)) }
   } catch {
     return { ok: false, value: null }
   }
@@ -52,13 +50,17 @@ async function noaa(path, parse) {
 
 // HOOK
 
+export function refreshSlot(now) {
+  return Math.floor(now.getTime() / EVERY)
+}
+
 function useSunData(now, timeZone) {
   const [data, setData] = useState(null)
-  const stamp = now.getTime()
+  const slot = refreshSlot(now)
 
   useEffect(() => {
     let live = true
-    const moment = new Date(stamp)
+    const moment = new Date()
 
     Promise.all([
       newestPicture(moment),
@@ -83,7 +85,7 @@ function useSunData(now, timeZone) {
     return () => {
       live = false
     }
-  }, [stamp, timeZone])
+  }, [slot, timeZone])
 
   return data
 }

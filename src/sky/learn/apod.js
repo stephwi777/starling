@@ -1,3 +1,7 @@
+import { fetchJson } from '../../fetchWithin.js'
+
+
+
 // SETTINGS
 
 export const APOD_FEED = 'https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1'
@@ -44,12 +48,8 @@ function fromFeed(entry) {
   }
 }
 
-export async function fetchApod(fetcher = fetch) {
-  const response = await fetcher(APOD_FEED)
-
-  if (!response.ok) throw new Error(`APOD request failed with ${response.status}`)
-
-  const [newest] = await response.json()
+export async function fetchApod(fetcher) {
+  const [newest] = await fetchJson(APOD_FEED, { fetcher })
 
   if (!newest) throw new Error('APOD feed was empty')
 

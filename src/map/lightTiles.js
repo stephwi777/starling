@@ -1,6 +1,6 @@
 import { NIGHT_LIGHTS, STEPS_MAX_ZOOM, TILE, ancestorSquare, borderedSquare, paintSteps, smoothSteps, stepAt, stepTileUrl, stepsFromGray, tilePoint } from './lightSteps.js'
 import { LIGHT_SOURCES, PROTOCOL, readTileUrl } from './lightUrls.js'
-import { fetchWithin } from './fetchWithin.js'
+import { fetchWithin } from '../fetchWithin.js'
 
 
 

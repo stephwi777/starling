@@ -1,4 +1,5 @@
-import { expect, test } from 'vitest'
+import { beforeEach, expect, test } from 'vitest'
+import { forgetForecasts } from '../sky/forecastStore.js'
 import { placeWeather, spotClouds } from './spotClouds.js'
 
 
@@ -9,6 +10,8 @@ const NOW = new Date('2026-11-19T21:00:00Z')
 
 const time = Array.from({ length: 4 * 24 }, (_, i) => `2026-11-${18 + Math.floor(i / 24)}T${String(i % 24).padStart(2, '0')}:00`)
 const clearNight = { timezone: 'America/Chicago', utc_offset_seconds: -21600, hourly_units: {}, hourly: { time, cloud_cover: time.map(() => 0) } }
+
+beforeEach(forgetForecasts)
 
 
 

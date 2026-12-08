@@ -1,3 +1,7 @@
+import { fetchJson } from '../fetchWithin.js'
+
+
+
 // SETTINGS
 
 const SIDE = 8
@@ -70,7 +74,7 @@ function recall(storage, key) {
   }
 }
 
-export async function loadGrid(home, now, { signal, fetcher = fetch, storage = sessionStorage } = {}) {
+export async function loadGrid(home, now, { signal, fetcher, storage = sessionStorage } = {}) {
   const hour = Math.floor(+now / HOUR) * HOUR
   const key = `${home.latitude.toFixed(2)},${home.longitude.toFixed(2)}|${new Date(hour).toISOString()}`
   const cached = recall(storage, key)
@@ -79,11 +83,7 @@ export async function loadGrid(home, now, { signal, fetcher = fetch, storage = s
 
   try {
     const points = gridPoints(home)
-    const response = await fetcher(gridUrl(points), { signal })
-
-    if (!response.ok) return null
-
-    const grid = readGrid(await response.json(), points)
+    const grid = readGrid(await fetchJson(gridUrl(points), { signal, fetcher }), points)
 
     remember(storage, key, grid)
 

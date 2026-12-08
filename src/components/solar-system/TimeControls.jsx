@@ -6,13 +6,13 @@ import { Glyph } from './ViewControls.jsx'
 
 // TIME CONTROLS
 
-function TimeControls({ time, onTime, unit, onUnit, playing, onPlaying, still, announce }) {
+function TimeControls({ time, onTime, unit, onUnit, playing, onPlaying, still, announce, timeZone }) {
   const one = unit.slice(0, -1)
 
   function step(count) {
-    const next = stepTime(time, unit, count)
+    const next = stepTime(time, unit, count, timeZone)
     onTime(next)
-    announce(longDate(next))
+    announce(longDate(next, timeZone))
   }
 
   function slide(next) {
@@ -33,17 +33,17 @@ function TimeControls({ time, onTime, unit, onUnit, playing, onPlaying, still, a
   function today() {
     const now = Date.now()
     onTime(now)
-    announce(`Today, ${longDate(now)}`)
+    announce(`Today, ${longDate(now, timeZone)}`)
   }
 
   return (
     <section className="solar-time" aria-label="Date">
       <div className="solar-time-head">
-        <h2>{longDate(time)}</h2>
+        <h2>{longDate(time, timeZone)}</h2>
         <button type="button" className="soft-button text" onClick={today}>Today</button>
       </div>
 
-      <DayRuler time={time} unit={unit} onTime={slide} />
+      <DayRuler time={time} unit={unit} onTime={slide} timeZone={timeZone} />
 
       <div className="time-row">
         <div className="units" role="radiogroup" aria-label="Each step moves" onKeyDown={roam}>

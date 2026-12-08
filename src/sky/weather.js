@@ -1,3 +1,4 @@
+import { fetchJson } from '../fetchWithin.js'
 import { shearOf } from './seeing.js'
 
 
@@ -24,12 +25,8 @@ export function weatherUrl(place) {
   return `https://api.open-meteo.com/v1/forecast?${params}`
 }
 
-export async function fetchWeather(place, signal, fetcher = fetch) {
-  const response = await fetcher(weatherUrl(place), { signal })
-
-  if (!response.ok) throw new Error(`Weather request failed with ${response.status}`)
-
-  return response.json()
+export function fetchWeather(place, signal, fetcher) {
+  return fetchJson(weatherUrl(place), { signal, fetcher })
 }
 
 
