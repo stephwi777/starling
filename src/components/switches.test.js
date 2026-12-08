@@ -41,7 +41,7 @@ function switchButtons() {
 
         return { file: file.slice(ROOT.length), tag, inside }
       })
-      .filter(({ tag, inside }) => /className="[^"]*switch/.test(tag) || /knob|track/.test(inside))
+      .filter(({ tag, inside }) => /className="[^"]*switch/.test(tag) || /knob|track/i.test(inside))
   })
 }
 
