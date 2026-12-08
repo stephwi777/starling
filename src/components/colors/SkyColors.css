@@ -297,7 +297,7 @@
 
 .colors-page .note {
   padding: 22px 24px;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 
@@ -382,7 +382,7 @@
 
 .colors-page .why-card {
   overflow: hidden;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-card);
   background: var(--high);
 }
 
@@ -416,14 +416,9 @@
 /* CREDIT */
 
 .colors-page .colors-credit {
-  margin-top: 40px;
+  margin-top: 36px;
   color: var(--mist);
-  font-size: 0.9rem;
-}
-
-.colors-page .colors-credit a {
-  color: var(--frost);
-  font-weight: 800;
+  font-size: 0.85rem;
 }
 
 

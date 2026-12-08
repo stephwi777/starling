@@ -296,7 +296,7 @@ test('each place row gives the name, then kind and distance, then darkness on it
 })
 
 test('a faint line sits between places, and section headings stay on screen while their list scrolls', () => {
-  expect(css).toMatch(/\.map-places li \+ li\s*{[^}]*border-top: 1px solid var\(--raised\)/)
+  expect(css).toMatch(/\.map-places li \+ li\s*{[^}]*border-top: 2px solid var\(--raised\)/)
   expect(css).toMatch(/\.map-places h2\s*{[^}]*position: sticky;[^}]*top: 0;[^}]*background: var\(--high\)/)
 })
 
@@ -392,7 +392,7 @@ test('the closing links sit together in one footer: star parties, then the credi
   expect(foot).toContain('Parks and observatories © <a class="map-suggest" href="https://www.openstreetmap.org/copyright"')
   expect(foot).toContain('Suggest a place we missed')
   expect(foot).toMatch(/<p class="map-credit"><a class="map-suggest" href="\/about"[^>]*>About Starling<\/a> · <a class="map-suggest" href="\/credits"[^>]*>Where our sky data comes from<\/a><\/p>/)
-  expect(css).toMatch(/\.map-foot\s*{[^}]*gap: 4px;[^}]*border-top: 1px solid/)
+  expect(css).toMatch(/\.map-foot\s*{[^}]*gap: 4px;[^}]*border-top: 2px solid/)
 })
 
 test('a layer’s view choice is one rounded track split into two equal halves', () => {

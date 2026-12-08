@@ -5,7 +5,7 @@
 }
 
 .printables-inner {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -28,7 +28,7 @@
 .chart-choices {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 20px;
   margin: 28px 0 0;
   padding: 0;
   border: 0;
@@ -44,7 +44,7 @@
   border-radius: var(--radius-card);
   background: var(--high);
   cursor: pointer;
-  transition: background-color 120ms;
+  transition: background-color 90ms ease-out;
 }
 
 @media (hover: hover) {
@@ -130,8 +130,8 @@
 .print-workspace {
   display: grid;
   grid-template-columns: minmax(260px, 340px) 1fr;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 20px;
+  margin-top: 20px;
 }
 
 .print-settings,
@@ -276,7 +276,7 @@
   margin-top: 16px;
   padding-bottom: 10px;
   overflow-x: auto;
-  scrollbar-color: var(--raised) transparent;
+  scrollbar-color: var(--far-hills) transparent;
   scrollbar-width: thin;
 }
 
@@ -381,7 +381,7 @@
   border-radius: var(--radius-card);
   background: var(--high);
   color: var(--frost);
-  scrollbar-color: var(--raised) transparent;
+  scrollbar-color: var(--far-hills) transparent;
   scrollbar-width: thin;
 }
 

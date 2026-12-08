@@ -525,6 +525,14 @@
     padding-inline: 14px;
   }
 
+  .solar-page .tool-title {
+    margin-left: calc(var(--gutter) - 20px);
+  }
+
+  .solar-page .intro {
+    margin-left: calc(var(--gutter) - 14px);
+  }
+
   .solar-model {
     height: clamp(220px, calc(100svh - 430px), 380px);
   }

@@ -114,13 +114,13 @@
 
 .almanac .date-pick input {
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 0;
   border-radius: 14px;
   background: var(--raised);
   color: var(--frost);
   color-scheme: dark;
-  font: 800 0.95rem var(--font-body);
+  font: 700 1rem var(--font-body);
 }
 
 .almanac .views {
@@ -420,12 +420,12 @@
 }
 
 .almanac .rows > div + div {
-  border-top: 2px solid var(--zenith);
+  border-top: 2px solid var(--raised);
 }
 
 .almanac .rows + .rows {
   margin-top: 8px;
-  border-top: 2px solid var(--zenith);
+  border-top: 2px solid var(--raised);
 }
 
 .almanac .rows dt {
@@ -510,7 +510,7 @@
 
 .almanac .table-scroll {
   overflow-x: auto;
-  scrollbar-color: var(--raised) transparent;
+  scrollbar-color: var(--far-hills) transparent;
   scrollbar-width: thin;
 }
 

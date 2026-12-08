@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { LocationError, canUseDeviceLocation, findDevicePlace, searchPlaces } from '../place/placeApi.js'
 import { foundMessage, searchFailed } from '../place/searchWords.js'
 import CloseButton from './ui/CloseButton.jsx'
+import SearchGlyph from './ui/SearchGlyph.jsx'
 import './PlaceDialog.css'
 
 
@@ -171,6 +172,7 @@ function PlaceDialog({ open, onPick, onClose, title = 'Where are you stargazing?
             value={query}
             onChange={handleQueryChange}
           />
+          <SearchGlyph />
         </form>
 
         <p aria-live="polite">{status}</p>

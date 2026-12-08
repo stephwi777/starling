@@ -47,7 +47,7 @@
   gap: 16px;
   padding: 0 16px 18px;
   overflow-y: auto;
-  scrollbar-color: var(--raised) transparent;
+  scrollbar-color: var(--far-hills) transparent;
   scrollbar-width: thin;
 }
 
@@ -121,7 +121,7 @@
 .map-answer-box .map-how {
   margin: 4px 0 0;
   padding-top: 4px;
-  border-top: 1px solid color-mix(in srgb, var(--frost) 12%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--frost) 12%, transparent);
 }
 
 .map-answer-box .map-how > :not(summary) {
@@ -179,7 +179,7 @@
 
 .cloud-hours td {
   padding: 6px 4px;
-  border-top: 1px solid var(--raised);
+  border-top: 2px solid var(--raised);
 }
 
 .cloud-hours td:last-child {
@@ -219,7 +219,7 @@
 .map-places li + li {
   margin-top: 4px;
   padding-top: 4px;
-  border-top: 1px solid var(--raised);
+  border-top: 2px solid var(--raised);
 }
 
 .map-place {
@@ -340,7 +340,7 @@
   gap: 4px;
   margin-top: 8px;
   padding-top: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--frost) 12%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--frost) 12%, transparent);
 }
 
 .map-credit {
@@ -1047,7 +1047,7 @@
   }
 
   :root:not(.still) .map-search label {
-    transition: background-color 120ms ease-out;
+    transition: background-color 90ms ease-out;
   }
 
   :root:not(.still) .map-handle-chevron {

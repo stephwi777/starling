@@ -140,13 +140,15 @@
 }
 
 .built-with a {
-  color: var(--frost);
-  text-underline-offset: 4px;
+  color: var(--beak);
+  font-weight: 800;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
 }
 
 @media (hover: hover) {
   .built-with a:hover {
-    color: var(--beak);
+    color: var(--frost);
   }
 }
 

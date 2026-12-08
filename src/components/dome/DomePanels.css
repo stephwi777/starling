@@ -35,6 +35,8 @@
   min-height: 0;
   padding: 2px 20px 24px;
   overflow: auto;
+  scrollbar-color: var(--far-hills) transparent;
+  scrollbar-width: thin;
   overscroll-behavior: contain;
   scrollbar-color: var(--raised) transparent;
   scrollbar-width: thin;

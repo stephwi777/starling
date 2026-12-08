@@ -34,7 +34,7 @@
   max-height: min(640px, 100dvh - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: var(--raised) transparent;
+  scrollbar-color: var(--far-hills) transparent;
   scrollbar-width: thin;
   border-radius: var(--radius-card);
   clip-path: inset(0 round var(--radius-card));
@@ -282,7 +282,7 @@
 @media (prefers-reduced-motion: no-preference) {
   :root:not(.still) .popover.sheet {
     animation-name: popover-rise;
-    animation-duration: 0.3s;
+    animation-duration: 0.32s;
     animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
   }
 
