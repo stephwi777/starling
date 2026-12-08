@@ -17,6 +17,7 @@ import {
   SolarEclipseIcon,
   TransitIcon,
 } from '../ui/icons.jsx'
+import { AlgolIcon, AsteroidIcon, CometSunIcon, EarthshineIcon, FlybyIcon, HighestIcon } from './eventIcons.jsx'
 import SkyIcon from '../sky-icons/SkyIcon.jsx'
 import { PlanetIcon } from '../sky-icons/planets.jsx'
 
@@ -39,6 +40,12 @@ const ICONS = {
   'parade': () => <ParadeIcon />,
   'milky-way': () => <MilkyWayIcon />,
   'shower': () => <SkyIcon object={{ kind: 'shower' }} />,
+  'earthshine': () => <EarthshineIcon />,
+  'highest': () => <HighestIcon />,
+  'comet-sun': () => <CometSunIcon />,
+  'asteroid': () => <AsteroidIcon />,
+  'flyby': () => <FlybyIcon />,
+  'algol': () => <AlgolIcon />,
 }
 
 

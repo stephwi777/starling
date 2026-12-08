@@ -24,6 +24,7 @@ import {
   windowWords,
 } from './skyTools.js'
 import { coverSight, findCover, occultationEvent } from './occultations.js'
+import { starCovers } from './starCovers.js'
 
 
 
@@ -266,7 +267,7 @@ function milkyWayEvents(start, end, place, observer) {
 
 // STAR EVENTS
 
-export const STAR_PARTS = [moonStarEvents, planetStarEvents, milkyWayEvents]
+export const STAR_PARTS = [moonStarEvents, starCovers, planetStarEvents, milkyWayEvents]
 
 export function starEvents(start, end, place, observer) {
   return STAR_PARTS.flatMap(part => part(start, end, place, observer))

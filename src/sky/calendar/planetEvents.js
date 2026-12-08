@@ -17,6 +17,7 @@ import {
   windowWords,
 } from './skyTools.js'
 import { coverSight, findCover, occultationEvent } from './occultations.js'
+import { highestEvents } from './highestEvents.js'
 
 
 
@@ -25,6 +26,7 @@ import { coverSight, findCover, occultationEvent } from './occultations.js'
 const BRIGHT = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn']
 const OUTER = ['Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
 const ALL = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
+const FAINT = ['Uranus', 'Neptune']
 
 const PAIR_LIMIT = 2
 const MOON_LIMIT = 3
@@ -34,6 +36,9 @@ const COVER_CHECK = 2
 const DAYTIME_PLANETS = ['Venus', 'Jupiter']
 const PARADE_SIZE = 4
 const PARADE_STEP = 20 * MINUTE
+const PARADE_REACH = 120
+const PARADE_KEEP = 4000
+const paradeCache = new Map()
 const MILES_PER_AU = 92955807
 
 const OPPOSITION_NOTES = {
@@ -70,6 +75,14 @@ function pairSubject(a, b) {
   return { key: `pair:${first}+${second}`, label: `every time ${first} and ${second} meet` }
 }
 
+function farDistance(au, country) {
+  const miles = country === 'US'
+  const millions = (au * (miles ? MILES_PER_AU : Astronomy.KM_PER_AU)) / 1e6
+  const unit = miles ? 'mi' : 'km'
+
+  return millions >= 1000 ? `${(millions / 1000).toFixed(1)} billion ${unit}` : `${Math.round(millions)} million ${unit}`
+}
+
 function distance(au, country) {
   const miles = country === 'US'
 
@@ -95,7 +108,7 @@ function oppositionEvents(start, end, place, observer) {
       short: `${body} at its best`,
       tiny: body,
       name: `${body} at its best`,
-      note: OPPOSITION_NOTES[body],
+      note: body === 'Mars' ? OPPOSITION_NOTES[body] : `${OPPOSITION_NOTES[body]} It’s ${farDistance(Astronomy.GeoVector(body, date, true).Length(), place.country)} away that night.`,
       ...view,
       rows: view.window ? bodyRows(body, view.window, observer, place.timeZone) : [],
     })]
@@ -214,7 +227,7 @@ export function closeness(apart) {
 }
 
 function pairEvents(start, end, place, observer) {
-  const pairs = BRIGHT.flatMap((a, i) => BRIGHT.slice(i + 1).map(b => [a, b]))
+  const pairs = ALL.flatMap((a, i) => ALL.slice(i + 1).map(b => [a, b]))
 
   return pairs.flatMap(([a, b]) => {
     const apart = date => separation(a, b, date)
@@ -225,13 +238,15 @@ function pairEvents(start, end, place, observer) {
       .map(({ date, value }) => {
         const view = viewed([a, b], date, place, observer, 'Below your horizon after dark.')
 
-        return base(['planet-pair'], date, place, {
+        const faint = [a, b].find(body => FAINT.includes(body))
+
+        return base([faint ? 'faint-pair' : 'planet-pair'], date, place, {
           subjects: [pairSubject(a, b)],
           icon: `pair:${a}+${b}`,
           short: `${a} & ${b}`,
           tiny: `${a} & ${b}`,
           name: `${a} and ${b} together`,
-          note: `Only ${degrees(value)} apart, ${closeness(value)}`,
+          note: `Only ${degrees(value)} apart, ${closeness(value)}${faint ? ` Use binoculars or a telescope for ${faint}.` : ''}`,
           tags: Number(value.toFixed(1)) < 0.5 && view.here ? ['Rare'] : [],
           ...view,
           rows: view.window ? [['Best seen', windowWords(view.window, place.timeZone)], ...bodyRows(a, view.window, observer, place.timeZone).slice(1, 2)] : [],
@@ -295,6 +310,27 @@ function paradeNight(noon, observer) {
   return sessions
 }
 
+function savedNight(noon, observer) {
+  const key = `${observer.latitude},${observer.longitude},${noon.getTime()}`
+
+  if (paradeCache.size > PARADE_KEEP) paradeCache.clear()
+  if (!paradeCache.has(key)) paradeCache.set(key, paradeNight(noon, observer))
+
+  return paradeCache.get(key)
+}
+
+function noonAfter(noon, days, place) {
+  const { year, month, day } = localParts(new Date(noon.getTime() + days * DAY), place.timeZone)
+
+  return localNoon(year, month, day, place.timeZone)
+}
+
+function samePlanets(noon, session, planets, observer) {
+  const found = [...savedNight(noon, observer)[session]]
+
+  return found.length >= PARADE_SIZE && found.join() === planets.join()
+}
+
 function paradeEvents(start, end, place, observer) {
   const nights = []
 
@@ -302,7 +338,7 @@ function paradeEvents(start, end, place, observer) {
     const { year, month, day } = localParts(new Date(time), place.timeZone)
     const noon = localNoon(year, month, day, place.timeZone)
 
-    nights.push({ noon, sessions: paradeNight(noon, observer) })
+    nights.push({ noon, sessions: savedNight(noon, observer) })
   }
 
   return ['evening', 'morning'].flatMap(session => {
@@ -317,7 +353,19 @@ function paradeEvents(start, end, place, observer) {
       else runs.push({ from: noon, to: noon, planets })
     })
 
-    return runs.map(run => {
+    const whole = runs
+      .filter(run => run.from > nights[0].noon || !samePlanets(noonAfter(run.from, -1, place), session, run.planets, observer))
+      .map(run => {
+        let to = run.to
+
+        if (to.getTime() !== nights.at(-1).noon.getTime()) return run
+
+        for (let days = 0; days < PARADE_REACH && samePlanets(noonAfter(to, 1, place), session, run.planets, observer); days++) to = noonAfter(to, 1, place)
+
+        return { ...run, to }
+      })
+
+    return whole.map(run => {
       const list = run.planets.join(', ').replace(/, ([^,]*)$/, ' and $1')
       const through = run.to > run.from ? new Intl.DateTimeFormat('en-US', { timeZone: place.timeZone, month: 'short', day: 'numeric' }).format(run.to) : null
 
@@ -331,6 +379,7 @@ function paradeEvents(start, end, place, observer) {
         name: `Planet parade: ${run.planets.length} planets`,
         note: `${list} are all up in the ${session === 'evening' ? 'evening sky after dusk' : 'morning sky before dawn'}${through ? `, each night through ${through}` : ''}.`,
         rows: [['When', session === 'evening' ? 'About an hour after sunset' : 'About an hour before sunrise']],
+        range: { from: dayKey(run.from, place.timeZone), to: dayKey(run.to, place.timeZone) },
       })
     })
   })
@@ -453,6 +502,7 @@ function apsisEvents(start, end, place) {
 export const PLANET_PARTS = [
   oppositionEvents,
   elongationEvents,
+  highestEvents,
   venusEvents,
   marsEvents,
   pairEvents,

@@ -30,14 +30,14 @@ test('a range across months names both', () => {
 test('a shower’s range is its active period', () => {
   const perseids = monthEvents(KC, 2027, 8).find(event => event.name === 'Perseids peak')
 
-  expect(perseids.range).toEqual({ from: '2027-07-17', to: '2027-08-24' })
+  expect(perseids.range).toMatchObject({ from: '2027-07-17', to: '2027-08-24' })
   expect(perseids.rows.find(([label]) => label === 'Active')[1]).toBe('Jul 17–Aug 24')
 })
 
 test('a shower active over New Year starts the year before', () => {
   const quadrantids = monthEvents(KC, 2027, 1).find(event => event.name === 'Quadrantids peak')
 
-  expect(quadrantids.range).toEqual({ from: '2026-12-28', to: '2027-01-12' })
+  expect(quadrantids.range).toMatchObject({ from: '2026-12-28', to: '2027-01-12' })
 })
 
 
@@ -46,7 +46,8 @@ test('a shower active over New Year starts the year before', () => {
 
 test('every card of a comet shares the nights it can be seen from here', () => {
   const events = cometSeason(parseComets(LEMMON), KC, new Date('2025-09-15T12:00:00Z'))
-  const [arrives, , last] = events
+  const arrives = events.find(event => event.id.endsWith('-arrives'))
+  const last = events.find(event => event.id.endsWith('-last'))
 
   expect(events.every(event => event.range === arrives.range)).toBe(true)
   expect(arrives.range.from).toBe(arrives.day)

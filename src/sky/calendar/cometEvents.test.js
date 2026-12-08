@@ -8,6 +8,7 @@ import { HARTLEY, LEMMON } from './__fixtures__/cometLines.js'
 
 // PLACES
 
+const seasonal = event => !/-(perihelion|closest)$/.test(event.id)
 const KC = { name: 'Kansas City', latitude: 39.1, longitude: -94.58, timeZone: 'America/Chicago', country: 'US' }
 const OSLO = { name: 'Oslo', latitude: 59.91, longitude: 10.75, timeZone: 'Europe/Oslo', country: 'NO' }
 
@@ -16,7 +17,7 @@ const OSLO = { name: 'Oslo', latitude: 59.91, longitude: 10.75, timeZone: 'Europ
 // SEASONS
 
 test('Comet Lemmon in autumn 2025 arrives, peaks as naked eye and fades', () => {
-  const events = cometSeason(parseComets(LEMMON), KC, new Date('2025-09-15T12:00:00Z'))
+  const events = cometSeason(parseComets(LEMMON), KC, new Date('2025-09-15T12:00:00Z')).filter(seasonal)
   const best = events[1]
 
   expect(events.map(event => event.name)).toEqual(['Comet Lemmon arrives', 'Comet Lemmon at its best', 'Last look at Comet Lemmon'])
@@ -32,7 +33,7 @@ test('Comet Lemmon in autumn 2025 arrives, peaks as naked eye and fades', () => 
 
 test('a long comet name gets a short label for phone day boxes', () => {
   const [lemmon] = parseComets(LEMMON)
-  const events = cometSeason([{ ...lemmon, name: 'Honda-Mrkos-Pajdusakova' }], KC, new Date('2025-09-15T12:00:00Z'))
+  const events = cometSeason([{ ...lemmon, name: 'Honda-Mrkos-Pajdusakova' }], KC, new Date('2025-09-15T12:00:00Z')).filter(seasonal)
 
   expect(events.map(event => event.tiny)).toEqual(['Honda', 'Honda', 'Honda'])
   expect(events[1].name).toBe('Comet Honda-Mrkos-Pajdusakova at its best')
@@ -157,4 +158,22 @@ test('each checked kind with nothing coming gets its own note', () => {
 test('unchecked kinds get no note', () => {
   expect(cometNotes('ready', [], ['comet']).kinds).toEqual({ comet: EMPTY })
   expect(cometNotes('ready', [binocular, faint], BOTH).kinds).toEqual({})
+})
+
+
+
+// CLOSEST TO THE SUN AND EARTH
+
+test('a comet seen around perihelion gets one closest-to-the-Sun day and one closest-to-Earth day', () => {
+  const events = cometSeason(SAMPLE_COMETS, KC, new Date('2026-10-01T12:00:00Z')).filter(event => event.subjects[0].key === 'comet:SAMPLE3')
+  const best = events.find(event => event.id === 'comet-SAMPLE3-best')
+  const sun = events.filter(event => event.id === 'comet-SAMPLE3-perihelion')
+  const earth = events.filter(event => event.id === 'comet-SAMPLE3-closest')
+
+  expect(sun).toHaveLength(1)
+  expect(sun[0]).toMatchObject({ day: '2026-11-26', icon: 'comet-sun', name: 'Comet Wren closest to the Sun', short: 'Wren: near Sun', range: best.range })
+  expect(earth).toHaveLength(1)
+  expect(earth[0]).toMatchObject({ icon: 'comet', name: 'Comet Wren closest to Earth', short: 'Wren: closest' })
+  expect(earth[0].note).toMatch(/ \d+(\.\d)? million mi away\./)
+  expect(earth[0].day >= best.range.from && earth[0].day <= best.range.to).toBe(true)
 })

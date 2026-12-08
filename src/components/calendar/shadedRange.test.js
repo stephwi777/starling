@@ -34,3 +34,10 @@ test('a big calendar does not shade from the chosen day', () => {
 test('a day without ranged events shades nothing', () => {
   expect(shadedRange({ picked: MOON, dayEvents: [MOON], narrow: true })).toBeNull()
 })
+
+
+test('strengths and dark shading pass through', () => {
+  const event = { ...COMET, range: { ...COMET.range, shade: 'dark', strength: { '2027-05-05': 1 } } }
+
+  expect(shadedRange({ picked: event, dayEvents: [], narrow: false })).toMatchObject({ shade: 'dark', strength: { '2027-05-05': 1 } })
+})

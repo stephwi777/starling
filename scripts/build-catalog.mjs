@@ -402,6 +402,14 @@ function deepRow({ id, name, desig, kind, type, lon, lat, ra, dec, mag, size }) 
   }
 }
 
+const EXTRA_DEEP = [
+  { id: 'LMC', name: 'Large Magellanic Cloud', desig: null, kind: 'galaxy', type: 'irregular', ra: 5.3923, dec: -69.756, mag: 0.9, size: [645, 550], con: 'Dorado', gear: 1 },
+  { id: 'SMC', name: 'Small Magellanic Cloud', desig: 'NGC 292', kind: 'galaxy', type: 'irregular', ra: 0.877, dec: -72.8, mag: 2.7, size: [320, 185], con: 'Tucana', gear: 1 },
+  { id: 'NGC2264', name: 'Christmas Tree Cluster', desig: 'NGC 2264', kind: 'cluster', type: 'open', ra: 6.6833, dec: 9.895, mag: 3.9, size: [20, 20], con: 'Monoceros', gear: 1 },
+  { id: 'Cr399', name: 'Coathanger', desig: 'Cr 399', kind: 'cluster', type: 'asterism', ra: 19.4333, dec: 20.183, mag: 3.6, size: [60, 60], con: 'Vulpecula', gear: 2 },
+  { id: 'B33', name: 'Horsehead Nebula', desig: 'B 33', kind: 'nebula', type: 'dark', ra: 5.6817, dec: -2.458, mag: null, size: [8, 6], con: 'Orion', gear: 3 },
+]
+
 function buildDeepSky() {
   const messier = read('messier.json').features
   const deep = read('dsos.14.json').features
@@ -455,7 +463,7 @@ function buildDeepSky() {
     })
   })
 
-  return [...messierRows, ...caldwellRows].map(row => {
+  return [...messierRows, ...caldwellRows, ...EXTRA_DEEP].map(row => {
     const members = clusterMembers(row, points())
 
     return members ? { ...row, members } : row

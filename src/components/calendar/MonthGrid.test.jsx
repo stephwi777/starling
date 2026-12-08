@@ -58,3 +58,20 @@ test('an open event shades the days of its range and marks its own day', () => {
 test('no event open, no shading', () => {
   expect(draw(false)).not.toContain('in-range')
 })
+
+
+test('a range with strengths shades each day by its own strength', () => {
+  const range = { from: '2026-12-04', to: '2026-12-20', day: '2026-12-13', group: 'meteor', strength: { '2026-12-13': 1, '2026-12-12': 0.4 } }
+  const markup = draw(false, range)
+
+  expect(dayClass(markup, 13)).toContain('by-strength')
+  expect(markup).toMatch(/data-day="13"[^>]*style="--s:1"|style="--s:1"[^>]*data-day="13"/)
+  expect(dayClass(markup, 5)).not.toContain('by-strength')
+})
+
+test('a dark-night range shades darker nights darker', () => {
+  const range = { from: '2026-12-02', to: '2026-12-15', day: '2026-12-08', group: 'moon', shade: 'dark', strength: { '2026-12-08': 1 } }
+
+  expect(dayClass(draw(false, range), 8)).toContain('by-dark')
+  expect(dayClass(draw(false, range), 8)).not.toContain('by-strength')
+})

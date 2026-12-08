@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { observerFor } from '../night.js'
 import { eclipseEvents } from './eclipseEvents.js'
-import { monthBounds } from './skyTools.js'
+import { monthBounds, regionOf } from './skyTools.js'
 
 
 
@@ -68,13 +68,13 @@ test('the April 2024 eclipse was partial from Kansas City, 89% covered', () => {
   expect(eclipse).toMatchObject({ day: '2024-04-08', name: 'Partial solar eclipse', here: true })
   expect(eclipse.time).toBe('1:55pm')
   expect(row(eclipse, 'Covered')).toBe('89% of the Sun')
-  expect(eclipse.note).toMatch(/It’s total near North America\./)
+  expect(eclipse.note).toMatch(/It’s total near Mexico\./)
 })
 
 test('an eclipse not visible from here says where it is centered', () => {
   const [eclipse] = month(2027, 2).filter(event => event.kinds.includes('solar-eclipse'))
 
-  expect(eclipse).toMatchObject({ name: 'Annular solar eclipse', here: false, where: 'Centered over South America.' })
+  expect(eclipse).toMatchObject({ name: 'Annular solar eclipse', here: false, where: 'Centered over the South Atlantic.' })
 })
 
 test('a nearly total partial eclipse never rounds up to 100%', () => {
@@ -104,4 +104,17 @@ test('the 2032 Mercury transit happens while the Sun is down in Kansas City', ()
 
   expect(transit).toMatchObject({ day: '2032-11-13', short: 'Mercury transit', name: 'Mercury crosses the Sun', here: false })
   expect(row(transit, 'Begins')).toBe('12:42am')
+})
+
+
+
+// REGION NAMES
+
+test('region names come from the country underneath, or the ocean', () => {
+  expect(regionOf(-10, -55)).toBe('Brazil')
+  expect(regionOf(26, 30)).toBe('Egypt')
+  expect(regionOf(39, -98)).toBe('the United States')
+  expect(regionOf(0, -150)).toBe('the North Pacific')
+  expect(regionOf(-30, -20)).toBe('the South Atlantic')
+  expect(regionOf(80, 0)).toBe('the Arctic Ocean')
 })

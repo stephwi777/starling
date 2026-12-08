@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { GROUPS, KINDS } from '../../sky/calendar/kinds.js'
+import { GROUPS, KINDS, groupKinds } from '../../sky/calendar/kinds.js'
 import Chevron from '../ui/Chevron.jsx'
 
 
@@ -39,6 +39,18 @@ function Group({ group, kinds, note, kindNotes, toggleKind, setGroup }) {
   const items = KINDS.filter(kind => kind.group === group.id)
   const shown = items.filter(kind => kinds.includes(kind.id)).length
   const listId = `kinds-${group.id}`
+  const { main, other } = groupKinds(group.id)
+
+  const option = kind => (
+    <Fragment key={kind.id}>
+      <label className="kind-option">
+        <Box checked={kinds.includes(kind.id)} describedBy={kindNotes[kind.id] ? `note-${kind.id}` : undefined} onChange={() => toggleKind(kind.id)} />
+        {kind.name}
+      </label>
+
+      {kindNotes[kind.id] && <p className="kind-note" id={`note-${kind.id}`}>{kindNotes[kind.id]}</p>}
+    </Fragment>
+  )
 
   return (
     <div className={`kind-group${open ? ' open' : ''}`} data-group={group.id}>
@@ -63,16 +75,14 @@ function Group({ group, kinds, note, kindNotes, toggleKind, setGroup }) {
 
       {open && (
         <div className="kind-items" id={listId}>
-          {items.map(kind => (
-            <Fragment key={kind.id}>
-              <label className="kind-option">
-                <Box checked={kinds.includes(kind.id)} describedBy={kindNotes[kind.id] ? `note-${kind.id}` : undefined} onChange={() => toggleKind(kind.id)} />
-                {kind.name}
-              </label>
+          {main.map(option)}
 
-              {kindNotes[kind.id] && <p className="kind-note" id={`note-${kind.id}`}>{kindNotes[kind.id]}</p>}
-            </Fragment>
-          ))}
+          {other.length > 0 && (
+            <details className="kind-other">
+              <summary>Other <small>{other.length}</small><Chevron className="kind-chevron" /></summary>
+              {other.map(option)}
+            </details>
+          )}
         </div>
       )}
     </div>

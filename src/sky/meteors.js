@@ -32,11 +32,45 @@ function sinceEpoch(date) {
   return (date.getTime() - Date.UTC(2000, 0, 1, 12)) / (365.25 * DAY)
 }
 
-function daysFromPeak(shower, date) {
-  const sun = Astronomy.SunPosition(date).elon - PRECESSION * sinceEpoch(date)
-  const apart = Math.abs(((sun - shower.sun + 540) % 360) - 180)
+function dayOfYear(text) {
+  const { month, day } = monthDay(text)
 
-  return Math.round(apart / SUN_PER_DAY)
+  return (Date.UTC(2001, month - 1, day) - Date.UTC(2001, 0, 1)) / DAY
+}
+
+function daysApart(from, to) {
+  return (dayOfYear(to) - dayOfYear(from) + 365) % 365
+}
+
+export function solarOffset(shower, date) {
+  const sun = Astronomy.SunPosition(date).elon - PRECESSION * sinceEpoch(date)
+
+  return ((sun - shower.sun + 540) % 360) - 180
+}
+
+
+
+// SHAPE
+
+export function defaultShape(shower) {
+  const reach = Math.max(daysApart(shower.start, shower.peak), daysApart(shower.peak, shower.end)) * SUN_PER_DAY
+  const slope = 1 / reach
+
+  return { rise: slope, fall: slope }
+}
+
+export function showerZhr(shower, date) {
+  return zhrAtOffset(shower, solarOffset(shower, date))
+}
+
+export function zhrAtOffset(shower, offset) {
+  const { rise, fall, background = 0, backRise = rise, backFall = fall } = shower.shape ?? defaultShape(shower)
+  const early = offset < 0
+  const apart = Math.abs(offset)
+  const main = (1 - background) * 10 ** (-(early ? rise : fall) * apart)
+  const wide = background * 10 ** (-(early ? backRise : backFall) * apart)
+
+  return shower.zhr * (main + wide)
 }
 
 
@@ -59,13 +93,13 @@ export function activeShowers(date) {
 
   return SHOWERS
     .filter(shower => isActive(shower, code))
-    .map(shower => ({ ...shower, kind: 'shower', gear: 1, color: '--bronze', daysFromPeak: daysFromPeak(shower, date) }))
+    .map(shower => ({ ...shower, kind: 'shower', gear: 1, color: '--bronze', zhrNow: showerZhr(shower, date) }))
 }
 
 export function meteorRate(shower, radiantAlt) {
   if (radiantAlt <= 0) return 0
 
-  return Math.round(shower.zhr * 10 ** (-0.08 * shower.daysFromPeak) * Math.sin((radiantAlt * Math.PI) / 180))
+  return Math.round(shower.zhrNow * Math.sin((radiantAlt * Math.PI) / 180))
 }
 
 

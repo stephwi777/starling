@@ -71,7 +71,7 @@ export function upTonight({ night, moon, planets, showers, deep, shapes, stars }
     key: shower.name,
     name: showerName(shower),
     object: shower,
-    note: `About ${peak.rate} an hour at ${aroundHour(night.times[peak.index], timeZone)}`,
+    note: `About ${peak.rate} an hour at ${aroundHour(night.times[peak.index], timeZone)} from a dark place`,
     gear: null,
   }))
 

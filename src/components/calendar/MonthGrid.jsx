@@ -33,11 +33,14 @@ function Day({ year, month, day, events, favorites, today, selected, narrow, sou
   const count = events.filter(loved).length
   const label = `${longDay(year, month, day)}${events.length ? `, ${events.length} ${events.length === 1 ? 'event' : 'events'}` : ''}${count ? `, ${count} ${count === 1 ? 'favorite' : 'favorites'}` : ''}`
   const inRange = range && key >= range.from && key <= range.to
-  const classes = ['day', key === today && 'today', key < today && 'past', inRange && 'in-range', inRange && key === range.day && 'range-day', narrow && key === selected && 'selected'].filter(Boolean).join(' ')
+  const strength = inRange ? range.strength?.[key] : undefined
+  const shading = strength !== undefined && (range.shade === 'dark' ? 'by-dark' : 'by-strength')
+  const classes = ['day', key === today && 'today', key < today && 'past', inRange && 'in-range', inRange && key === range.day && 'range-day', shading, narrow && key === selected && 'selected'].filter(Boolean).join(' ')
+  const style = shading ? { '--s': Math.round(strength * 100) / 100 } : undefined
 
   if (narrow) {
     return (
-      <li className={classes} data-day={day}>
+      <li className={classes} style={style} data-day={day}>
         <button
           type="button"
           className="day-button"
@@ -59,7 +62,7 @@ function Day({ year, month, day, events, favorites, today, selected, narrow, sou
   }
 
   return (
-    <li className={classes} data-day={day}>
+    <li className={classes} style={style} data-day={day}>
       <span className="day-number" aria-hidden="true">{day}</span>
       <span className="visually-hidden">{label}</span>
 

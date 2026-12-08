@@ -1,6 +1,7 @@
 import * as Astronomy from 'astronomy-engine'
 import { localNoon, localParts } from '../night.js'
 import { clock, height, wideCompass } from '../words.js'
+import REGION_GRID from './regionGrid.json'
 
 
 
@@ -268,22 +269,12 @@ export function bodyRows(body, window, observer, timeZone) {
 
 // REGIONS
 
-const REGIONS = [
-  ['Antarctica', lat => lat < -62],
-  ['the Arctic', lat => lat > 72],
-  ['Central America', (lat, lon) => lat >= 7 && lat < 22 && lon >= -95 && lon < -60],
-  ['the Middle East', (lat, lon) => lat >= 12 && lat < 42 && lon >= 35 && lon < 63],
-  ['North America', (lat, lon) => lat >= 15 && lon >= -170 && lon < -52],
-  ['South America', (lat, lon) => lat < 13 && lat >= -56 && lon >= -82 && lon < -34],
-  ['Europe', (lat, lon) => lat >= 36 && lon >= -25 && lon < 45],
-  ['Africa', (lat, lon) => lat < 37 && lat >= -35 && lon >= -18 && lon < 52],
-  ['Asia', (lat, lon) => lat >= 0 && lon >= 45],
-  ['Southeast Asia', (lat, lon) => lat >= -11 && lat < 0 && lon >= 95 && lon < 141],
-  ['Australia', (lat, lon) => lat >= -45 && lat < -10 && lon >= 112 && lon < 155],
-]
 
 function ocean(lat, lon) {
   const side = lat >= 0 ? 'North' : 'South'
+
+  if (lat > 66) return 'the Arctic Ocean'
+  if (lat < -60) return 'the Southern Ocean'
 
   if (lon >= -70 && lon < 20) return `the ${side} Atlantic`
   if (lon >= 20 && lon < 120 && lat < 10) return 'the Indian Ocean'
@@ -293,9 +284,16 @@ function ocean(lat, lon) {
 
 export function regionOf(lat, lon) {
   const wrapped = ((lon + 540) % 360) - 180
-  const found = REGIONS.find(([, inside]) => inside(lat, wrapped))
+  const row = REGION_GRID.rows[Math.min(REGION_GRID.rows.length - 1, Math.max(0, Math.floor((90 - lat) / REGION_GRID.step)))]
+  let column = Math.min(360 / REGION_GRID.step - 1, Math.floor((wrapped + 180) / REGION_GRID.step))
 
-  return found ? found[0] : ocean(lat, wrapped)
+  for (let i = 0; i < row.length; i += 2) {
+    if (column < row[i + 1]) return row[i] === -1 ? ocean(lat, wrapped) : REGION_GRID.names[row[i]]
+
+    column -= row[i + 1]
+  }
+
+  return ocean(lat, wrapped)
 }
 
 export function underBody(body, date) {

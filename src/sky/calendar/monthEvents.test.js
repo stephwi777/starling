@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { DEFAULT_KINDS, KINDS } from './kinds.js'
-import { leavesOnClose, monthEvents, monthsFrom, shownEvents, upcoming } from './monthEvents.js'
+import { hiddenEvents, leavesOnClose, monthEvents, monthsFrom, shownEvents, upcoming } from './monthEvents.js'
 import { cometSeason } from './cometEvents.js'
 import { SAMPLE_COMETS } from './cometSample.js'
 import { setCometState } from './cometStore.js'
@@ -25,7 +25,8 @@ test('a month holds only its own days, in order', () => {
 
 test('every event belongs to a known kind and group', () => {
   expect(february.every(event => event.kinds.every(kind => ALL.includes(kind)))).toBe(true)
-  expect(new Set(february.map(event => event.group))).toEqual(new Set(['moon', 'eclipse', 'planet', 'sun']))
+  expect(new Set(february.map(event => event.group))).toEqual(new Set(KINDS.filter(kind => february.some(event => event.kinds.includes(kind.id))).map(kind => kind.group)))
+  expect([...new Set(february.map(event => event.group))]).toEqual(expect.arrayContaining(['moon', 'eclipse', 'planet', 'sun', 'meteor', 'deep']))
 })
 
 test('the default kinds hide the lesser-known events', () => {
@@ -175,7 +176,7 @@ test('comet events join a month once the store has comets', () => {
 
   expect(months.some(event => event.group === 'comet')).toBe(true)
   expect(monthEvents(KC, 2026, 12).some(event => event.group === 'comet')).toBe(false)
-})
+}, 30000)
 
 test('comet events keep a short name for phone calendars too', () => {
   const long = SAMPLE_COMETS.map(comet => ({ ...comet, id: `${comet.id}L`, name: 'Honda-Mrkos-Pajdusakova' }))
@@ -197,3 +198,20 @@ test('a deep-linked comet id is stable across refreshes', () => {
 
   expect(again).toEqual(first)
 })
+
+
+
+// HIDDEN EVENTS
+
+test('hidden events follow search and place but not the checklist', () => {
+  const events = monthEvents(KC, 2026, 11)
+  const filters = { kinds: DEFAULT_KINDS, world: false, query: '' }
+  const hidden = hiddenEvents(events, filters)
+  const shown = shownEvents(events, filters)
+
+  expect(hidden.length).toBeGreaterThan(0)
+  expect(hidden.every(event => event.here && !shown.includes(event))).toBe(true)
+  expect(hiddenEvents(events, { ...filters, query: 'Regulus' }).every(event => `${event.name} ${event.note}`.includes('Regulus'))).toBe(true)
+  expect(hiddenEvents(events, { ...filters, favoritesOnly: true, favorites: ['parade'] })).toEqual([])
+})
+

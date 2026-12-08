@@ -89,3 +89,23 @@ test('a card with a range tells screen readers which days are shaded', () => {
 test('a card without a range says nothing about shading', () => {
   expect(draw([])).not.toContain('shaded on the calendar')
 })
+
+
+
+// NIGHT BY NIGHT
+
+test('a shower card lists each night with its rate', () => {
+  const nights = [{ day: '2026-12-12', label: 'Sat 12', rate: 45 }, { day: '2026-12-13', label: 'Sun 13', rate: 115 }, { day: '2026-12-20', label: 'Sun 20', rate: 0 }]
+  const markup = renderToStaticMarkup(<EventCard event={{ ...EVENT, group: 'meteor', icon: 'shower', name: 'Geminids peak', day: '2026-12-13', nights }} anchor={null} place={KC} today="2026-12-01" south={false} onClose={() => {}} favorites={[]} onFavorite={() => {}} />)
+
+  expect(markup).toContain('Meteors an hour, night by night')
+  expect(markup).toContain('From a dark place at the best hour. Towns and moonlight cut this a lot.')
+  expect(markup.match(/<li/g).length).toBe(3)
+  expect(markup).toContain('about 115 an hour')
+  expect(markup).toContain('under 1 an hour')
+  expect(markup).toMatch(/<li class="peak"/)
+})
+
+test('a card without nights has no night list', () => {
+  expect(draw([])).not.toContain('night by night')
+})

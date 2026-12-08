@@ -12,6 +12,7 @@
     "predeploy": "npm run build && cp dist/index.html dist/404.html",
     "deploy": "gh-pages -d dist --nojekyll",
     "catalog": "node scripts/build-catalog.mjs",
+    "build:flybys": "node scripts/build-flybys.mjs",
     "photo-samples": "node scripts/build-photo-samples.mjs",
     "dome-sky": "node scripts/build-dome-sky.mjs",
     "country-bounds": "node scripts/build-country-bounds.mjs",

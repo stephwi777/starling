@@ -8,6 +8,7 @@ import { monthBounds } from './skyTools.js'
 // HELPERS
 
 const KC = { name: 'Kansas City', latitude: 39.1, longitude: -94.58, timeZone: 'America/Chicago', country: 'US' }
+const OSLO = { name: 'Oslo', latitude: 59.91, longitude: 10.75, timeZone: 'Europe/Oslo', country: 'NO' }
 const SYDNEY = { name: 'Sydney', latitude: -33.87, longitude: 151.21, timeZone: 'Australia/Sydney', country: 'AU' }
 
 function month(year, number, place = KC) {
@@ -28,7 +29,7 @@ test('December 2026 has a New Moon and a full Cold supermoon', () => {
   const [fresh] = find(events, 'new-moon')
 
   expect(fresh).toMatchObject({ day: '2026-12-08', time: '6:53pm', name: 'New Moon' })
-  expect(full).toMatchObject({ day: '2026-12-23', time: '7:29pm', short: 'Cold Moon', name: 'Full Cold Moon', tags: ['Supermoon'] })
+  expect(full).toMatchObject({ day: '2026-12-23', time: '7:29pm', short: 'Cold Moon', name: 'Full Cold Moon', tags: ['Supermoon', 'Biggest of 2026'] })
   expect(full.kinds).toEqual(['full-moon', 'supermoon'])
   expect(full.here).toBe(true)
 })
@@ -81,3 +82,51 @@ test('a supermoon says so on phones and drops Full from its chip', () => {
   expect(superFull.tiny).toBe('Super\u00admoon')
   expect(superFull.short).toBe(superFull.name.replace('Full ', ''))
 })
+
+
+
+// DARK NIGHTS
+
+test('December 2026 New Moon shades the dark nights around it', () => {
+  const [fresh] = find(month(2026, 12), 'new-moon')
+
+  expect(fresh.range.shade).toBe('dark')
+  expect(fresh.range.from <= '2026-12-03').toBe(true)
+  expect(fresh.range.to >= '2026-12-13').toBe(true)
+  expect(fresh.range.strength['2026-12-08']).toBeGreaterThan(0.9)
+  expect(fresh.range.strength['2026-12-23']).toBeUndefined()
+  expect(Math.max(...Object.values(fresh.range.strength))).toBe(1)
+  expect(fresh.note).toContain('the dark nights around it are shaded, darker on darker nights')
+})
+
+test('nights farther from the New Moon are shaded lighter', () => {
+  const [fresh] = find(month(2026, 12), 'new-moon')
+
+  expect(fresh.range.strength[fresh.range.from]).toBeLessThan(fresh.range.strength['2026-12-08'])
+  expect(fresh.range.strength[fresh.range.to]).toBeLessThan(fresh.range.strength['2026-12-08'])
+})
+
+test('no dark-night range where summer nights never get dark', () => {
+  const [fresh] = find(month(2026, 6, OSLO), 'new-moon')
+
+  expect(fresh.range).toBeUndefined()
+  expect(fresh.note).not.toContain('shaded')
+})
+
+
+
+// SUPERMOONS
+
+test('the 2026 supermoons are January 3, November 24 and December 24', () => {
+  const supers = Array.from({ length: 12 }, (_, i) => find(month(2026, i + 1), 'supermoon')).flat()
+
+  expect(supers.map(event => event.day)).toEqual(['2026-01-03', '2026-11-24', '2026-12-23'])
+})
+
+test('the closest full Moon of the year is tagged the biggest', () => {
+  const fulls = Array.from({ length: 12 }, (_, i) => find(month(2026, i + 1), 'full-moon')).flat()
+  const biggest = fulls.filter(event => event.tags.includes('Biggest of 2026'))
+
+  expect(biggest.map(event => event.day)).toEqual(['2026-12-23'])
+})
+

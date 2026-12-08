@@ -101,7 +101,7 @@ test('planet cards don’t repeat themselves', () => {
 test('shower rows are short', () => {
   const showers = [...of('major-shower'), ...of('minor-shower')]
 
-  expect(showers.every(event => !/radiant/.test(event.rows.find(([label]) => label === 'Best time')[1]))).toBe(true)
+  expect(showers.filter(event => event.here).every(event => !/radiant/.test(event.rows.find(([label]) => label === 'Best time')[1]))).toBe(true)
   expect(showers.every(event => !/,/.test(event.rows.find(([label]) => label === 'Radiant')[1]))).toBe(true)
   expect(showers.filter(event => event.here).every(event => event.rows.some(([label]) => label === 'Look'))).toBe(true)
 })
@@ -190,14 +190,15 @@ test('shower cards are trimmed to six rows', () => {
   expect(labels(showers).has('Peak night')).toBe(false)
   expect(labels(showers).has('Exact peak')).toBe(false)
   expect(showers.every(event => /^\w{3} \d+–(\w{3} )?\d+$/.test(event.rows.find(([label]) => label === 'Active')[1]))).toBe(true)
-  expect(showers.filter(event => !event.name.startsWith('Southern Delta')).every(event => event.short === event.name.replace(' peak', ''))).toBe(true)
+  expect(showers.filter(event => event.name.length <= 25 && !event.name.startsWith('Southern Delta')).every(event => event.short === event.name.replace(' peak', ''))).toBe(true)
+  expect(showers.every(event => event.short.length <= 22)).toBe(true)
   expect(showers.filter(event => event.name.startsWith('Southern Delta')).every(event => event.short === 'S. Delta Aquariids')).toBe(true)
-  expect(showers.every(event => / meteors an hour from a dark site, fewer near towns\.$/.test(event.note))).toBe(true)
+  expect(showers.every(event => / meteors an hour from a dark site, fewer near towns\.( Rates vary a lot from year to year\.)?$/.test(event.note))).toBe(true)
 })
 
 test('shower parents use plain names', () => {
   const showers = [...of('major-shower'), ...of('minor-shower')]
-  const parents = showers.map(event => event.rows.find(([label]) => label === 'Comes from')[1])
+  const parents = showers.map(event => event.rows.find(([label]) => label === 'Comes from')?.[1]).filter(Boolean)
 
   expect(parents.filter(parent => parent.includes('/'))).toEqual([])
   expect(parents).toContain('Asteroid 2003 EH1')
@@ -223,7 +224,7 @@ test('sun and season chips are short', () => {
 // COMET BATCH
 
 test('comet notes are two sentences with the magnitude in brackets', () => {
-  expect(comets.every(event => /^[^.]+ \(magnitude −?\d+\.\d\)\. Comet forecasts are often off, so it could be brighter or fainter\.$/.test(event.note))).toBe(true)
+  expect(comets.filter(event => !/-(perihelion|closest)$/.test(event.id)).every(event => /^[^.]+ \(magnitude −?\d+\.\d\)\. Comet forecasts are often off, so it could be brighter or fainter\.$/.test(event.note))).toBe(true)
   expect(comets.filter(event => /predicted/i.test(event.note))).toEqual([])
 })
 

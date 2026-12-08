@@ -79,7 +79,7 @@ test('several nights with four planets up become one parade', () => {
   const [parade] = kind(month(2026, 11), 'parade')
 
   expect(parade).toMatchObject({ time: 'Before dawn', name: 'Planet parade: 4 planets' })
-  expect(parade.note).toMatch(/each night through Nov 30\.$/)
+  expect(parade.note).toMatch(/each night through Dec 3\.$/)
 })
 
 test('turning points, conjunctions with the Sun and orbit extremes are listed', () => {
@@ -88,4 +88,37 @@ test('turning points, conjunctions with the Sun and orbit extremes are listed', 
   expect(kind(events, 'station').map(event => event.name)).toContain('Jupiter starts moving backward')
   expect(kind(month(2027, 1), 'solar-conjunction')[0].name).toBe('Mercury behind the Sun')
   expect(kind(events, 'planet-distance').length).toBeGreaterThan(0)
+})
+
+
+
+// FAINT PAIRS AND DISTANCE
+
+test('Saturn and Neptune meet in February 2026 as a faint pair', () => {
+  const pair = month(2026, 2).find(event => event.short === 'Saturn & Neptune')
+
+  expect(pair.kinds).toEqual(['faint-pair'])
+  expect(pair.note).toMatch(/Use binoculars or a telescope for Neptune\.$/)
+})
+
+test('the outer planets at their best say how far away they are', () => {
+  const jupiter = month(2027, 2).find(event => event.name === 'Jupiter at its best')
+  const neptune = Array.from({ length: 12 }, (_, i) => month(2026, i + 1)).flat().find(event => event.name === 'Neptune at its best')
+
+  expect(jupiter.note).toMatch(/ It’s \d+ million mi away that night\.$/)
+  expect(neptune.note).toMatch(/ It’s \d\.\d billion mi away that night\.$/)
+})
+
+
+
+// PARADES ACROSS MONTHS
+
+test('a parade running from November into December is one event, in November only', () => {
+  const november = month(2026, 11).filter(event => event.kinds.includes('parade') && event.range.from === '2026-11-10')
+  const december = month(2026, 12).filter(event => event.kinds.includes('parade'))
+
+  expect(november).toHaveLength(1)
+  expect(november[0].range.to).toBe('2026-12-03')
+  expect(november[0].note).toMatch(/each night through Dec 3\.$/)
+  expect(december.filter(event => event.time === 'Before dawn')).toEqual([])
 })

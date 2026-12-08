@@ -1,8 +1,14 @@
 import { localParts, observerFor } from '../night.js'
+import { algolEvents } from './algolEvents.js'
+import { asteroidEvents } from './asteroidEvents.js'
 import { cometSeason } from './cometEvents.js'
 import { cometState } from './cometStore.js'
+import { earthshineEvents } from './earthshineEvents.js'
 import { eclipseEvents } from './eclipseEvents.js'
+import { famousEvents } from './famousEvents.js'
 import { isFavorite } from './favorites.js'
+import { flybyEvents } from './flybyEvents.js'
+import { KINDS } from './kinds.js'
 import { moonEvents } from './moonEvents.js'
 import { PLANET_PARTS } from './planetEvents.js'
 import { sunEvents } from './seasonEvents.js'
@@ -16,6 +22,7 @@ import { DAY, dayKey, monthBounds, monthKey } from './skyTools.js'
 
 const saved = new Map()
 const LIMIT = 48
+const KIND_IDS = KINDS.map(kind => kind.id)
 
 
 
@@ -33,12 +40,17 @@ function sources(place, year, month, comets) {
 
   return [
     () => moonEvents(from, to, place, observer),
+    () => earthshineEvents(from, to, place, observer),
     () => eclipseEvents(from, to, place, observer),
     ...PLANET_PARTS.map(part => () => part(from, to, place, observer)),
     () => showerEvents(from, to, place, observer),
     ...STAR_PARTS.map(part => () => part(from, to, place, observer)),
     () => sunEvents(from, to, place),
     () => cometEvents(place, comets),
+    () => asteroidEvents(from, to, place, observer),
+    () => flybyEvents(from, to, place, observer),
+    () => famousEvents(from, to, place, observer),
+    () => algolEvents(from, to, place, observer),
   ]
 }
 
@@ -96,6 +108,16 @@ export function shownEvents(events, { kinds, world, query, favorites = [], keep 
       && (!words || `${event.name} ${event.tags.join(' ')} ${event.note}`.toLowerCase().includes(words))
     ))
     .sort((a, b) => (a.day === b.day ? loved(b) - loved(a) : a.day < b.day ? -1 : 1))
+}
+
+
+
+export function hiddenEvents(events, filters) {
+  if (filters.favoritesOnly && filters.favorites?.length) return []
+
+  const shown = new Set(shownEvents(events, filters))
+
+  return shownEvents(events, { ...filters, kinds: KIND_IDS }).filter(event => !shown.has(event))
 }
 
 

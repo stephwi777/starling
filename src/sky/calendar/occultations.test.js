@@ -4,6 +4,7 @@ import { observerFor } from '../night.js'
 import { KINDS } from './kinds.js'
 import { monthEvents } from './monthEvents.js'
 import { findCover, isCovered, occultationEvent } from './occultations.js'
+import { starCovers } from './starCovers.js'
 
 
 
@@ -38,7 +39,7 @@ test('Sydney sees the Moon cover Antares in March and June 2027', () => {
 }, 30000)
 
 test('a star covered in daylight is left out', () => {
-  expect(covers(KC, 2027, 6)).toEqual([])
+  expect(covers(KC, 2027, 6).map(event => event.name)).toEqual(['Moon covers Nunki'])
 }, 30000)
 
 test('Jupiter covered in daylight shows with a Daytime tag', () => {
@@ -147,7 +148,27 @@ test('a star cluster is reached and left, never fully hidden', () => {
 
 // CHOOSING
 
-test('planet occultations start on and star ones start off', () => {
+test('planet and star occultations both start on', () => {
   expect(KINDS.find(kind => kind.id === 'occultation')).toMatchObject({ name: 'Moon covers a planet', on: true })
-  expect(KINDS.find(kind => kind.id === 'star-occultation')).toMatchObject({ group: 'moon', name: 'Moon covers a bright star', on: false })
+  expect(KINDS.find(kind => kind.id === 'star-occultation')).toMatchObject({ group: 'moon', name: 'Moon covers a bright star', on: true })
 })
+
+
+
+// MORE STARS
+
+test('Sydney sees the Moon cover Elnath on August 9 and Nunki on June 30, 2026', () => {
+  const found = starCovers(new Date('2026-06-01'), new Date('2026-09-01'), SYDNEY, observerFor(SYDNEY))
+
+  expect(found.filter(event => event.name === 'Moon covers Elnath').map(event => event.day)).toContain('2026-08-09')
+  expect(found.filter(event => event.name === 'Moon covers Nunki').map(event => event.day)).toContain('2026-06-30')
+  expect(new Set(found.map(event => event.id)).size).toBe(found.length)
+})
+
+test('Kansas City sees the Moon cover Nunki on June 20, 2027', () => {
+  const found = starCovers(new Date('2027-06-01'), new Date('2027-07-01'), KC, observerFor(KC))
+
+  expect(found.map(event => `${event.name} ${event.day}`)).toEqual(['Moon covers Nunki 2027-06-20'])
+  expect(found[0].kinds).toEqual(['star-occultation'])
+})
+

@@ -36,7 +36,7 @@ function object(name, kind, extra = {}) {
 function shower(name, zhr) {
   const track = STEPS.map((_, i) => ({ alt: i === FOUR_AM ? 90 : 30, az: 60 }))
 
-  return object(name, 'shower', { zhr, daysFromPeak: 0, best: FOUR_AM, track })
+  return object(name, 'shower', { zhr, zhrNow: zhr, best: FOUR_AM, track })
 }
 
 function sky(lists = {}) {
@@ -126,7 +126,7 @@ test('faint deep-sky objects need a dark sky', () => {
 })
 
 test('showers say how many meteors and when', () => {
-  expect(upTonight(sky(), ZONE).picks[1].note).toBe('About 15 an hour at 4am')
+  expect(upTonight(sky(), ZONE).picks[1].note).toBe('About 15 an hour at 4am from a dark place')
 })
 
 

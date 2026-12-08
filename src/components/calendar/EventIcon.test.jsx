@@ -20,3 +20,10 @@ test('an occultation draws a faint full Moon with a star at its dark edge', () =
   expect(markup).toContain('var(--moon)')
   expect(markup).toContain('var(--frost)')
 })
+
+test('every new kind of event has its own drawing', () => {
+  const drawings = ['earthshine', 'highest', 'comet-sun', 'asteroid', 'flyby', 'algol'].map(icon => renderToStaticMarkup(<EventIcon icon={icon} />))
+
+  expect(drawings.every(markup => markup.startsWith('<svg'))).toBe(true)
+  expect(new Set(drawings).size).toBe(6)
+})

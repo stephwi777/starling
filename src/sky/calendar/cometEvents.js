@@ -1,5 +1,6 @@
 import * as Astronomy from 'astronomy-engine'
 import { localNoon, localParts, observerFor } from '../night.js'
+import { clock } from '../words.js'
 import { cometMagnitude, cometPlace } from './cometOrbit.js'
 import { HOUR, MINUTE, dayKey, dayRange, horizon, look, monthKey, moonLit, nightKey, spelled, timeWord, windowWords } from './skyTools.js'
 
@@ -17,6 +18,8 @@ const STEP = 30 * MINUTE
 const SAMPLES_NEEDED = 2
 const SUN_CLEAR = 20
 const TINY = 20
+const DAY = 24 * HOUR
+const MILES_PER_AU = 92955807
 
 const saved = new WeakMap()
 
@@ -257,6 +260,60 @@ function cometEvent(comet, label, phase, kind, peak, night, place, range) {
   }
 }
 
+function distance(au, country) {
+  const miles = country === 'US'
+
+  return `${Number(((au * (miles ? MILES_PER_AU : Astronomy.KM_PER_AU)) / 1e6).toFixed(1))} million ${miles ? 'mi' : 'km'}`
+}
+
+function closestToEarth(comet, range, place) {
+  const from = localNoon(...range.from.split('-').map(Number), place.timeZone).getTime()
+  const to = localNoon(...range.to.split('-').map(Number), place.timeZone).getTime() + DAY
+  const gap = time => cometPlace(comet, new Date(time)).delta
+  let best = from
+
+  for (let time = from; time <= to; time += DAY) if (gap(time) < gap(best)) best = time
+  for (let time = best - DAY; time <= best + DAY; time += HOUR) if (gap(time) < gap(best)) best = time
+
+  return { date: new Date(best), au: gap(best) }
+}
+
+function turningPoint(comet, label, kind, phase, date, place, range, words) {
+  const day = dayKey(date, place.timeZone)
+
+  if (day < range.from || day > range.to) return null
+
+  return {
+    id: `comet-${comet.id}-${phase}`,
+    kinds: [kind],
+    group: 'comet',
+    icon: phase === 'perihelion' ? 'comet-sun' : 'comet',
+    subjects: [{ key: `comet:${comet.id}`, label: `Comet ${label}` }],
+    short: phase === 'perihelion' ? `${label}: near Sun` : `${label}: closest`,
+    tiny: tinyName(comet.name),
+    name: phase === 'perihelion' ? `Comet ${label} closest to the Sun` : `Comet ${label} closest to Earth`,
+    tags: kind === 'telescope-comet' ? ['Telescope'] : [],
+    note: words,
+    date,
+    day,
+    time: clock(date, place.timeZone),
+    here: true,
+    where: null,
+    range,
+    rows: [['Visible', dayRange(range)]],
+  }
+}
+
+function turningPoints(comet, label, kind, place, range) {
+  const near = closestToEarth(comet, range, place)
+  const sunGap = cometPlace(comet, comet.perihelion).r
+
+  return [
+    turningPoint(comet, label, kind, 'perihelion', comet.perihelion, place, range, `Comet ${label} swings closest to the Sun, ${distance(sunGap, place.country)} from it. Comets often brighten most around now.`),
+    turningPoint(comet, label, kind, 'closest', near.date, place, range, `Comet ${label} passes closest to Earth, ${distance(near.au, place.country)} away.`),
+  ].filter(Boolean)
+}
+
 function seasonOf(comet, sky, place, observer) {
   const label = comet.name
   const top = brightest(comet, sky.weeks)
@@ -285,7 +342,10 @@ function seasonOf(comet, sky, place, observer) {
     last.index < seen.length - 1 && last !== best && ['last', last],
   ].filter(Boolean)
 
-  return phases.map(([phase, { night }]) => cometEvent(comet, label, phase, kind, best.night.mag, night, place, range))
+  return [
+    ...phases.map(([phase, { night }]) => cometEvent(comet, label, phase, kind, best.night.mag, night, place, range)),
+    ...turningPoints(comet, label, kind, place, range),
+  ]
 }
 
 

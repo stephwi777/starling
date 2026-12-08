@@ -9,6 +9,7 @@ import { download, eventLink } from './download.js'
 import EventIcon from './EventIcon.jsx'
 import CardMenu from './CardMenu.jsx'
 import Tags from './Tags.jsx'
+import NightBars from './NightBars.jsx'
 import '../panel/Popover.css'
 
 
@@ -215,6 +216,8 @@ function EventCard({ event, anchor, place, today, south, onClose, favorites = []
         )}
 
         <p className="event-card-note">{event.note}</p>
+
+        {event.nights && <NightBars nights={event.nights} peak={event.day} />}
 
         {event.rows.length > 0 && (
           <dl className="popover-rows">

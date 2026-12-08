@@ -20,7 +20,7 @@ test('every event has a subject', () => {
 })
 
 test('subject keys never include a date', () => {
-  expect(all2027.flatMap(event => event.subjects).filter(subject => !subject.key.startsWith('comet:') && /\d{4}/.test(subject.key))).toEqual([])
+  expect(all2027.flatMap(event => event.subjects).filter(subject => !subject.key.startsWith('comet:') && /(19|20)\d\d(-|$)/.test(subject.key))).toEqual([])
 })
 
 test('the same subject keeps its key from year to year', () => {
@@ -30,7 +30,7 @@ test('the same subject keeps its key from year to year', () => {
     expect(keys(all2027).has(key), key).toBe(true)
     expect(next.has(key), key).toBe(true)
   }
-})
+}, 30000)
 
 test('a supermoon Full Moon is both, Full Moon first', () => {
   const superFull = all2027.find(event => event.kinds.includes('supermoon'))

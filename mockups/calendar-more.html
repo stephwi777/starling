@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starling calendar additions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* SHEET */
+
+    .sheet {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 100px;
+    }
+
+    .sheet p {
+      max-width: 76ch;
+      margin-top: 8px;
+      color: var(--mist);
+    }
+
+    .sheet section {
+      margin-top: 56px;
+      padding: 0;
+    }
+
+    .sheet section > h2 {
+      font-size: 1.5rem;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      margin-bottom: 8px;
+      color: var(--mist);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+      align-items: start;
+      margin-top: 20px;
+    }
+
+
+
+    /* TONIGHT ROW */
+
+    .tonight-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-card);
+      background: var(--high);
+    }
+
+
+
+    /* CARD */
+
+    .popover.static {
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      width: 352px;
+    }
+
+    .night-block {
+      margin: 16px 20px 20px;
+    }
+
+    .night-block h3 {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .night-block p {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .night-bars {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 4px;
+      height: 130px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .night-bars li {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      justify-items: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .night-bars b {
+      color: var(--mist);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .night-bars .bar {
+      align-self: end;
+      width: 100%;
+      height: var(--h);
+      border-radius: 4px 4px 2px 2px;
+      background: color-mix(in srgb, var(--teal) 55%, var(--raised));
+    }
+
+    .night-bars small {
+      display: grid;
+      color: var(--mist);
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .night-bars .peak b,
+    .night-bars .peak small {
+      color: var(--frost);
+    }
+
+    .night-bars .peak .bar {
+      background: var(--teal);
+    }
+
+    .night-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .night-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-top: 2px solid var(--raised);
+      color: var(--mist);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .night-list b {
+      color: var(--frost);
+    }
+
+    .night-list .peak {
+      color: var(--frost);
+      font-weight: 900;
+    }
+
+
+
+    /* MENU */
+
+    .menu-frame {
+      width: 330px;
+    }
+
+    .flag {
+      margin-left: 8px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--beak) 22%, transparent);
+      color: var(--beak);
+      font-size: 0.66rem;
+      font-style: normal;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .kind-more summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      margin-top: 4px;
+      color: var(--mist);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .kind-more summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .kind-more summary {
+      list-style: none;
+    }
+
+    .kind-group .kind-more .kind-chevron {
+      rotate: 0deg;
+    }
+
+    .kind-group .kind-more[open] .kind-chevron {
+      rotate: 90deg;
+    }
+
+    .kind-more summary small {
+      color: var(--mist);
+    }
+
+
+
+    /* ICONS */
+
+    .icon-sheet {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .icon-sheet li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius-card);
+      background: var(--high);
+    }
+
+    .icon-sheet strong,
+    .icon-sheet small {
+      display: block;
+    }
+
+    .icon-sheet small {
+      color: var(--mist);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .icon-small {
+      flex: none;
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-small svg {
+      width: 100%;
+      height: 100%;
+    }
+
+
+
+    /* GROUP COLORS */
+
+    [data-group="asteroid"] {
+      --c: #5b86f5;
+    }
+
+    [data-group="deep"] {
+      --c: #b39cec;
+    }
+
+    .swatches {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 20px;
+      border-radius: var(--radius-card);
+      background: var(--high);
+      list-style: none;
+    }
+
+    .swatches li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .swatch {
+      width: 44px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--c);
+    }
+
+    .swatches small {
+      margin-left: auto;
+      color: var(--mist);
+      font-weight: 700;
+    }
+
+    .icon-sheet li.done {
+      opacity: 0.7;
+    }
+
+    .stack {
+      display: grid;
+      gap: 32px;
+      max-width: 860px;
+      margin-top: 20px;
+    }
+
+    .grid-frame {
+      padding: 12px;
+      border-radius: var(--radius-card);
+      background: var(--high);
+    }
+
+
+
+    /* ROWS */
+
+    .rows-frame,
+    .year-frame {
+      padding: 4px 20px;
+      border-radius: var(--radius-card);
+      background: var(--high);
+    }
+
+    .year-frame .year-month h3 {
+      position: static;
+      animation: none;
+    }
+
+    .event-rows .cut {
+      padding: 8px 0;
+      color: var(--mist);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hidden-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 14px !important;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .hidden-hint .soft-button {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      font: inherit;
+      font-weight: 800;
+    }
+
+    .event-rows.quiet {
+      opacity: 0.75;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./calendar-more.jsx"></script>
+</body>
+</html>

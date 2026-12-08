@@ -92,7 +92,7 @@ export function upList({ night, moon, planets, stars, shapes, deep, showers }, n
     gear: 1,
     setting: false,
     group: peak.index <= ref.index ? 'now' : peak.index < split ? 'later' : 'dawn',
-    note: `${aroundHour(night.times[peak.index], timeZone)} · about ${peak.rate} an hour`,
+    note: `${aroundHour(night.times[peak.index], timeZone)} · about ${peak.rate} an hour from a dark place`,
   }))
 
   const ordered = [...meteors, ...rows]
