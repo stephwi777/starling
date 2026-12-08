@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starling logo C before and after</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* SHEET */
+
+    body {
+      margin: 0;
+      background: #0d0f28;
+      color: #eef0fb;
+      font-family: 'Nunito', system-ui, sans-serif;
+      line-height: 1.5;
+    }
+
+    .sheet {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    h1,
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: 'SOFT' 100;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.5rem;
+    }
+
+    p,
+    figcaption {
+      max-width: 70ch;
+      color: #b4b6dc;
+    }
+
+    section {
+      margin-top: 40px;
+      padding: 32px;
+      border-radius: 30px;
+      background: #171a40;
+    }
+
+    figure {
+      margin: 0 0 16px;
+    }
+
+    figure img {
+      display: block;
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .phones img {
+      height: 520px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px 10px 0 0;
+      background: #dfe1ea;
+      color: #222;
+      font-size: 0.8125rem;
+    }
+
+    .tab.dark {
+      background: #35363a;
+      color: #e8e8e8;
+    }
+
+    .tab img {
+      width: 16px;
+      height: 16px;
+      border-radius: 0;
+    }
+
+    .touch {
+      width: 90px;
+      border-radius: 20px !important;
+    }
+
+    @media (max-width: 800px) {
+      .pair {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <h1>Logo C: before and after</h1>
+    <p>C is in the site on your computer, not committed. "Before" is the placeholder circle and the old tab icon. The old star-twinkle hover is removed, since C has no star.</p>
+
+    <section>
+      <h2>Wide header</h2>
+      <figure><img src="logo-concepts/before-after-c/before-wide.png" alt="Before: placeholder circle"><figcaption>Before</figcaption></figure>
+      <figure><img src="logo-concepts/before-after-c/after-wide.png" alt="After: logo C"><figcaption>After</figcaption></figure>
+    </section>
+
+    <section>
+      <h2>About page</h2>
+      <div class="pair">
+        <figure><img src="logo-concepts/before-after-c/before-about.png" alt="Before: About page with the circle"><figcaption>Before</figcaption></figure>
+        <figure><img src="logo-concepts/before-after-c/after-about.png" alt="After: About page with logo C"><figcaption>After</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Phone header and red light (after)</h2>
+      <div class="pair phones">
+        <figure><img src="logo-concepts/before-after-c/after-phone.jpg" alt="Phone header with logo C"><figcaption>Phone</figcaption></figure>
+        <figure><img src="logo-concepts/before-after-c/after-red.jpg" alt="Red light with logo C"><figcaption>Red light</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tab icon and phone home-screen icon</h2>
+      <div class="tabs">
+        <div class="tab"><img src="logo-concepts/before-after-c/before-favicon.svg" alt="">Before</div>
+        <div class="tab dark"><img src="logo-concepts/before-after-c/before-favicon.svg" alt="">Before</div>
+        <img class="touch" src="logo-concepts/before-after-c/before-touch.png" alt="Before home-screen icon">
+      </div>
+      <p>Before: Edit B's bust from the old logo.</p>
+      <div class="tabs">
+        <div class="tab"><img src="logo-concepts/before-after-c/after-favicon-light.svg" alt="">After</div>
+        <div class="tab dark"><img src="logo-concepts/before-after-c/after-favicon-darkmode.svg" alt="">After, dark browser</div>
+        <img class="touch" src="logo-concepts/before-after-c/after-touch.png" alt="After home-screen icon">
+      </div>
+      <p>After: the tab icon is the dark indigo bird with no background, filling the whole square. In a browser set to dark mode it switches to lavender on its own, so it doesn't vanish into a dark tab. The phone home-screen icon keeps its night-blue tile, because phones fill a see-through icon with black.</p>
+      <div class="tabs">
+        <div class="tab"><img src="logo-concepts/before-after-c/after-favicon-light.svg" alt="" style="width: 32px; height: 32px">32px</div>
+        <div class="tab"><img src="logo-concepts/before-after-c/after-favicon-light.svg" alt="" style="width: 64px; height: 64px">Close up</div>
+      </div>
+    </section>
+    <section>
+      <h2>Link preview image</h2>
+      <p>The picture people see when a Starling link is shared in a message or on social media.</p>
+      <div class="pair">
+        <figure><img src="logo-concepts/before-after-c/before-og.png" alt="Before: link preview with the old round logo"><figcaption>Before</figcaption></figure>
+        <figure><img src="logo-concepts/before-after-c/after-og.png" alt="After: link preview with logo C"><figcaption>After</figcaption></figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
